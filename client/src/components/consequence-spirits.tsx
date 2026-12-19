@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Gavel, Gift } from "lucide-react";
 
 interface ConsequenceSpiritsProps {
   activePunishments: number;
@@ -13,112 +13,50 @@ export default function ConsequenceSpirits({
   onPunishmentClick,
   onRewardClick,
 }: ConsequenceSpiritsProps) {
-  const [devilHover, setDevilHover] = useState(false);
-  const [angelHover, setAngelHover] = useState(false);
-
   const hasActivePunishments = activePunishments > 0;
   const hasActiveRewards = activeRewards > 0;
 
   return (
-    <>
+    <div className="fixed right-4 bottom-20 md:bottom-5 z-40 flex items-center gap-1.5 p-1 rounded-full bg-[#111113]/95 backdrop-blur-md border border-white/10 shadow-xl">
       <button
         onClick={onPunishmentClick}
-        onMouseEnter={() => setDevilHover(true)}
-        onMouseLeave={() => setDevilHover(false)}
-        className="fixed z-40 cursor-pointer"
-        style={{
-          left: "10px",
-          bottom: "78px",
-          width: "48px",
-          height: "48px",
-          animation: hasActivePunishments ? "spirit-devil-bob 2s ease-in-out infinite" : "none",
-          transition: "transform 0.3s ease, filter 0.3s ease",
-          transform: devilHover ? "scale(1.25)" : "scale(1)",
-          filter: hasActivePunishments || devilHover
-            ? "drop-shadow(0 0 10px rgba(220,38,38,0.6)) drop-shadow(0 0 20px rgba(220,38,38,0.3))"
-            : "drop-shadow(0 2px 4px rgba(0,0,0,0.5)) brightness(0.7)",
-        }}
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer hover:bg-red-950/60 text-zinc-300 hover:text-red-300"
         data-testid="spirit-devil"
-        title={hasActivePunishments ? `${activePunishments} active punishment${activePunishments > 1 ? "s" : ""}` : "Punishments"}
+        title={
+          hasActivePunishments
+            ? `${activePunishments} active punishment${activePunishments > 1 ? "s" : ""}`
+            : "Punishments"
+        }
       >
-        <img
-          src="/icons/punishment-icon.png"
-          alt="Punishments"
-          className="w-full h-full object-contain"
-          draggable={false}
-        />
+        <Gavel size={14} className="text-red-500" />
+        <span className="hidden sm:inline">Punishments</span>
         {hasActivePunishments && (
-          <span
-            className="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] rounded-full flex items-center justify-center text-[10px] font-black text-white border border-red-900/50"
-            style={{
-              background: "linear-gradient(135deg, #dc2626, #7f1d1d)",
-              boxShadow: "0 0 8px rgba(220,38,38,0.6)",
-              animation: "spirit-badge-pulse 2s ease-in-out infinite",
-            }}
-          >
+          <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-semibold flex items-center justify-center">
             {activePunishments}
           </span>
         )}
       </button>
 
+      <div className="w-px h-4 bg-white/10" />
+
       <button
         onClick={onRewardClick}
-        onMouseEnter={() => setAngelHover(true)}
-        onMouseLeave={() => setAngelHover(false)}
-        className="fixed z-40 cursor-pointer"
-        style={{
-          right: "10px",
-          bottom: "78px",
-          width: "48px",
-          height: "48px",
-          animation: hasActiveRewards ? "spirit-angel-float 3s ease-in-out infinite" : "none",
-          transition: "transform 0.3s ease, filter 0.3s ease",
-          transform: angelHover ? "scale(1.25)" : "scale(1)",
-          filter: hasActiveRewards || angelHover
-            ? "drop-shadow(0 0 10px rgba(212,162,78,0.5)) drop-shadow(0 0 20px rgba(212,162,78,0.25))"
-            : "drop-shadow(0 2px 4px rgba(0,0,0,0.5)) brightness(0.7)",
-        }}
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer hover:bg-[#451a03]/60 text-zinc-300 hover:text-[#d4a24e]"
         data-testid="spirit-angel"
-        title={hasActiveRewards ? `${activeRewards} available reward${activeRewards > 1 ? "s" : ""}` : "Rewards"}
+        title={
+          hasActiveRewards
+            ? `${activeRewards} available reward${activeRewards > 1 ? "s" : ""}`
+            : "Rewards"
+        }
       >
-        <img
-          src="/icons/reward-icon.png"
-          alt="Rewards"
-          className="w-full h-full object-contain"
-          draggable={false}
-        />
+        <Gift size={14} className="text-[#d4a24e]" />
+        <span className="hidden sm:inline">Rewards</span>
         {hasActiveRewards && (
-          <span
-            className="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] rounded-full flex items-center justify-center text-[10px] font-black border border-[#92400e]/50"
-            style={{
-              background: "linear-gradient(135deg, #d4a24e, #451a03)",
-              color: "#fff",
-              boxShadow: "0 0 8px rgba(212,162,78,0.6)",
-              animation: "spirit-badge-pulse 2.5s ease-in-out infinite",
-            }}
-          >
+          <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#92400e] text-[#fde68a] text-[10px] font-semibold flex items-center justify-center">
             {activeRewards}
           </span>
         )}
       </button>
-
-      <style>{`
-        @keyframes spirit-devil-bob {
-          0%, 100% { transform: translateY(0) rotate(-2deg); }
-          25% { transform: translateY(-5px) rotate(1deg); }
-          50% { transform: translateY(-2px) rotate(-1deg); }
-          75% { transform: translateY(-7px) rotate(2deg); }
-        }
-        @keyframes spirit-angel-float {
-          0%, 100% { transform: translateY(0) rotate(1deg); }
-          33% { transform: translateY(-8px) rotate(-1deg); }
-          66% { transform: translateY(-3px) rotate(2deg); }
-        }
-        @keyframes spirit-badge-pulse {
-          0%, 100% { transform: scale(1); }
-          50% { transform: scale(1.15); }
-        }
-      `}</style>
-    </>
+    </div>
   );
 }

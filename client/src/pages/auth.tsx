@@ -5,24 +5,6 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { useLogin, useRegister } from '@/lib/hooks';
 
-const FEATURED_CONTENT = [
-  {
-    badge: "After Hours",
-    title: "Private Scene Drops",
-    description: "Unlock intense narrative prompts and cinematic visual packs built for mature roleplay sessions.",
-  },
-  {
-    badge: "Provocation",
-    title: "High-Stakes Challenges",
-    description: "Explore harder missions, stricter protocols, and premium challenge tracks for experienced pairs.",
-  },
-  {
-    badge: "Vault Access",
-    title: "Curated Mature Library",
-    description: "Build your own private catalog of premium scripts, themes, and media intended for consenting adults.",
-  },
-] as const;
-
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [, setLocation] = useLocation();
@@ -65,43 +47,45 @@ export default function AuthPage() {
   const isLoading = loginMutation.isPending || registerMutation.isPending;
 
   return (
-    <div className="after-dark-shell min-h-screen text-slate-200 font-sans flex flex-col items-center justify-start px-4 py-8 sm:px-6 sm:py-10 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-5 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-red-900/20 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-red-950/20 blur-[120px] rounded-full pointer-events-none" />
-
-      <main className="w-full max-w-lg z-10 animate-in fade-in zoom-in-95 duration-500">
-        <header className="text-center mb-8 sm:mb-10">
-          <div className="flex justify-center mb-4">
-            <div className="w-20 h-20 bg-gradient-to-br from-zinc-950 to-black rounded-2xl border border-red-900/40 flex items-center justify-center shadow-[0_0_40px_rgba(220,38,38,0.25)]">
-              <Lock size={40} className="text-red-500 drop-shadow-[0_0_14px_rgba(220,38,38,0.7)]" />
-            </div>
+    <div className="min-h-screen bg-[#09090b] text-zinc-200 font-sans flex flex-col items-center justify-center px-4 py-10">
+      <main className="w-full max-w-sm">
+        <header className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-zinc-900 border border-white/10 mb-4">
+            <Lock size={20} className="text-red-500" />
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-white tracking-[0.08em] uppercase mb-2">
+          <h1 className="text-2xl font-bold text-white tracking-tight">
             Bonded<span className="text-red-500">Ascent</span>
           </h1>
-          <p className="text-slate-400 text-[11px] sm:text-xs uppercase tracking-[0.3em] font-black">After Dark Protocol Interface</p>
+          <p className="text-zinc-500 text-xs mt-1">
+            Private protocol management for paired partners
+          </p>
         </header>
 
-        <section className="after-dark-panel backdrop-blur-md p-6 sm:p-8 rounded-3xl relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-70" />
-          
-          <div className="flex gap-3 mb-8 p-1 bg-black/60 rounded-xl border border-red-900/25" role="tablist" aria-label="Authentication mode">
-            <button 
+        <section className="bg-[#111113] border border-white/[0.08] rounded-2xl p-6 shadow-xl">
+          <div
+            className="grid grid-cols-2 gap-1 p-1 bg-zinc-950 rounded-lg border border-white/[0.06] mb-6"
+            role="tablist"
+            aria-label="Authentication mode"
+          >
+            <button
               data-testid="tab-login"
               role="tab"
               aria-selected={isLogin}
               onClick={() => { setIsLogin(true); setError(''); }}
-              className={`flex-1 py-2 text-xs font-black uppercase tracking-[0.12em] rounded-lg transition-all cursor-pointer ${isLogin ? 'bg-zinc-800 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}
+              className={`py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                isLogin ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-300'
+              }`}
             >
-              Login
+              Sign in
             </button>
-            <button 
+            <button
               data-testid="tab-register"
               role="tab"
               aria-selected={!isLogin}
               onClick={() => { setIsLogin(false); setError(''); }}
-              className={`flex-1 py-2 text-xs font-black uppercase tracking-[0.12em] rounded-lg transition-all cursor-pointer ${!isLogin ? 'bg-zinc-800 text-white shadow-lg' : 'text-slate-500 hover:text-slate-300'}`}
+              className={`py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                !isLogin ? 'bg-zinc-800 text-white' : 'text-zinc-500 hover:text-zinc-300'
+              }`}
             >
               Register
             </button>
@@ -112,177 +96,128 @@ export default function AuthPage() {
               data-testid="text-error"
               role="alert"
               aria-live="assertive"
-              className="mb-6 p-3 bg-red-950/50 border border-red-500/30 rounded-xl text-xs text-red-400 font-bold uppercase tracking-wider text-center"
+              className="mb-5 px-3.5 py-2.5 bg-red-950/50 border border-red-500/30 rounded-lg text-xs text-red-300 text-center"
             >
               {error}
             </div>
           )}
 
-          <form onSubmit={handleAuth} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="username" className="text-xs uppercase font-black tracking-[0.12em] text-slate-300 ml-1">Username</Label>
-              <div className="relative group">
-                <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
-                <input 
+          <form onSubmit={handleAuth} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="username" className="text-xs font-medium text-zinc-400">
+                Username
+              </Label>
+              <div className="relative">
+                <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <input
                   id="username"
                   data-testid="input-username"
-                  type="text" 
+                  type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter username"
                   autoComplete="username"
                   disabled={isLoading}
                   required
-                  className="w-full bg-black/50 border border-zinc-700 rounded-xl py-3 pl-12 pr-4 text-sm text-white focus:outline-none focus:border-red-500/60 transition-colors placeholder:text-slate-600"
+                  className="w-full bg-zinc-950 border border-white/10 rounded-lg py-2.5 pl-10 pr-3.5 text-sm text-white focus:outline-none focus:border-red-500/60 transition-colors placeholder:text-zinc-600"
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-xs uppercase font-black tracking-[0.12em] text-slate-300 ml-1">Password</Label>
-              <div className="relative group">
-                <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
-                <input 
+            <div className="space-y-1.5">
+              <Label htmlFor="password" className="text-xs font-medium text-zinc-400">
+                Password
+              </Label>
+              <div className="relative">
+                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+                <input
                   id="password"
                   data-testid="input-password"
-                  type="password" 
+                  type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="Enter password"
                   autoComplete={isLogin ? "current-password" : "new-password"}
                   disabled={isLoading}
                   required
-                  className="w-full bg-black/50 border border-zinc-700 rounded-xl py-3 pl-12 pr-4 text-sm text-white focus:outline-none focus:border-red-500/60 transition-colors placeholder:text-slate-600"
+                  className="w-full bg-zinc-950 border border-white/10 rounded-lg py-2.5 pl-10 pr-3.5 text-sm text-white focus:outline-none focus:border-red-500/60 transition-colors placeholder:text-zinc-600"
                 />
               </div>
             </div>
 
             {!isLogin && (
-              <div className="space-y-4 pt-2 animate-in slide-in-from-top-2">
-                <div className="space-y-2">
-                  <Label className="text-xs uppercase font-black tracking-[0.12em] text-slate-300 ml-1">Choose Your Path</Label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <button
-                      data-testid="button-role-dom"
-                      type="button"
-                      onClick={() => setRole('dom')}
-                      aria-pressed={role === 'dom'}
-                      disabled={isLoading}
-                      className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all cursor-pointer ${role === 'dom' ? 'bg-red-900/30 border-red-500 text-white shadow-[0_0_18px_rgba(220,38,38,0.35)]' : 'bg-black/20 border-slate-700 text-slate-500 hover:border-slate-500'}`}
-                    >
-                      <Crown size={20} className={role === 'dom' ? 'text-red-500' : ''} />
-                      <span className="text-xs font-black uppercase tracking-wider">Dominant</span>
-                      <div className="flex gap-1 mt-1">
-                        <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-900/40 text-red-400 border border-red-500/20">Master</span>
-                        <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800/40 text-slate-400 border border-slate-500/20">Sub</span>
-                      </div>
-                    </button>
-                    <button
-                      data-testid="button-role-sub"
-                      type="button"
-                      onClick={() => setRole('sub')}
-                      aria-pressed={role === 'sub'}
-                      disabled={isLoading}
-                      className={`p-4 rounded-xl border flex flex-col items-center gap-2 transition-all cursor-pointer ${role === 'sub' ? 'bg-red-900/30 border-red-500 text-white shadow-[0_0_18px_rgba(220,38,38,0.35)]' : 'bg-black/20 border-slate-700 text-slate-500 hover:border-slate-500'}`}
-                    >
-                      <Heart size={20} className={role === 'sub' ? 'text-red-500' : ''} />
-                      <span className="text-xs font-black uppercase tracking-wider">Submissive</span>
-                      <div className="flex gap-1 mt-1">
-                        <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-900/40 text-red-400 border border-red-500/20">Sub</span>
-                        <span className="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-800/40 text-slate-400 border border-slate-500/20">Mistress</span>
-                      </div>
-                    </button>
-                  </div>
-                  <p className="text-[9px] text-slate-600 text-center font-mono uppercase mt-1">
-                    {role === 'dom' ? 'Profiles: Master & Sub' : 'Profiles: Sub & Mistress'}
-                  </p>
+              <div className="space-y-2 pt-1">
+                <Label className="text-xs font-medium text-zinc-400">Role</Label>
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    data-testid="button-role-dom"
+                    type="button"
+                    onClick={() => setRole('dom')}
+                    aria-pressed={role === 'dom'}
+                    disabled={isLoading}
+                    className={`p-3 rounded-lg border flex flex-col items-center gap-1.5 transition-colors cursor-pointer ${
+                      role === 'dom'
+                        ? 'bg-red-950/40 border-red-600/70 text-white'
+                        : 'bg-zinc-950 border-white/10 text-zinc-400 hover:border-white/20'
+                    }`}
+                  >
+                    <Crown size={18} className={role === 'dom' ? 'text-red-500' : 'text-zinc-500'} />
+                    <span className="text-xs font-semibold">Dominant</span>
+                    <span className="text-[10px] text-zinc-500">Master / Sub</span>
+                  </button>
+                  <button
+                    data-testid="button-role-sub"
+                    type="button"
+                    onClick={() => setRole('sub')}
+                    aria-pressed={role === 'sub'}
+                    disabled={isLoading}
+                    className={`p-3 rounded-lg border flex flex-col items-center gap-1.5 transition-colors cursor-pointer ${
+                      role === 'sub'
+                        ? 'bg-red-950/40 border-red-600/70 text-white'
+                        : 'bg-zinc-950 border-white/10 text-zinc-400 hover:border-white/20'
+                    }`}
+                  >
+                    <Heart size={18} className={role === 'sub' ? 'text-red-500' : 'text-zinc-500'} />
+                    <span className="text-xs font-semibold">Submissive</span>
+                    <span className="text-[10px] text-zinc-500">Sub / Mistress</span>
+                  </button>
                 </div>
               </div>
             )}
 
-            <Button 
+            <Button
               data-testid="button-submit"
-              type="submit" 
+              type="submit"
               disabled={isLoading}
-              className="w-full py-6 bg-gradient-to-r from-red-800 to-black hover:from-red-700 hover:to-zinc-900 border-t border-red-500/30 text-white font-black uppercase tracking-[0.16em] rounded-xl shadow-lg group"
+              className="w-full h-11 bg-red-700 hover:bg-red-600 text-white text-sm font-semibold rounded-lg transition-colors mt-2 cursor-pointer"
             >
               {isLoading ? (
                 <Loader2 className="animate-spin" size={16} />
               ) : (
                 <>
-                  {isLogin ? 'Initiate Session' : 'Create Profile'}
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
+                  {isLogin ? 'Sign in' : 'Create account'}
+                  <ArrowRight className="ml-2" size={15} />
                 </>
               )}
             </Button>
           </form>
 
-          <div className="mt-6 text-center">
+          <div className="mt-5 pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs">
             <button
               data-testid="link-forgot-password"
               type="button"
               onClick={() => setLocation('/reset-password')}
-              className="text-xs text-slate-500 hover:text-red-400 uppercase tracking-wider font-bold transition-colors cursor-pointer"
+              className="text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer"
             >
-              Forgot Password?
+              Forgot password?
             </button>
-          </div>
-
-          <div className="mt-4 text-center space-y-2">
-            <p className="text-[10px] text-slate-600 font-mono uppercase">
-              Secure Connection • End-to-End Encryption • Protocol v2.4
-            </p>
-            <p className="text-[10px] text-slate-500 font-semibold uppercase tracking-[0.15em] flex items-center justify-center gap-1.5">
-              <Shield size={12} className="text-red-400" />
-              Consent-first, adults only environment
-            </p>
+            <span className="text-zinc-600 flex items-center gap-1">
+              <Shield size={12} className="text-red-500/70" />
+              18+ Consent-first
+            </span>
           </div>
         </section>
       </main>
-
-      <section
-        data-testid="featured-content"
-        className="w-full max-w-6xl z-10 mt-10 sm:mt-12"
-      >
-        <div className="after-dark-panel rounded-3xl p-5 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.25em] text-red-400 font-black">
-                Mature Audiences • 18+
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-[0.09em]">
-                Featured Content
-              </h2>
-            </div>
-            <p className="text-xs text-slate-400 uppercase tracking-[0.13em]">
-              Curated for bold dynamics and after-hours protocols
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {FEATURED_CONTENT.map((item) => (
-              <article key={item.title} className="after-dark-card rounded-2xl p-4 sm:p-5">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-red-300 font-black mb-2">{item.badge}</p>
-                <h3 className="text-lg text-white font-black tracking-[0.08em] mb-2">{item.title}</h3>
-                <p className="text-sm text-slate-300 leading-relaxed">{item.description}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-6 pt-5 border-t border-red-900/30 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
-            <p className="text-xs text-slate-400 uppercase tracking-[0.12em]">
-              Join to unlock mature features and advanced protocol tracks
-            </p>
-            <Button
-              type="button"
-              onClick={() => { setIsLogin(false); setError(''); }}
-              className="bg-red-900 hover:bg-red-800 text-white font-black uppercase tracking-[0.12em]"
-            >
-              Create 18+ Profile
-            </Button>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

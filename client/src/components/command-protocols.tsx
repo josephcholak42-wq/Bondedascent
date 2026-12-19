@@ -800,24 +800,24 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
 }
 
 
-function DrawerFeatureLink({ icon, label, desc, href, color, badge, sexyIcon, locked, requiredLevel }: {
+function DrawerFeatureLink({ icon, label, desc, href, color, badge, locked, requiredLevel }: {
   icon: React.ReactNode; label: string; desc?: string; href: string; color: string; badge?: number; sexyIcon?: string; locked?: boolean; requiredLevel?: number;
 }) {
   if (locked) {
     return (
       <div
         data-testid={`drawer-link-${label.toLowerCase().replace(/\s+/g, "-")}-locked`}
-        className="relative flex items-center gap-3 p-2.5 bg-gradient-to-r from-slate-950/80 to-slate-950/60 border border-slate-800/20 rounded-xl opacity-50 cursor-not-allowed group no-underline"
+        className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/60 border border-white/[0.04] rounded-lg opacity-50 cursor-not-allowed no-underline"
       >
-        <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-slate-900/60 overflow-hidden">
-          <Lock size={14} className="text-slate-600" />
+        <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-zinc-900 text-zinc-600">
+          <Lock size={14} />
         </div>
         <div className="flex-1 text-left min-w-0">
-          <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wide truncate">{label}</div>
-          <div className="text-[9px] text-slate-600 mt-0.5 truncate">Unlocks at Level {requiredLevel}</div>
+          <div className="text-xs font-medium text-zinc-400 truncate">{label}</div>
+          <div className="text-[11px] text-zinc-600 truncate">Unlocks at Level {requiredLevel}</div>
         </div>
-        <span className="text-[8px] font-black text-slate-600 uppercase tracking-widest bg-slate-800/50 px-2 py-0.5 rounded-full flex items-center gap-1 shrink-0">
-          <Lock size={8} /> Lv.{requiredLevel}
+        <span className="text-[10px] font-medium text-zinc-500 bg-zinc-900 border border-white/[0.06] px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0">
+          <Lock size={9} /> Lv.{requiredLevel}
         </span>
       </div>
     );
@@ -827,19 +827,19 @@ function DrawerFeatureLink({ icon, label, desc, href, color, badge, sexyIcon, lo
     <WouterLink
       href={href}
       data-testid={`drawer-link-${label.toLowerCase().replace(/\s+/g, "-")}`}
-      className="relative flex items-center gap-3 p-2.5 bg-gradient-to-r from-slate-900/80 to-slate-950/60 border border-white/5 rounded-xl hover:border-white/15 hover:from-slate-800/80 hover:to-slate-900/60 transition-all cursor-pointer group no-underline"
+      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-white/[0.14] hover:bg-zinc-900/80 transition-colors cursor-pointer group no-underline"
     >
-      <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${sexyIcon ? "overflow-visible" : `overflow-hidden ${color} bg-slate-900/80`}`}>
-        {sexyIcon ? <SexyIcon name={sexyIcon} size={28} glow="gold" /> : <span>{icon}</span>}
+      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-zinc-900 border border-white/[0.06] ${color}`}>
+        {icon}
       </div>
       <div className="flex-1 text-left min-w-0">
-        <div className="text-[10px] font-bold text-slate-200 uppercase tracking-wide group-hover:text-white transition-colors truncate">{label}</div>
-        {desc && <div className="text-[9px] text-slate-500 mt-0.5 truncate">{desc}</div>}
+        <div className="text-xs font-medium text-zinc-200 group-hover:text-white transition-colors truncate">{label}</div>
+        {desc && <div className="text-[11px] text-zinc-500 truncate">{desc}</div>}
       </div>
       {badge !== undefined && badge > 0 && (
-        <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-red-600 text-[8px] font-black text-white px-1 shadow-[0_0_6px_rgba(220,38,38,0.5)] shrink-0">{badge}</span>
+        <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white px-1.5 shrink-0">{badge}</span>
       )}
-      <ChevronRight size={12} className="text-slate-700 group-hover:text-slate-400 transition-colors shrink-0" />
+      <ChevronRight size={14} className="text-zinc-600 group-hover:text-zinc-400 transition-colors shrink-0" />
     </WouterLink>
   );
 }
@@ -1195,334 +1195,266 @@ export function CommandProtocols({
   return (
     <div className="space-y-4" data-testid="command-protocols">
       <style>{`
-        @keyframes cp-card-enter {
-          from { opacity: 0; transform: translateY(10px) scale(0.98); }
-          to { opacity: 1; transform: translateY(0) scale(1); }
-        }
         @keyframes longpress-fill {
           from { width: 0%; }
           to { width: 100%; }
         }
-        @keyframes cp-glow {
-          0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.6), 0 0 20px rgba(140,15,15,0.08), 0 20px 50px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06), inset 0 -1px 0 rgba(0,0,0,0.3); }
-          50% { box-shadow: 0 6px 30px rgba(0,0,0,0.7), 0 0 40px rgba(140,15,15,0.14), 0 25px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.4); }
-        }
-        @keyframes cp-border-pulse {
-          0%, 100% { border-color: rgba(140,15,15,0.15); }
-          50% { border-color: rgba(140,15,15,0.35); }
-        }
-        @keyframes cp-scan {
-          from { transform: translateY(-100%); }
-          to { transform: translateY(100%); }
-        }
-        @keyframes cp-pulse-dot {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.5; transform: scale(1.5); }
-        }
-        @keyframes cp-live-pulse {
-          0%, 100% { box-shadow: 0 0 8px rgba(239,68,68,0.15), inset 0 0 0 1px rgba(239,68,68,0.2); }
-          50% { box-shadow: 0 0 18px rgba(239,68,68,0.3), inset 0 0 0 1px rgba(239,68,68,0.4); }
-        }
-        @keyframes cp-action-flash {
-          0% { opacity: 0; }
-          30% { opacity: 0.15; }
-          100% { opacity: 0; }
-        }
-        @keyframes cp-ambient-light {
-          0%, 100% { opacity: 0.03; }
-          50% { opacity: 0.06; }
-        }
-        .cp-3d-container {
-          perspective: 1200px;
-          transform-style: preserve-3d;
-        }
-        .cp-3d-panel {
-          transform: translateZ(0);
-          transform-style: preserve-3d;
-          backface-visibility: hidden;
-        }
-        .cp-metric-3d {
-          transform: translateZ(2px);
-          box-shadow: 0 4px 12px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05), inset 0 -1px 0 rgba(0,0,0,0.2);
-          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .cp-metric-3d:hover {
-          transform: translateZ(6px) translateY(-2px);
-          box-shadow: 0 8px 20px rgba(0,0,0,0.5), 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.2);
-        }
-        .cp-feed-3d {
-          transform: translateZ(1px);
-          box-shadow: 0 2px 8px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.03);
-          transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .cp-feed-3d:hover {
-          transform: translateZ(4px) translateY(-2px) scale(1.005);
-          box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 3px 8px rgba(0,0,0,0.35), 0 0 12px rgba(140,15,15,0.06), inset 0 1px 0 rgba(255,255,255,0.06);
-        }
-        .cp-drawer-3d {
-          box-shadow: inset 0 2px 4px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.02), 0 1px 2px rgba(0,0,0,0.2);
-        }
-        .cp-header-3d {
-          box-shadow: 0 4px 16px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05), inset 0 -2px 6px rgba(0,0,0,0.15);
-        }
-        .cp-inset-well {
-          box-shadow: inset 0 2px 6px rgba(0,0,0,0.4), inset 0 1px 2px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.02);
-        }
       `}</style>
 
-      <div className="cp-3d-container relative overflow-hidden rounded-2xl border bg-gradient-to-b from-slate-900/95 via-slate-950 to-black"
-        style={{ animation: "cp-glow 4s ease-in-out infinite, cp-border-pulse 4s ease-in-out infinite" }}>
-
-        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 30%, transparent 70%, rgba(0,0,0,0.15) 100%)" }} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(140,15,15,0.1),transparent_60%)] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(0,0,0,0.3),transparent_50%)] pointer-events-none" />
-        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-red-500/25 to-transparent" style={{ boxShadow: "0 0 10px rgba(140,15,15,0.15), 0 0 30px rgba(140,15,15,0.05)" }} />
-        <div className="absolute top-[2px] left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/[0.06] to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-black/60 to-transparent" />
-        <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-white/[0.04] via-transparent to-black/20" />
-        <div className="absolute right-0 top-0 bottom-0 w-px bg-gradient-to-b from-white/[0.04] via-transparent to-black/20" />
-        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-[0.015]">
-          <div className="absolute inset-0 w-full h-[200%]" style={{ animation: "cp-scan 16s linear infinite", background: "linear-gradient(180deg, transparent 0%, rgba(140,15,15,0.08) 50%, transparent 100%)" }} />
-        </div>
-        <div className="absolute top-0 left-0 right-0 h-24 pointer-events-none" style={{ animation: "cp-ambient-light 6s ease-in-out infinite", background: "radial-gradient(ellipse at center top, rgba(140,15,15,0.06), transparent 70%)" }} />
-
-        <div className="relative">
-          <div className="p-5 pb-0">
-            <div className="flex items-center justify-between mb-1">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600/30 to-red-900/30 border border-red-500/20 flex items-center justify-center relative"
-                  style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.4), 0 0 8px rgba(140,15,15,0.15), inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 2px rgba(0,0,0,0.3)" }}>
-                  <SexyIcon name={role === "dom" ? "command-center" : "assign-tasks"} size={28} fallback={<Zap size={20} className="text-red-400" />} />
-                </div>
-                <div>
-                  <h2 className="text-base font-black text-white uppercase tracking-[0.12em]" style={{ textShadow: "0 0 20px rgba(140,15,15,0.3), 0 2px 4px rgba(0,0,0,0.8), 0 4px 8px rgba(0,0,0,0.4)" }}>
-                    Command Center
-                  </h2>
-                  <p className="text-[10px] text-red-400/50 font-mono uppercase tracking-[0.2em]">
-                    {role === "dom" ? "Total Authority" : "Standing Orders"}
-                  </p>
-                </div>
+      <div className="rounded-xl border border-white/[0.08] bg-[#111113] overflow-hidden">
+        <div className="p-4 sm:p-5 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0">
+                <Zap size={17} className="text-red-400" />
               </div>
-              <div className="flex items-center gap-2">
-                {authUser?.isAdmin && (
-                  <a href="/admin" data-testid="admin-panel-link"
-                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-900/40 border border-red-500/30 hover:bg-red-900/60 hover:border-red-500/50 transition-all cursor-pointer"
-                    style={{ boxShadow: "0 0 12px rgba(220,38,38,0.15)" }}>
-                    <Shield size={12} className="text-red-400" />
-                    <span className="text-[9px] font-black text-red-400 uppercase tracking-wider">Admin</span>
-                  </a>
-                )}
-                <button onClick={() => { setSearchOpen(!searchOpen); if (searchOpen) { setSearchQuery(""); setDebouncedSearch(""); } }}
-                  className="p-1.5 rounded-lg bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors cursor-pointer" data-testid="cp-search-toggle">
-                  <Search size={14} className={searchOpen ? "text-red-400" : "text-slate-500"} />
-                </button>
-                {urgentCount > 0 && (
-                  <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-500/15 border border-red-500/30">
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-500" style={{ animation: "cp-pulse-dot 2s ease-in-out infinite" }} />
-                    <span className="text-[9px] font-black text-red-400 uppercase tracking-wider">{urgentCount}</span>
-                  </span>
-                )}
-                {partnerPresence && (
-                  <span className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/[0.03] border border-white/5">
-                    <span className={`w-1.5 h-1.5 rounded-full ${partnerPresence.online ? "bg-red-500 shadow-[0_0_6px_rgba(180,20,20,0.6)]" : "bg-slate-600"}`} />
-                    <span className="text-[9px] font-bold text-slate-500 uppercase">{partnerName?.split(" ")[0] || "Partner"}</span>
-                  </span>
-                )}
+              <div>
+                <h2 className="text-base font-semibold text-white leading-tight">
+                  Command Center
+                </h2>
+                <p className="text-xs text-zinc-500">
+                  {role === "dom" ? "Total Authority" : "Standing Orders"} · {allItems.length} active
+                </p>
               </div>
             </div>
-          </div>
 
-          {activeSimulation && activeSimulation.active && (
-            <div className="mx-5 mt-3">
-              <div className="bg-gradient-to-r from-[#7f1d1d]/60 via-[#431407]/40 to-[#7f1d1d]/60 border border-[#e87640]/40 rounded-xl overflow-hidden transition-all" style={{ animation: "pulse 3s ease-in-out infinite" }}>
-                <div data-testid="simulation-banner" onClick={() => setBannerExpanded(!bannerExpanded)} className="w-full flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:border-[#e87640]/60 transition-all group" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setBannerExpanded(!bannerExpanded); }}>
-                  <Flame size={16} className="text-[#e87640] shrink-0" />
-                  <div className="flex-1 text-left">
-                    <span className="text-[10px] font-bold text-[#e87640] uppercase tracking-wider">Auto-Dom Level {activeSimulation.level} Active</span>
-                    <span className="text-[9px] text-slate-500 ml-2">
-                      {activeSimulation.mode === "switch" ? "Switch Mode" : activeSimulation.mode === "sub-dom" ? "Sub & Dom" : "Dom & Sub"}
-                    </span>
-                  </div>
-                  <button onClick={(e) => { e.stopPropagation(); onLaunchOverlay?.("autodom"); }} className="text-[9px] text-slate-600 hover:text-[#e87640] transition-colors px-2 py-1 rounded-lg border border-white/5 hover:border-[#e87640]/30 cursor-pointer" data-testid="simulation-manage-btn">Manage</button>
-                  {bannerExpanded ? <ChevronUp size={14} className="text-slate-500 shrink-0" /> : <ChevronDown size={14} className="text-slate-500 shrink-0" />}
-                </div>
-                {bannerExpanded && (
-                  <div className="px-4 pb-3 pt-1 border-t border-[#e87640]/20 space-y-2.5 animate-in slide-in-from-top-2 duration-200">
-                    {activeSimulation.generatedItems && (() => {
-                      const gi = activeSimulation.generatedItems as any;
-                      const formatLane = (lane: Record<string, number> | undefined) => {
-                        if (!lane) return { total: 0, breakdown: "None" };
-                        const total = Object.values(lane).reduce((a: number, b: number) => a + b, 0);
-                        const breakdown = Object.entries(lane).filter(([, c]) => c > 0).map(([t, c]) => `${c} ${t}`).join(", ");
-                        return { total, breakdown: breakdown || "None" };
-                      };
-                      const domA = formatLane(gi.userA?.dom);
-                      const subA = formatLane(gi.userA?.sub);
-                      const domB = formatLane(gi.userB?.dom);
-                      const subB = formatLane(gi.userB?.sub);
-                      const domTotal = domA.total + domB.total;
-                      const subTotal = subA.total + subB.total;
-                      const domBreakdown = [domA.breakdown !== "None" ? domA.breakdown : "", domB.breakdown !== "None" ? domB.breakdown : ""].filter(Boolean).join(", ") || "None";
-                      const subBreakdown = [subA.breakdown !== "None" ? subA.breakdown : "", subB.breakdown !== "None" ? subB.breakdown : ""].filter(Boolean).join(", ") || "None";
-                      return (
-                        <div className="grid grid-cols-2 gap-2">
-                          <div className="bg-black/30 rounded-lg p-2 border border-white/5">
-                            <div className="text-[8px] font-black text-red-400/70 uppercase tracking-widest mb-1">Dom Side</div>
-                            <div className="text-sm font-black text-white tabular-nums">{domTotal}</div>
-                            <div className="text-[8px] text-slate-500 mt-0.5 line-clamp-3">{domBreakdown}</div>
-                          </div>
-                          <div className="bg-black/30 rounded-lg p-2 border border-white/5">
-                            <div className="text-[8px] font-black text-[#e87640]/70 uppercase tracking-widest mb-1">Sub Side</div>
-                            <div className="text-sm font-black text-white tabular-nums">{subTotal}</div>
-                            <div className="text-[8px] text-slate-500 mt-0.5 line-clamp-3">{subBreakdown}</div>
-                          </div>
-                        </div>
-                      );
-                    })()}
-                    <button onClick={() => setFilter("simulation")} className="w-full text-center py-1.5 rounded-lg bg-[#e87640]/10 border border-[#e87640]/25 text-[9px] font-bold text-[#e87640] uppercase tracking-wider hover:bg-[#e87640]/20 transition-colors cursor-pointer" data-testid="simulation-view-feed">View in feed</button>
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {searchOpen && (
-            <div className="px-5 pt-3 animate-in slide-in-from-top-2 duration-200">
-              <div className="relative">
-                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-                <input ref={searchInputRef} data-testid="cp-search-input" type="text" value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === "Escape") { setSearchOpen(false); setSearchQuery(""); setDebouncedSearch(""); } }}
-                  placeholder="Search all protocols, orders, entries..."
-                  className="w-full bg-black/60 border border-red-900/30 rounded-xl pl-9 pr-8 py-2.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-red-500/40"
-                  style={{ boxShadow: "inset 0 2px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(0,0,0,0.3), 0 1px 0 rgba(255,255,255,0.02)" }}
-                />
-                {searchQuery && (
-                  <button onClick={() => { setSearchQuery(""); setDebouncedSearch(""); }}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white cursor-pointer">
-                    <X size={14} />
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          <div className="px-5 pt-3 pb-2">
-            <div className="grid grid-cols-4 gap-2 cp-3d-panel">
-              <MetricCard label="Compliance" value={`${compliancePct}%`}
-                sub={`${completedProtocols}/${totalProtocols}`}
-                color="red"
-                trend={trendData?.completionTrend} />
-              <MetricCard label="Directives" value={pendingTasks.toString()} sub={`${tasks.filter(t => t.done).length} cleared`} color="ember" trend={trendData?.taskTrend} />
-              <MetricCard label="Orders" value={activeOrders.toString()} sub="enforced" color="crimson" trend={trendData?.orderTrend} />
-              <MetricCard label="Rituals" value={activeRituals.toString()} sub="mandated" color="bronze" trend={trendData?.ritualTrend} />
-            </div>
-          </div>
-
-          {role === "dom" && (
-            <div className="px-5 py-2">
-              <div className="cp-inset-well bg-white/[0.02] border border-white/5 rounded-xl p-3">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[9px] font-black text-slate-500 uppercase tracking-[0.15em]">Obedience</span>
-                  <span className="text-sm font-black text-white tabular-nums">{partnerStats?.complianceRate ?? 0}%</span>
-                </div>
-                <div className="relative h-2 bg-black/40 rounded-full overflow-hidden" style={{ boxShadow: "inset 0 2px 3px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.03)" }}>
-                  <div className="h-full rounded-full transition-all duration-1000"
-                    style={{
-                      width: `${partnerStats?.complianceRate ?? 0}%`,
-                      background: `linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 40%), linear-gradient(90deg, #7f1d1d, ${(partnerStats?.complianceRate ?? 0) >= 50 ? "#92400e" : "#7f1d1d"}, ${(partnerStats?.complianceRate ?? 0) >= 80 ? "#d4a24e" : "#92400e"})`,
-                      boxShadow: "0 1px 3px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.15)",
-                    }} />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {recentActivity && recentActivity.length > 0 && (
-            <div className="px-5 py-1">
-              <ActivityTimeline entries={recentActivity} onNavigate={onNavigate} />
-            </div>
-          )}
-
-          <div className="px-5 pt-1 pb-1">
-            <div className="flex items-center gap-1.5">
-              <button onClick={() => { setIsSelecting(!isSelecting); if (isSelecting) setSelectedIds(new Set()); }}
-                className={`p-1.5 rounded-lg border transition-colors cursor-pointer shrink-0 ${isSelecting ? "bg-red-500/20 border-red-500/40 text-red-400" : "bg-white/[0.03] border-white/5 text-slate-600 hover:text-slate-300"}`}
-                data-testid="cp-select-toggle">
-                <CheckSquare size={12} />
+            <div className="flex items-center gap-2">
+              {authUser?.isAdmin && (
+                <a
+                  href="/admin"
+                  data-testid="admin-panel-link"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-950/60 border border-red-800/40 hover:bg-red-900/60 transition-colors cursor-pointer text-xs font-medium text-red-300"
+                >
+                  <Shield size={13} />
+                  <span>Admin</span>
+                </a>
+              )}
+              <button
+                onClick={() => {
+                  setSearchOpen(!searchOpen);
+                  if (searchOpen) { setSearchQuery(""); setDebouncedSearch(""); }
+                }}
+                className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+                  searchOpen
+                    ? "bg-red-950/50 border-red-700/50 text-red-400"
+                    : "bg-zinc-900 border-white/[0.07] text-zinc-400 hover:text-zinc-200"
+                }`}
+                data-testid="cp-search-toggle"
+                title="Search protocols"
+              >
+                <Search size={14} />
               </button>
-              <span className="text-[8px] font-bold text-slate-600 uppercase tracking-widest ml-1">
-                {allItems.length} active
-              </span>
-            </div>
-          </div>
-
-          <div className="px-5 pb-4">
-            <div className="flex items-center justify-between mb-2">
+              <button
+                onClick={() => { setIsSelecting(!isSelecting); if (isSelecting) setSelectedIds(new Set()); }}
+                className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+                  isSelecting
+                    ? "bg-red-950/50 border-red-700/50 text-red-400"
+                    : "bg-zinc-900 border-white/[0.07] text-zinc-400 hover:text-zinc-200"
+                }`}
+                data-testid="cp-select-toggle"
+                title="Select items"
+              >
+                <CheckSquare size={14} />
+              </button>
               <button
                 data-testid="cp-edit-layout"
                 onClick={() => setEditingLayout(!editingLayout)}
-                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  editingLayout 
-                    ? "bg-red-500/20 border-red-500/40 text-red-400" 
-                    : "bg-white/[0.03] border-white/5 text-slate-600 hover:text-slate-400"
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                  editingLayout
+                    ? "bg-red-950/50 border-red-700/50 text-red-300"
+                    : "bg-zinc-900 border-white/[0.07] text-zinc-400 hover:text-zinc-200"
                 }`}
               >
-                <Sliders size={10} />
-                {editingLayout ? "Done" : "Layout"}
+                <Sliders size={13} />
+                <span>{editingLayout ? "Done" : "Layout"}</span>
               </button>
               {editingLayout && (
                 <button
                   data-testid="cp-reset-layout"
                   onClick={resetLayout}
-                  className="flex items-center gap-1 px-2 py-1 rounded-lg border border-white/5 bg-white/[0.03] text-[9px] font-bold text-slate-500 hover:text-slate-300 uppercase tracking-wider transition-colors cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/[0.07] bg-zinc-900 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
                 >
-                  <RotateCcw size={9} />
-                  Reset
+                  <RotateCcw size={12} />
+                  <span>Reset</span>
+                </button>
+              )}
+              {urgentCount > 0 && (
+                <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-red-950/70 border border-red-700/50 text-xs font-semibold text-red-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+                  {urgentCount}
+                </span>
+              )}
+              {partnerPresence && (
+                <span className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-white/[0.06] text-xs text-zinc-400">
+                  <span className={`w-1.5 h-1.5 rounded-full ${partnerPresence.online ? "bg-red-500" : "bg-zinc-600"}`} />
+                  <span>{partnerName?.split(" ")[0] || "Partner"}</span>
+                </span>
+              )}
+            </div>
+          </div>
+
+          {activeSimulation && activeSimulation.active && (
+            <div className="bg-zinc-950 border border-[#e87640]/40 rounded-xl overflow-hidden">
+              <div
+                data-testid="simulation-banner"
+                onClick={() => setBannerExpanded(!bannerExpanded)}
+                className="w-full flex items-center gap-3 px-4 py-2.5 cursor-pointer hover:bg-white/[0.02] transition-colors"
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setBannerExpanded(!bannerExpanded); }}
+              >
+                <Flame size={15} className="text-[#e87640] shrink-0" />
+                <div className="flex-1 text-left text-xs">
+                  <span className="font-semibold text-[#e87640]">Auto-Dom Level {activeSimulation.level} Active</span>
+                  <span className="text-zinc-500 ml-2">
+                    {activeSimulation.mode === "switch" ? "Switch Mode" : activeSimulation.mode === "sub-dom" ? "Sub & Dom" : "Dom & Sub"}
+                  </span>
+                </div>
+                <button
+                  onClick={(e) => { e.stopPropagation(); onLaunchOverlay?.("autodom"); }}
+                  className="text-xs text-zinc-400 hover:text-white transition-colors px-2.5 py-1 rounded-md border border-white/[0.08] cursor-pointer"
+                  data-testid="simulation-manage-btn"
+                >
+                  Manage
+                </button>
+                {bannerExpanded ? <ChevronUp size={14} className="text-zinc-500 shrink-0" /> : <ChevronDown size={14} className="text-zinc-500 shrink-0" />}
+              </div>
+              {bannerExpanded && (
+                <div className="px-4 pb-3 pt-2 border-t border-white/[0.06] space-y-2.5">
+                  {activeSimulation.generatedItems && (() => {
+                    const gi = activeSimulation.generatedItems as any;
+                    const formatLane = (lane: Record<string, number> | undefined) => {
+                      if (!lane) return { total: 0, breakdown: "None" };
+                      const total = Object.values(lane).reduce((a: number, b: number) => a + b, 0);
+                      const breakdown = Object.entries(lane).filter(([, c]) => c > 0).map(([t, c]) => `${c} ${t}`).join(", ");
+                      return { total, breakdown: breakdown || "None" };
+                    };
+                    const domA = formatLane(gi.userA?.dom);
+                    const subA = formatLane(gi.userA?.sub);
+                    const domB = formatLane(gi.userB?.dom);
+                    const subB = formatLane(gi.userB?.sub);
+                    const domTotal = domA.total + domB.total;
+                    const subTotal = subA.total + subB.total;
+                    const domBreakdown = [domA.breakdown !== "None" ? domA.breakdown : "", domB.breakdown !== "None" ? domB.breakdown : ""].filter(Boolean).join(", ") || "None";
+                    const subBreakdown = [subA.breakdown !== "None" ? subA.breakdown : "", subB.breakdown !== "None" ? subB.breakdown : ""].filter(Boolean).join(", ") || "None";
+                    return (
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <div className="bg-zinc-900/70 rounded-lg p-2.5 border border-white/[0.06]">
+                          <div className="text-[11px] font-medium text-red-400 mb-0.5">Dom Side</div>
+                          <div className="text-base font-bold text-white tabular-nums">{domTotal}</div>
+                          <div className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">{domBreakdown}</div>
+                        </div>
+                        <div className="bg-zinc-900/70 rounded-lg p-2.5 border border-white/[0.06]">
+                          <div className="text-[11px] font-medium text-[#e87640] mb-0.5">Sub Side</div>
+                          <div className="text-base font-bold text-white tabular-nums">{subTotal}</div>
+                          <div className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">{subBreakdown}</div>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                  <button
+                    onClick={() => setFilter("simulation")}
+                    className="w-full text-center py-1.5 rounded-lg bg-[#431407]/50 border border-[#9a3412]/50 text-xs font-medium text-[#e87640] hover:bg-[#431407]/80 transition-colors cursor-pointer"
+                    data-testid="simulation-view-feed"
+                  >
+                    View in feed
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {searchOpen && (
+            <div className="relative">
+              <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <input
+                ref={searchInputRef}
+                data-testid="cp-search-input"
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Escape") { setSearchOpen(false); setSearchQuery(""); setDebouncedSearch(""); } }}
+                placeholder="Search protocols, orders, entries..."
+                className="w-full bg-zinc-950 border border-white/10 rounded-lg pl-10 pr-9 py-2 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500/50"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => { setSearchQuery(""); setDebouncedSearch(""); }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white cursor-pointer"
+                >
+                  <X size={14} />
                 </button>
               )}
             </div>
+          )}
 
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <MetricCard label="Compliance" value={`${compliancePct}%`} sub={`${completedProtocols}/${totalProtocols}`} color="red" trend={trendData?.completionTrend} />
+            <MetricCard label="Directives" value={pendingTasks.toString()} sub={`${tasks.filter(t => t.done).length} cleared`} color="ember" trend={trendData?.taskTrend} />
+            <MetricCard label="Orders" value={activeOrders.toString()} sub="enforced" color="crimson" trend={trendData?.orderTrend} />
+            <MetricCard label="Rituals" value={activeRituals.toString()} sub="mandated" color="bronze" trend={trendData?.ritualTrend} />
+          </div>
+
+          {role === "dom" && (
+            <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-medium text-zinc-400">Partner Obedience</span>
+                <span className="text-sm font-semibold text-white tabular-nums">{partnerStats?.complianceRate ?? 0}%</span>
+              </div>
+              <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-700"
+                  style={{
+                    width: `${partnerStats?.complianceRate ?? 0}%`,
+                    background: `linear-gradient(90deg, #991b1b, ${(partnerStats?.complianceRate ?? 0) >= 80 ? "#d4a24e" : "#dc2626"})`,
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          {recentActivity && recentActivity.length > 0 && (
+            <ActivityTimeline entries={recentActivity} onNavigate={onNavigate} />
+          )}
+
+          <div>
             {debouncedSearch && sorted.length === 0 && (
               <div className="flex flex-col items-center justify-center py-8 px-4">
-                <Search size={28} className="text-slate-700 mb-2" />
-                <p className="text-sm font-bold text-slate-500 uppercase tracking-wider">No results</p>
-                <p className="text-[10px] text-slate-600 mt-1">Nothing matches "{debouncedSearch}" in your feed items</p>
+                <Search size={24} className="text-zinc-700 mb-2" />
+                <p className="text-sm font-medium text-zinc-400">No matching results</p>
+                <p className="text-xs text-zinc-600 mt-0.5">Nothing matches "{debouncedSearch}"</p>
               </div>
             )}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 auto-rows-min" data-testid="cp-window-grid">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 auto-rows-min" data-testid="cp-window-grid">
               {orderedWindows.map((win) => {
                 const WinIcon = win.icon;
                 const windowItems = sorted.filter(i => win.types.includes(i.type));
-                const hasUrgent = win.key === "urgent" && windowItems.length > 0;
                 const size = getWindowSize(win.key);
                 const preset = SIZE_PRESETS[size];
-                const colClass = preset.colSpan === 2 ? "col-span-2" : "col-span-1";
-                const rowClass = preset.rowSpan === 3 ? "row-span-3" : preset.rowSpan === 2 ? "row-span-2" : "row-span-1";
+                const isEmpty = windowItems.length === 0;
+                const colClass = !editingLayout && isEmpty ? "col-span-1" : (preset.colSpan === 2 ? "sm:col-span-2" : "col-span-1");
+                const rowClass = !editingLayout && isEmpty ? "row-span-1" : (preset.rowSpan === 3 ? "row-span-3" : preset.rowSpan === 2 ? "row-span-2" : "row-span-1");
 
                 return (
                   <div
                     key={win.key}
                     data-testid={`cp-window-${win.key}`}
-                    className={`${colClass} ${rowClass} rounded-xl border overflow-hidden relative transition-all duration-300`}
-                    style={{
-                      borderColor: editingLayout ? win.borderColor + "80" : (windowItems.length > 0 ? win.borderColor + "60" : "rgba(255,255,255,0.05)"),
-                      background: `linear-gradient(180deg, ${win.bgFrom} 0%, rgba(3,3,3,0.95) 100%)`,
-                      boxShadow: editingLayout
-                        ? `0 0 12px ${win.glowColor}, 0 0 0 1px ${win.borderColor}30`
-                        : (windowItems.length > 0 ? `0 0 20px ${win.glowColor}, inset 0 1px 0 rgba(255,255,255,0.03)` : "inset 0 1px 0 rgba(255,255,255,0.02)"),
-                    }}
+                    className={`${colClass} ${rowClass} rounded-xl border bg-[#0d0d0f] overflow-hidden transition-colors ${
+                      editingLayout
+                        ? "border-white/20"
+                        : windowItems.length > 0
+                          ? "border-white/[0.11]"
+                          : "border-white/[0.05]"
+                    }`}
                   >
-                    {hasUrgent && !editingLayout && (
-                      <div className="absolute inset-0 pointer-events-none opacity-30" style={{ animation: "cp-pulse-dot 2s ease-in-out infinite", background: `radial-gradient(ellipse at center, ${win.glowColor}, transparent 70%)` }} />
-                    )}
-                    <div
-                      className="px-3 py-2 flex items-center justify-between border-b relative z-10"
-                      style={{ borderColor: win.borderColor + "25", backgroundColor: win.headerBg }}
-                    >
-                      <div className="flex items-center gap-2">
-                        <WinIcon size={12} style={{ color: win.borderColor }} />
-                        <span className="text-[9px] font-black uppercase tracking-[0.15em]" style={{ color: win.borderColor }}>{win.label}</span>
+                    <div className="px-3.5 py-2.5 flex items-center justify-between border-b border-white/[0.05]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: win.borderColor }} />
+                        <WinIcon size={13} className="text-zinc-400 shrink-0" />
+                        <span className="text-xs font-semibold text-zinc-200 truncate">
+                          {win.label.charAt(0) + win.label.slice(1).toLowerCase()}
+                        </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         {editingLayout && (
@@ -1530,18 +1462,18 @@ export function CommandProtocols({
                             <button
                               data-testid={`cp-window-move-up-${win.key}`}
                               onClick={() => moveWindow(win.key, "up")}
-                              className="p-0.5 rounded hover:bg-white/10 transition-colors cursor-pointer"
+                              className="p-1 rounded hover:bg-white/10 transition-colors cursor-pointer text-zinc-400 hover:text-white"
                               title="Move up"
                             >
-                              <ArrowUp size={10} style={{ color: win.borderColor }} />
+                              <ArrowUp size={11} />
                             </button>
                             <button
                               data-testid={`cp-window-move-down-${win.key}`}
                               onClick={() => moveWindow(win.key, "down")}
-                              className="p-0.5 rounded hover:bg-white/10 transition-colors cursor-pointer"
+                              className="p-1 rounded hover:bg-white/10 transition-colors cursor-pointer text-zinc-400 hover:text-white"
                               title="Move down"
                             >
-                              <ArrowDown size={10} style={{ color: win.borderColor }} />
+                              <ArrowDown size={11} />
                             </button>
                             <div className="w-px h-3 bg-white/10 mx-0.5" />
                             {SIZE_CYCLE.map(s => {
@@ -1559,15 +1491,15 @@ export function CommandProtocols({
                                   key={s}
                                   data-testid={`cp-window-size-${win.key}-${s}`}
                                   onClick={() => setSpecificSize(win.key, s)}
-                                  className={`p-0.5 rounded transition-all cursor-pointer ${
-                                    isActive 
-                                      ? "bg-white/15 shadow-sm" 
-                                      : "hover:bg-white/5 opacity-40 hover:opacity-80"
+                                  className={`p-1 rounded transition-colors cursor-pointer ${
+                                    isActive
+                                      ? "bg-white/15 text-white"
+                                      : "text-zinc-500 hover:text-zinc-300 hover:bg-white/5"
                                   }`}
                                   title={SIZE_PRESETS[s].label}
                                   style={s === "tall" ? { transform: "rotate(90deg)" } : undefined}
                                 >
-                                  <SizeIcon size={9} style={{ color: isActive ? win.borderColor : "#94a3b8" }} />
+                                  <SizeIcon size={10} />
                                 </button>
                               );
                             })}
@@ -1575,53 +1507,50 @@ export function CommandProtocols({
                         )}
                         {!editingLayout && (
                           <span
-                            className="text-[8px] font-black px-1.5 py-0.5 rounded-full"
-                            style={{
-                              backgroundColor: windowItems.length > 0 ? win.borderColor + "25" : "rgba(255,255,255,0.05)",
-                              color: windowItems.length > 0 ? win.borderColor : "rgba(100,116,139,0.5)",
-                            }}
+                            className={`text-[11px] font-medium px-2 py-0.5 rounded-full tabular-nums ${
+                              windowItems.length > 0
+                                ? "bg-white/[0.08] text-zinc-200"
+                                : "text-zinc-600"
+                            }`}
                           >
                             {windowItems.length}
                           </span>
                         )}
                       </div>
                     </div>
+
                     {editingLayout ? (
-                      <div className="flex flex-col items-center justify-center py-4 px-3 relative z-10">
-                        <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: win.borderColor + "99" }}>
-                          {SIZE_PRESETS[size].label}
-                        </span>
-                        <span className="text-[8px] text-slate-600 mt-0.5">
-                          {preset.colSpan}x{preset.rowSpan}
-                        </span>
+                      <div className="flex flex-col items-center justify-center py-4 px-3">
+                        <span className="text-xs font-medium text-zinc-300">{SIZE_PRESETS[size].label}</span>
+                        <span className="text-[11px] text-zinc-600 mt-0.5">{preset.colSpan}×{preset.rowSpan}</span>
+                      </div>
+                    ) : windowItems.length > 0 ? (
+                      <div style={{ maxHeight: preset.maxH }} className="overflow-y-auto cp-feed-scroll">
+                        <div className="p-2 space-y-1.5">
+                          {windowItems.map((item, i) => (
+                            <div key={`${item.type}-${item.id}-${i}`}>
+                              <FeedCard
+                                item={item}
+                                onAction={onAction}
+                                role={role}
+                                searchQuery={debouncedSearch || undefined}
+                                isPinned={pinnedIds.has(item.id)}
+                                onTogglePin={togglePin}
+                                isSelecting={isSelecting}
+                                isSelected={selectedIds.has(item.id)}
+                                onToggleSelect={toggleSelect}
+                                onDelete={onDelete}
+                                onEdit={onEdit}
+                                isLive={isLiveItem(item)}
+                                onNavigate={onNavigate}
+                              />
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     ) : (
-                      <div style={{ maxHeight: preset.maxH }} className="overflow-y-auto cp-feed-scroll relative z-10">
-                        {windowItems.length === 0 ? (
-                          <div className="flex flex-col items-center justify-center py-6 px-3">
-                            <WinIcon size={18} className="text-slate-700/50 mb-1.5" />
-                            <span className="text-[8px] font-bold text-slate-700 uppercase tracking-widest">Clear</span>
-                          </div>
-                        ) : (
-                          <div className="p-1.5 space-y-1.5">
-                            {windowItems.map((item, i) => (
-                              <div key={`${item.type}-${item.id}-${i}`} style={{ animationDelay: `${Math.min(i * 30, 300)}ms` }}>
-                                <FeedCard item={item} onAction={onAction} role={role}
-                                  searchQuery={debouncedSearch || undefined}
-                                  isPinned={pinnedIds.has(item.id)}
-                                  onTogglePin={togglePin}
-                                  isSelecting={isSelecting}
-                                  isSelected={selectedIds.has(item.id)}
-                                  onToggleSelect={toggleSelect}
-                                  onDelete={onDelete}
-                                  onEdit={onEdit}
-                                  isLive={isLiveItem(item)}
-                                  onNavigate={onNavigate}
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        )}
+                      <div className="px-3.5 py-2.5 text-xs text-zinc-600">
+                        Clear
                       </div>
                     )}
                   </div>
@@ -1631,9 +1560,9 @@ export function CommandProtocols({
           </div>
 
           {isSelecting && (
-            <div className="sticky bottom-0 px-5 pb-4 pt-2 bg-gradient-to-t from-black via-black/95 to-transparent" data-testid="cp-bulk-actions">
-              <div className="flex items-center gap-2 p-3 bg-slate-900/90 border border-red-500/30 rounded-xl backdrop-blur-sm">
-                <span className="text-[10px] font-black text-white uppercase tracking-wider">{selectedIds.size} selected</span>
+            <div className="sticky bottom-0 pt-2" data-testid="cp-bulk-actions">
+              <div className="flex items-center gap-2 p-3 bg-zinc-900 border border-white/10 rounded-xl shadow-lg">
+                <span className="text-xs font-semibold text-white">{selectedIds.size} selected</span>
                 <button
                   onClick={() => {
                     if (selectedIds.size === sorted.length) {
@@ -1642,7 +1571,7 @@ export function CommandProtocols({
                       setSelectedIds(new Set(sorted.map(item => item.id)));
                     }
                   }}
-                  className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-lg border border-white/10 hover:border-red-500/40 hover:bg-red-500/10 text-slate-400 hover:text-red-300 transition-colors cursor-pointer"
+                  className="text-xs font-medium px-2.5 py-1 rounded-lg border border-white/10 hover:bg-white/5 text-zinc-300 transition-colors cursor-pointer"
                   data-testid="cp-select-all"
                 >
                   {selectedIds.size === sorted.length && sorted.length > 0 ? "Deselect All" : "Select All"}
@@ -1650,107 +1579,165 @@ export function CommandProtocols({
                 <div className="flex-1" />
                 {selectedIds.size > 0 && (
                   <>
-                    <Button size="sm" className="h-7 px-3 text-[10px] bg-red-800 hover:bg-red-700 font-bold" onClick={handleBulkComplete} data-testid="cp-bulk-complete">
+                    <Button size="sm" className="h-8 px-3 text-xs bg-red-800 hover:bg-red-700" onClick={handleBulkComplete} data-testid="cp-bulk-complete">
                       Complete
                     </Button>
-                    <Button size="sm" className="h-7 px-3 text-[10px] bg-red-700 hover:bg-red-600 font-bold" onClick={handleBulkDelete} data-testid="cp-bulk-delete">
+                    <Button size="sm" className="h-8 px-3 text-xs bg-red-700 hover:bg-red-600" onClick={handleBulkDelete} data-testid="cp-bulk-delete">
                       Remove
                     </Button>
                   </>
                 )}
-                <button onClick={() => { setSelectedIds(new Set()); setIsSelecting(false); }}
-                  className="p-1 text-slate-500 hover:text-white cursor-pointer"><X size={14} /></button>
+                <button
+                  onClick={() => { setSelectedIds(new Set()); setIsSelecting(false); }}
+                  className="p-1 text-zinc-400 hover:text-white cursor-pointer"
+                >
+                  <X size={15} />
+                </button>
               </div>
             </div>
           )}
 
-          <div className="px-5 pb-3 space-y-2" data-testid="cp-feature-drawers">
-            <FeatureDrawer title="Protocol & Structure" icon={<Flame size={14} className="text-red-400" />}>
-              <div className="space-y-1.5">
-                <DrawerFeatureLink icon={<Flame size={14} />} label="Rituals" desc="Mandated routines" href="/rituals" color="text-red-400" sexyIcon="rituals" />
-                <DrawerFeatureLink icon={<FileSignature size={14} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" sexyIcon="standing-orders" />
-                <DrawerFeatureLink icon={<Shield size={14} />} label="Limits" desc="Hard boundaries" href="/limits" color="text-red-300" sexyIcon="limits" />
-                <DrawerFeatureLink icon={<Hand size={14} />} label="Permissions" desc="Requests & grants" href="/permission-requests" color="text-red-400/80" sexyIcon="permission-requests" />
-                <DrawerFeatureLink icon={<Target size={14} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-red-300/80" sexyIcon="standing-orders" />
+          <div className="space-y-2" data-testid="cp-feature-drawers">
+            <FeatureDrawer title="Protocol & Structure" icon={<Flame size={15} className="text-red-400" />}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                <DrawerFeatureLink icon={<Flame size={15} />} label="Rituals" desc="Mandated routines" href="/rituals" color="text-red-400" />
+                <DrawerFeatureLink icon={<FileSignature size={15} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" />
+                <DrawerFeatureLink icon={<Shield size={15} />} label="Limits" desc="Hard boundaries" href="/limits" color="text-zinc-300" />
+                <DrawerFeatureLink icon={<Hand size={15} />} label="Permissions" desc="Requests & grants" href="/permission-requests" color="text-red-400" />
+                <DrawerFeatureLink icon={<Target size={15} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-[#b87333]" />
               </div>
             </FeatureDrawer>
 
             {onLaunchOverlay && (
-              <FeatureDrawer title="Immersive Modes" icon={<Zap size={14} className="text-red-500" />}>
-                <div className="space-y-1.5">
-                  <button data-testid="launch-live-session" onClick={() => onLaunchOverlay("live-session")} className="relative flex items-center gap-3 p-2.5 w-full bg-gradient-to-r from-red-950/40 to-slate-950/60 border border-red-600/20 rounded-xl hover:border-red-500/40 hover:from-red-950/60 transition-all cursor-pointer group text-left">
-                    <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 overflow-visible"><SexyIcon name="play-sessions" size={28} glow="crimson" /></div>
-                    <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-red-300 uppercase tracking-wide group-hover:text-red-200">Live Session</div><div className="text-[9px] text-slate-500 mt-0.5">Full-screen immersive mode</div></div>
+              <FeatureDrawer title="Immersive Modes" icon={<Zap size={15} className="text-red-500" />}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                  <button
+                    data-testid="launch-live-session"
+                    onClick={() => onLaunchOverlay("live-session")}
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-red-700/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0 text-red-400">
+                      <Play size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-zinc-200">Live Session</div>
+                      <div className="text-[11px] text-zinc-500 truncate">Full-screen immersive mode</div>
+                    </div>
                   </button>
                   {role === "dom" && (
-                    <button data-testid="launch-interrogation" onClick={() => onLaunchOverlay("interrogation")} className="relative flex items-center gap-3 p-2.5 w-full bg-gradient-to-r from-red-950/40 to-slate-950/60 border border-red-600/20 rounded-xl hover:border-red-500/40 hover:from-red-950/60 transition-all cursor-pointer group text-left">
-                      <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 overflow-visible"><SexyIcon name="enforce" size={28} glow="crimson" /></div>
-                      <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-red-300 uppercase tracking-wide group-hover:text-red-200">Interrogation</div><div className="text-[9px] text-slate-500 mt-0.5">Timed Q&A under pressure</div></div>
+                    <button
+                      data-testid="launch-interrogation"
+                      onClick={() => onLaunchOverlay("interrogation")}
+                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-red-700/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0 text-red-400">
+                        <Crosshair size={15} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-zinc-200">Interrogation</div>
+                        <div className="text-[11px] text-zinc-500 truncate">Timed Q&A under pressure</div>
+                      </div>
                     </button>
                   )}
-                  <button data-testid="launch-confession-booth" onClick={() => onLaunchOverlay("confession-booth")} className="relative flex items-center gap-3 p-2.5 w-full bg-gradient-to-r from-[#451a03]/40 to-slate-950/60 border border-[#78350f]/20 rounded-xl hover:border-[#b87333]/40 hover:from-[#451a03]/60 transition-all cursor-pointer group text-left">
-                    <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 overflow-visible"><SexyIcon name="secrets" size={28} glow="bronze" /></div>
-                    <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-[#c9956a] uppercase tracking-wide group-hover:text-[#d4a24e]">Confession Booth</div><div className="text-[9px] text-slate-500 mt-0.5">Private confessions & review</div></div>
+                  <button
+                    data-testid="launch-confession-booth"
+                    onClick={() => onLaunchOverlay("confession-booth")}
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                      <Eye size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-zinc-200">Confession Booth</div>
+                      <div className="text-[11px] text-zinc-500 truncate">Private confessions & review</div>
+                    </div>
                   </button>
-                  <button data-testid="launch-whisper-chamber" onClick={() => onLaunchOverlay("whisper-chamber")} className="relative flex items-center gap-3 p-2.5 w-full bg-gradient-to-r from-[#451a03]/40 to-slate-950/60 border border-[#78350f]/20 rounded-xl hover:border-[#b87333]/40 hover:from-[#451a03]/60 transition-all cursor-pointer group text-left">
-                    <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 overflow-visible"><SexyIcon name="secrets" size={28} glow="bronze" /></div>
-                    <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-[#c9956a] uppercase tracking-wide group-hover:text-[#d4a24e]">Whisper Chamber</div><div className="text-[9px] text-slate-500 mt-0.5">Dark parchment messaging</div></div>
+                  <button
+                    data-testid="launch-whisper-chamber"
+                    onClick={() => onLaunchOverlay("whisper-chamber")}
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                      <MessageSquare size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-zinc-200">Whisper Chamber</div>
+                      <div className="text-[11px] text-zinc-500 truncate">Private messaging</div>
+                    </div>
                   </button>
-                  <button data-testid="launch-aftercare" onClick={() => onLaunchOverlay("aftercare")} className="relative flex items-center gap-3 p-2.5 w-full bg-gradient-to-r from-[#451a03]/40 to-slate-950/60 border border-[#78350f]/20 rounded-xl hover:border-[#b87333]/40 hover:from-[#451a03]/60 transition-all cursor-pointer group text-left">
-                    <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 overflow-visible"><SexyIcon name="connection-pulse" size={28} glow="bronze" /></div>
-                    <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-[#c9956a] uppercase tracking-wide group-hover:text-[#d4a24e]">Aftercare</div><div className="text-[9px] text-slate-500 mt-0.5">Post-session checklist</div></div>
+                  <button
+                    data-testid="launch-aftercare"
+                    onClick={() => onLaunchOverlay("aftercare")}
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                      <HeartPulse size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-zinc-200">Aftercare</div>
+                      <div className="text-[11px] text-zinc-500 truncate">Post-session checklist</div>
+                    </div>
                   </button>
-                  <button data-testid="launch-autodom" onClick={() => onLaunchOverlay("autodom")} className="relative flex items-center gap-3 p-2.5 w-full bg-gradient-to-r from-[#7f1d1d]/50 to-[#431407]/50 border border-[#e87640]/30 rounded-xl hover:border-[#e87640]/60 hover:from-[#7f1d1d]/70 transition-all cursor-pointer group text-left">
-                    <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-[#e87640]/20 to-[#dc2626]/20 flex items-center justify-center shrink-0"><Flame size={18} className="text-[#e87640] group-hover:text-[#ff9050]" /></div>
-                    <div className="flex-1 min-w-0"><div className="text-[10px] font-bold text-[#e87640] uppercase tracking-wide group-hover:text-[#ff9050]">Auto-Dom</div><div className="text-[9px] text-slate-500 mt-0.5">AI-powered simulation engine</div></div>
+                  <button
+                    data-testid="launch-autodom"
+                    onClick={() => onLaunchOverlay("autodom")}
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#e87640]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#431407]/60 border border-[#9a3412]/40 flex items-center justify-center shrink-0 text-[#e87640]">
+                      <Flame size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-zinc-200">Auto-Dom</div>
+                      <div className="text-[11px] text-zinc-500 truncate">Simulation engine</div>
+                    </div>
                   </button>
                 </div>
               </FeatureDrawer>
             )}
 
-            <FeatureDrawer title="Scenes & Trials" icon={<Dices size={14} className="text-[#e87640]" />}>
-              <div className="space-y-1.5">
-                <DrawerFeatureLink icon={<Play size={14} />} label="Play Sessions" desc="Scene planning" href="/play-sessions" color="text-[#ea7e4a]" sexyIcon="play-sessions" locked={isLocked("play_sessions")} requiredLevel={getReqLevel("play_sessions")} />
-                <DrawerFeatureLink icon={<Film size={14} />} label="Scene Scripts" desc="Step-by-step scripts" href="/scene-scripts" color="text-[#e87640]" sexyIcon="play-sessions" locked={isLocked("scene_scripts")} requiredLevel={getReqLevel("scene_scripts")} />
-                <DrawerFeatureLink icon={<BookOpen size={14} />} label="Roleplay Library" desc="Full scripted scenes" href="/roleplay-library" color="text-[#d4a24e]" sexyIcon="play-sessions" />
-                <DrawerFeatureLink icon={<Layers size={14} />} label="Intensity Ladder" desc="Escalation levels" href="/intensity-ladder" color="text-[#e06830]" sexyIcon="endurance" />
-                <DrawerFeatureLink icon={<ListChecks size={14} />} label="Obedience Trials" desc="Structured tests" href="/obedience-trials" color="text-red-400" sexyIcon="enforce" locked={isLocked("obedience_trials")} requiredLevel={getReqLevel("obedience_trials")} />
-                <DrawerFeatureLink icon={<RotateCcw size={14} />} label="Sensation Roulette" desc="Random draws" href="/sensation-roulette" color="text-[#ea7e4a]" sexyIcon="wheel-of-dares" locked={isLocked("sensation_roulette")} requiredLevel={getReqLevel("sensation_roulette")} />
-                <DrawerFeatureLink icon={<Dices size={14} />} label="Wagers" desc="Stakes & bets" href="/wagers" color="text-[#c9956a]" sexyIcon="wagers" locked={isLocked("wagers")} requiredLevel={getReqLevel("wagers")} />
-                <DrawerFeatureLink icon={<Hourglass size={14} />} label="Endurance" desc="Timed ordeals" href="/endurance-challenges" color="text-[#e06830]" sexyIcon="endurance" locked={isLocked("endurance")} requiredLevel={getReqLevel("endurance")} />
-                <DrawerFeatureLink icon={<GraduationCap size={14} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" sexyIcon="endurance" locked={isLocked("training_programs")} requiredLevel={getReqLevel("training_programs")} />
+            <FeatureDrawer title="Scenes & Trials" icon={<Dices size={15} className="text-[#e87640]" />}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                <DrawerFeatureLink icon={<Play size={15} />} label="Play Sessions" desc="Scene planning" href="/play-sessions" color="text-[#e87640]" locked={isLocked("play_sessions")} requiredLevel={getReqLevel("play_sessions")} />
+                <DrawerFeatureLink icon={<Film size={15} />} label="Scene Scripts" desc="Step-by-step scripts" href="/scene-scripts" color="text-[#e87640]" locked={isLocked("scene_scripts")} requiredLevel={getReqLevel("scene_scripts")} />
+                <DrawerFeatureLink icon={<BookOpen size={15} />} label="Roleplay Library" desc="Full scripted scenes" href="/roleplay-library" color="text-[#d4a24e]" />
+                <DrawerFeatureLink icon={<Layers size={15} />} label="Intensity Ladder" desc="Escalation levels" href="/intensity-ladder" color="text-[#e87640]" />
+                <DrawerFeatureLink icon={<ListChecks size={15} />} label="Obedience Trials" desc="Structured tests" href="/obedience-trials" color="text-red-400" locked={isLocked("obedience_trials")} requiredLevel={getReqLevel("obedience_trials")} />
+                <DrawerFeatureLink icon={<RotateCcw size={15} />} label="Sensation Roulette" desc="Random draws" href="/sensation-roulette" color="text-[#e87640]" locked={isLocked("sensation_roulette")} requiredLevel={getReqLevel("sensation_roulette")} />
+                <DrawerFeatureLink icon={<Dices size={15} />} label="Wagers" desc="Stakes & bets" href="/wagers" color="text-[#d4a24e]" locked={isLocked("wagers")} requiredLevel={getReqLevel("wagers")} />
+                <DrawerFeatureLink icon={<Hourglass size={15} />} label="Endurance" desc="Timed ordeals" href="/endurance-challenges" color="text-[#e87640]" locked={isLocked("endurance")} requiredLevel={getReqLevel("endurance")} />
+                <DrawerFeatureLink icon={<GraduationCap size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" locked={isLocked("training_programs")} requiredLevel={getReqLevel("training_programs")} />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Bond & Reflection" icon={<HeartPulse size={14} className="text-[#c9845a]" />}>
-              <div className="space-y-1.5">
-                <DrawerFeatureLink icon={<Heart size={14} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#b8845a]" sexyIcon="devotions" />
-                <DrawerFeatureLink icon={<Eye size={14} />} label="Secrets" desc="Confessions & vault" href="/secrets" color="text-slate-300" sexyIcon="secrets" />
-                <DrawerFeatureLink icon={<AlertTriangle size={14} />} label="Conflicts" desc="Dispute resolution" href="/conflicts" color="text-red-400" sexyIcon="conflicts" />
-                <DrawerFeatureLink icon={<FileSignature size={14} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" sexyIcon="standing-orders" locked={isLocked("contracts")} requiredLevel={getReqLevel("contracts")} />
-                <DrawerFeatureLink icon={<BookOpen size={14} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#b8845a]" sexyIcon="journal" />
+            <FeatureDrawer title="Bond & Reflection" icon={<HeartPulse size={15} className="text-[#b87333]" />}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                <DrawerFeatureLink icon={<Heart size={15} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<Eye size={15} />} label="Secrets" desc="Confessions & vault" href="/secrets" color="text-zinc-300" />
+                <DrawerFeatureLink icon={<AlertTriangle size={15} />} label="Conflicts" desc="Dispute resolution" href="/conflicts" color="text-red-400" />
+                <DrawerFeatureLink icon={<FileSignature size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" locked={isLocked("contracts")} requiredLevel={getReqLevel("contracts")} />
+                <DrawerFeatureLink icon={<BookOpen size={15} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#b87333]" />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Records & Surveillance" icon={<Award size={14} className="text-[#d4a24e]" />}>
-              <div className="space-y-1.5">
-                <DrawerFeatureLink icon={<Star size={14} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" sexyIcon="ratings" locked={isLocked("ratings")} requiredLevel={getReqLevel("ratings")} />
-                <DrawerFeatureLink icon={<Award size={14} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#d4a24e]" sexyIcon="achievements" />
-                <DrawerFeatureLink icon={<BarChart3 size={14} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#e87640]" sexyIcon="ratings" />
-                <DrawerFeatureLink icon={<Timer size={14} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#e06830]" sexyIcon="countdown-events" />
-                <DrawerFeatureLink icon={<Lock size={14} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-500/80" sexyIcon="config" locked={isLocked("sealed_orders")} requiredLevel={getReqLevel("sealed_orders")} />
-                <DrawerFeatureLink icon={<Camera size={14} />} label="Locked Media" desc="Restricted gallery" href="/locked-media" color="text-slate-400" sexyIcon="secrets" />
+            <FeatureDrawer title="Records & Surveillance" icon={<Award size={15} className="text-[#d4a24e]" />}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                <DrawerFeatureLink icon={<Star size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" locked={isLocked("ratings")} requiredLevel={getReqLevel("ratings")} />
+                <DrawerFeatureLink icon={<Award size={15} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#d4a24e]" />
+                <DrawerFeatureLink icon={<BarChart3 size={15} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#e87640]" />
+                <DrawerFeatureLink icon={<Timer size={15} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#e87640]" />
+                <DrawerFeatureLink icon={<Lock size={15} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-400" locked={isLocked("sealed_orders")} requiredLevel={getReqLevel("sealed_orders")} />
+                <DrawerFeatureLink icon={<Camera size={15} />} label="Locked Media" desc="Restricted gallery" href="/locked-media" color="text-zinc-400" />
               </div>
             </FeatureDrawer>
 
             {authUser?.isAdmin && (
-              <div className="mt-2 pt-2 border-t border-red-500/20">
-                <DrawerFeatureLink icon={<Shield size={14} />} label="Admin Panel" desc="Master controls" href="/admin" color="text-red-500" sexyIcon="config" />
+              <div className="pt-2 border-t border-white/[0.06]">
+                <DrawerFeatureLink icon={<Shield size={15} />} label="Admin Panel" desc="Master controls" href="/admin" color="text-red-400" />
               </div>
             )}
           </div>
 
-          <div className="px-5 pb-4 space-y-2">
+          <div className="space-y-2.5 pt-1">
             <UniversalCreator
               role={role}
               onCreate={(type, data) => {
@@ -1765,76 +1752,101 @@ export function CommandProtocols({
 
             {role === "dom" && (
               <>
-                <button data-testid="cp-toggle-controls" onClick={() => setShowControlPanel(!showControlPanel)}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/[0.02] border border-white/5 text-[10px] font-bold text-slate-500 uppercase tracking-widest hover:bg-white/[0.04] transition-colors cursor-pointer">
+                <button
+                  data-testid="cp-toggle-controls"
+                  onClick={() => setShowControlPanel(!showControlPanel)}
+                  className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#0d0d0f] border border-white/[0.07] text-xs font-medium text-zinc-300 hover:bg-zinc-900 transition-colors cursor-pointer"
+                >
                   <span className="flex items-center gap-2">
-                    <Crown size={12} className="text-red-500" />
+                    <Crown size={14} className="text-red-500" />
                     Direct Control
                   </span>
-                  {showControlPanel ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                  {showControlPanel ? <ChevronUp size={14} className="text-zinc-500" /> : <ChevronDown size={14} className="text-zinc-500" />}
                 </button>
 
                 {showControlPanel && (
-                  <div className="space-y-3 animate-in slide-in-from-top-2 duration-300 pt-1">
-                    <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3">
-                      <div className="text-[9px] font-black text-slate-500 uppercase tracking-[0.15em] mb-2 flex items-center gap-1.5">
-                        <Zap size={10} className="text-red-400" /> Instant Order
+                  <div className="space-y-3 pt-1">
+                    <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5">
+                      <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
+                        <Zap size={12} className="text-red-400" /> Instant Order
                       </div>
                       <div className="flex gap-2">
-                        <input data-testid="cp-input-command" type="text" value={commandInput}
+                        <input
+                          data-testid="cp-input-command"
+                          type="text"
+                          value={commandInput}
                           onChange={(e) => setCommandInput(e.target.value)}
                           onKeyDown={(e) => { if (e.key === "Enter" && commandInput.trim() && onQuickCommand) { onQuickCommand(commandInput); setCommandInput(""); } }}
                           placeholder="Issue an order..."
-                          className="flex-1 bg-black/60 border border-red-900/30 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-red-500/40" />
-                        <Button size="sm" className="bg-red-800 hover:bg-red-800 h-8 px-3"
+                          className="flex-1 bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-red-500/50"
+                        />
+                        <Button
+                          size="sm"
+                          className="bg-red-700 hover:bg-red-600 h-9 px-3 cursor-pointer"
                           disabled={!commandInput.trim()}
-                          onClick={() => { if (commandInput.trim() && onQuickCommand) { onQuickCommand(commandInput); setCommandInput(""); } }}>
+                          onClick={() => { if (commandInput.trim() && onQuickCommand) { onQuickCommand(commandInput); setCommandInput(""); } }}
+                        >
                           <SendHorizonal size={14} />
                         </Button>
                       </div>
                     </div>
 
-                    <div className="bg-white/[0.02] border border-white/5 rounded-xl p-3">
-                      <div className="text-[9px] font-black text-slate-500 uppercase tracking-[0.15em] mb-2 flex items-center gap-1.5">
-                        <Timer size={10} className="text-red-400" /> Timed Demand
+                    <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5">
+                      <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
+                        <Timer size={12} className="text-red-400" /> Timed Demand
                       </div>
                       <div className="space-y-2">
-                        <input data-testid="cp-input-demand" type="text" value={demandMessage}
+                        <input
+                          data-testid="cp-input-demand"
+                          type="text"
+                          value={demandMessage}
                           onChange={(e) => setDemandMessage(e.target.value)}
                           placeholder="What must they do?"
-                          className="w-full bg-black/60 border border-red-900/30 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-red-500/40" />
+                          className="w-full bg-zinc-950 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-red-500/50"
+                        />
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] text-slate-600 uppercase font-bold">Min:</span>
-                          <input data-testid="cp-input-demand-dur" type="number" min={1} max={120}
-                            value={demandDuration} onChange={(e) => setDemandDuration(Number(e.target.value))}
-                            className="w-14 bg-black/60 border border-red-900/30 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-red-500/40 text-center" />
-                          <Button size="sm" className="bg-red-600 hover:bg-red-500 ml-auto h-7 text-[10px] px-3"
+                          <span className="text-xs text-zinc-500">Minutes:</span>
+                          <input
+                            data-testid="cp-input-demand-dur"
+                            type="number"
+                            min={1}
+                            max={120}
+                            value={demandDuration}
+                            onChange={(e) => setDemandDuration(Number(e.target.value))}
+                            className="w-16 bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-red-500/50 text-center"
+                          />
+                          <Button
+                            size="sm"
+                            className="bg-red-700 hover:bg-red-600 ml-auto h-8 text-xs px-3 cursor-pointer"
                             disabled={!demandMessage.trim()}
-                            onClick={() => { if (demandMessage.trim() && onDemandTimer) { onDemandTimer(demandMessage, demandDuration); setDemandMessage(""); } }}>
-                            SET
+                            onClick={() => { if (demandMessage.trim() && onDemandTimer) { onDemandTimer(demandMessage, demandDuration); setDemandMessage(""); } }}
+                          >
+                            Set
                           </Button>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex gap-2">
-                      <div className="flex-1 bg-white/[0.02] border border-white/5 rounded-xl p-3 flex items-center justify-between">
+                    <div className="flex gap-2.5">
+                      <div className="flex-1 bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5 flex items-center justify-between">
                         <div>
-                          <div className="text-[9px] font-black text-slate-500 uppercase tracking-[0.15em] flex items-center gap-1.5">
-                            <Lock size={9} className="text-red-400" /> Lockdown
+                          <div className="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                            <Lock size={12} className="text-red-400" /> Lockdown
                           </div>
-                          <p className="text-[8px] text-slate-600 mt-0.5">Restrict to directives</p>
+                          <p className="text-[11px] text-zinc-500 mt-0.5">Restrict to directives</p>
                         </div>
-                        <button data-testid="cp-lockdown-toggle"
+                        <button
+                          data-testid="cp-lockdown-toggle"
                           onClick={() => onToggleLockdown && onToggleLockdown(!lockdownStatus)}
-                          className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-300 cursor-pointer ${lockdownStatus ? "bg-red-600 shadow-[0_0_8px_rgba(220,38,38,0.4)]" : "bg-slate-800 border border-slate-700"}`}>
-                          <div className={`w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300 ${lockdownStatus ? "translate-x-5" : "translate-x-0"}`} />
+                          className={`w-11 h-6 rounded-full p-0.5 transition-colors duration-200 cursor-pointer ${lockdownStatus ? "bg-red-600" : "bg-zinc-800 border border-zinc-700"}`}
+                        >
+                          <div className={`w-5 h-5 bg-white rounded-full shadow-sm transform transition-transform duration-200 ${lockdownStatus ? "translate-x-5" : "translate-x-0"}`} />
                         </button>
                       </div>
                       {enforcementLevel !== undefined && enforcementLevel > 1 && (
-                        <div className="bg-rose-950/30 border border-rose-500/20 rounded-xl p-3 text-center min-w-[80px]">
-                          <div className="text-[8px] text-rose-400 uppercase font-bold tracking-wider">Enforce</div>
-                          <div className="text-lg font-black text-rose-500">Lv{enforcementLevel}</div>
+                        <div className="bg-red-950/30 border border-red-800/30 rounded-xl p-3.5 text-center min-w-[84px]">
+                          <div className="text-[11px] text-red-400 font-medium">Enforce</div>
+                          <div className="text-base font-bold text-red-400">Lv.{enforcementLevel}</div>
                         </div>
                       )}
                     </div>
@@ -1844,9 +1856,9 @@ export function CommandProtocols({
             )}
 
             {role === "sub" && enforcementLevel !== undefined && enforcementLevel > 1 && (
-              <div className="bg-rose-950/20 border border-rose-500/15 rounded-xl p-3 text-center">
-                <div className="text-[9px] text-rose-400 uppercase font-bold tracking-widest">Enforcement Active</div>
-                <div className="text-lg font-black text-rose-500">Level {enforcementLevel}</div>
+              <div className="bg-red-950/30 border border-red-800/30 rounded-xl p-3 text-center">
+                <div className="text-xs text-red-400 font-medium">Enforcement Active</div>
+                <div className="text-base font-bold text-red-400">Level {enforcementLevel}</div>
               </div>
             )}
           </div>
@@ -1857,32 +1869,34 @@ export function CommandProtocols({
 }
 
 function MetricCard({ label, value, sub, color, trend }: { label: string; value: string; sub: string; color: string; trend?: number[] }) {
-  const colorMap: Record<string, { text: string; border: string; bg: string; sparkColor: string }> = {
-    red: { text: "text-red-400", border: "border-red-500/20", bg: "from-red-950/40", sparkColor: "#dc2626" },
-    crimson: { text: "text-red-500", border: "border-red-600/20", bg: "from-red-950/35", sparkColor: "#b91c1c" },
-    blood: { text: "text-red-400/80", border: "border-red-700/20", bg: "from-red-950/30", sparkColor: "#991b1b" },
-    dark: { text: "text-red-300", border: "border-red-800/20", bg: "from-red-950/25", sparkColor: "#7f1d1d" },
-    rose: { text: "text-rose-400", border: "border-rose-600/20", bg: "from-rose-950/30", sparkColor: "#e11d48" },
-    slate: { text: "text-slate-400", border: "border-slate-600/20", bg: "from-slate-900/30", sparkColor: "#64748b" },
-    gold: { text: "text-[#d4a24e]", border: "border-[#92400e]/20", bg: "from-[#451a03]/35", sparkColor: "#d4a24e" },
-    bronze: { text: "text-[#b87333]", border: "border-[#78350f]/20", bg: "from-[#451a03]/30", sparkColor: "#b87333" },
-    ember: { text: "text-[#e87640]", border: "border-[#9a3412]/20", bg: "from-[#431407]/35", sparkColor: "#e87640" },
+  const colorMap: Record<string, { text: string; sparkColor: string }> = {
+    red: { text: "text-red-400", sparkColor: "#dc2626" },
+    crimson: { text: "text-red-500", sparkColor: "#b91c1c" },
+    blood: { text: "text-red-400", sparkColor: "#991b1b" },
+    dark: { text: "text-red-300", sparkColor: "#7f1d1d" },
+    rose: { text: "text-rose-400", sparkColor: "#e11d48" },
+    slate: { text: "text-zinc-300", sparkColor: "#64748b" },
+    gold: { text: "text-[#d4a24e]", sparkColor: "#d4a24e" },
+    bronze: { text: "text-[#b87333]", sparkColor: "#b87333" },
+    ember: { text: "text-[#e87640]", sparkColor: "#e87640" },
   };
   const c = colorMap[color] || colorMap.red;
 
   return (
-    <div className={`cp-metric-3d bg-gradient-to-b ${c.bg} to-transparent border ${c.border} rounded-xl p-2.5 text-center relative overflow-hidden`}>
-      <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">{label}</div>
-      <div className="flex items-center justify-center gap-1">
-        <span className={`text-lg font-black ${c.text} tabular-nums leading-tight`}>{value}</span>
+    <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl px-3.5 py-3">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-medium text-zinc-500">{label}</span>
         <TrendArrow data={trend} />
       </div>
-      {trend && trend.length > 1 && (
-        <div className="flex justify-center mt-1">
-          <Sparkline data={trend} color={c.sparkColor} />
+      <div className="flex items-end justify-between gap-2 mt-1">
+        <div>
+          <div className={`text-xl font-bold ${c.text} tabular-nums leading-none`}>{value}</div>
+          <div className="text-[11px] text-zinc-600 mt-1">{sub}</div>
         </div>
-      )}
-      <div className="text-[8px] text-slate-600 mt-0.5">{sub}</div>
+        {trend && trend.length > 1 && (
+          <Sparkline data={trend} color={c.sparkColor} width={44} height={16} />
+        )}
+      </div>
     </div>
   );
 }

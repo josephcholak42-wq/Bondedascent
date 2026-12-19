@@ -89,14 +89,13 @@
   }
   body {
     @apply font-sans antialiased;
-    background: radial-gradient(circle at 15% 0%, rgba(118, 9, 24, 0.14), transparent 34%), radial-gradient(circle at 100% 100%, rgba(72, 4, 15, 0.16), transparent 42%), linear-gradient(180deg, #030303 0%, #060606 100%);
-    color: #d5cdc3;
-    letter-spacing: 0.012em;
+    background: #09090b;
+    color: #e4e4e7;
+    letter-spacing: 0.005em;
   }
   h1, h2, h3 {
-    font-family: var(--font-display);
-    letter-spacing: 0.065em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
   }
   input, textarea, select {
     font-size: 16px !important;
@@ -106,27 +105,24 @@
     color: #fff;
   }
   :focus-visible {
-    outline: 2px solid rgba(220, 38, 38, 0.8);
+    outline: 2px solid rgba(220, 38, 38, 0.7);
     outline-offset: 2px;
   }
 }
 
 .after-dark-shell {
-  background:
-    radial-gradient(circle at 10% 0%, rgba(130, 12, 26, 0.2), transparent 35%),
-    radial-gradient(circle at 90% 100%, rgba(96, 8, 20, 0.22), transparent 45%),
-    #040404;
+  background: #09090b;
 }
 
 .after-dark-panel {
-  border: 1px solid rgba(127, 29, 29, 0.42);
-  background: linear-gradient(180deg, rgba(24, 24, 27, 0.86) 0%, rgba(3, 3, 4, 0.94) 100%);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55), 0 0 24px rgba(150, 24, 38, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111113;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 .after-dark-card {
-  border: 1px solid rgba(127, 29, 29, 0.45);
-  background: linear-gradient(180deg, rgba(26, 26, 29, 0.88) 0%, rgba(12, 12, 13, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: #141417;
 }
 
 .animate-in {
@@ -177,22 +173,13 @@
 }
 
 .sexy-icon {
-  transition: filter 0.18s ease;
-  filter: drop-shadow(0 0 3px rgba(120, 18, 18, 0.28));
-}
-
-@keyframes sexyShimmer {
-  0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(140, 15, 15, 0.3)) brightness(1);
-  }
-  50% {
-    filter: drop-shadow(0 0 12px rgba(140, 15, 15, 0.5)) brightness(1.05);
-  }
+  transition: opacity 0.15s ease;
+  filter: none;
 }
 
 .sexy-icon-interactive:hover {
   transform: none;
-  filter: drop-shadow(var(--glow-hover, 0 0 10px rgba(130, 15, 15, 0.35))) brightness(1.04);
+  filter: brightness(1.06);
 }
 
 .sexy-icon-interactive:active {

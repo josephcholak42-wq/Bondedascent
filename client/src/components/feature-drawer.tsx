@@ -13,37 +13,39 @@ export function FeatureDrawer({ title, icon, count, defaultOpen = false, childre
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="border border-white/5 rounded-xl overflow-hidden bg-white/[0.01]" data-testid={`drawer-${title.toLowerCase().replace(/\s+/g, "-")}`}
-      style={{ boxShadow: "inset 0 2px 4px rgba(0,0,0,0.3), inset 0 -1px 0 rgba(255,255,255,0.02), 0 1px 2px rgba(0,0,0,0.2)" }}>
+    <div
+      className="border border-white/[0.07] rounded-xl overflow-hidden bg-[#0d0d0f]"
+      data-testid={`drawer-${title.toLowerCase().replace(/\s+/g, "-")}`}
+    >
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full flex items-center justify-between px-4 py-3 cursor-pointer transition-all duration-300 ${isOpen ? "bg-white/[0.04]" : "hover:bg-white/[0.03]"}`}
+        className={`w-full flex items-center justify-between px-4 py-3 cursor-pointer transition-colors ${
+          isOpen ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
+        }`}
         data-testid={`drawer-toggle-${title.toLowerCase().replace(/\s+/g, "-")}`}
       >
         <div className="flex items-center gap-2.5">
-          <span className={`transition-all duration-300 ${isOpen ? "text-slate-300" : "text-slate-400"}`}>{icon}</span>
-          <span className={`text-[10px] font-black uppercase tracking-[0.15em] transition-colors duration-300 ${isOpen ? "text-slate-300" : "text-slate-400"}`}>{title}</span>
+          <span className="text-zinc-400">{icon}</span>
+          <span className="text-xs font-semibold text-zinc-200">{title}</span>
           {count !== undefined && count > 0 && (
-            <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-red-600/80 text-[8px] font-black text-white px-1 shadow-[0_0_4px_rgba(220,38,38,0.4)]">
+            <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-red-600/80 text-[10px] font-semibold text-white px-1.5">
               {count}
             </span>
           )}
         </div>
         <ChevronDown
-          size={14}
-          className={`text-slate-500 transition-transform duration-400 ${isOpen ? "rotate-180" : ""}`}
-          style={{ transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)" }}
+          size={15}
+          className={`text-zinc-500 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
       </button>
       <div
-        className="grid transition-all duration-400"
+        className="grid transition-all duration-200"
         style={{
           gridTemplateRows: isOpen ? "1fr" : "0fr",
-          transitionTimingFunction: "cubic-bezier(0.34, 1.56, 0.64, 1)",
         }}
       >
         <div className="overflow-hidden">
-          <div className={`px-4 pb-4 pt-1 ${isOpen ? "fluid-stagger" : ""}`}>
+          <div className="px-3.5 pb-3.5 pt-1 border-t border-white/[0.05]">
             {children}
           </div>
         </div>
