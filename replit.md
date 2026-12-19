@@ -89,3 +89,11 @@ Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
 - **PostgreSQL**: Primary database.
 - **Google Fonts**: Montserrat, Playfair Display, Inter for custom typography.
 - **web-push**: For push notification functionality.
+
+## Running on Replit
+
+- **Development server**: The `Start application` workflow runs `npm run dev` on port `5000`.
+- **Dependencies**: Run `npm install` after importing the project or changing its dependencies.
+- **Database**: The app requires `DATABASE_URL`. On Replit, use the managed development PostgreSQL database. Run `npm run db:push` to apply the Drizzle schema after a fresh database setup or schema change.
+- **Sessions**: Set `SESSION_SECRET` in Replit Secrets before starting the server.
+- **Push notifications**: Configure `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` if push notifications are needed; they are not required to start the server.
