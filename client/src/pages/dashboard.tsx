@@ -348,6 +348,10 @@ export default function BondedAscentApp() {
     }
   }, [location, setLocation, setActiveView, navigateView]);
 
+  const goToCommandCenter = useCallback(() => {
+    goToDynamicView("command-center");
+  }, [goToDynamicView]);
+
   const [isSpinning, setIsSpinning] = useState(false);
   const [wheelResult, setWheelResult] = useState<string | null>(null);
   const [checkInStep, setCheckInStep] = useState(0);
@@ -734,25 +738,29 @@ export default function BondedAscentApp() {
 
   const DomDashboard = () => (
     <div className="space-y-5 pb-16">
-      <DailyAltar />
-      {currentTribunal && (
-        <TribunalNotificationCard
-          tribunal={currentTribunal}
-          userRole="dom"
-          onClick={() => {
-            setActiveOverlay("tribunal");
-            window.history.pushState({ overlay: "tribunal" }, "");
-          }}
-        />
+      {activeView === "dashboard" && (
+        <>
+          <DailyAltar />
+          {currentTribunal && (
+            <TribunalNotificationCard
+              tribunal={currentTribunal}
+              userRole="dom"
+              onClick={() => {
+                setActiveOverlay("tribunal");
+                window.history.pushState({ overlay: "tribunal" }, "");
+              }}
+            />
+          )}
+          <ProtocolScroll
+            rituals={rituals}
+            standingOrders={standingOrders}
+            tasks={partnerTasks || []}
+            role="dom"
+            onComplete={handleScrollComplete}
+          />
+        </>
       )}
-      <ProtocolScroll
-        rituals={rituals}
-        standingOrders={standingOrders}
-        tasks={partnerTasks || []}
-        role="dom"
-        onComplete={handleScrollComplete}
-      />
-      <CommandProtocols
+      {activeView === "command-center" && <CommandProtocols
         role="dom"
         feedItems={buildDomFeedItems()}
         standingOrders={standingOrders}
@@ -796,7 +804,7 @@ export default function BondedAscentApp() {
         activeSimulation={activeSimulation}
         userLevel={user?.level ?? 1}
         onNavigate={handleNavigate}
-      />
+      />}
       <input
         ref={profilePicInputRef}
         type="file"
@@ -1087,32 +1095,36 @@ export default function BondedAscentApp() {
       );
     }
 
-    if (userRole === "dom" && activeView === "dashboard") {
+    if (userRole === "dom" && (activeView === "dashboard" || activeView === "command-center")) {
       return DomDashboard();
     }
 
-    if (activeView === "dashboard") {
+    if (activeView === "dashboard" || activeView === "command-center") {
       return (
         <div className="space-y-5 pb-16">
-          <DailyAltar />
-          {currentTribunal && (
-            <TribunalNotificationCard
-              tribunal={currentTribunal}
-              userRole="sub"
-              onClick={() => {
-                setActiveOverlay("tribunal");
-                window.history.pushState({ overlay: "tribunal" }, "");
-              }}
-            />
+          {activeView === "dashboard" && (
+            <>
+              <DailyAltar />
+              {currentTribunal && (
+                <TribunalNotificationCard
+                  tribunal={currentTribunal}
+                  userRole="sub"
+                  onClick={() => {
+                    setActiveOverlay("tribunal");
+                    window.history.pushState({ overlay: "tribunal" }, "");
+                  }}
+                />
+              )}
+              <ProtocolScroll
+                rituals={rituals}
+                standingOrders={standingOrders}
+                tasks={tasks}
+                role="sub"
+                onComplete={handleScrollComplete}
+              />
+            </>
           )}
-          <ProtocolScroll
-            rituals={rituals}
-            standingOrders={standingOrders}
-            tasks={tasks}
-            role="sub"
-            onComplete={handleScrollComplete}
-          />
-          <CommandProtocols
+          {activeView === "command-center" && <CommandProtocols
             role="sub"
             feedItems={buildSubFeedItems()}
             standingOrders={standingOrders}
@@ -1147,7 +1159,7 @@ export default function BondedAscentApp() {
             activeSimulation={activeSimulation}
             userLevel={user?.level ?? 1}
             onNavigate={handleNavigate}
-          />
+          />}
           <input
             ref={profilePicInputRef}
             type="file"
@@ -1997,6 +2009,12 @@ export default function BondedAscentApp() {
             onClick={goToDynamic}
           />
           <SidebarIcon
+            icon={<Zap />}
+            label="Command Center"
+            active={activeView === "command-center"}
+            onClick={goToCommandCenter}
+          />
+          <SidebarIcon
             icon={<Flame />}
             label="Playroom"
             active={activeView === "playroom"}
@@ -2046,35 +2064,18 @@ export default function BondedAscentApp() {
             <div className="flex items-center gap-2.5">
               <div className="flex items-center gap-2 md:hidden">
                 <Lock className="text-red-500" size={15} />
+                <span className="text-sm font-semibold text-white">
+                  Bonded<span className="text-red-500">Ascent</span>
+                </span>
               </div>
-              <div
-                className="inline-flex items-center p-0.5 rounded-lg bg-zinc-950/90 border border-white/[0.08]"
-                data-testid="side-switcher"
-              >
-                <button
-                  data-testid="switch-side-dynamic"
-                  onClick={goToDynamic}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
-                    activeView !== "playroom"
-                      ? "bg-zinc-800/90 text-white shadow-sm"
-                      : "text-zinc-500 hover:text-zinc-300"
-                  }`}
-                >
-                  <Home size={12} />
-                  Dynamic
-                </button>
-                <button
-                  data-testid="switch-side-playroom"
-                  onClick={goToPlayroom}
-                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
-                    activeView === "playroom"
-                      ? "bg-red-950/80 text-red-200 border border-red-800/50 shadow-sm"
-                      : "text-zinc-500 hover:text-zinc-300"
-                  }`}
-                >
-                  <Flame size={12} className={activeView === "playroom" ? "text-red-400" : ""} />
-                  Playroom
-                </button>
+              <div className="hidden md:block text-xs font-medium text-zinc-400">
+                {activeView === "dashboard"
+                  ? "Dynamic"
+                  : activeView === "command-center"
+                    ? "Command Center"
+                    : activeView === "playroom"
+                      ? "Playroom"
+                      : activeView.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
               </div>
             </div>
 
@@ -2134,12 +2135,18 @@ export default function BondedAscentApp() {
           />
         )}
 
-        <div className="md:hidden absolute bottom-0 w-full bg-[#0c0c0e]/95 backdrop-blur-xl border-t border-white/[0.08] px-2 pt-2 pb-5 flex justify-around items-center z-30">
+        <div className="md:hidden absolute bottom-0 w-full bg-[#0c0c0e]/95 backdrop-blur-xl border-t border-white/[0.08] px-1 pt-2 pb-5 flex justify-around items-center z-30">
           <MobileNavIcon
             icon={<Home />}
             label="Dynamic"
             active={activeView === "dashboard"}
             onClick={goToDynamic}
+          />
+          <MobileNavIcon
+            icon={<Zap />}
+            label="Command"
+            active={activeView === "command-center"}
+            onClick={goToCommandCenter}
           />
           <MobileNavIcon
             icon={<Flame />}
@@ -2162,12 +2169,6 @@ export default function BondedAscentApp() {
             </div>
             <span className="text-[10px] text-[#b87333] font-medium">Whisper</span>
           </button>
-          <MobileNavIcon
-            icon={<Activity />}
-            label="Stats"
-            active={activeView === "stats"}
-            onClick={() => goToDynamicView("stats")}
-          />
           <MobileNavIcon
             icon={<Settings />}
             label="Profile"
