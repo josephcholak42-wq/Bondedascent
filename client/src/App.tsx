@@ -74,10 +74,15 @@ function AuthRoute() {
   return <AuthPage />;
 }
 
+function ProtectedDashboard() {
+  return <ProtectedRoute component={Dashboard} />;
+}
+
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={() => <ProtectedRoute component={Dashboard} />} />
+      <Route path="/" component={ProtectedDashboard} />
+      <Route path="/playroom" component={ProtectedDashboard} />
       <Route path="/rituals" component={() => <ProtectedRoute component={RitualsPage} />} />
       <Route path="/limits" component={() => <ProtectedRoute component={LimitsPage} />} />
       <Route path="/secrets" component={() => <ProtectedRoute component={SecretsPage} />} />

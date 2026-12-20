@@ -154,11 +154,9 @@ const FILTER_OPTIONS = [
   { key: "urgent", label: "Urgent", icon: Flame, types: ["demand", "command", "accusation"] },
   { key: "protocols", label: "Directives", icon: ListChecks, types: ["task", "ritual"] },
   { key: "partner", label: "Partner", icon: Eye, types: ["partner_activity", "checkin_review"] },
-  { key: "scenes", label: "Scenes", icon: Play, types: ["play_session", "wager", "countdown_event", "dare"] },
-  { key: "connection", label: "Connection", icon: Heart, types: ["devotion", "secret", "conflict", "rating", "achievement", "sticker_received"] },
-  { key: "structure", label: "Structure", icon: Shield, types: ["permission_request", "desired_change", "limit"] },
+  { key: "connection", label: "Connection", icon: Heart, types: ["devotion", "conflict", "rating", "achievement", "sticker_received"] },
+  { key: "structure", label: "Structure", icon: Shield, types: ["permission_request", "desired_change", "limit", "countdown_event"] },
   { key: "journal", label: "Journal", icon: BookOpen, types: ["journal"] },
-  { key: "simulation", label: "Simulation", icon: Flame, types: [] },
 ];
 
 type WindowSize = "compact" | "standard" | "tall" | "wide" | "large";
@@ -176,10 +174,9 @@ const SIZE_CYCLE: WindowSize[] = ["compact", "standard", "tall", "wide", "large"
 const WINDOW_CONFIG_BASE = [
   { key: "urgent", label: "URGENT", icon: Flame, types: ["demand", "command", "accusation"], defaultSize: "large" as WindowSize, borderColor: "#dc2626", glowColor: "rgba(220,38,38,0.25)", bgFrom: "rgba(127,29,29,0.35)", headerBg: "rgba(220,38,38,0.12)" },
   { key: "directives", label: "DIRECTIVES", icon: Target, types: ["task"], defaultSize: "standard" as WindowSize, borderColor: "#991b1b", glowColor: "rgba(153,27,27,0.2)", bgFrom: "rgba(127,29,29,0.25)", headerBg: "rgba(153,27,27,0.12)" },
-  { key: "scenes", label: "SCENES", icon: Play, types: ["play_session", "wager", "countdown_event", "dare"], defaultSize: "wide" as WindowSize, borderColor: "#e87640", glowColor: "rgba(232,118,64,0.2)", bgFrom: "rgba(67,20,7,0.35)", headerBg: "rgba(232,118,64,0.08)" },
   { key: "partner", label: "PARTNER WATCH", icon: Eye, types: ["partner_activity", "checkin_review"], defaultSize: "standard" as WindowSize, borderColor: "#d4a24e", glowColor: "rgba(212,162,78,0.15)", bgFrom: "rgba(69,26,3,0.35)", headerBg: "rgba(212,162,78,0.08)" },
-  { key: "connection", label: "CONNECTION", icon: Heart, types: ["devotion", "secret", "conflict", "rating", "achievement", "sticker_received"], defaultSize: "standard" as WindowSize, borderColor: "#b87333", glowColor: "rgba(184,115,51,0.2)", bgFrom: "rgba(69,26,3,0.3)", headerBg: "rgba(184,115,51,0.08)" },
-  { key: "structure", label: "STRUCTURE", icon: Shield, types: ["permission_request", "desired_change", "limit"], defaultSize: "compact" as WindowSize, borderColor: "#475569", glowColor: "rgba(71,85,105,0.15)", bgFrom: "rgba(30,41,59,0.35)", headerBg: "rgba(71,85,105,0.08)" },
+  { key: "connection", label: "CONNECTION", icon: Heart, types: ["devotion", "conflict", "rating", "achievement", "sticker_received"], defaultSize: "standard" as WindowSize, borderColor: "#b87333", glowColor: "rgba(184,115,51,0.2)", bgFrom: "rgba(69,26,3,0.3)", headerBg: "rgba(184,115,51,0.08)" },
+  { key: "structure", label: "STRUCTURE", icon: Shield, types: ["permission_request", "desired_change", "limit", "countdown_event"], defaultSize: "compact" as WindowSize, borderColor: "#475569", glowColor: "rgba(71,85,105,0.15)", bgFrom: "rgba(30,41,59,0.35)", headerBg: "rgba(71,85,105,0.08)" },
   { key: "journal", label: "JOURNAL", icon: BookOpen, types: ["journal"], defaultSize: "standard" as WindowSize, borderColor: "#92622a", glowColor: "rgba(146,98,42,0.2)", bgFrom: "rgba(69,26,3,0.25)", headerBg: "rgba(146,98,42,0.08)" },
 ];
 
@@ -1075,7 +1072,8 @@ export function CommandProtocols({
     });
   }, []);
 
-  const allItems = useMemo(() => [...feedItems], [feedItems]);
+  const PLAYROOM_FEED_TYPES = useMemo(() => new Set(["play_session", "dare", "wager", "secret"]), []);
+  const allItems = useMemo(() => feedItems.filter(i => !PLAYROOM_FEED_TYPES.has(i.type)), [feedItems, PLAYROOM_FEED_TYPES]);
 
   const filtered = useMemo(() => {
     let items = allItems;
@@ -1591,125 +1589,68 @@ export function CommandProtocols({
               </div>
             </FeatureDrawer>
 
-            {onLaunchOverlay && (
-              <FeatureDrawer title="Immersive Modes" icon={<Zap size={15} className="text-red-500" />}>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                  <button
-                    data-testid="launch-live-session"
-                    onClick={() => onLaunchOverlay("live-session")}
-                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-red-700/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0 text-red-400">
-                      <Play size={15} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-zinc-200">Live Session</div>
-                      <div className="text-[11px] text-zinc-500 truncate">Full-screen immersive mode</div>
-                    </div>
-                  </button>
-                  {role === "dom" && (
+            <FeatureDrawer title="Communication & Bond" icon={<HeartPulse size={15} className="text-[#b87333]" />}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                {onLaunchOverlay && (
+                  <>
                     <button
-                      data-testid="launch-interrogation"
-                      onClick={() => onLaunchOverlay("interrogation")}
-                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-red-700/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                      data-testid="launch-whisper-chamber"
+                      onClick={() => onLaunchOverlay("whisper-chamber")}
+                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0 text-red-400">
-                        <Crosshair size={15} />
+                      <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                        <MessageSquare size={15} />
                       </div>
                       <div className="min-w-0">
-                        <div className="text-xs font-medium text-zinc-200">Interrogation</div>
-                        <div className="text-[11px] text-zinc-500 truncate">Timed Q&A under pressure</div>
+                        <div className="text-xs font-medium text-zinc-200">Whisper Chamber</div>
+                        <div className="text-[11px] text-zinc-500 truncate">Private messaging</div>
                       </div>
                     </button>
-                  )}
-                  <button
-                    data-testid="launch-confession-booth"
-                    onClick={() => onLaunchOverlay("confession-booth")}
-                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
-                      <Eye size={15} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-zinc-200">Confession Booth</div>
-                      <div className="text-[11px] text-zinc-500 truncate">Private confessions & review</div>
-                    </div>
-                  </button>
-                  <button
-                    data-testid="launch-whisper-chamber"
-                    onClick={() => onLaunchOverlay("whisper-chamber")}
-                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
-                      <MessageSquare size={15} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-zinc-200">Whisper Chamber</div>
-                      <div className="text-[11px] text-zinc-500 truncate">Private messaging</div>
-                    </div>
-                  </button>
-                  <button
-                    data-testid="launch-aftercare"
-                    onClick={() => onLaunchOverlay("aftercare")}
-                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
-                      <HeartPulse size={15} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-zinc-200">Aftercare</div>
-                      <div className="text-[11px] text-zinc-500 truncate">Post-session checklist</div>
-                    </div>
-                  </button>
-                  <button
-                    data-testid="launch-autodom"
-                    onClick={() => onLaunchOverlay("autodom")}
-                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#e87640]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-[#431407]/60 border border-[#9a3412]/40 flex items-center justify-center shrink-0 text-[#e87640]">
-                      <Flame size={15} />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-medium text-zinc-200">Auto-Dom</div>
-                      <div className="text-[11px] text-zinc-500 truncate">Simulation engine</div>
-                    </div>
-                  </button>
-                </div>
-              </FeatureDrawer>
-            )}
-
-            <FeatureDrawer title="Scenes & Trials" icon={<Dices size={15} className="text-[#e87640]" />}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <DrawerFeatureLink icon={<Play size={15} />} label="Play Sessions" desc="Scene planning" href="/play-sessions" color="text-[#e87640]" locked={isLocked("play_sessions")} requiredLevel={getReqLevel("play_sessions")} />
-                <DrawerFeatureLink icon={<Film size={15} />} label="Scene Scripts" desc="Step-by-step scripts" href="/scene-scripts" color="text-[#e87640]" locked={isLocked("scene_scripts")} requiredLevel={getReqLevel("scene_scripts")} />
-                <DrawerFeatureLink icon={<BookOpen size={15} />} label="Roleplay Library" desc="Full scripted scenes" href="/roleplay-library" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<Layers size={15} />} label="Intensity Ladder" desc="Escalation levels" href="/intensity-ladder" color="text-[#e87640]" />
-                <DrawerFeatureLink icon={<ListChecks size={15} />} label="Obedience Trials" desc="Structured tests" href="/obedience-trials" color="text-red-400" locked={isLocked("obedience_trials")} requiredLevel={getReqLevel("obedience_trials")} />
-                <DrawerFeatureLink icon={<RotateCcw size={15} />} label="Sensation Roulette" desc="Random draws" href="/sensation-roulette" color="text-[#e87640]" locked={isLocked("sensation_roulette")} requiredLevel={getReqLevel("sensation_roulette")} />
-                <DrawerFeatureLink icon={<Dices size={15} />} label="Wagers" desc="Stakes & bets" href="/wagers" color="text-[#d4a24e]" locked={isLocked("wagers")} requiredLevel={getReqLevel("wagers")} />
-                <DrawerFeatureLink icon={<Hourglass size={15} />} label="Endurance" desc="Timed ordeals" href="/endurance-challenges" color="text-[#e87640]" locked={isLocked("endurance")} requiredLevel={getReqLevel("endurance")} />
-                <DrawerFeatureLink icon={<GraduationCap size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" locked={isLocked("training_programs")} requiredLevel={getReqLevel("training_programs")} />
-              </div>
-            </FeatureDrawer>
-
-            <FeatureDrawer title="Bond & Reflection" icon={<HeartPulse size={15} className="text-[#b87333]" />}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
+                    <button
+                      data-testid="launch-confession-booth"
+                      onClick={() => onLaunchOverlay("confession-booth")}
+                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                        <Eye size={15} />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-zinc-200">Confession Booth</div>
+                        <div className="text-[11px] text-zinc-500 truncate">Private confessions & review</div>
+                      </div>
+                    </button>
+                  </>
+                )}
                 <DrawerFeatureLink icon={<Heart size={15} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#b87333]" />
-                <DrawerFeatureLink icon={<Eye size={15} />} label="Secrets" desc="Confessions & vault" href="/secrets" color="text-zinc-300" />
                 <DrawerFeatureLink icon={<AlertTriangle size={15} />} label="Conflicts" desc="Dispute resolution" href="/conflicts" color="text-red-400" />
-                <DrawerFeatureLink icon={<FileSignature size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" locked={isLocked("contracts")} requiredLevel={getReqLevel("contracts")} />
+                <DrawerFeatureLink icon={<FileSignature size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" />
                 <DrawerFeatureLink icon={<BookOpen size={15} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#b87333]" />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Records & Surveillance" icon={<Award size={15} className="text-[#d4a24e]" />}>
+            <FeatureDrawer title="Records & Growth" icon={<Award size={15} className="text-[#d4a24e]" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <DrawerFeatureLink icon={<Star size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" locked={isLocked("ratings")} requiredLevel={getReqLevel("ratings")} />
+                <DrawerFeatureLink icon={<Star size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" />
                 <DrawerFeatureLink icon={<Award size={15} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#d4a24e]" />
                 <DrawerFeatureLink icon={<BarChart3 size={15} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#e87640]" />
                 <DrawerFeatureLink icon={<Timer size={15} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#e87640]" />
-                <DrawerFeatureLink icon={<Lock size={15} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-400" locked={isLocked("sealed_orders")} requiredLevel={getReqLevel("sealed_orders")} />
-                <DrawerFeatureLink icon={<Camera size={15} />} label="Locked Media" desc="Restricted gallery" href="/locked-media" color="text-zinc-400" />
+                <DrawerFeatureLink icon={<Lock size={15} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-400" />
+                <DrawerFeatureLink icon={<GraduationCap size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" />
+                {onNavigate && (
+                  <button
+                    data-testid="drawer-link-ascension-path"
+                    onClick={() => onNavigate("ascension-path")}
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#d4a24e]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/[0.06] flex items-center justify-center shrink-0 text-[#d4a24e]">
+                      <Crown size={15} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-zinc-200">Ascension Path</div>
+                      <div className="text-[11px] text-zinc-500 truncate">Progression & milestones</div>
+                    </div>
+                  </button>
+                )}
               </div>
             </FeatureDrawer>
 
@@ -1723,6 +1664,7 @@ export function CommandProtocols({
           <div className="space-y-2.5 pt-1">
             <UniversalCreator
               role={role}
+              side="dynamic"
               onCreate={(type, data) => {
                 if (onCreate) {
                   onCreate(type, data);

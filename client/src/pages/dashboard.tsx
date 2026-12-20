@@ -279,6 +279,8 @@ import { TribunalOverlay, TribunalNotificationCard } from "@/components/tribunal
 import { useToast } from "@/hooks/use-toast";
 import { feedbackLevelUp } from "@/lib/feedback";
 import { AscensionPath, AscensionAnimation, useAscensionDetector } from "@/components/ascension-path";
+import { PlayroomHome } from "@/components/playroom-home";
+import { saveSide } from "@/lib/app-side";
 const BodyMap3D = React.lazy(() => import("@/components/body-map-3d"));
 
 export default function BondedAscentApp() {
@@ -293,8 +295,58 @@ export default function BondedAscentApp() {
     navigateView, openModal, openOverlay, closeOverlay, closeModal,
   } = useDashboardNavigation();
   const [isCrisisMode, setIsCrisisMode] = useState(false);
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
   const { currentFeatureName: ascensionFeature, dismissCurrent: dismissAscension } = useAscensionDetector();
+
+  useEffect(() => {
+    if (location === "/playroom") {
+      setActiveView("playroom");
+      saveSide("playroom");
+    } else if (location === "/") {
+      const params = new URLSearchParams(window.location.search);
+      const requestedView = params.get("view");
+      if (requestedView) {
+        setActiveView(requestedView);
+      } else if (activeViewRef.current === "playroom") {
+        setActiveView("dashboard");
+      }
+      saveSide("dynamic");
+    }
+  }, [location, setActiveView, activeViewRef]);
+
+  const goToDynamic = useCallback(() => {
+    saveSide("dynamic");
+    setModal(null);
+    setActiveOverlay(null);
+    if (location !== "/") {
+      setActiveView("dashboard");
+      setLocation("/");
+    } else if (activeViewRef.current !== "dashboard") {
+      navigateView("dashboard");
+    }
+  }, [location, setLocation, setActiveView, setModal, setActiveOverlay, activeViewRef, navigateView]);
+
+  const goToPlayroom = useCallback(() => {
+    saveSide("playroom");
+    setModal(null);
+    setActiveOverlay(null);
+    if (location !== "/playroom") {
+      setActiveView("playroom");
+      setLocation("/playroom");
+    } else if (activeViewRef.current !== "playroom") {
+      navigateView("playroom");
+    }
+  }, [location, setLocation, setActiveView, setModal, setActiveOverlay, activeViewRef, navigateView]);
+
+  const goToDynamicView = useCallback((view: string) => {
+    saveSide("dynamic");
+    if (location !== "/") {
+      setActiveView(view);
+      setLocation("/");
+    } else {
+      navigateView(view);
+    }
+  }, [location, setLocation, setActiveView, navigateView]);
 
   const [isSpinning, setIsSpinning] = useState(false);
   const [wheelResult, setWheelResult] = useState<string | null>(null);
@@ -999,6 +1051,42 @@ export default function BondedAscentApp() {
   }, [respondToAccusationMutation, respondDemandTimerMutation, acknowledgeCommandMutation, toggleTaskMutation, punishments, updatePunishmentStatusMutation, completeDareMutation, claimRewardMutation, toggleRewardMutation, dismissNotificationMutation, markNotificationReadMutation, reviewPartnerCheckInMutation]);
 
   const renderContent = () => {
+    if (activeView === "playroom") {
+      return (
+        <PlayroomHome
+          role={userRole}
+          playSessions={playSessions}
+          dares={dares}
+          wagers={wagers}
+          secretsCount={secrets.length}
+          activeLiveSession={activeLiveSession}
+          activeSimulation={activeSimulation}
+          onLaunchOverlay={(overlay) => {
+            if (overlay === "live-session" && user?.role === "dom") {
+              startLiveSessionMutation.mutate(undefined, {
+                onSuccess: (session: any) => {
+                  setLiveSessionId(session.id);
+                  openOverlay(overlay);
+                },
+              });
+            } else {
+              openOverlay(overlay);
+            }
+            if (overlay === "interrogation") setInterrogationPhase("setup");
+          }}
+          onOpenBodyMap={() => openModal("dom_command")}
+          onOpenLadders={() => openModal("ladders")}
+          onSpinDare={() => spinDareMutation.mutate(undefined)}
+          isSpinningDare={spinDareMutation.isPending}
+          onCompleteDare={(id) => completeDareMutation.mutate(id)}
+          onDeletePlaySession={(id) => deletePlaySessionMutation.mutate(id)}
+          onDeleteWager={(id) => deleteWagerMutation.mutate(id)}
+          onCreate={handleOnCreate}
+          isCreating={createPlaySessionMutation.isPending || createWagerMutation.isPending || createSecretMutation.isPending}
+        />
+      );
+    }
+
     if (userRole === "dom" && activeView === "dashboard") {
       return DomDashboard();
     }
@@ -1904,34 +1992,41 @@ export default function BondedAscentApp() {
         <nav className="flex flex-col gap-1 flex-1">
           <SidebarIcon
             icon={<Home />}
-            label="Command Center"
+            label="Dynamic"
             active={activeView === "dashboard"}
-            onClick={() => navigateView("dashboard")}
+            onClick={goToDynamic}
           />
+          <SidebarIcon
+            icon={<Flame />}
+            label="Playroom"
+            active={activeView === "playroom"}
+            onClick={goToPlayroom}
+          />
+          <div className="my-2 border-t border-white/[0.06]" />
           <SidebarIcon
             icon={<Terminal />}
             label="Protocols"
             active={activeView === "resume"}
-            onClick={() => navigateView("resume")}
+            onClick={() => goToDynamicView("resume")}
           />
           <SidebarIcon
             icon={<BookOpen />}
             label="Journal"
             active={activeView === "journal"}
-            onClick={() => navigateView("journal")}
+            onClick={() => goToDynamicView("journal")}
           />
           <SidebarIcon
             icon={<Activity />}
             label="Stats"
             active={activeView === "stats"}
-            onClick={() => navigateView("stats")}
+            onClick={() => goToDynamicView("stats")}
           />
           {userRole === "sub" && (
             <SidebarIcon
               icon={<Gift />}
               label="Rewards"
               active={activeView === "reward-chest"}
-              onClick={() => navigateView("reward-chest")}
+              onClick={() => goToDynamicView("reward-chest")}
             />
           )}
           <div className="mt-auto pt-4 border-t border-white/[0.07]">
@@ -1939,7 +2034,7 @@ export default function BondedAscentApp() {
               icon={<Settings />}
               label="Profile & Settings"
               active={activeView === "profile"}
-              onClick={() => navigateView("profile")}
+              onClick={() => goToDynamicView("profile")}
             />
           </div>
         </nav>
@@ -1948,14 +2043,39 @@ export default function BondedAscentApp() {
       <div className="flex-1 flex flex-col relative overflow-hidden">
         <header className="bg-[#0c0c0e]/90 backdrop-blur-md border-b border-white/[0.07] px-4 py-3 z-10 sticky top-0">
           <div className="max-w-5xl mx-auto w-full flex justify-between items-center gap-3">
-            <div className="flex items-center gap-2.5 md:hidden">
-              <Lock className="text-red-500" size={16} />
-              <div className="text-base font-bold text-white tracking-tight">
-                Bonded<span className="text-red-500">Ascent</span>
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2 md:hidden">
+                <Lock className="text-red-500" size={15} />
               </div>
-            </div>
-            <div className="hidden md:block text-xs font-medium text-zinc-500">
-              {activeView === "dashboard" ? "Command Center" : activeView.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+              <div
+                className="inline-flex items-center p-0.5 rounded-lg bg-zinc-950/90 border border-white/[0.08]"
+                data-testid="side-switcher"
+              >
+                <button
+                  data-testid="switch-side-dynamic"
+                  onClick={goToDynamic}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                    activeView !== "playroom"
+                      ? "bg-zinc-800/90 text-white shadow-sm"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  <Home size={12} />
+                  Dynamic
+                </button>
+                <button
+                  data-testid="switch-side-playroom"
+                  onClick={goToPlayroom}
+                  className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+                    activeView === "playroom"
+                      ? "bg-red-950/80 text-red-200 border border-red-800/50 shadow-sm"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  <Flame size={12} className={activeView === "playroom" ? "text-red-400" : ""} />
+                  Playroom
+                </button>
+              </div>
             </div>
 
             <div className="flex items-center gap-2.5">
@@ -1973,7 +2093,7 @@ export default function BondedAscentApp() {
 
               <button
                 className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-white/[0.04] transition-colors cursor-pointer"
-                onClick={() => navigateView("profile")}
+                onClick={() => goToDynamicView("profile")}
               >
                 <div
                   className="w-7 h-7 rounded-full border border-white/15 overflow-hidden flex items-center justify-center bg-zinc-900 shrink-0"
@@ -2017,9 +2137,15 @@ export default function BondedAscentApp() {
         <div className="md:hidden absolute bottom-0 w-full bg-[#0c0c0e]/95 backdrop-blur-xl border-t border-white/[0.08] px-2 pt-2 pb-5 flex justify-around items-center z-30">
           <MobileNavIcon
             icon={<Home />}
-            label="Home"
+            label="Dynamic"
             active={activeView === "dashboard"}
-            onClick={() => navigateView("dashboard")}
+            onClick={goToDynamic}
+          />
+          <MobileNavIcon
+            icon={<Flame />}
+            label="Playroom"
+            active={activeView === "playroom"}
+            onClick={goToPlayroom}
           />
           <button
             onClick={() => openOverlay("whisper-chamber")}
@@ -2040,13 +2166,13 @@ export default function BondedAscentApp() {
             icon={<Activity />}
             label="Stats"
             active={activeView === "stats"}
-            onClick={() => navigateView("stats")}
+            onClick={() => goToDynamicView("stats")}
           />
           <MobileNavIcon
             icon={<Settings />}
             label="Profile"
             active={activeView === "profile"}
-            onClick={() => navigateView("profile")}
+            onClick={() => goToDynamicView("profile")}
           />
         </div>
       </div>

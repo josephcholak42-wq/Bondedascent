@@ -2,8 +2,13 @@ import { useState, useEffect, useRef, useCallback } from "react";
 
 type OverlayType = "live-session" | "interrogation" | "confession-booth" | "aftercare" | "autodom" | "whisper-chamber" | "tribunal" | null;
 
+function getDefaultViewForPath() {
+  if (typeof window === "undefined") return "dashboard";
+  return window.location.pathname === "/playroom" ? "playroom" : "dashboard";
+}
+
 export function useDashboardNavigation() {
-  const [activeView, setActiveView] = useState("dashboard");
+  const [activeView, setActiveView] = useState(getDefaultViewForPath);
   const [modal, setModal] = useState<string | null>(null);
   const [activeOverlay, setActiveOverlay] = useState<OverlayType>(null);
   const [interrogationPhase, setInterrogationPhase] = useState("setup");
@@ -22,12 +27,12 @@ export function useDashboardNavigation() {
       if (state?.dashboardNav) {
         setActiveOverlay(state.activeOverlay || null);
         setModal(state.modal || null);
-        setActiveView(state.activeView || "dashboard");
+        setActiveView(state.activeView || getDefaultViewForPath());
         if (state.interrogationPhase) setInterrogationPhase(state.interrogationPhase);
       } else {
         setActiveOverlay(null);
         setModal(null);
-        setActiveView("dashboard");
+        setActiveView(getDefaultViewForPath());
       }
     };
 

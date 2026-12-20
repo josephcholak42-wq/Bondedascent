@@ -75,13 +75,16 @@ const MOOD_EMOJIS = ["😢", "😟", "😐", "🙂", "😊"];
 const REWARD_CATEGORIES = ["Pleasure", "Privilege", "Intimacy", "Experience", "Freedom", "Comfort", "Luxury", "Custom"];
 const PUNISHMENT_CATEGORIES = ["Physical", "Denial", "Service", "Humiliation", "Restriction", "Writing", "Mental", "Custom"];
 
+const PLAYROOM_TYPES = new Set(["play_session", "dare", "wager", "secret"]);
+
 interface UniversalCreatorProps {
   role: "dom" | "sub";
   onCreate: (type: string, data: Record<string, any>) => void;
   isCreating?: boolean;
+  side?: "dynamic" | "playroom";
 }
 
-export function UniversalCreator({ role, onCreate, isCreating }: UniversalCreatorProps) {
+export function UniversalCreator({ role, onCreate, isCreating, side }: UniversalCreatorProps) {
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [showPicker, setShowPicker] = useState(false);
   const [showSlashDropdown, setShowSlashDropdown] = useState(false);
@@ -102,7 +105,13 @@ export function UniversalCreator({ role, onCreate, isCreating }: UniversalCreato
     setSlashFilter("");
   }, []);
 
-  const availableTypes = role === "dom" ? CATEGORY_GROUPS.dom.types : CATEGORY_GROUPS.sub.types;
+  const baseTypes = role === "dom" ? CATEGORY_GROUPS.dom.types : CATEGORY_GROUPS.sub.types;
+  const availableTypes = side === "playroom"
+    ? baseTypes.filter((t) => PLAYROOM_TYPES.has(t))
+    : side === "dynamic"
+      ? baseTypes.filter((t) => !PLAYROOM_TYPES.has(t))
+      : baseTypes;
+  const defaultQuickType = side === "playroom" ? (role === "dom" ? "play_session" : "secret") : "task";
 
   const filteredSlashCommands = SLASH_COMMANDS.filter((cmd) => {
     if (!availableTypes.includes(cmd.type)) return false;
@@ -161,7 +170,13 @@ export function UniversalCreator({ role, onCreate, isCreating }: UniversalCreato
 
     if (e.key === "Enter" && !selectedType && inputValue.trim()) {
       e.preventDefault();
-      onCreate("task", { text: inputValue.trim() });
+      if (defaultQuickType === "play_session") {
+        onCreate("play_session", { title: inputValue.trim() });
+      } else if (defaultQuickType === "secret") {
+        onCreate("secret", { content: inputValue.trim() });
+      } else {
+        onCreate("task", { text: inputValue.trim() });
+      }
       setInputValue("");
     }
   };
@@ -169,7 +184,13 @@ export function UniversalCreator({ role, onCreate, isCreating }: UniversalCreato
   const handleSubmit = () => {
     if (!selectedType) {
       if (inputValue.trim()) {
-        onCreate("task", { text: inputValue.trim() });
+        if (defaultQuickType === "play_session") {
+          onCreate("play_session", { title: inputValue.trim() });
+        } else if (defaultQuickType === "secret") {
+          onCreate("secret", { content: inputValue.trim() });
+        } else {
+          onCreate("task", { text: inputValue.trim() });
+        }
         setInputValue("");
       }
       return;
@@ -307,7 +328,15 @@ export function UniversalCreator({ role, onCreate, isCreating }: UniversalCreato
                 value={inputValue}
                 onChange={(e) => handleInputChange(e.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder={role === "dom" ? "Assign protocol or type / for commands..." : "Add protocol or type / for commands..."}
+                placeholder={
+                  side === "playroom"
+                    ? role === "dom"
+                      ? "Plan a scene or type / for dare, wager, secret..."
+                      : "Share a secret or type / for commands..."
+                    : role === "dom"
+                      ? "Assign directive or type / for commands..."
+                      : "Add directive or type / for commands..."
+                }
                 className="w-full bg-black/50 border border-white/5 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-red-500/50 transition-colors"
               />
               {showSlashDropdown && filteredSlashCommands.length > 0 && (
@@ -349,7 +378,13 @@ export function UniversalCreator({ role, onCreate, isCreating }: UniversalCreato
               className="bg-red-600 hover:bg-red-500 shadow-lg shadow-red-500/20 rounded-xl px-4 h-10"
               onClick={() => {
                 if (inputValue.trim()) {
-                  onCreate("task", { text: inputValue.trim() });
+                  if (defaultQuickType === "play_session") {
+                    onCreate("play_session", { title: inputValue.trim() });
+                  } else if (defaultQuickType === "secret") {
+                    onCreate("secret", { content: inputValue.trim() });
+                  } else {
+                    onCreate("task", { text: inputValue.trim() });
+                  }
                   setInputValue("");
                 }
               }}
