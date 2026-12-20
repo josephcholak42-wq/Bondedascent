@@ -66,7 +66,7 @@ Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
 - **Framework**: Express 5 with Node.js and TypeScript
 - **API Pattern**: RESTful JSON API
 - **Authentication**: Replit-managed Clerk Auth with cookie-based web sessions. Existing PostgreSQL user profiles remain the app's source of roles, pairings, and feature data; returning users verify their old username/password once to link their Clerk identity. API key authentication remains available via `Authorization: Bearer ba_xxx` or `X-API-Key: ba_xxx` headers for external agent/bot access.
-- **API Key System**: Table `api_keys` with SHA-256 hashed keys, prefix-based lookup, scopes, expiry, and revocation. Routes: `GET/POST /api/api-keys`, `DELETE /api/api-keys/:id`. Middleware in `server/api-key-auth.ts` runs on all `/api` routes before session auth.
+- **API Key System**: Table `api_keys` with SHA-256 hashed keys, prefix-based lookup, scopes, expiry, and revocation. Routes: `GET/POST /api/api-keys`, `DELETE /api/api-keys/:id`. Middleware in `server/api-key-auth.ts` runs after Clerk profile resolution and before feature API routes.
 - **OpenAPI Spec**: Machine-readable API documentation at `GET /api/openapi.json` (OpenAPI 3.1.0) covering all major endpoints with auth schemes. Source: `server/openapi.ts`.
 - **CORS**: Enabled for all origins on `/api` routes to support external AI agent access. Configured in `server/index.ts`.
 - **Legacy Password Verification**: Node.js `crypto.scrypt` is used only for one-time existing-profile linking and legacy password recovery. Clerk manages passwords for new and linked accounts.
