@@ -40,25 +40,22 @@ export const UNLOCK_MAP: FeatureUnlock[] = [
   { feature: "body_map", label: "Body Map", requiredLevel: 15, category: "grandmaster" },
 ];
 
-export function getUnlockedFeatures(level: number): FeatureUnlock[] {
-  return UNLOCK_MAP.filter(u => u.requiredLevel <= level);
+export function getUnlockedFeatures(_level: number): FeatureUnlock[] {
+  return [...UNLOCK_MAP];
 }
 
-export function getLockedFeatures(level: number): FeatureUnlock[] {
-  return UNLOCK_MAP.filter(u => u.requiredLevel > level);
+export function getLockedFeatures(_level: number): FeatureUnlock[] {
+  return [];
 }
 
-export function isFeatureUnlocked(feature: string, level: number): boolean {
-  const entry = UNLOCK_MAP.find(u => u.feature === feature);
-  if (!entry) return true;
-  return level >= entry.requiredLevel;
+export function isFeatureUnlocked(_feature: string, _level: number): boolean {
+  return true;
 }
 
-export function getRequiredLevel(feature: string): number | null {
-  const entry = UNLOCK_MAP.find(u => u.feature === feature);
-  return entry ? entry.requiredLevel : null;
+export function getRequiredLevel(_feature: string): number | null {
+  return 1;
 }
 
-export function getNewUnlocks(oldLevel: number, newLevel: number): FeatureUnlock[] {
-  return UNLOCK_MAP.filter(u => u.requiredLevel > oldLevel && u.requiredLevel <= newLevel);
+export function getNewUnlocks(_oldLevel: number, _newLevel: number): FeatureUnlock[] {
+  return [];
 }

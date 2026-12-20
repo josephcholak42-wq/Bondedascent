@@ -4526,7 +4526,7 @@ export default function BondedAscentApp() {
                   ].map((lvl, i) => {
                     const lvlNum = i + 1;
                     const selected = ladderLevel === lvlNum;
-                    const unlocked = lvlNum <= level + 1;
+                    const unlocked = true;
                     return (
                       <button
                         key={i}

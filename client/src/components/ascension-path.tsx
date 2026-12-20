@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Lock, Unlock, Sparkles, Crown, Shield, Zap, Star, X } from "lucide-react";
+import { Unlock, Sparkles, Crown, Shield, Zap, Star, X } from "lucide-react";
 import { useUnlocks } from "@/lib/hooks";
 
 const CATEGORY_CONFIG: Record<string, { label: string; color: string; glow: string; icon: any; border: string }> = {
@@ -120,68 +120,42 @@ export function AscensionPath({ onClose }: { onClose?: () => void }) {
           const category = features[0]?.category || "basics";
           const config = CATEGORY_CONFIG[category] || CATEGORY_CONFIG.basics;
           const CatIcon = config.icon;
-          const isUnlocked = level >= tierLevel;
+          const isUnlocked = true;
           const isCurrent = level >= tierLevel && (LEVEL_TIERS.indexOf(tierLevel) === LEVEL_TIERS.length - 1 || level < LEVEL_TIERS[LEVEL_TIERS.indexOf(tierLevel) + 1]);
 
           return (
             <div key={tierLevel} className="relative pl-14 pb-6" data-testid={`ascension-tier-${tierLevel}`}>
               <div
-                className={`absolute left-3 w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${
-                  isUnlocked
-                    ? `${config.border} bg-gradient-to-br from-slate-900 to-black`
-                    : "border-slate-700/50 bg-slate-900/50"
-                } ${isCurrent ? "ring-2 ring-[#d4a24e]/40 shadow-[0_0_12px_rgba(212,162,78,0.3)]" : ""}`}
-                style={isUnlocked ? { boxShadow: `0 0 8px ${config.glow}` } : undefined}
+                className={`absolute left-3 w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${config.border} bg-gradient-to-br from-slate-900 to-black ${isCurrent ? "ring-2 ring-[#d4a24e]/40 shadow-[0_0_12px_rgba(212,162,78,0.3)]" : ""}`}
+                style={{ boxShadow: `0 0 8px ${config.glow}` }}
               >
-                {isUnlocked ? (
-                  <CatIcon size={12} className={config.color} />
-                ) : (
-                  <Lock size={10} className="text-slate-600" />
-                )}
+                <CatIcon size={12} className={config.color} />
               </div>
 
-              <div className={`rounded-xl border p-4 transition-all duration-500 ${
-                isUnlocked
-                  ? `${config.border} bg-gradient-to-r from-slate-900/80 to-black/60`
-                  : "border-slate-800/30 bg-slate-950/40 opacity-60"
-              }`}>
+              <div className={`rounded-xl border p-4 transition-all duration-500 ${config.border} bg-gradient-to-r from-slate-900/80 to-black/60`}>
                 <div className="flex items-center justify-between mb-3">
                   <div>
-                    <div className={`text-[10px] font-black uppercase tracking-[0.2em] ${isUnlocked ? config.color : "text-slate-600"}`}>
+                    <div className={`text-[10px] font-black uppercase tracking-[0.2em] ${config.color}`}>
                       {config.label}
                     </div>
                     <div className="text-[9px] text-slate-500 mt-0.5">
-                      Level {tierLevel} required
+                      Available at any level
                     </div>
                   </div>
-                  {isUnlocked ? (
-                    <span className="text-[8px] font-black text-emerald-500/80 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full">Unlocked</span>
-                  ) : (
-                    <span className="text-[8px] font-black text-slate-600 uppercase tracking-widest bg-slate-800/50 px-2 py-0.5 rounded-full flex items-center gap-1">
-                      <Lock size={8} /> Locked
-                    </span>
-                  )}
+                  <span className="text-[8px] font-black text-emerald-500/80 uppercase tracking-widest bg-emerald-500/10 px-2 py-0.5 rounded-full">Unlocked</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-1.5">
                   {features.map((feat) => {
-                    const featUnlocked = unlockedSet.has(feat.feature);
+                    const featUnlocked = unlockedSet.has(feat.feature) || isUnlocked;
                     return (
                       <div
                         key={feat.feature}
-                        className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg transition-all ${
-                          featUnlocked
-                            ? "bg-white/[0.03] border border-white/5"
-                            : "bg-slate-900/30 border border-slate-800/20"
-                        }`}
+                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg transition-all bg-white/[0.03] border border-white/5"
                         data-testid={`ascension-feature-${feat.feature}`}
                       >
-                        {featUnlocked ? (
-                          <Unlock size={10} className={config.color} style={{ filter: `drop-shadow(0 0 4px ${config.glow})` }} />
-                        ) : (
-                          <Lock size={10} className="text-slate-700" />
-                        )}
-                        <span className={`text-[9px] font-bold ${featUnlocked ? "text-slate-300" : "text-slate-600"}`}>
+                        <Unlock size={10} className={config.color} style={{ filter: `drop-shadow(0 0 4px ${config.glow})` }} />
+                        <span className="text-[9px] font-bold text-slate-300">
                           {feat.label}
                         </span>
                       </div>
@@ -198,36 +172,5 @@ export function AscensionPath({ onClose }: { onClose?: () => void }) {
 }
 
 export function useAscensionDetector() {
-  const [previousLevel, setPreviousLevel] = useState<number | null>(null);
-  const [newUnlocks, setNewUnlocks] = useState<string[]>([]);
-  const [currentUnlockIndex, setCurrentUnlockIndex] = useState(0);
-  const { data: unlockData } = useUnlocks();
-
-  useEffect(() => {
-    if (!unlockData) return;
-    const currentLevel = unlockData.level;
-
-    if (previousLevel !== null && currentLevel > previousLevel) {
-      const newlyUnlocked = unlockData.all.filter(
-        u => u.requiredLevel > previousLevel && u.requiredLevel <= currentLevel
-      );
-      if (newlyUnlocked.length > 0) {
-        setNewUnlocks(newlyUnlocked.map(u => u.label));
-        setCurrentUnlockIndex(0);
-      }
-    }
-    setPreviousLevel(currentLevel);
-  }, [unlockData?.level]);
-
-  const currentFeatureName = newUnlocks[currentUnlockIndex] || null;
-  const dismissCurrent = () => {
-    if (currentUnlockIndex < newUnlocks.length - 1) {
-      setCurrentUnlockIndex(currentUnlockIndex + 1);
-    } else {
-      setNewUnlocks([]);
-      setCurrentUnlockIndex(0);
-    }
-  };
-
-  return { currentFeatureName, dismissCurrent };
+  return { currentFeatureName: null as string | null, dismissCurrent: () => {} };
 }

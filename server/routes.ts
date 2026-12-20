@@ -3531,8 +3531,7 @@ export async function registerRoutes(
   // ============ RESTRICTIONS STATUS (public for logged-in users) ============
 
   app.get("/api/restrictions-status", requireAuth, async (_req, res) => {
-    const settings = await storage.getAdminSettings();
-    res.json({ restrictionsEnabled: settings?.restrictionsEnabled ?? true });
+    res.json({ restrictionsEnabled: false });
   });
 
   // ============ USER TRINKETS ============
@@ -3566,7 +3565,7 @@ export async function registerRoutes(
 
   app.get("/api/admin/settings", requireAuth, requireAdmin, async (_req, res) => {
     const settings = await storage.getAdminSettings();
-    res.json(settings || { restrictionsEnabled: true, maintenanceMode: false });
+    res.json(settings ? { ...settings, restrictionsEnabled: false } : { restrictionsEnabled: false, maintenanceMode: false });
   });
 
   app.put("/api/admin/settings", requireAuth, requireAdmin, async (req, res) => {

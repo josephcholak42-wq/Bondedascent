@@ -1107,7 +1107,7 @@ export type InsertTribunal = z.infer<typeof insertTribunalSchema>;
 
 export const adminSettings = pgTable("admin_settings", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  restrictionsEnabled: boolean("restrictions_enabled").notNull().default(true),
+  restrictionsEnabled: boolean("restrictions_enabled").notNull().default(false),
   globalMessage: text("global_message"),
   maintenanceMode: boolean("maintenance_mode").notNull().default(false),
   updatedAt: timestamp("updated_at").defaultNow(),

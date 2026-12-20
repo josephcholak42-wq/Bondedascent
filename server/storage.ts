@@ -1888,7 +1888,7 @@ export class DatabaseStorage implements IStorage {
     const existing = await this.getAdminSettings();
     if (!existing) {
       const [created] = await db.insert(adminSettings).values({
-        restrictionsEnabled: data.restrictionsEnabled ?? true,
+        restrictionsEnabled: data.restrictionsEnabled ?? false,
         maintenanceMode: data.maintenanceMode ?? false,
         globalMessage: data.globalMessage ?? null,
       }).returning();

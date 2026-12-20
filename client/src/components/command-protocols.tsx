@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { SexyIcon } from "@/components/sexy-icon";
 import { UniversalCreator } from "@/components/universal-creator";
 import { feedbackComplete, feedbackUrgent, feedbackDelete, feedbackTap, feedbackPunishment, feedbackReward } from "@/lib/feedback";
-import { useRestrictionsStatus, useAuth } from "@/lib/hooks";
+import { useAuth } from "@/lib/hooks";
 
 function MaskIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
@@ -1046,25 +1046,8 @@ export function CommandProtocols({
       .filter(Boolean) as typeof WINDOW_CONFIG_BASE;
   }, [windowOrder]);
 
-  const { data: restrictionsStatus } = useRestrictionsStatus();
-  const restrictionsEnabled = restrictionsStatus?.restrictionsEnabled !== false;
-
-  const FEATURE_LEVEL_MAP: Record<string, number> = {
-    rituals: 1, standing_orders: 1, limits: 1, permissions: 1, desired_changes: 1,
-    live_sessions: 7, interrogation: 5, confessions: 5, aftercare: 1, autodom: 1,
-    play_sessions: 1, scene_scripts: 15, intensity: 1, obedience_trials: 10,
-    sensation_roulette: 10, wagers: 5, endurance: 10, training_programs: 15,
-    devotions: 1, secrets: 1, conflicts: 1, contracts: 7, journal: 1,
-    ratings: 3, achievements: 1, analytics: 1, countdown_events: 1, sealed_orders: 10, locked_media: 1,
-    body_map: 15, dares: 3, stickers: 3, rewards: 3, punishments: 3, punishment_chest: 7, reward_chest: 7,
-  };
-  const isLocked = (feature: string) => {
-    if (!restrictionsEnabled) return false;
-    const required = FEATURE_LEVEL_MAP[feature];
-    if (!required || !userLevel) return false;
-    return userLevel < required;
-  };
-  const getReqLevel = (feature: string) => FEATURE_LEVEL_MAP[feature] || 1;
+  const isLocked = (_feature: string) => false;
+  const getReqLevel = (_feature: string) => 1;
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(searchQuery), 200);
