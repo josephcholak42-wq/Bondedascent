@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ke-_hdqnh4298DbBvWv6X"
+uri = "file://generated-artifacts/bondedascent-source.zip"
+type = "unspecified"
+title = "BondedAscent source code"
+description = "Downloadable source bundle with application code, tests, static app assets, and setup notes. Local credentials, uploads, and build output are excluded."
+logical_id = "8cddd241-6256-4469-9552-61d077b9b6e6"
+content_hash = "sha256:4b9c14615e98c1e02e48e54d2ea6eed4269f15bd41d71f01d1de6e24974d9d09"
+size = 29582391
+mtime_ms = 1797805215987
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:5feeb742-b664-4fe7-96fd-9bef7d60c915/8cddd241-6256-4469-9552-61d077b9b6e6/cdb71443-f511-435c-832f-e8e3353928d6"
+storage_version_token = "1797805223414576"
+content_type = "application/octet-stream"
