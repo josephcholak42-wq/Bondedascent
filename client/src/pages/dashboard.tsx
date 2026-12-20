@@ -273,6 +273,7 @@ import RewardArsenal from "@/components/reward-arsenal";
 import PunishmentChest from "@/components/punishment-chest";
 import ConsequenceSpirits from "@/components/consequence-spirits";
 import DailyAltar from "@/components/daily-altar";
+import DynamicHomeOverview from "@/components/DynamicHomeOverview";
 import { DevotionFlames, useDevotionFlames } from "@/components/devotion-flames";
 import WhisperChamber from "@/components/whisper-chamber";
 import { TribunalOverlay, TribunalNotificationCard } from "@/components/tribunal";
@@ -740,6 +741,18 @@ export default function BondedAscentApp() {
     <div className="space-y-5 pb-16">
       {activeView === "dashboard" && (
         <>
+          <DynamicHomeOverview
+            user={user}
+            partner={partner}
+            partnerPresence={partnerPresence}
+            stats={userRole === "dom" && partner ? partnerStats : stats}
+            tasks={userRole === "dom" && partner ? partnerTasks : tasks}
+            onOpenCheckIn={() => openModal("checkin")}
+            onOpenWhisper={() => openOverlay("whisper-chamber")}
+            onOpenJournal={() => goToDynamicView("journal")}
+            onOpenPairing={() => openModal("pair")}
+            onOpenCommandCenter={goToCommandCenter}
+          />
           <DailyAltar />
           {currentTribunal && (
             <TribunalNotificationCard
@@ -1104,6 +1117,18 @@ export default function BondedAscentApp() {
         <div className="space-y-5 pb-16">
           {activeView === "dashboard" && (
             <>
+              <DynamicHomeOverview
+                user={user}
+                partner={partner}
+                partnerPresence={partnerPresence}
+                stats={stats}
+                tasks={tasks}
+                onOpenCheckIn={() => openModal("checkin")}
+                onOpenWhisper={() => openOverlay("whisper-chamber")}
+                onOpenJournal={() => goToDynamicView("journal")}
+                onOpenPairing={() => openModal("pair")}
+                onOpenCommandCenter={goToCommandCenter}
+              />
               <DailyAltar />
               {currentTribunal && (
                 <TribunalNotificationCard

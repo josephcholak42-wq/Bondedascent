@@ -15,9 +15,7 @@ export function generateApiKey(): { fullKey: string; prefix: string; hash: strin
 }
 
 export async function apiKeyAuth(req: Request, _res: Response, next: NextFunction) {
-  if (req.isAuthenticated && req.isAuthenticated()) {
-    return next();
-  }
+  if ((req as any).user) return next();
 
   const authHeader = req.headers["authorization"];
   const apiKeyHeader = req.headers["x-api-key"] as string | undefined;
@@ -56,7 +54,6 @@ export async function apiKeyAuth(req: Request, _res: Response, next: NextFunctio
     }
 
     (req as any).user = user;
-    (req as any).isAuthenticated = () => true;
     (req as any).apiKeyId = apiKeyRecord.id;
     (req as any).apiKeyScopes = apiKeyRecord.scopes;
 

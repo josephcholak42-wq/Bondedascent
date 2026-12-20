@@ -69,7 +69,10 @@ import {
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByClerkId(clerkUserId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  createUserWithClerkId(user: InsertUser, clerkUserId: string): Promise<User>;
+  linkUserToClerk(userId: string, clerkUserId: string, passwordHash: string): Promise<User | undefined>;
   updateUserXp(userId: string, xp: number): Promise<User | undefined>;
   updateUserLevel(userId: string, level: number): Promise<User | undefined>;
   updateUserRole(userId: string, role: string): Promise<User | undefined>;
@@ -430,8 +433,27 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  async getUserByClerkId(clerkUserId: string): Promise<User | undefined> {
+    const [user] = await this.db.select().from(users).where(eq(users.clerkUserId, clerkUserId));
+    return user;
+  }
+
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await this.db.insert(users).values(insertUser).returning();
+    return user;
+  }
+
+  async createUserWithClerkId(insertUser: InsertUser, clerkUserId: string): Promise<User> {
+    const [user] = await this.db.insert(users).values({ ...insertUser, clerkUserId }).returning();
+    return user;
+  }
+
+  async linkUserToClerk(userId: string, clerkUserId: string, passwordHash: string): Promise<User | undefined> {
+    const [user] = await this.db
+      .update(users)
+      .set({ clerkUserId, password: passwordHash })
+      .where(and(eq(users.id, userId), isNull(users.clerkUserId)))
+      .returning();
     return user;
   }
 

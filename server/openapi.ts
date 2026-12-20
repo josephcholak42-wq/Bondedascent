@@ -4,7 +4,7 @@ export function getOpenApiSpec(baseUrl: string) {
     info: {
       title: "BondedAscent API",
       version: "1.0.0",
-      description: "API for BondedAscent protocol management application. Authenticate using either session cookies or API keys (Bearer token or X-API-Key header).",
+      description: "API for BondedAscent protocol management. Browser users authenticate through Clerk session cookies; external clients can use API keys (Bearer token or X-API-Key header).",
     },
     servers: [{ url: baseUrl, description: "Current server" }],
     security: [{ BearerAuth: [] }, { ApiKeyAuth: [] }],
@@ -24,32 +24,30 @@ export function getOpenApiSpec(baseUrl: string) {
       },
     },
     paths: {
-      "/api/auth/login": {
-        post: {
-          tags: ["Auth"],
-          summary: "Login with username and password",
-          operationId: "login",
-          requestBody: { content: { "application/json": { schema: { type: "object", required: ["username", "password"], properties: { username: { type: "string" }, password: { type: "string" } } } } } },
-          responses: { "200": { description: "Returns the authenticated user" }, "401": { description: "Invalid credentials" } },
-          security: [],
-        },
-      },
-      "/api/auth/register": {
-        post: {
-          tags: ["Auth"],
-          summary: "Register a new user",
-          operationId: "register",
-          requestBody: { content: { "application/json": { schema: { type: "object", required: ["username", "password"], properties: { username: { type: "string" }, password: { type: "string" }, role: { type: "string", enum: ["dom", "sub"] } } } } } },
-          responses: { "200": { description: "Returns the created user" } },
-          security: [],
-        },
-      },
       "/api/auth/me": {
         get: {
           tags: ["Auth"],
-          summary: "Get the currently authenticated user",
+          summary: "Get the current app profile",
           operationId: "getCurrentUser",
-          responses: { "200": { description: "Current user data" }, "401": { description: "Not authenticated" } },
+          responses: { "200": { description: "Current app profile, or null when a Clerk user has not linked or created a profile yet" }, "401": { description: "Not authenticated" } },
+        },
+      },
+      "/api/auth/link-existing": {
+        post: {
+          tags: ["Auth"],
+          summary: "Link an existing app profile after Clerk sign-in",
+          operationId: "linkExistingProfile",
+          requestBody: { content: { "application/json": { schema: { type: "object", required: ["username", "password"], properties: { username: { type: "string" }, password: { type: "string" } } } } } },
+          responses: { "200": { description: "Returns the linked app profile" }, "401": { description: "Legacy credentials could not be verified" }, "409": { description: "Profile is already linked" } },
+        },
+      },
+      "/api/auth/create-profile": {
+        post: {
+          tags: ["Auth"],
+          summary: "Create a new app profile for a Clerk account",
+          operationId: "createProfile",
+          requestBody: { content: { "application/json": { schema: { type: "object", required: ["username", "role"], properties: { username: { type: "string" }, role: { type: "string", enum: ["dom", "sub"] } } } } } },
+          responses: { "201": { description: "Returns the created app profile" }, "409": { description: "Username is already in use" } },
         },
       },
       "/api/api-keys": {

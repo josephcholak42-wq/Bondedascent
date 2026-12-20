@@ -1,10 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
+import { useAuth as useClerkAuth, useClerk } from "@clerk/react";
 import { apiRequest, getQueryFn, queryClient } from "./queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { User, Task, CheckIn, Dare, Reward, Punishment, JournalEntry, Notification, ActivityLogEntry, Ritual, Limit, Secret, Wager, Rating, CountdownEvent, StandingOrder, PermissionRequest, Devotion, Conflict, DesiredChange, Achievement, PlaySession, Accusation, IntensitySession, ObedienceTrial, TrialStep, SensationCard, SensationSpin, SealedOrder, EnduranceChallenge, EnduranceCheckin, Media, Sticker, FeatureSetting, Contract, Confession, TrainingProgram, TrainingDay, TrainingEnrollment, SceneScript, ScriptStep, InterrogationSession, InterrogationQuestion, AftercareItem, Streak } from "@shared/schema";
 
-type SafeUser = Omit<User, "password">;
+type SafeUser = Omit<User, "password" | "clerkUserId">;
 
 export function useDashboardInit() {
   const seeded = useRef(false);
@@ -62,38 +63,12 @@ export function useDashboardInit() {
 }
 
 export function useAuth() {
+  const { isLoaded, isSignedIn } = useClerkAuth();
   return useQuery<SafeUser | null>({
     queryKey: ["/api/auth/me"],
     queryFn: getQueryFn({ on401: "returnNull" }),
     staleTime: Infinity,
-  });
-}
-
-export function useLogin() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (data: { username: string; password: string }) => {
-      const res = await apiRequest("POST", "/api/auth/login", data);
-      return res.json();
-    },
-    onSuccess: (user) => {
-      qc.setQueryData(["/api/auth/me"], user);
-      qc.invalidateQueries();
-    },
-  });
-}
-
-export function useRegister() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (data: { username: string; password: string; email?: string; role: string }) => {
-      const res = await apiRequest("POST", "/api/auth/register", data);
-      return res.json();
-    },
-    onSuccess: (user) => {
-      qc.setQueryData(["/api/auth/me"], user);
-      qc.invalidateQueries();
-    },
+    enabled: isLoaded && Boolean(isSignedIn),
   });
 }
 
@@ -112,12 +87,12 @@ export function useUpdateProfileType() {
 
 export function useLogout() {
   const qc = useQueryClient();
+  const clerk = useClerk();
   return useMutation({
     mutationFn: async () => {
-      await apiRequest("POST", "/api/auth/logout");
+      await clerk.signOut({ redirectUrl: "/" });
     },
     onSuccess: () => {
-      qc.setQueryData(["/api/auth/me"], null);
       qc.clear();
     },
   });

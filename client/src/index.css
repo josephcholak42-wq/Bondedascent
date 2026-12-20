@@ -1,4 +1,6 @@
+@layer theme, base, clerk, components, utilities;
 @import "tailwindcss";
+@import "@clerk/themes/shadcn.css";
 @import "tw-animate-css";
 
 @plugin "tailwindcss-animate";
@@ -108,6 +110,11 @@
     outline: 2px solid rgba(220, 38, 38, 0.7);
     outline-offset: 2px;
   }
+}
+
+.cl-formFieldInput::placeholder {
+  color: #71717a;
+  opacity: 1;
 }
 
 .after-dark-shell {

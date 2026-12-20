@@ -2,13 +2,21 @@ import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
+import { clerkMiddleware } from "@clerk/express";
+import { publishableKeyFromHost } from "@clerk/shared/keys";
 import { startTetherEngine } from "./tether";
 import { storage } from "./storage";
 import { seedStickersAndTrinkets } from "./seed-stickers-trinkets";
-import { apiKeyAuth } from "./api-key-auth";
+import {
+  CLERK_PROXY_PATH,
+  clerkProxyMiddleware,
+  getClerkProxyHost,
+} from "./middlewares/clerkProxyMiddleware";
 
 const app = express();
 const httpServer = createServer(app);
+
+app.use(CLERK_PROXY_PATH, clerkProxyMiddleware());
 
 declare module "http" {
   interface IncomingMessage {
@@ -41,7 +49,14 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   next();
 });
 
-app.use("/api", apiKeyAuth);
+app.use(
+  clerkMiddleware((req) => ({
+    publishableKey: publishableKeyFromHost(
+      getClerkProxyHost(req) ?? "",
+      process.env.CLERK_PUBLISHABLE_KEY,
+    ),
+  })),
+);
 
 export function log(message: string, source = "express") {
   const formattedTime = new Date().toLocaleTimeString("en-US", {
@@ -73,8 +88,9 @@ app.use((req, res, next) => {
       const sensitivePatterns = [
         "/api/auth/forgot-password",
         "/api/auth/reset-password",
-        "/api/auth/register",
-        "/api/auth/login",
+        "/api/auth/link-existing",
+        "/api/auth/create-profile",
+        "/api/auth/me",
         "/api/journal",
         "/api/secrets",
         "/api/dashboard-init",

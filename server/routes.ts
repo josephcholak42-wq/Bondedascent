@@ -2,6 +2,7 @@ import express, { type Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth } from "./auth";
+import { apiKeyAuth } from "./api-key-auth";
 import { sendPushToUser, getVapidPublicKey } from "./push";
 import { addSSEClient, sendToUser, sendToUsers } from "./sse";
 import { type User, type InterrogationSession } from "@shared/schema";
@@ -39,7 +40,7 @@ const upload = multer({
 });
 
 function requireAuth(req: any, res: any, next: any) {
-  if (!req.isAuthenticated()) {
+  if (!req.user) {
     return res.status(401).json({ message: "Not authenticated" });
   }
   next();
@@ -69,6 +70,7 @@ export async function registerRoutes(
 ): Promise<Server> {
 
   setupAuth(app);
+  app.use("/api", apiKeyAuth);
 
   app.get("/api/sse", requireAuth, (req, res) => {
     const user = req.user as User;

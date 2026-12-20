@@ -258,14 +258,14 @@ export default function ResetPasswordPage() {
               <CheckCircle size={64} className="mx-auto text-red-500" />
               <div>
                 <h3 className="text-lg font-black text-white uppercase tracking-wider mb-2">Password Reset</h3>
-                <p className="text-sm text-slate-400">Your password has been changed. You can now log in with your new password.</p>
+                <p className="text-sm text-slate-400">Your old password has been changed. Sign in to Clerk, then use it once to link your existing profile.</p>
               </div>
               <Button
                 data-testid="button-back-to-login"
                 onClick={() => setLocation('/auth')}
                 className="w-full py-6 bg-gradient-to-r from-red-800 to-red-950 hover:from-red-700 hover:to-red-900 border-t border-red-500/30 text-white font-black uppercase tracking-widest rounded-xl shadow-lg"
               >
-                Back to Login
+                Back to Home
               </Button>
             </div>
           )}
@@ -277,7 +277,7 @@ export default function ResetPasswordPage() {
               className="text-xs text-slate-500 hover:text-red-400 uppercase tracking-wider font-bold transition-colors cursor-pointer inline-flex items-center gap-1"
             >
               <ArrowLeft size={12} />
-              Back to Login
+              Back to Home
             </button>
           </div>
         </div>

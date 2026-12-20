@@ -1,0 +1,1 @@
+- [Clerk account linking](clerk-account-linking.md) — preserve existing app profiles and relationships by requiring a one-time old-credential verification after Clerk sign-in.

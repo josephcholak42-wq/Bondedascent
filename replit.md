@@ -65,11 +65,11 @@ Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
 ### Backend
 - **Framework**: Express 5 with Node.js and TypeScript
 - **API Pattern**: RESTful JSON API
-- **Authentication**: Passport.js with Local Strategy, session-based (`express-session`, `connect-pg-simple`). Also supports API key authentication via `Authorization: Bearer ba_xxx` or `X-API-Key: ba_xxx` headers for external agent/bot access.
+- **Authentication**: Replit-managed Clerk Auth with cookie-based web sessions. Existing PostgreSQL user profiles remain the app's source of roles, pairings, and feature data; returning users verify their old username/password once to link their Clerk identity. API key authentication remains available via `Authorization: Bearer ba_xxx` or `X-API-Key: ba_xxx` headers for external agent/bot access.
 - **API Key System**: Table `api_keys` with SHA-256 hashed keys, prefix-based lookup, scopes, expiry, and revocation. Routes: `GET/POST /api/api-keys`, `DELETE /api/api-keys/:id`. Middleware in `server/api-key-auth.ts` runs on all `/api` routes before session auth.
 - **OpenAPI Spec**: Machine-readable API documentation at `GET /api/openapi.json` (OpenAPI 3.1.0) covering all major endpoints with auth schemes. Source: `server/openapi.ts`.
 - **CORS**: Enabled for all origins on `/api` routes to support external AI agent access. Configured in `server/index.ts`.
-- **Password Hashing**: Node.js `crypto.scrypt`.
+- **Legacy Password Verification**: Node.js `crypto.scrypt` is used only for one-time existing-profile linking and legacy password recovery. Clerk manages passwords for new and linked accounts.
 - **Request Validation**: Zod schemas.
 - **Pre-Built Libraries**: Extensive pre-built content libraries for quick content creation:
   - `prebuilt-obedience-trials.ts`: 20 obedience trials across 8 categories (Protocol, Service, Discipline, Posture, Verbal, Endurance, Precision, Devotion)
@@ -95,5 +95,5 @@ Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
 - **Development server**: The `Start application` workflow runs `npm run dev` on port `5000`.
 - **Dependencies**: Run `npm install` after importing the project or changing its dependencies.
 - **Database**: The app requires `DATABASE_URL`. On Replit, use the managed development PostgreSQL database. Run `npm run db:push` to apply the Drizzle schema after a fresh database setup or schema change.
-- **Sessions**: Set `SESSION_SECRET` in Replit Secrets before starting the server.
+- **Clerk Auth**: Clerk keys are provisioned and managed through Replit's Auth pane. Development and production user stores are separate.
 - **Push notifications**: Configure `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` if push notifications are needed; they are not required to start the server.
