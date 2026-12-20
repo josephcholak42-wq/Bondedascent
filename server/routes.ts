@@ -2400,7 +2400,7 @@ export async function registerRoutes(
       intensity: z.number().int().min(0).max(100),
     });
     const parsed = bodyMapSchema.safeParse(req.body);
-    if (!parsed.success) return res.status(400).json({ message: "Invalid body map zone data", errors: parsed.error.errors });
+    if (!parsed.success) return res.status(400).json({ message: "Invalid body map zone data", errors: parsed.error.issues });
     const { status, intensity } = parsed.data;
     const partner = await storage.getPartner(user.id);
     const zone = await storage.upsertBodyMapZone(

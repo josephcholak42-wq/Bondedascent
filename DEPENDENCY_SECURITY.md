@@ -25,6 +25,7 @@ Reviewed the npm audit report on 2026-12-19. The initial report contained 20 fin
 | Package | Dependency path | Resolution |
 | --- | --- | --- |
 | `drizzle-orm` | Direct dependency; used by `server/db.ts`, `server/storage.ts`, and `shared/schema.ts` | Upgraded from `^0.39.3` to `^0.45.4`, resolving the high-severity SQL identifier escaping advisory (`GHSA-gpj5-g38j-94v9`). Verified TypeScript checks, Drizzle Kit schema generation, `drizzle-zod` schemas, database CRUD queries, and the production build. |
+| `zod`, `zod-validation-error`, `drizzle-zod` | Direct dependencies; used by `shared/schema.ts` and `server/routes.ts` | Upgraded `zod` from `^3.25.76` to `^4.6.7`, `zod-validation-error` from `^3.4.0` to `^5.0.1`, and `drizzle-zod` from `^0.7.0` to `^0.8.3`, resolving the high-severity oversized-collection memory exhaustion advisory (`GHSA-mrhx-c7xc-m3w5`) and its associated `zod-validation-error` advisory. Updated `server/routes.ts` to read `parsed.error.issues` for Zod 4 compatibility and verified TypeScript checks, schema parsing, request validation, and the production build. |
 
 ## Remaining risks
 
@@ -32,8 +33,6 @@ These findings remain in the current lockfile. The available npm fixes require b
 
 | Package(s) | Dependency path | Severity and reason |
 | --- | --- | --- |
-| `zod` | Direct dependency; used by `server/routes.ts` and `shared/schema.ts` | High: memory exhaustion while validating oversized constrained collections. npm's fix is Zod 4.6.7, a breaking major upgrade from Zod 3. |
-| `zod-validation-error` | Direct dependency; audit associates it with the vulnerable Zod version | High through its Zod dependency. npm's proposed fix is version 5.0.1, a breaking major upgrade. |
 | `drizzle-kit`, `@esbuild-kit/esm-loader`, `@esbuild-kit/core-utils`, nested `esbuild` | Direct `drizzle-kit` → `@esbuild-kit/esm-loader` → `@esbuild-kit/core-utils` → `esbuild` 0.18.20 | Moderate: vulnerable esbuild development-server behavior in the Drizzle Kit toolchain. The current Drizzle Kit 0.31 line still includes this chain; npm's suggested fix is a downgrade to Drizzle Kit 0.18.1. |
 
-Revisit the remaining findings when compatible patched releases are available or when the application can be tested against newer Zod major versions and Drizzle Kit releases. `npm audit` currently reports 6 findings (4 moderate, 2 high).
+Revisit the remaining finding when a compatible patched Drizzle Kit release is available. `npm audit` currently reports 4 findings (4 moderate, 0 high) and `npm audit --omit=dev` reports 0 vulnerabilities.
