@@ -712,3 +712,154 @@ svg.lucide-shield[data-icon-tone="neutral"] {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Shared dashboard rhythm: one clear lead surface, quieter tools beneath it. */
+:root {
+  --ba-panel: #111012;
+  --ba-panel-raised: #171416;
+  --ba-panel-line: rgba(223, 203, 191, 0.1);
+  --ba-panel-line-soft: rgba(223, 203, 191, 0.065);
+  --ba-copy: #e9e1dc;
+  --ba-copy-muted: #aaa09b;
+}
+
+[data-view="dashboard"] [data-testid="dynamic-home-overview"],
+[data-testid="command-creator-primary"],
+[data-testid="playroom-home"] > section:first-child {
+  border-radius: 1.05rem;
+}
+
+:where([data-testid="dynamic-home-overview"], [data-testid="command-protocols"], [data-testid="playroom-home"]) :is(h1, h2, h3) {
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+:where([data-testid="dynamic-home-overview"], [data-testid="command-protocols"], [data-testid="playroom-home"]) p {
+  line-height: 1.55;
+}
+
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] {
+  border-color: rgba(184, 115, 51, 0.27);
+  background: #100e0d;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(235, 197, 160, 0.035);
+}
+
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:first-child {
+  padding: clamp(1.15rem, 3vw, 1.8rem);
+}
+
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] h1 {
+  letter-spacing: -0.04em;
+}
+
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:last-child {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+[data-testid="command-protocols"] {
+  gap: 1rem;
+}
+
+[data-testid="command-creator-primary"] {
+  border-color: rgba(184, 58, 63, 0.4);
+  background: linear-gradient(115deg, #210d10 0%, #170d0e 58%, #110c0d 100%);
+  box-shadow: 0 16px 38px rgba(58, 9, 17, 0.24), inset 0 1px 0 rgba(255, 220, 210, 0.045);
+}
+
+:root[data-role="sub"][data-view="command-center"] [data-testid="command-creator-primary"] {
+  background: linear-gradient(115deg, #200e13 0%, #170d11 58%, #110c0e 100%);
+  border-color: rgba(163, 61, 84, 0.48);
+}
+
+[data-testid="command-creator-primary"] > .pointer-events-none:first-child {
+  height: 2px;
+  opacity: 0.8;
+}
+
+[data-testid="command-creator-primary"] > div:nth-child(2) {
+  opacity: 0.45;
+}
+
+[data-testid="command-creator-primary"] > div:last-child {
+  border-color: rgba(233, 211, 202, 0.09);
+  background: rgba(8, 7, 8, 0.74);
+  box-shadow: none;
+}
+
+[data-testid="command-protocols"] > section + div {
+  border-color: var(--ba-panel-line-soft);
+  border-radius: 1rem;
+  background: #100e10;
+  box-shadow: none;
+}
+
+[data-testid="command-protocols"] [data-testid="cp-window-grid"] > div {
+  border-color: var(--ba-panel-line-soft) !important;
+  border-radius: 0.8rem;
+  background: #141113;
+}
+
+[data-testid="command-protocols"] [data-testid="cp-window-grid"] > div > div:first-child {
+  background: rgba(255, 255, 255, 0.012);
+  border-bottom-color: var(--ba-panel-line-soft);
+}
+
+/* Playroom follows the same panel geometry; ember remains its only lead accent. */
+[data-view="playroom"] [data-testid="playroom-home"] {
+  gap: 1.25rem;
+}
+
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
+  border-color: var(--tab-accent-line);
+  background:
+    linear-gradient(110deg, rgba(232, 118, 64, 0.075), transparent 48%),
+    #100d0c !important;
+  box-shadow: inset 0 1px 0 rgba(255, 224, 204, 0.035);
+}
+
+:root[data-role="sub"][data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
+  background:
+    linear-gradient(110deg, rgba(168, 73, 84, 0.09), transparent 48%),
+    #100c0e !important;
+}
+
+[data-view="playroom"] [data-testid="playroom-home"] section:not(:first-child) {
+  border-radius: 1rem;
+}
+
+[data-view="playroom"] [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button,
+[data-view="playroom"] [data-testid^="playroom-link-"] {
+  border-color: var(--ba-panel-line-soft);
+  background-color: #141113;
+  border-radius: 0.8rem;
+}
+
+[data-view="playroom"] [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button:hover,
+[data-view="playroom"] [data-testid^="playroom-link-"]:hover {
+  background-color: #191516;
+  border-color: var(--tab-accent-line);
+}
+
+[data-view="playroom"] [data-testid="playroom-active-queue"] > div.rounded-2xl {
+  border-color: var(--ba-panel-line);
+  background: #100e10;
+  border-radius: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  [data-testid="command-protocols"] {
+    gap: 0.8rem;
+  }
+
+  [data-testid="command-protocols"] > section + div > div:first-child {
+    padding: 0.85rem;
+  }
+
+  [data-testid="command-creator-primary"] > div:last-child {
+    padding: 0.75rem;
+  }
+
+  [data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:last-child {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
