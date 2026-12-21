@@ -612,6 +612,11 @@ export default function BondedAscentApp() {
     return () => document.documentElement.removeAttribute("data-role");
   }, [userRole]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-view", activeView);
+    return () => document.documentElement.removeAttribute("data-view");
+  }, [activeView]);
+
   const prevLevelRef = useRef(level);
   useEffect(() => {
     if (level > prevLevelRef.current && prevLevelRef.current > 0) {
@@ -1989,7 +1994,7 @@ export default function BondedAscentApp() {
   };
 
   return (
-    <div className="flex h-[100dvh] bg-[#09090b] text-zinc-200 font-sans overflow-hidden relative selection:bg-red-900 selection:text-white" style={{ WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}>
+    <div data-view={activeView} className="flex h-[100dvh] bg-[#09090b] text-zinc-200 font-sans overflow-hidden relative selection:bg-red-900 selection:text-white" style={{ WebkitUserSelect: "none", userSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties}>
 
       {ascensionFeature && (
         <AscensionAnimation featureName={ascensionFeature} onClose={dismissAscension} />
@@ -5294,7 +5299,8 @@ function SidebarIcon({
     <button
       onClick={onClick}
       title={label}
-      className={`w-full px-2.5 py-2.5 rounded-lg flex items-center justify-center lg:justify-start gap-2.5 transition-colors cursor-pointer text-xs font-medium ${
+      data-nav-tab={label?.toLowerCase().replace(/\s+/g, "-")}
+      className={`w-full px-2.5 py-2.5 rounded-lg flex items-center justify-center lg:justify-start gap-2.5 transition-colors cursor-pointer text-xs font-medium ${active ? "is-active" : ""} ${
         active
           ? "bg-red-950/50 text-white border border-red-800/40"
           : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04] border border-transparent"
@@ -5304,7 +5310,7 @@ function SidebarIcon({
         size: 18,
         className: active ? "text-red-400 shrink-0" : "shrink-0",
       })}
-      {label && <span className="hidden lg:inline truncate">{label}</span>}
+      {label && <span className="nav-label hidden lg:inline truncate">{label}</span>}
     </button>
   );
 }
@@ -5323,12 +5329,13 @@ function MobileNavIcon({
   return (
     <button
       onClick={onClick}
-      className="flex flex-col items-center gap-1 w-16 cursor-pointer"
+      data-nav-tab={label.toLowerCase()}
+      className={`flex flex-col items-center gap-1 w-16 cursor-pointer rounded-lg py-1 ${active ? "is-active" : ""}`}
     >
-      <div className={`p-1 transition-colors ${active ? "text-red-400" : "text-zinc-500"}`}>
+      <div className={`nav-icon p-1 transition-colors ${active ? "text-red-400" : "text-zinc-500"}`}>
         {React.cloneElement(icon, { size: 20 })}
       </div>
-      <span className={`text-[10px] font-medium ${active ? "text-white" : "text-zinc-500"}`}>
+      <span className={`nav-label text-[10px] font-medium ${active ? "text-white" : "text-zinc-500"}`}>
         {label}
       </span>
     </button>

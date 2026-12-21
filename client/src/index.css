@@ -62,6 +62,10 @@
   --accent-ash-dark: #a89480;
   --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
   --smooth-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tab-accent: #b87333;
+  --tab-accent-soft: rgba(120, 53, 15, 0.18);
+  --tab-accent-line: rgba(184, 115, 51, 0.34);
+  --tab-accent-ink: #c18756;
 }
 
 :root[data-role="dom"] {
@@ -80,6 +84,51 @@
   --role-glow: rgba(120, 20, 35, 0.4);
   --role-accent-bg: rgba(60, 10, 20, 0.35);
   --role-accent-border: rgba(140, 30, 45, 0.35);
+}
+
+/* Three destinations, one shared dark language. Role tint stays underneath
+   each destination's own accent family instead of replacing it. */
+:root[data-view="dashboard"] {
+  --tab-accent: #b87333;
+  --tab-accent-soft: rgba(120, 53, 15, 0.2);
+  --tab-accent-line: rgba(184, 115, 51, 0.4);
+  --tab-accent-ink: #d0a06d;
+  --tab-accent-deep: #78350f;
+}
+:root[data-view="command-center"] {
+  --tab-accent: #dc2626;
+  --tab-accent-soft: rgba(112, 20, 29, 0.28);
+  --tab-accent-line: rgba(184, 58, 63, 0.46);
+  --tab-accent-ink: #f07878;
+  --tab-accent-deep: #7f1d1d;
+}
+:root[data-view="playroom"] {
+  --tab-accent: #e87640;
+  --tab-accent-soft: rgba(154, 52, 18, 0.2);
+  --tab-accent-line: rgba(232, 118, 64, 0.4);
+  --tab-accent-ink: #ee9468;
+  --tab-accent-deep: #9a3412;
+}
+:root[data-role="sub"][data-view="dashboard"] {
+  --tab-accent: #9f5362;
+  --tab-accent-soft: rgba(88, 24, 38, 0.32);
+  --tab-accent-line: rgba(159, 83, 98, 0.48);
+  --tab-accent-ink: #d49aa5;
+  --tab-accent-deep: #5d2932;
+}
+:root[data-role="sub"][data-view="command-center"] {
+  --tab-accent: #a33d54;
+  --tab-accent-soft: rgba(82, 18, 36, 0.34);
+  --tab-accent-line: rgba(163, 61, 84, 0.5);
+  --tab-accent-ink: #d17d91;
+  --tab-accent-deep: #521224;
+}
+:root[data-role="sub"][data-view="playroom"] {
+  --tab-accent: #c45b4a;
+  --tab-accent-soft: rgba(98, 32, 37, 0.3);
+  --tab-accent-line: rgba(196, 91, 74, 0.46);
+  --tab-accent-ink: #da8c7d;
+  --tab-accent-deep: #622025;
 }
 
 @layer base {
@@ -374,6 +423,107 @@
 .press-feedback:active {
   transform: scale(0.95);
   filter: brightness(0.85);
+}
+
+/* Active navigation follows the selected space, while the role border keeps
+   Dom and Sub states legible without introducing a competing palette. */
+[data-nav-tab].is-active {
+  color: #f3eee8 !important;
+  background: var(--tab-accent-soft) !important;
+  border-color: var(--tab-accent-line) !important;
+  box-shadow: inset 2px 0 0 var(--tab-accent);
+}
+[data-nav-tab].is-active svg,
+[data-nav-tab].is-active .nav-icon {
+  color: var(--tab-accent-ink) !important;
+}
+[data-nav-tab].is-active .nav-label {
+  color: #f3eee8 !important;
+}
+
+/* Dynamic's shared-routine surface: quiet bronze with a role-colored seam. */
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] {
+  border-color: var(--tab-accent-line);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(208, 160, 109, 0.04);
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:first-child > div > div:first-child > span:first-child {
+  color: var(--tab-accent-ink) !important;
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] [role="progressbar"] > div {
+  background: linear-gradient(90deg, var(--tab-accent-deep), var(--tab-accent-ink)) !important;
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:last-child svg {
+  color: var(--tab-accent-ink);
+}
+:root[data-role="sub"][data-view="dashboard"] [data-testid="dynamic-home-overview"] {
+  background: linear-gradient(135deg, #130a0c 0%, #0c0b0a 56%, #10090c 100%);
+}
+
+/* Command Center creator is intentionally the brightest, most legible
+   composition in its view, not another interchangeable panel. */
+[data-view="command-center"] [data-testid="command-creator-primary"] {
+  border-color: var(--tab-accent-line);
+  background:
+    radial-gradient(ellipse at 94% 0%, rgba(184, 58, 63, 0.2), transparent 44%),
+    linear-gradient(130deg, #2b0c11 0%, #1b0a0d 48%, #10090a 100%);
+  box-shadow: 0 24px 64px rgba(74, 10, 20, 0.3), inset 0 1px 0 rgba(255, 220, 210, 0.07);
+}
+:root[data-role="sub"][data-view="command-center"] [data-testid="command-creator-primary"] {
+  background:
+    radial-gradient(ellipse at 94% 0%, rgba(163, 61, 84, 0.2), transparent 44%),
+    linear-gradient(130deg, #260d16 0%, #190a10 48%, #10090b 100%);
+}
+[data-view="command-center"] [data-testid="command-creator-primary"] > .pointer-events-none:first-child {
+  background: linear-gradient(90deg, var(--tab-accent-deep), var(--tab-accent), var(--tab-accent-deep));
+}
+[data-view="command-center"] [data-testid="command-creator-primary"] > div:nth-child(2) {
+  background-image: linear-gradient(90deg, transparent, var(--tab-accent-soft), transparent);
+}
+[data-view="command-center"] [data-testid="command-creator-primary"] h2,
+[data-view="command-center"] [data-testid="command-creator-primary"] > div:last-child > div:first-child > div:first-child {
+  color: var(--tab-accent-ink);
+}
+[data-view="command-center"] [data-testid="command-creator-primary"] .command-creator-label {
+  color: var(--tab-accent-ink);
+  border-color: var(--tab-accent-line);
+}
+[data-view="command-center"] [data-testid="command-creator-primary"] .command-creator-frame {
+  border-color: var(--tab-accent-line);
+}
+[data-view="command-center"] [data-testid="command-creator-primary"] [data-testid="universal-creator"] button[data-testid="creator-submit-default"] {
+  background-color: var(--tab-accent-deep);
+  color: #fff1ed;
+}
+:root[data-role="sub"][data-view="command-center"] [data-testid="command-creator-primary"] {
+  border-color: var(--tab-accent);
+}
+
+/* Playroom uses heat, not command crimson: ember edge and restrained warmth. */
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
+  border-color: var(--tab-accent-line);
+  background-color: #100b0a;
+  box-shadow: inset 0 1px 0 rgba(238, 148, 104, 0.04);
+}
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child [class*="text-red-"] {
+  color: var(--tab-accent-ink) !important;
+}
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child button {
+  background-color: var(--tab-accent-deep);
+}
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child button:hover {
+  background-color: var(--tab-accent);
+}
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child h1 {
+  text-shadow: 0 8px 30px var(--tab-accent-soft);
+}
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--tab-accent), transparent);
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

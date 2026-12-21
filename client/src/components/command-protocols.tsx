@@ -1183,30 +1183,32 @@ export function CommandProtocols({
       `}</style>
 
       <section
-        className="relative overflow-hidden rounded-2xl border border-red-800/45 bg-gradient-to-br from-[#26090c] via-[#16090b] to-[#111113] shadow-[0_14px_40px_rgba(80,5,12,0.24)]"
+        className="relative isolate overflow-hidden rounded-2xl border border-red-700/70 bg-gradient-to-br from-[#31090d] via-[#1d080b] to-[#10090a] shadow-[0_20px_56px_rgba(92,5,15,0.38)] ring-1 ring-red-950/80"
         data-testid="command-creator-primary"
       >
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-red-950/25 to-transparent" />
-        <div className="relative p-4 sm:p-5">
-          <div className="mb-3.5 flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-700/40 bg-red-950/65 text-red-300 shadow-inner shadow-red-500/10">
-              <Zap size={18} />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-950 via-red-500 to-red-800" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 bg-gradient-to-l from-red-900/20 via-red-950/10 to-transparent" />
+        <div className="relative grid gap-5 p-4 pt-5 sm:gap-6 sm:p-6 sm:pt-7 lg:grid-cols-[minmax(15rem,0.78fr)_minmax(0,1.55fr)] lg:items-center lg:gap-8 lg:p-7">
+          <div className="flex items-start gap-4 lg:pr-2">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-500/40 bg-red-950/90 text-red-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(127,29,29,0.28)] sm:h-14 sm:w-14">
+              <Zap size={22} />
             </div>
-            <div className="min-w-0">
-              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-red-400/90">
-                Command
+            <div className="min-w-0 pt-0.5">
+              <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-red-600/40 bg-red-950/70 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-red-300 sm:text-[10px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                Primary action
               </div>
-              <h2 className="text-base font-semibold leading-tight text-zinc-100 sm:text-lg">
+              <h2 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
                 {role === "dom" ? "Issue a new directive" : "Add to your shared protocol"}
               </h2>
-              <p className="mt-0.5 text-xs text-zinc-400">
+              <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-zinc-300">
                 {role === "dom"
                   ? "Assign a task, ritual, standing order, or more."
                   : "Add a task, check-in, journal entry, or request."}
               </p>
             </div>
           </div>
-          <div className="rounded-xl border border-white/[0.07] bg-[#080809]/65 p-2.5 sm:p-3">
+          <div className="command-creator-frame rounded-2xl border border-red-500/25 bg-[#080708]/85 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.32)] sm:p-4">
             <UniversalCreator
               role={role}
               side="dynamic"
