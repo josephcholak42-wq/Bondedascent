@@ -1526,7 +1526,7 @@ export default function BondedAscentApp() {
               onClick={() => navigateView("punishments")}
             />
             <ProfileItem
-              icon={<Crown data-icon-tone="gold" size={20} />}
+              icon={<PracticeSigil kind="rewards" size={28} />}
               label="Rewards Arsenal"
               onClick={() => navigateView("reward-arsenal")}
             />
@@ -2055,7 +2055,7 @@ export default function BondedAscentApp() {
           />
           <div className="my-2 border-t border-white/[0.06]" />
           <SidebarIcon
-            icon={<Terminal data-icon-tone="neutral" />}
+            icon={<PracticeSigil kind="rituals" />}
             label="Protocols"
             active={activeView === "resume"}
             onClick={() => goToDynamicView("resume")}
@@ -2074,7 +2074,7 @@ export default function BondedAscentApp() {
           />
           {userRole === "sub" && (
             <SidebarIcon
-              icon={<Gift data-icon-tone="gold" />}
+              icon={<PracticeSigil kind="rewards" />}
               label="Rewards"
               active={activeView === "reward-chest"}
               onClick={() => goToDynamicView("reward-chest")}
@@ -2535,7 +2535,7 @@ export default function BondedAscentApp() {
             {modal === "grant_rewards" && (
               <div className="p-4 space-y-4 overflow-y-auto">
                 <div className="text-center mb-2">
-                  <Gift data-icon-tone="gold" size={48} className="mx-auto text-red-500 mb-2" />
+                  <PracticeSigil kind="rewards" size={52} className="mx-auto mb-2" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Grant Rewards
                   </h2>
@@ -3182,7 +3182,7 @@ export default function BondedAscentApp() {
                     onClick={startScene}
                     className="w-full bg-red-700 hover:bg-red-500 font-bold uppercase cursor-pointer"
                   >
-                    <Play data-icon-tone="ember" size={16} className="mr-2" /> Begin Scene
+                    <PracticeSigil kind="play" size={24} className="mr-2" /> Begin Scene
                   </Button>
                 )}
               </div>
@@ -3397,7 +3397,7 @@ export default function BondedAscentApp() {
             {modal === "dom_bestow" && (
               <div className="p-4 space-y-4 overflow-y-auto">
                 <div className="text-center">
-                  <Gift data-icon-tone="gold" size={48} className="mx-auto text-slate-300 mb-4" />
+                  <PracticeSigil kind="rewards" size={52} className="mx-auto mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Bestow Rewards
                   </h2>
@@ -3894,10 +3894,7 @@ export default function BondedAscentApp() {
             {modal === "checkin" && (
               <div className="p-4 space-y-6">
                 <div className="text-center mb-6">
-                  <MessageSquare data-icon-tone="communication"
-                    size={32}
-                    className="mx-auto text-slate-500 mb-2"
-                  />
+                  <PracticeSigil kind="communication" size={40} className="mx-auto mb-2" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Daily Check-In
                   </h2>

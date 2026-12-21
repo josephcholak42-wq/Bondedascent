@@ -21,6 +21,7 @@ import { SexyIcon } from "@/components/sexy-icon";
 import { UniversalCreator } from "@/components/universal-creator";
 import { feedbackComplete, feedbackUrgent, feedbackDelete, feedbackTap, feedbackPunishment, feedbackReward } from "@/lib/feedback";
 import { useAuth } from "@/lib/hooks";
+import { PracticeSigil, type PracticeMark } from "@/components/practice-atlas";
 
 function MaskIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
@@ -410,6 +411,12 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
 
   const config = TYPE_CONFIG[item.type] || TYPE_CONFIG.notification;
   const Icon = config.icon;
+  const practiceMark: PracticeMark | null =
+    ["demand", "command", "task"].includes(item.type) ? "command" :
+    item.type === "checkin_review" ? "communication" :
+    item.type === "ritual" ? "rituals" :
+    item.type === "reward" ? "rewards" :
+    item.type === "play_session" ? "play" : null;
   const isUrgent = ["demand", "command", "accusation"].includes(item.type);
   const isCompletable = ["task", "punishment", "dare"].includes(item.type);
   const isCompleted = item.data?.done || item.data?.completed || item.data?.status === "completed";
@@ -580,7 +587,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
           if (!longPressTriggeredRef.current) setExpanded(!expanded);
         }}>
           <div className={`w-8 h-8 rounded-lg ${isRead ? "bg-neutral-800/50" : config.iconBg} flex items-center justify-center`}>
-            <Icon size={16} />
+            {practiceMark ? <PracticeSigil kind={practiceMark} size={23} className={isRead ? "opacity-40" : ""} /> : <Icon size={16} />}
           </div>
         </div>
         <div className="flex-1 min-w-0 cursor-pointer" onClick={() => !isSelecting && !longPressTriggeredRef.current && setExpanded(!expanded)}>
@@ -1192,7 +1199,7 @@ export function CommandProtocols({
         <div className="relative grid gap-5 p-4 pt-5 sm:gap-6 sm:p-6 sm:pt-7 lg:grid-cols-[minmax(15rem,0.78fr)_minmax(0,1.55fr)] lg:items-center lg:gap-8 lg:p-7">
           <div className="flex items-start gap-4 lg:pr-2">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FF2A3C]/40 bg-[#FF2A3C]/12 text-[#FF6B57] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(255,42,60,0.16)] sm:h-14 sm:w-14">
-              <Zap data-icon-tone="ember" size={22} />
+              <PracticeSigil kind="command" size={38} />
             </div>
             <div className="min-w-0 pt-0.5">
               <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-[#FF6B57]/40 bg-[#FF2A3C]/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#FF6B57] sm:text-[10px]">
@@ -1231,7 +1238,7 @@ export function CommandProtocols({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0">
-                <Zap data-icon-tone="ember" size={17} className="text-red-400" />
+                <PracticeSigil kind="command" size={29} />
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white leading-tight">
@@ -1625,8 +1632,8 @@ export function CommandProtocols({
           <div className="space-y-2" data-testid="cp-feature-drawers">
             <FeatureDrawer title="Protocol & Structure" icon={<Flame data-icon-tone="ember" size={15} className="text-red-400" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <DrawerFeatureLink icon={<Flame data-icon-tone="ember" size={15} />} label="Rituals" desc="Mandated routines" href="/rituals" color="text-red-400" />
-                <DrawerFeatureLink icon={<FileSignature data-icon-tone="bronze" size={15} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" />
+                <DrawerFeatureLink icon={<PracticeSigil kind="rituals" size={24} />} label="Rituals" desc="Mandated routines" href="/rituals" color="text-red-400" />
+                <DrawerFeatureLink icon={<PracticeSigil kind="command" size={24} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" />
                 <DrawerFeatureLink icon={<Shield data-icon-tone="neutral" size={15} />} label="Limits" desc="Hard boundaries" href="/limits" color="text-zinc-300" />
                 <DrawerFeatureLink icon={<Hand data-icon-tone="bronze" size={15} />} label="Permissions" desc="Requests & grants" href="/permission-requests" color="text-red-400" />
                 <DrawerFeatureLink icon={<Target data-icon-tone="ember" size={15} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-[#FF6B57]" />
@@ -1643,7 +1650,7 @@ export function CommandProtocols({
                       className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#FF6B57]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                     >
                       <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 flex items-center justify-center shrink-0 text-[#FF6B57]">
-                        <MessageSquare data-icon-tone="communication" size={15} />
+                        <PracticeSigil kind="communication" size={24} />
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-medium text-zinc-200">Whisper Chamber</div>
@@ -1724,7 +1731,7 @@ export function CommandProtocols({
                   <div className="space-y-3 pt-1">
                     <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5">
                       <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
-                        <Zap data-icon-tone="ember" size={12} className="text-red-400" /> Instant Order
+                        <PracticeSigil kind="command" size={18} /> Instant Order
                       </div>
                       <div className="flex gap-2">
                         <input
