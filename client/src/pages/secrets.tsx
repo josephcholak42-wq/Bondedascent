@@ -76,10 +76,10 @@ export default function SecretsPage() {
         </div>
         <div className="flex items-center gap-1">
           {secret.revealed ? (
-            <Eye size={16} className="text-red-500" data-testid={`icon-revealed-${secret.id}`} />
+            <Eye data-icon-tone="security" size={16} className="text-red-500" data-testid={`icon-revealed-${secret.id}`} />
           ) : (
             <>
-              <EyeOff size={16} className="text-slate-600" data-testid={`icon-hidden-${secret.id}`} />
+              <EyeOff data-icon-tone="security" size={16} className="text-slate-600" data-testid={`icon-hidden-${secret.id}`} />
               {!secret.revealed && isShared && userRole === 'dom' && <PulseIndicator show className="ml-1" />}
               {isShared && (
                 <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can reveal secrets">
@@ -91,7 +91,7 @@ export default function SecretsPage() {
                     onClick={() => handleReveal(secret.id)}
                     disabled={revealSecretMutation.isPending}
                   >
-                    <Eye size={16} />
+                    <Eye data-icon-tone="security" size={16} />
                   </Button>
                 </RoleGatedAction>
               )}
@@ -107,7 +107,7 @@ export default function SecretsPage() {
       <PageBreadcrumb current="Secrets" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Lock className="text-red-600" size={28} />
+        <Lock data-icon-tone="security" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           {userRole === 'dom' ? 'Secrets Vault' : 'Confessions'}
         </h1>
@@ -121,7 +121,7 @@ export default function SecretsPage() {
         className="mb-6 bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
         onClick={() => setShowForm(!showForm)}
       >
-        <Plus size={16} className="mr-2" />
+        <Plus data-icon-tone="neutral" size={16} className="mr-2" />
         {userRole === 'dom' ? 'New Secret' : 'New Confession'}
       </Button>
 
@@ -159,7 +159,7 @@ export default function SecretsPage() {
               onClick={handleCreate}
               disabled={createSecretMutation.isPending}
             >
-              <Star size={16} className="mr-2" />
+              <Star data-icon-tone="gold" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -177,7 +177,7 @@ export default function SecretsPage() {
       <div className="space-y-8">
         <div>
           <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2" data-testid="text-section-my-secrets">
-            <Lock size={14} className="text-red-600" />
+            <Lock data-icon-tone="security" size={14} className="text-red-600" />
             {userRole === 'dom' ? 'Stored Secrets' : 'My Confessions'}
           </h2>
           <div className="space-y-2">
@@ -191,7 +191,7 @@ export default function SecretsPage() {
 
         <div>
           <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2" data-testid="text-section-shared-secrets">
-            <Eye size={14} className="text-red-600" />
+            <Eye data-icon-tone="security" size={14} className="text-red-600" />
             {userRole === 'dom' ? 'Confessions Received' : "Dom's Secrets"}
           </h2>
           <div className="space-y-2">

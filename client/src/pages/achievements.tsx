@@ -13,11 +13,11 @@ const tierConfig: Record<string, { color: string; border: string; glow: string }
 };
 
 const tierIcons: Record<string, React.ReactNode> = {
-  bronze: <Medal size={28} className="text-[#b87333]" />,
-  silver: <Star size={28} className="text-slate-300" />,
-  gold: <Trophy size={28} className="text-[#d4a24e]" />,
-  platinum: <Award size={28} className="text-red-400" />,
-  diamond: <Award size={28} className="text-[#c4b5a0]" />,
+  bronze: <Medal data-icon-tone="gold" size={28} className="text-[#b87333]" />,
+  silver: <Star data-icon-tone="gold" size={28} className="text-slate-300" />,
+  gold: <Trophy data-icon-tone="gold" size={28} className="text-[#d4a24e]" />,
+  platinum: <Award data-icon-tone="gold" size={28} className="text-red-400" />,
+  diamond: <Award data-icon-tone="gold" size={28} className="text-[#c4b5a0]" />,
 };
 
 export default function AchievementsPage() {
@@ -30,7 +30,7 @@ export default function AchievementsPage() {
       <PageBreadcrumb current="Achievements" />
 
       <div className="flex items-center gap-3 mb-8">
-        <Award className="text-red-600" size={28} />
+        <Award data-icon-tone="gold" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-tighter">Achievements</h1>
         <p className="text-xs text-slate-500 mt-1">{userRole === 'dom' ? 'Milestones earned through authority' : 'Milestones earned through devotion'}</p>
       </div>

@@ -81,7 +81,7 @@ function PlayroomLinkCard({
         </div>
         <p className="text-xs text-zinc-500 truncate mt-0.5">{desc}</p>
       </div>
-      <ChevronRight size={15} className="text-zinc-600 group-hover:text-zinc-300 transition-colors shrink-0" />
+      <ChevronRight data-icon-tone="neutral" size={15} className="text-zinc-600 group-hover:text-zinc-300 transition-colors shrink-0" />
     </WouterLink>
   );
 }
@@ -124,7 +124,7 @@ export function PlayroomHome({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-red-400/90 mb-2">
-              <Flame size={12} />
+              <Flame data-icon-tone="ember" size={12} />
               After Dark
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-white tracking-tight">
@@ -144,7 +144,7 @@ export function PlayroomHome({
               }}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-700 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
-              <Play size={14} className="fill-current" />
+              <Play data-icon-tone="ember" size={14} className="fill-current" />
               {activeLiveSession ? "Rejoin Live Session" : "Start Live Session"}
             </button>
           </div>
@@ -172,7 +172,7 @@ export function PlayroomHome({
             className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#b87333]/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center text-[#b87333]">
-              <HeartPulse size={15} />
+              <HeartPulse data-icon-tone="ember" size={15} />
             </div>
             <div>
               <div className="text-sm font-medium text-zinc-100">Aftercare</div>
@@ -189,7 +189,7 @@ export function PlayroomHome({
             className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-red-800/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-900/40 flex items-center justify-center text-red-400">
-              <Map size={15} />
+              <Map data-icon-tone="ember" size={15} />
             </div>
             <div>
               <div className="text-sm font-medium text-zinc-100">Map of Desire</div>
@@ -206,7 +206,7 @@ export function PlayroomHome({
             className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#e87640]/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-[#431407]/60 border border-[#9a3412]/40 flex items-center justify-center text-[#e87640]">
-              <Activity size={15} />
+              <Activity data-icon-tone="ember" size={15} />
             </div>
             <div>
               <div className="text-sm font-medium text-zinc-100">Escalation</div>
@@ -223,7 +223,7 @@ export function PlayroomHome({
             className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#e87640]/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
           >
             <div className="w-8 h-8 rounded-lg bg-[#431407]/60 border border-[#9a3412]/40 flex items-center justify-center text-[#e87640]">
-              <Flame size={15} />
+              <Flame data-icon-tone="ember" size={15} />
             </div>
             <div>
               <div className="text-sm font-medium text-zinc-100">Auto-Dom</div>
@@ -241,7 +241,7 @@ export function PlayroomHome({
               className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-red-800/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
             >
               <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-900/40 flex items-center justify-center text-red-400">
-                <Crosshair size={15} />
+                <Crosshair data-icon-tone="ember" size={15} />
               </div>
               <div>
                 <div className="text-sm font-medium text-zinc-100">Interrogation</div>
@@ -260,7 +260,7 @@ export function PlayroomHome({
             className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#d4a24e]/50 hover:bg-[#161012] transition-all cursor-pointer text-left disabled:opacity-50"
           >
             <div className="w-8 h-8 rounded-lg bg-[#451a03]/60 border border-[#92400e]/40 flex items-center justify-center text-[#d4a24e]">
-              <Sparkles size={15} />
+              <Sparkles data-icon-tone="ember" size={15} />
             </div>
             <div>
               <div className="text-sm font-medium text-zinc-100">
@@ -298,7 +298,7 @@ export function PlayroomHome({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-[#431407]/50 border border-[#9a3412]/30 flex items-center justify-center text-[#e87640] shrink-0">
-                      <Play size={13} />
+                      <Play data-icon-tone="ember" size={13} />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-zinc-100 truncate">
@@ -309,7 +309,7 @@ export function PlayroomHome({
                         {scene.intensity ? <span>Intensity {scene.intensity}/10</span> : null}
                         {scene.scheduledFor ? (
                           <span className="inline-flex items-center gap-1">
-                            <Clock size={10} />
+                            <Clock data-icon-tone="neutral" size={10} />
                             {new Date(scene.scheduledFor).toLocaleDateString()}
                           </span>
                         ) : null}
@@ -328,7 +328,7 @@ export function PlayroomHome({
                       className="p-1.5 rounded-lg text-zinc-600 hover:text-red-400 hover:bg-white/[0.04] transition-colors cursor-pointer"
                       aria-label="Delete scene"
                     >
-                      <Trash2 size={13} />
+                      <Trash2 data-icon-tone="crimson" size={13} />
                     </button>
                   </div>
                 </div>
@@ -342,7 +342,7 @@ export function PlayroomHome({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#92400e]/30 flex items-center justify-center text-[#d4a24e] shrink-0">
-                      <Sparkles size={13} />
+                      <Sparkles data-icon-tone="ember" size={13} />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-zinc-100 truncate">{dare.text}</div>
@@ -357,7 +357,7 @@ export function PlayroomHome({
                     }}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/60 hover:bg-red-900/70 text-red-200 border border-red-800/40 transition-colors cursor-pointer shrink-0"
                   >
-                    <Check size={12} />
+                    <Check data-icon-tone="neutral" size={12} />
                     Done
                   </button>
                 </div>
@@ -371,7 +371,7 @@ export function PlayroomHome({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#92400e]/30 flex items-center justify-center text-[#d4a24e] shrink-0">
-                      <Dices size={13} />
+                      <Dices data-icon-tone="ember" size={13} />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-zinc-100 truncate">{wager.title}</div>
@@ -392,7 +392,7 @@ export function PlayroomHome({
                       className="p-1.5 rounded-lg text-zinc-600 hover:text-red-400 hover:bg-white/[0.04] transition-colors cursor-pointer"
                       aria-label="Delete wager"
                     >
-                      <Trash2 size={13} />
+                      <Trash2 data-icon-tone="crimson" size={13} />
                     </button>
                   </div>
                 </div>
@@ -412,7 +412,7 @@ export function PlayroomHome({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <PlayroomLinkCard
             href="/play-sessions"
-            icon={<Play size={16} />}
+            icon={<Play data-icon-tone="ember" size={16} />}
             label="Play Sessions"
             desc="Scene builder & 100+ prebuilt ideas"
             accent="text-[#e87640]"
@@ -420,28 +420,28 @@ export function PlayroomHome({
           />
           <PlayroomLinkCard
             href="/scene-scripts"
-            icon={<Film size={16} />}
+            icon={<Film data-icon-tone="ember" size={16} />}
             label="Scene Scripts"
             desc="Step-by-step guided scripts"
             accent="text-[#e87640]"
           />
           <PlayroomLinkCard
             href="/roleplay-library"
-            icon={<BookOpen size={16} />}
+            icon={<BookOpen data-icon-tone="bronze" size={16} />}
             label="Roleplay Library"
             desc="Full scripts with dialogue & outfits"
             accent="text-[#d4a24e]"
           />
           <PlayroomLinkCard
             href="/intensity-ladder"
-            icon={<Layers size={16} />}
+            icon={<Layers data-icon-tone="bronze" size={16} />}
             label="Intensity Ladder"
             desc="Live escalation session tracker"
             accent="text-red-400"
           />
           <PlayroomLinkCard
             href="/sensation-roulette"
-            icon={<RotateCcw size={16} />}
+            icon={<RotateCcw data-icon-tone="neutral" size={16} />}
             label="Sensation Roulette"
             desc="Random sensory draws"
             accent="text-[#e87640]"
@@ -457,21 +457,21 @@ export function PlayroomHome({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <PlayroomLinkCard
             href="/obedience-trials"
-            icon={<ListChecks size={16} />}
+            icon={<ListChecks data-icon-tone="neutral" size={16} />}
             label="Obedience Trials"
             desc="Structured tests & discipline"
             accent="text-red-400"
           />
           <PlayroomLinkCard
             href="/endurance-challenges"
-            icon={<Hourglass size={16} />}
+            icon={<Hourglass data-icon-tone="ember" size={16} />}
             label="Endurance"
             desc="Timed physical & mental ordeals"
             accent="text-[#e87640]"
           />
           <PlayroomLinkCard
             href="/wagers"
-            icon={<Dices size={16} />}
+            icon={<Dices data-icon-tone="ember" size={16} />}
             label="Wagers"
             desc="High-stakes bets & terms"
             accent="text-[#d4a24e]"
@@ -479,14 +479,14 @@ export function PlayroomHome({
           />
           <PlayroomLinkCard
             href="/locked-media"
-            icon={<Camera size={16} />}
+            icon={<Camera data-icon-tone="neutral" size={16} />}
             label="Locked Media"
             desc="Private restricted gallery"
             accent="text-zinc-300"
           />
           <PlayroomLinkCard
             href="/secrets"
-            icon={<Eye size={16} />}
+            icon={<Eye data-icon-tone="security" size={16} />}
             label="Secrets"
             desc="Private confessions & vault"
             accent="text-zinc-300"

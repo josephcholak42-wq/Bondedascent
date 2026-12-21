@@ -13,9 +13,9 @@ const statusColors: Record<string, string> = {
 };
 
 const statusIcons: Record<string, React.ReactNode> = {
-  pending: <Clock size={14} />,
-  approved: <Check size={14} />,
-  denied: <X size={14} />,
+  pending: <Clock data-icon-tone="neutral" size={14} />,
+  approved: <Check data-icon-tone="neutral" size={14} />,
+  denied: <X data-icon-tone="neutral" size={14} />,
 };
 
 export default function PermissionRequestsPage() {
@@ -45,7 +45,7 @@ export default function PermissionRequestsPage() {
       <PageBreadcrumb current="Permission Requests" />
 
       <div className="flex items-center gap-3 mb-8">
-        <Hand className="text-red-600" size={28} />
+        <Hand data-icon-tone="bronze" className="text-red-600" size={28} />
         <div>
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
             Permission Requests
@@ -66,7 +66,7 @@ export default function PermissionRequestsPage() {
         className="mb-6 bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
         onClick={() => setShowForm(!showForm)}
       >
-        <Plus size={16} className="mr-2" />
+        <Plus data-icon-tone="neutral" size={16} className="mr-2" />
         Request Permission
       </RoleGatedButton>
 
@@ -93,7 +93,7 @@ export default function PermissionRequestsPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Check size={16} className="mr-2" />
+              <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Submit
             </Button>
             <Button
@@ -102,7 +102,7 @@ export default function PermissionRequestsPage() {
               className="text-slate-400 hover:text-white"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -153,7 +153,7 @@ export default function PermissionRequestsPage() {
                       onClick={() => updateMutation.mutate({ id: request.id, status: 'approved' })}
                       disabled={updateMutation.isPending}
                     >
-                      <Check size={16} />
+                      <Check data-icon-tone="neutral" size={16} />
                     </Button>
                   </RoleGatedAction>
                   <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can deny requests">
@@ -165,7 +165,7 @@ export default function PermissionRequestsPage() {
                       onClick={() => updateMutation.mutate({ id: request.id, status: 'denied' })}
                       disabled={updateMutation.isPending}
                     >
-                      <X size={16} />
+                      <X data-icon-tone="neutral" size={16} />
                     </Button>
                   </RoleGatedAction>
                 </div>

@@ -38,10 +38,10 @@ function VoucherCard({ reward }: { reward: Reward }) {
       <div className="relative z-10">
         <div className="flex items-start justify-between mb-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#d4a24e]/30 to-[#b87333]/20 border border-[#d4a24e]/40 flex items-center justify-center">
-            <Dices size={18} className="text-[#d4a24e]" />
+            <Dices data-icon-tone="ember" size={18} className="text-[#d4a24e]" />
           </div>
           <span className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border bg-[#d4a24e]/15 text-[#d4a24e] border-[#d4a24e]/30 flex items-center gap-1">
-            <Sparkles size={8} />
+            <Sparkles data-icon-tone="ember" size={8} />
             VOUCHER
           </span>
         </div>
@@ -66,7 +66,7 @@ function VoucherCard({ reward }: { reward: Reward }) {
                 onClick={handleSave}
                 className="flex-1 bg-[#d4a24e] hover:bg-[#e8b85e] text-black font-black text-[10px] uppercase tracking-widest h-7 rounded-lg"
               >
-                <Check size={12} className="mr-1" />
+                <Check data-icon-tone="neutral" size={12} className="mr-1" />
                 {updateMutation.isPending ? "Saving..." : "Save Prize"}
               </Button>
               <Button
@@ -88,7 +88,7 @@ function VoucherCard({ reward }: { reward: Reward }) {
                   onClick={() => setIsEditing(true)}
                   className="text-[#b87333]/50 hover:text-[#d4a24e] transition-colors cursor-pointer shrink-0"
                 >
-                  <Pencil size={12} />
+                  <Pencil data-icon-tone="neutral" size={12} />
                 </button>
               </div>
             ) : (
@@ -97,7 +97,7 @@ function VoucherCard({ reward }: { reward: Reward }) {
                 onClick={() => setIsEditing(true)}
                 className="w-full text-left px-3 py-2 bg-[#d4a24e]/10 border border-dashed border-[#d4a24e]/30 rounded-lg text-xs text-[#d4a24e]/60 hover:text-[#d4a24e] hover:border-[#d4a24e]/50 transition-all cursor-pointer"
               >
-                <Pencil size={10} className="inline mr-1.5" />
+                <Pencil data-icon-tone="neutral" size={10} className="inline mr-1.5" />
                 Fill in your prize...
               </button>
             )}
@@ -111,7 +111,7 @@ function VoucherCard({ reward }: { reward: Reward }) {
           onClick={() => redeemMutation.mutate(reward.id)}
           className="w-full bg-gradient-to-r from-[#d4a24e] to-[#b87333] hover:from-[#e8b85e] hover:to-[#c98343] text-black font-black text-[10px] uppercase tracking-widest h-8 rounded-xl shadow-lg shadow-[#d4a24e]/30 hover:shadow-[#d4a24e]/50 transition-all duration-300"
         >
-          <Sparkles size={12} className="mr-1" />
+          <Sparkles data-icon-tone="ember" size={12} className="mr-1" />
           {redeemMutation.isPending ? "Redeeming..." : "Redeem Voucher"}
         </Button>
       </div>
@@ -136,7 +136,7 @@ function RewardCard({ reward }: { reward: Reward }) {
       <div className="relative z-10">
         <div className="flex items-start justify-between mb-3">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#d4a24e]/20 to-[#b87333]/10 border border-[#b87333]/30 flex items-center justify-center">
-            <Gift size={18} className="text-[#d4a24e]" />
+            <Gift data-icon-tone="gold" size={18} className="text-[#d4a24e]" />
           </div>
           {reward.category && (
             <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${categoryStyle}`}>
@@ -155,7 +155,7 @@ function RewardCard({ reward }: { reward: Reward }) {
           onClick={() => redeemMutation.mutate(reward.id)}
           className="w-full bg-gradient-to-r from-[#d4a24e] to-[#b87333] hover:from-[#e8b85e] hover:to-[#c98343] text-black font-black text-[10px] uppercase tracking-widest h-8 rounded-xl shadow-lg shadow-[#d4a24e]/30 hover:shadow-[#d4a24e]/50 transition-all duration-300"
         >
-          <Sparkles size={12} className="mr-1" />
+          <Sparkles data-icon-tone="ember" size={12} className="mr-1" />
           {redeemMutation.isPending ? "Redeeming..." : "Redeem"}
         </Button>
       </div>
@@ -174,7 +174,7 @@ export default function RewardChest() {
     <div className="space-y-6 animate-in slide-in-from-bottom-4 duration-500 pb-20" data-testid="view-reward-chest">
       <div className="text-center">
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#d4a24e]/20 to-[#b87333]/10 border border-[#b87333]/30 mb-4 shadow-lg shadow-[#d4a24e]/20">
-          <Crown size={36} className="text-[#d4a24e] drop-shadow-[0_0_12px_rgba(212,162,78,0.5)]" />
+          <Crown data-icon-tone="gold" size={36} className="text-[#d4a24e] drop-shadow-[0_0_12px_rgba(212,162,78,0.5)]" />
         </div>
         <h2 className="text-2xl font-black text-[#d4a24e] uppercase tracking-widest mb-1 drop-shadow-[0_0_10px_rgba(212,162,78,0.3)]">
           Reward Chest
@@ -184,7 +184,7 @@ export default function RewardChest() {
         </p>
         {chestRewards.length > 0 && (
           <div className="inline-flex items-center gap-1.5 mt-3 px-3 py-1 bg-[#d4a24e]/10 border border-[#d4a24e]/30 rounded-full" data-testid="badge-chest-count">
-            <Star size={12} className="text-[#d4a24e]" />
+            <Star data-icon-tone="gold" size={12} className="text-[#d4a24e]" />
             <span className="text-xs font-black text-[#d4a24e]">{chestRewards.length}</span>
             <span className="text-[10px] text-[#b87333]/70 font-bold">
               {chestRewards.length === 1 ? "reward" : "rewards"}
@@ -196,7 +196,7 @@ export default function RewardChest() {
       {nonChestVouchers.length > 0 && (
         <div className="space-y-3" data-testid="section-vouchers">
           <h3 className="text-xs font-black text-[#d4a24e] uppercase tracking-widest flex items-center gap-2">
-            <Dices size={14} />
+            <Dices data-icon-tone="ember" size={14} />
             Wager Vouchers
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -214,7 +214,7 @@ export default function RewardChest() {
       ) : chestRewards.length === 0 && nonChestVouchers.length === 0 ? (
         <div className="text-center py-16" data-testid="empty-reward-chest">
           <div className="inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-[#1a1207] to-[#0f0b04] border border-[#b87333]/20 mb-6 shadow-inner">
-            <Package size={40} className="text-[#b87333]/40" />
+            <Package data-icon-tone="bronze" size={40} className="text-[#b87333]/40" />
           </div>
           <h3 className="text-lg font-black text-[#b87333]/50 uppercase tracking-wider mb-2">
             Chest Empty

@@ -83,8 +83,8 @@ function StatCard({ label, value, trend }: { label: string; value: string | numb
         <span style={{ fontSize: 28, fontWeight: 800, color: "#e2e8f0", fontFamily: "'Playfair Display', serif" }}>
           {value}
         </span>
-        {trend === "up" && <TrendingUp size={16} color="#22c55e" />}
-        {trend === "down" && <TrendingDown size={16} color="#991b1b" />}
+        {trend === "up" && <TrendingUp data-icon-tone="gold" size={16} color="#22c55e" />}
+        {trend === "down" && <TrendingDown data-icon-tone="crimson" size={16} color="#991b1b" />}
       </div>
     </div>
   );
@@ -123,7 +123,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
           animation: "fadeIn 0.5s ease-out",
         }}
       >
-        <Gavel size={64} color="#d4a24e" style={{ marginBottom: 24, animation: "pulse 1.5s infinite" }} />
+        <Gavel data-icon-tone="crimson" size={64} color="#d4a24e" style={{ marginBottom: 24, animation: "pulse 1.5s infinite" }} />
         <div
           style={{
             fontSize: 32,
@@ -196,7 +196,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
               color: "#94a3b8",
             }}
           >
-            <X size={20} />
+            <X data-icon-tone="neutral" size={20} />
           </button>
         </div>
 
@@ -443,7 +443,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
                 gap: 8,
               }}
             >
-              <Gavel size={16} />
+              <Gavel data-icon-tone="crimson" size={16} />
               Deliver Verdict
             </button>
           </div>
@@ -505,7 +505,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
                 gap: 8,
               }}
             >
-              <Send size={16} />
+              <Send data-icon-tone="communication" size={16} />
               Submit Plea
             </button>
           </div>
@@ -566,7 +566,7 @@ export function TribunalCard({ tribunal, onClick }: TribunalCardProps) {
             {tribunal.grade}
           </span>
         ) : (
-          <Gavel size={24} color="#d4a24e" />
+          <Gavel data-icon-tone="crimson" size={24} color="#d4a24e" />
         )}
       </div>
       <div style={{ flex: 1 }}>
@@ -583,7 +583,7 @@ export function TribunalCard({ tribunal, onClick }: TribunalCardProps) {
           <div style={{ color: "#94a3b8", fontSize: 11, marginTop: 4, fontStyle: "italic" }}>Awaiting plea</div>
         )}
       </div>
-      <ChevronRight size={16} color="#94a3b8" />
+      <ChevronRight data-icon-tone="neutral" size={16} color="#94a3b8" />
     </button>
   );
 }
@@ -665,7 +665,7 @@ export function TribunalNotificationCard({ tribunal, userRole, onClick }: Tribun
           flexShrink: 0,
         }}
       >
-        <Gavel size={20} color="#d4a24e" />
+        <Gavel data-icon-tone="crimson" size={20} color="#d4a24e" />
       </div>
       <div style={{ flex: 1 }}>
         <div style={{ color: "#d4a24e", fontSize: 13, fontWeight: 700, fontFamily: "'Playfair Display', serif" }}>

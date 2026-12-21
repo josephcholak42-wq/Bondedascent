@@ -9,8 +9,8 @@ import type { SensationCard } from '@shared/schema';
 
 const CARD_TYPE_BADGE: Record<string, { className: string; icon?: React.ReactNode; label: string }> = {
   normal: { className: 'bg-slate-700/60 text-slate-300 border-slate-600', label: 'Normal' },
-  wild: { className: 'bg-red-700/20 text-red-400 border-red-700/40', icon: <Sparkles size={10} className="mr-1" />, label: 'Wild' },
-  blackout: { className: 'bg-red-800/40 text-red-300/70 border-red-800/40', icon: <EyeOff size={10} className="mr-1" />, label: 'Blackout' },
+  wild: { className: 'bg-red-700/20 text-red-400 border-red-700/40', icon: <Sparkles data-icon-tone="ember" size={10} className="mr-1" />, label: 'Wild' },
+  blackout: { className: 'bg-red-800/40 text-red-300/70 border-red-800/40', icon: <EyeOff data-icon-tone="security" size={10} className="mr-1" />, label: 'Blackout' },
 };
 
 const INTENSITY_COLORS = [
@@ -25,7 +25,7 @@ function IntensityDots({ level }: { level: number }) {
   return (
     <div className="flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map(i => (
-        <Flame
+        <Flame data-icon-tone="ember"
           key={i}
           size={10}
           className={i <= level ? INTENSITY_COLORS[level - 1] : 'text-slate-700'}
@@ -174,7 +174,7 @@ export default function SensationRoulettePage() {
       <PageBreadcrumb current="Sensation Roulette" />
 
       <div className="flex items-center gap-3 mb-2">
-        <RotateCcw className="text-red-600" size={28} />
+        <RotateCcw data-icon-tone="neutral" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider">
           Sensation Roulette
         </h1>
@@ -185,22 +185,22 @@ export default function SensationRoulettePage() {
 
       <div className="flex flex-wrap items-center gap-3 mb-6">
         <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 flex items-center gap-2">
-          <Zap size={14} className="text-red-400" />
+          <Zap data-icon-tone="ember" size={14} className="text-red-400" />
           <span className="text-xs text-slate-400 uppercase tracking-wider">Streak:</span>
           <span className="text-white font-bold text-sm" data-testid="text-streak-count">{currentStreak}</span>
         </div>
         <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 flex items-center gap-2">
-          <Sparkles size={14} className="text-red-400" />
+          <Sparkles data-icon-tone="ember" size={14} className="text-red-400" />
           <span className="text-xs text-slate-400 uppercase tracking-wider">XP Multi:</span>
           <span className="text-red-400 font-bold text-sm">{xpMultiplier}x</span>
         </div>
         <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 flex items-center gap-2">
-          <RotateCcw size={14} className="text-red-500" />
+          <RotateCcw data-icon-tone="neutral" size={14} className="text-red-500" />
           <span className="text-xs text-slate-400 uppercase tracking-wider">Cards:</span>
           <span className="text-white font-bold text-sm">{activeCards.length}</span>
         </div>
         <div className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 flex items-center gap-2">
-          <Check size={14} className="text-red-500" />
+          <Check data-icon-tone="neutral" size={14} className="text-red-500" />
           <span className="text-xs text-slate-400 uppercase tracking-wider">Completed:</span>
           <span className="text-red-400 font-bold text-sm">{spins.filter(s => s.completed).length}</span>
         </div>
@@ -225,14 +225,14 @@ export default function SensationRoulettePage() {
               <div data-testid="text-spin-result">
                 {spinResult.cardType === 'blackout' && userRole === 'sub' ? (
                   <div className="bg-red-800/30 border border-red-800/40 rounded-xl p-6 min-w-[260px]">
-                    <EyeOff size={36} className="text-red-300/70 mx-auto mb-3" />
+                    <EyeOff data-icon-tone="security" size={36} className="text-red-300/70 mx-auto mb-3" />
                     <p className="text-red-300 font-bold text-2xl">???</p>
                     <p className="text-red-300/70/60 text-sm mt-1 uppercase tracking-wider">Blackout Card</p>
                     <p className="text-red-300/70/40 text-xs mt-2">Your Dom knows what awaits...</p>
                   </div>
                 ) : spinResult.cardType === 'wild' ? (
                   <div className="bg-red-800/20 border border-red-700/40 rounded-xl p-6 min-w-[260px]">
-                    <Sparkles size={36} className="text-red-400 mx-auto mb-3" />
+                    <Sparkles data-icon-tone="ember" size={36} className="text-red-400 mx-auto mb-3" />
                     <p className="text-red-400 font-bold text-2xl">DOM'S CHOICE</p>
                     <p className="text-white text-lg mt-2">{spinResult.label}</p>
                     {spinResult.description && <p className="text-slate-400 text-sm mt-1">{spinResult.description}</p>}
@@ -242,7 +242,7 @@ export default function SensationRoulettePage() {
                     </div>
                     {spinResult.durationMinutes && (
                       <p className="text-xs text-slate-500 mt-2 flex items-center justify-center gap-1">
-                        <Clock size={10} /> {spinResult.durationMinutes} min
+                        <Clock data-icon-tone="neutral" size={10} /> {spinResult.durationMinutes} min
                       </p>
                     )}
                   </div>
@@ -256,7 +256,7 @@ export default function SensationRoulettePage() {
                     </div>
                     {spinResult.durationMinutes && (
                       <p className="text-xs text-slate-500 mt-2 flex items-center justify-center gap-1">
-                        <Clock size={10} /> {spinResult.durationMinutes} min
+                        <Clock data-icon-tone="neutral" size={10} /> {spinResult.durationMinutes} min
                       </p>
                     )}
                   </div>
@@ -265,7 +265,7 @@ export default function SensationRoulettePage() {
             )}
             {!isSpinning && !spinResult && (
               <div className="text-center">
-                <RotateCcw size={48} className="text-slate-700 mx-auto mb-3" />
+                <RotateCcw data-icon-tone="neutral" size={48} className="text-slate-700 mx-auto mb-3" />
                 <p className="text-slate-500 uppercase tracking-wider text-sm">
                   {activeCards.length === 0 ? 'Load cards from the library to begin' : 'Ready to spin'}
                 </p>
@@ -282,7 +282,7 @@ export default function SensationRoulettePage() {
             disabled={activeCards.length === 0 || isSpinning}
             onClick={handleSpin}
           >
-            <RotateCcw size={20} className={`mr-2 ${isSpinning ? 'animate-spin' : ''}`} />
+            <RotateCcw data-icon-tone="neutral" size={20} className={`mr-2 ${isSpinning ? 'animate-spin' : ''}`} />
             {isSpinning ? 'Spinning...' : 'SPIN'}
           </Button>
 
@@ -296,7 +296,7 @@ export default function SensationRoulettePage() {
                   onClick={() => completeSpinMutation.mutate(latestSpin.id)}
                   disabled={completeSpinMutation.isPending}
                 >
-                  <Check size={16} className="mr-2" />
+                  <Check data-icon-tone="neutral" size={16} className="mr-2" />
                   Complete (+XP)
                 </Button>
               );
@@ -314,7 +314,7 @@ export default function SensationRoulettePage() {
               className={`uppercase tracking-wider text-sm ${showLibrary ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}`}
               onClick={() => { setShowLibrary(!showLibrary); setShowForm(false); }}
             >
-              <Library size={16} className="mr-2" />
+              <Library data-icon-tone="bronze" size={16} className="mr-2" />
               Sensation Library ({PREBUILT_SENSATIONS.length})
             </Button>
             <Button
@@ -322,7 +322,7 @@ export default function SensationRoulettePage() {
               className={`uppercase tracking-wider text-sm ${showForm ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-300'}`}
               onClick={() => { setShowForm(!showForm); setShowLibrary(false); }}
             >
-              <Plus size={16} className="mr-2" />
+              <Plus data-icon-tone="neutral" size={16} className="mr-2" />
               Custom Card
             </Button>
           </div>
@@ -330,7 +330,7 @@ export default function SensationRoulettePage() {
           {showLibrary && (
             <div className="bg-slate-900 border border-slate-800 rounded-xl p-4 mb-4">
               <div className="relative mb-3">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                <Search data-icon-tone="neutral" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                 <Input
                   data-testid="input-library-search"
                   placeholder="Search sensations..."
@@ -421,7 +421,7 @@ export default function SensationRoulettePage() {
                             {badge(sensation.cardType)}
                             <IntensityDots level={sensation.intensity} />
                             <span className="text-[10px] text-slate-500 flex items-center gap-0.5">
-                              <Clock size={8} /> {sensation.duration}
+                              <Clock data-icon-tone="neutral" size={8} /> {sensation.duration}
                             </span>
                           </div>
                         </div>
@@ -490,8 +490,8 @@ export default function SensationRoulettePage() {
                       className={`flex-1 py-2 rounded-lg text-xs font-bold uppercase transition-all ${cardType === t ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
                       onClick={() => setCardType(t)}
                     >
-                      {t === 'wild' && <Sparkles size={10} className="inline mr-1" />}
-                      {t === 'blackout' && <EyeOff size={10} className="inline mr-1" />}
+                      {t === 'wild' && <Sparkles data-icon-tone="ember" size={10} className="inline mr-1" />}
+                      {t === 'blackout' && <EyeOff data-icon-tone="security" size={10} className="inline mr-1" />}
                       {t}
                     </button>
                   ))}
@@ -515,7 +515,7 @@ export default function SensationRoulettePage() {
                   onClick={handleCreate}
                   disabled={createCardMutation.isPending}
                 >
-                  <Plus size={16} className="mr-2" />
+                  <Plus data-icon-tone="neutral" size={16} className="mr-2" />
                   Add Card
                 </Button>
                 <Button
@@ -542,7 +542,7 @@ export default function SensationRoulettePage() {
             <span className="text-white font-bold uppercase tracking-wider text-sm">Active Deck</span>
             <span className="text-xs bg-red-600/20 text-red-400 px-2 py-0.5 rounded-full font-bold">{activeCards.length}</span>
           </div>
-          {showActiveCards ? <ChevronUp size={16} className="text-slate-400" /> : <ChevronDown size={16} className="text-slate-400" />}
+          {showActiveCards ? <ChevronUp data-icon-tone="neutral" size={16} className="text-slate-400" /> : <ChevronDown data-icon-tone="neutral" size={16} className="text-slate-400" />}
         </button>
         {showActiveCards && (
           <div className="bg-slate-900/50 border border-t-0 border-slate-800 rounded-b-xl p-3 space-y-1.5">
@@ -564,7 +564,7 @@ export default function SensationRoulettePage() {
                     <IntensityDots level={card.intensity} />
                     {card.durationMinutes && (
                       <span className="text-[10px] text-slate-500 flex items-center gap-0.5">
-                        <Clock size={8} /> {card.durationMinutes}min
+                        <Clock data-icon-tone="neutral" size={8} /> {card.durationMinutes}min
                       </span>
                     )}
                   </div>
@@ -581,7 +581,7 @@ export default function SensationRoulettePage() {
                     onClick={() => deleteCardMutation.mutate(card.id)}
                     disabled={deleteCardMutation.isPending}
                   >
-                    <Trash2 size={14} />
+                    <Trash2 data-icon-tone="crimson" size={14} />
                   </Button>
                 )}
               </div>
@@ -600,7 +600,7 @@ export default function SensationRoulettePage() {
             <span className="text-white font-bold uppercase tracking-wider text-sm">Spin History</span>
             <span className="text-xs bg-slate-700 text-slate-400 px-2 py-0.5 rounded-full font-bold">{spins.length}</span>
           </div>
-          {showHistory ? <ChevronUp size={16} className="text-slate-400" /> : <ChevronDown size={16} className="text-slate-400" />}
+          {showHistory ? <ChevronUp data-icon-tone="neutral" size={16} className="text-slate-400" /> : <ChevronDown data-icon-tone="neutral" size={16} className="text-slate-400" />}
         </button>
         {showHistory && (
           <div className="border-t border-slate-800 p-4 space-y-2">
@@ -640,7 +640,7 @@ export default function SensationRoulettePage() {
                       onClick={() => completeSpinMutation.mutate(spin.id)}
                       disabled={completeSpinMutation.isPending}
                     >
-                      <Check size={12} className="mr-1" />
+                      <Check data-icon-tone="neutral" size={12} className="mr-1" />
                       Complete
                     </Button>
                   )}

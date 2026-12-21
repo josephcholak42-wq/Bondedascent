@@ -122,7 +122,7 @@ export function DevotionFlames({ flames }: { flames: FlameData[] }) {
                     filter: isExtinguished ? "grayscale(1)" : `drop-shadow(0 0 ${flame.flameLevel * 2 + 2}px ${config.glowColor})`,
                   }}
                 >
-                  <Flame
+                  <Flame data-icon-tone="ember"
                     size={config.size}
                     style={{ color: config.color }}
                     fill={isExtinguished ? "transparent" : config.color}

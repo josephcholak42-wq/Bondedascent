@@ -58,7 +58,7 @@ export default function ConsequencePanels({
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(220,38,38,0.2)" }}>
-              <Gavel size={14} className="text-red-500" />
+              <Gavel data-icon-tone="crimson" size={14} className="text-red-500" />
             </div>
             <span className="text-[11px] font-black uppercase tracking-[0.2em] text-red-500">
               Punishments
@@ -75,7 +75,7 @@ export default function ConsequencePanels({
               className="flex items-center gap-1 text-[9px] font-bold text-red-500/60 hover:text-red-400 uppercase tracking-wider transition-colors cursor-pointer"
               data-testid="button-open-punishment-chest"
             >
-              Arsenal <ChevronRight size={10} />
+              Arsenal <ChevronRight data-icon-tone="neutral" size={10} />
             </button>
           )}
         </div>
@@ -102,7 +102,7 @@ export default function ConsequencePanels({
                     )}
                     {p.duration && (
                       <span className="text-[9px] text-slate-600 flex items-center gap-0.5">
-                        <Clock size={8} /> {p.duration}
+                        <Clock data-icon-tone="neutral" size={8} /> {p.duration}
                       </span>
                     )}
                     <span className="text-[9px] text-red-600/50 uppercase font-semibold">
@@ -126,7 +126,7 @@ export default function ConsequencePanels({
           {activeDares.length > 0 && (
             <>
               <div className="flex items-center gap-2 pt-2 pb-1">
-                <Sparkles size={10} className="text-[#e87640]" />
+                <Sparkles data-icon-tone="ember" size={10} className="text-[#e87640]" />
                 <span className="text-[9px] font-bold text-[#e87640]/60 uppercase tracking-widest">Active Dares</span>
               </div>
               {activeDares.map((d: any) => (
@@ -164,7 +164,7 @@ export default function ConsequencePanels({
               {completedPunishments.slice(0, 3).map((p: any) => (
                 <div key={p.id} className="p-2 rounded-lg flex justify-between items-center opacity-40 mb-1">
                   <span className="text-xs text-red-600 line-through truncate">{p.name}</span>
-                  <CheckCircle size={12} className="text-red-700 shrink-0" />
+                  <CheckCircle data-icon-tone="neutral" size={12} className="text-red-700 shrink-0" />
                 </div>
               ))}
             </div>
@@ -172,7 +172,7 @@ export default function ConsequencePanels({
 
           {activePunishments.length === 0 && activeDares.length === 0 && completedPunishments.length === 0 && (
             <div className="text-center py-6">
-              <Gavel size={20} className="text-red-900/40 mx-auto mb-2" />
+              <Gavel data-icon-tone="crimson" size={20} className="text-red-900/40 mx-auto mb-2" />
               <div className="text-[10px] text-slate-700 uppercase tracking-wider">No punishments assigned</div>
             </div>
           )}
@@ -206,7 +206,7 @@ export default function ConsequencePanels({
         >
           <div className="flex items-center gap-2.5">
             <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "rgba(212,162,78,0.15)" }}>
-              <Gift size={14} className="text-[#d4a24e]" />
+              <Gift data-icon-tone="gold" size={14} className="text-[#d4a24e]" />
             </div>
             <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#d4a24e]">
               Rewards
@@ -223,7 +223,7 @@ export default function ConsequencePanels({
               className="flex items-center gap-1 text-[9px] font-bold text-[#d4a24e]/50 hover:text-[#d4a24e] uppercase tracking-wider transition-colors cursor-pointer"
               data-testid="button-open-reward-chest"
             >
-              Chest <ChevronRight size={10} />
+              Chest <ChevronRight data-icon-tone="neutral" size={10} />
             </button>
           )}
         </div>
@@ -250,7 +250,7 @@ export default function ConsequencePanels({
                     )}
                     {r.duration && (
                       <span className="text-[9px] text-slate-600 flex items-center gap-0.5">
-                        <Clock size={8} /> {r.duration}
+                        <Clock data-icon-tone="neutral" size={8} /> {r.duration}
                       </span>
                     )}
                   </div>
@@ -274,7 +274,7 @@ export default function ConsequencePanels({
               {redeemedRewards.slice(0, 3).map((r: any) => (
                 <div key={r.id} className="p-2 rounded-lg flex justify-between items-center opacity-40 mb-1">
                   <span className="text-xs text-[#d4a24e]/60 line-through truncate">{r.name}</span>
-                  <CheckCircle size={12} className="text-[#92400e] shrink-0" />
+                  <CheckCircle data-icon-tone="neutral" size={12} className="text-[#92400e] shrink-0" />
                 </div>
               ))}
             </div>
@@ -282,7 +282,7 @@ export default function ConsequencePanels({
 
           {activeRewards.length === 0 && redeemedRewards.length === 0 && (
             <div className="text-center py-6">
-              <Gift size={20} className="text-[#92400e]/40 mx-auto mb-2" />
+              <Gift data-icon-tone="gold" size={20} className="text-[#92400e]/40 mx-auto mb-2" />
               <div className="text-[10px] text-slate-700 uppercase tracking-wider">No rewards yet</div>
             </div>
           )}

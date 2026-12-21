@@ -111,7 +111,7 @@ const clerkAppearance = {
 function LoadingScreen() {
   return (
     <div className="after-dark-shell min-h-screen flex flex-col items-center justify-center gap-3">
-      <Loader2 className="animate-spin text-red-500" size={44} />
+      <Loader2 data-icon-tone="neutral" className="animate-spin text-red-500" size={44} />
       <p className="text-[11px] uppercase tracking-[0.2em] text-slate-400 font-black">Loading secure interface</p>
     </div>
   );

@@ -122,7 +122,7 @@ export default function PlaySessionsPage() {
 
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-3">
-          <Play className="text-red-600" size={28} />
+          <Play data-icon-tone="ember" className="text-red-600" size={28} />
           <h1 className="text-2xl font-bold text-white uppercase tracking-tighter">
             {userRole === 'dom' ? 'Scene Builder' : 'Scheduled Sessions'}
           </h1>
@@ -135,7 +135,7 @@ export default function PlaySessionsPage() {
       {userRole === 'dom' && (
         <div className="space-y-4 mb-8">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               data-testid="input-scene-search"
               type="text"
@@ -183,7 +183,7 @@ export default function PlaySessionsPage() {
                     <span className="text-[9px] text-slate-600 uppercase">{scene.category}</span>
                     <span className="text-[9px] text-slate-600">•</span>
                     <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
-                      <Clock size={8} />{scene.duration}
+                      <Clock data-icon-tone="neutral" size={8} />{scene.duration}
                     </span>
                     <span className="text-[9px] text-slate-600">•</span>
                     <IntensityDots level={scene.intensity} />
@@ -199,7 +199,7 @@ export default function PlaySessionsPage() {
                     )}
                   </div>
                 </div>
-                <Flame size={12} className="text-red-900 group-hover:text-red-400 transition-colors shrink-0" />
+                <Flame data-icon-tone="ember" size={12} className="text-red-900 group-hover:text-red-400 transition-colors shrink-0" />
               </button>
             ))}
             {filteredScenes.length === 0 && (
@@ -215,14 +215,14 @@ export default function PlaySessionsPage() {
               onClick={() => setShowScripts(!showScripts)}
               className="flex items-center gap-2 text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-2 cursor-pointer hover:text-slate-300 transition-colors"
             >
-              <ListOrdered size={12} />
+              <ListOrdered data-icon-tone="neutral" size={12} />
               Scene Scripts — Step-by-Step ({PREBUILT_SCENE_SCRIPTS.length})
-              {showScripts ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+              {showScripts ? <ChevronUp data-icon-tone="neutral" size={12} /> : <ChevronDown data-icon-tone="neutral" size={12} />}
             </button>
             {showScripts && (
               <div className="space-y-3 mb-4">
                 <div className="relative">
-                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <Search data-icon-tone="neutral" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     data-testid="input-script-search"
                     type="text"
@@ -267,12 +267,12 @@ export default function PlaySessionsPage() {
                             <span className="text-[9px] text-slate-600">•</span>
                             <span className="text-[9px] text-slate-500">{script.steps.length} steps</span>
                             <span className="text-[9px] text-slate-600">•</span>
-                            <span className="text-[9px] text-red-500/60 flex items-center gap-0.5"><Clock size={8} />{script.duration}</span>
+                            <span className="text-[9px] text-red-500/60 flex items-center gap-0.5"><Clock data-icon-tone="neutral" size={8} />{script.duration}</span>
                             <span className="text-[9px] text-slate-600">•</span>
                             <IntensityDots level={script.intensity} />
                           </div>
                         </div>
-                        {expandedScript === i ? <ChevronUp size={14} className="text-slate-500" /> : <ChevronDown size={14} className="text-slate-500" />}
+                        {expandedScript === i ? <ChevronUp data-icon-tone="neutral" size={14} className="text-slate-500" /> : <ChevronDown data-icon-tone="neutral" size={14} className="text-slate-500" />}
                       </button>
                       {expandedScript === i && (
                         <div className="px-3 pb-3 space-y-1.5 border-t border-red-900/10 pt-2">
@@ -310,9 +310,9 @@ export default function PlaySessionsPage() {
               onClick={() => setShowCustomForm(!showCustomForm)}
               className="flex items-center gap-2 text-[10px] text-slate-500 uppercase tracking-widest font-bold mb-2 cursor-pointer hover:text-slate-300 transition-colors"
             >
-              <Plus size={12} />
+              <Plus data-icon-tone="neutral" size={12} />
               Custom Session
-              {showCustomForm ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+              {showCustomForm ? <ChevronUp data-icon-tone="neutral" size={12} /> : <ChevronDown data-icon-tone="neutral" size={12} />}
             </button>
             {showCustomForm && (
               <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 space-y-4" data-testid="form-create-session">
@@ -481,7 +481,7 @@ export default function PlaySessionsPage() {
 
             {session.scheduledFor && (
               <div className="flex items-center gap-1 text-[10px] text-slate-500 mb-2" data-testid={`text-scheduled-${session.id}`}>
-                <Clock size={10} />
+                <Clock data-icon-tone="neutral" size={10} />
                 {new Date(session.scheduledFor).toLocaleDateString()}
               </div>
             )}
@@ -493,7 +493,7 @@ export default function PlaySessionsPage() {
             {session.status !== 'completed' && (
               <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can complete sessions">
                 <Button data-testid={`button-complete-${session.id}`} variant="outline" size="sm" className="border-red-700 text-red-500 hover:bg-red-700 hover:text-white mt-3 text-[10px] uppercase tracking-wider" onClick={() => handleComplete(session.id)} disabled={updateMutation.isPending}>
-                  <Check size={12} className="mr-1" /> Complete
+                  <Check data-icon-tone="neutral" size={12} className="mr-1" /> Complete
                 </Button>
               </RoleGatedAction>
             )}
@@ -515,7 +515,7 @@ export default function PlaySessionsPage() {
                   <h3 className="text-red-500 font-semibold text-sm uppercase tracking-wide line-through flex-1 min-w-0 truncate" data-testid={`text-title-${session.id}`}>
                     {session.title || 'Untitled Session'}
                   </h3>
-                  <Check size={16} className="text-red-500 shrink-0 ml-2" />
+                  <Check data-icon-tone="neutral" size={16} className="text-red-500 shrink-0 ml-2" />
                 </div>
                 {session.activities && session.activities.length > 0 && (
                   <div className="flex flex-wrap gap-1 mb-1">

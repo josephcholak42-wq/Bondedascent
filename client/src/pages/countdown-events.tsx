@@ -68,7 +68,7 @@ export default function CountdownEventsPage() {
 
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-3">
-          <Timer className="text-red-600" size={28} />
+          <Timer data-icon-tone="ember" className="text-red-600" size={28} />
           <h1 className="text-2xl font-bold text-white uppercase tracking-tighter">
             {userRole === 'dom' ? 'Countdown Events' : 'Upcoming Events'}
           </h1>
@@ -81,7 +81,7 @@ export default function CountdownEventsPage() {
           className="border-red-600 text-red-500 hover:bg-red-600 hover:text-white"
           onClick={() => setShowForm(!showForm)}
         >
-          <Plus size={16} className="mr-1" /> New Event
+          <Plus data-icon-tone="neutral" size={16} className="mr-1" /> New Event
         </RoleGatedButton>
       </div>
       <p className="text-sm text-slate-400 mb-8" data-testid="text-page-description">
@@ -192,7 +192,7 @@ export default function CountdownEventsPage() {
                   </span>
                   <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can delete events">
                     <Button data-testid={`button-delete-${event.id}`} variant="ghost" size="sm" className="text-slate-500 hover:text-red-500" onClick={() => handleDelete(event.id)} disabled={deleteMutation.isPending}>
-                      <Trash2 size={16} />
+                      <Trash2 data-icon-tone="crimson" size={16} />
                     </Button>
                   </RoleGatedAction>
                 </div>
@@ -200,12 +200,12 @@ export default function CountdownEventsPage() {
 
               {isPassed ? (
                 <div className="flex items-center gap-2 text-slate-500 mt-2" data-testid={`text-passed-${event.id}`}>
-                  <Clock size={16} />
+                  <Clock data-icon-tone="neutral" size={16} />
                   <span className="uppercase tracking-wider text-sm font-semibold">Passed</span>
                 </div>
               ) : (
                 <div className="flex items-center gap-4 mt-3" data-testid={`text-countdown-${event.id}`}>
-                  <Clock size={16} className="text-red-600" />
+                  <Clock data-icon-tone="neutral" size={16} className="text-red-600" />
                   <div className="flex gap-3">
                     <div className="text-center">
                       <div className="text-xl font-bold text-white font-mono">{countdown.days}</div>

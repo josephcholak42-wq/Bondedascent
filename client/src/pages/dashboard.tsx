@@ -1247,7 +1247,7 @@ export default function BondedAscentApp() {
                     data-testid="img-profile-pic"
                   />
                 ) : (
-                  <User
+                  <User data-icon-tone="neutral"
                     size={40}
                     className={
                       userRole === "dom" ? "text-red-500" : "text-red-400"
@@ -1256,11 +1256,11 @@ export default function BondedAscentApp() {
                 )}
               </div>
               <div className="absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                <Camera size={24} className="text-white" />
+                <Camera data-icon-tone="neutral" size={24} className="text-white" />
               </div>
               {uploadProfilePicMutation.isPending && (
                 <div className="absolute inset-0 rounded-full bg-black/70 flex items-center justify-center">
-                  <Loader2 size={24} className="text-red-400 animate-spin" />
+                  <Loader2 data-icon-tone="neutral" size={24} className="text-red-400 animate-spin" />
                 </div>
               )}
             </div>
@@ -1322,7 +1322,7 @@ export default function BondedAscentApp() {
                   boxShadow: `0 0 15px var(--role-glow)`,
                 }}
               >
-                <ShieldAlert size={24} className="text-red-500" />
+                <ShieldAlert data-icon-tone="crimson" size={24} className="text-red-500" />
               </div>
               <div>
                 <div className="font-bold text-red-500 text-lg uppercase tracking-wide">
@@ -1357,7 +1357,7 @@ export default function BondedAscentApp() {
                     {partner.profilePic ? (
                       <img src={partner.profilePic} alt={partner.username} className="w-full h-full object-cover" />
                     ) : (
-                      <Heart size={20} className="text-red-400" />
+                      <Heart data-icon-tone="communication" size={20} className="text-red-400" />
                     )}
                   </div>
                   <div>
@@ -1380,7 +1380,7 @@ export default function BondedAscentApp() {
                   disabled={unlinkPartnerMutation.isPending}
                 >
                   {unlinkPartnerMutation.isPending ? (
-                    <Loader2 className="animate-spin" size={14} />
+                    <Loader2 data-icon-tone="neutral" className="animate-spin" size={14} />
                   ) : (
                     "Dissolve Bond"
                   )}
@@ -1388,7 +1388,7 @@ export default function BondedAscentApp() {
               </div>
             ) : (
               <ProfileItem
-                icon={<Anchor size={20} />}
+                icon={<Anchor data-icon-tone="bronze" size={20} />}
                 label="Connect to Partner"
                 onClick={() => openModal("pair")}
               />
@@ -1399,7 +1399,7 @@ export default function BondedAscentApp() {
             <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
               Quick Access
             </h3>
-            <FeatureDrawer title="Stats Overview" icon={<Zap size={14} className="text-red-400" />} defaultOpen>
+            <FeatureDrawer title="Stats Overview" icon={<Zap data-icon-tone="ember" size={14} className="text-red-400" />} defaultOpen>
               <div className="grid grid-cols-4 gap-2">
                 <div className="bg-gradient-to-b from-red-950/40 to-transparent border border-red-800/25 rounded-xl p-2.5 text-center">
                   <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Standing</div>
@@ -1424,7 +1424,7 @@ export default function BondedAscentApp() {
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Devotion Flames" icon={<Flame size={14} className="text-orange-400" />} defaultOpen>
+            <FeatureDrawer title="Devotion Flames" icon={<Flame data-icon-tone="ember" size={14} className="text-orange-400" />} defaultOpen>
               <DevotionFlames flames={devotionFlames} />
             </FeatureDrawer>
 
@@ -1451,7 +1451,7 @@ export default function BondedAscentApp() {
               <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
                 Control Panel
               </h3>
-              <FeatureDrawer title="Access Control" icon={<Sliders size={14} className="text-red-400" />}>
+              <FeatureDrawer title="Access Control" icon={<Sliders data-icon-tone="neutral" size={14} className="text-red-400" />}>
                 <div className="space-y-2">
                   {[
                     { key: "dares", label: "Dares", icon: Dices },
@@ -1481,10 +1481,10 @@ export default function BondedAscentApp() {
                 </div>
               </FeatureDrawer>
 
-              <FeatureDrawer title="Crisis Override" icon={<ShieldAlert size={14} className="text-red-500" />}>
+              <FeatureDrawer title="Crisis Override" icon={<ShieldAlert data-icon-tone="crimson" size={14} className="text-red-500" />}>
                 <div className="flex items-center justify-between p-3 bg-gradient-to-r from-red-950/30 to-slate-950 border border-red-900/30 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <ShieldAlert size={20} className="text-red-500" />
+                    <ShieldAlert data-icon-tone="crimson" size={20} className="text-red-500" />
                     <div>
                       <div className="text-[11px] font-bold text-white uppercase tracking-wider">Force Crisis</div>
                       <div className="text-[9px] text-slate-500">Halt all operations</div>
@@ -1505,7 +1505,7 @@ export default function BondedAscentApp() {
               Progression
             </h3>
             <ProfileItem
-              icon={<Crown size={20} />}
+              icon={<Crown data-icon-tone="gold" size={20} />}
               label="Ascension Path"
               onClick={() => navigateView("ascension-path")}
             />
@@ -1516,17 +1516,17 @@ export default function BondedAscentApp() {
               Dynamic Management
             </h3>
             <ProfileItem
-              icon={<Zap size={20} />}
+              icon={<Zap data-icon-tone="ember" size={20} />}
               label="Punishments & Rewards"
               onClick={() => navigateView("punishments")}
             />
             <ProfileItem
-              icon={<Crown size={20} />}
+              icon={<Crown data-icon-tone="gold" size={20} />}
               label="Rewards Arsenal"
               onClick={() => navigateView("reward-arsenal")}
             />
             <ProfileItem
-              icon={<Siren size={20} />}
+              icon={<Siren data-icon-tone="ember" size={20} />}
               label="Punishment Arsenal"
               onClick={() => navigateView("punishment-chest")}
             />
@@ -1545,13 +1545,13 @@ export default function BondedAscentApp() {
             </h3>
             {(user?.originalRole === "dom" || roleSwitchEnabled) && (
               <ProfileItem
-                icon={<RefreshCw size={20} />}
+                icon={<RefreshCw data-icon-tone="neutral" size={20} />}
                 label={`Switch to ${userRole === "sub" ? "Dom" : "Sub"} View`}
                 onClick={handleSwitchRole}
               />
             )}
             <ProfileItem
-              icon={<LogOut size={20} />}
+              icon={<LogOut data-icon-tone="neutral" size={20} />}
               label="Log Out"
               onClick={handleLogout}
             />
@@ -1567,7 +1567,7 @@ export default function BondedAscentApp() {
             onClick={() => navigateView("profile")}
             className="flex items-center gap-2 text-slate-400 hover:text-white mb-6 uppercase text-xs font-bold tracking-widest cursor-pointer"
           >
-            <ChevronRight className="rotate-180" size={14} /> Back to Profile
+            <ChevronRight data-icon-tone="neutral" className="rotate-180" size={14} /> Back to Profile
           </button>
           <h2 className="text-2xl font-black text-white uppercase mb-6">
             Punishments & Rewards
@@ -1594,7 +1594,7 @@ export default function BondedAscentApp() {
                     )}
                     {p.duration && (
                       <span className="text-[9px] text-slate-600 flex items-center gap-0.5">
-                        <Clock size={8} />
+                        <Clock data-icon-tone="neutral" size={8} />
                         {p.duration}
                       </span>
                     )}
@@ -1618,10 +1618,10 @@ export default function BondedAscentApp() {
                       <div className="font-bold text-red-500 uppercase tracking-wide text-sm line-through">{p.name}</div>
                       <div className="flex items-center gap-2 mt-0.5">
                         {p.category && <span className="text-[9px] text-slate-600 uppercase">{p.category}</span>}
-                        {p.duration && <span className="text-[9px] text-slate-600 flex items-center gap-0.5"><Clock size={8} />{p.duration}</span>}
+                        {p.duration && <span className="text-[9px] text-slate-600 flex items-center gap-0.5"><Clock data-icon-tone="neutral" size={8} />{p.duration}</span>}
                       </div>
                     </div>
-                    <CheckCircle size={16} className="text-red-500 shrink-0" />
+                    <CheckCircle data-icon-tone="neutral" size={16} className="text-red-500 shrink-0" />
                   </div>
                 ))}
               </div>
@@ -1672,7 +1672,7 @@ export default function BondedAscentApp() {
                         {r.duration && <span className="text-[9px] text-slate-600">{r.duration}</span>}
                       </div>
                     </div>
-                    <CheckCircle size={16} className="text-red-500 shrink-0" />
+                    <CheckCircle data-icon-tone="neutral" size={16} className="text-red-500 shrink-0" />
                   </div>
                 ))}
               </div>
@@ -1707,7 +1707,7 @@ export default function BondedAscentApp() {
             className="flex items-center gap-2 text-slate-400 hover:text-white mb-6 uppercase text-xs font-bold tracking-widest cursor-pointer"
             data-testid="button-back-from-ascension"
           >
-            <ChevronRight className="rotate-180" size={14} /> Back to Profile
+            <ChevronRight data-icon-tone="neutral" className="rotate-180" size={14} /> Back to Profile
           </button>
           <AscensionPath />
         </div>
@@ -1721,7 +1721,7 @@ export default function BondedAscentApp() {
             onClick={() => navigateView("profile")}
             className="flex items-center gap-2 text-slate-400 hover:text-white mb-6 uppercase text-xs font-bold tracking-widest cursor-pointer"
           >
-            <ChevronRight className="rotate-180" size={14} /> Back to Profile
+            <ChevronRight data-icon-tone="neutral" className="rotate-180" size={14} /> Back to Profile
           </button>
           <StickerBoard
             stickers={stickersList}
@@ -1770,7 +1770,7 @@ export default function BondedAscentApp() {
         <div className="animate-in slide-in-from-right duration-500 space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-black text-white uppercase flex items-center gap-3">
-              <Terminal size={24} className="text-red-600" /> Activity Log
+              <Terminal data-icon-tone="neutral" size={24} className="text-red-600" /> Activity Log
             </h2>
             {activityLog.length > 0 && (
               <Button
@@ -1780,7 +1780,7 @@ export default function BondedAscentApp() {
                 className="border-red-900/50 text-red-400 hover:bg-red-950/50 uppercase text-[10px] tracking-wider font-bold"
                 onClick={handleShareActivity}
               >
-                <Send size={12} className="mr-1.5" /> Share
+                <Send data-icon-tone="communication" size={12} className="mr-1.5" /> Share
               </Button>
             )}
           </div>
@@ -1792,7 +1792,7 @@ export default function BondedAscentApp() {
               >
                 <div className="flex items-center gap-4">
                   <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500 group-hover:text-red-500">
-                    <FileText size={18} />
+                    <FileText data-icon-tone="neutral" size={18} />
                   </div>
                   <div>
                     <div className="text-sm font-bold text-white uppercase tracking-wider">
@@ -1824,7 +1824,7 @@ export default function BondedAscentApp() {
       return (
         <div className="animate-in slide-in-from-right duration-500 space-y-6">
           <h2 className="text-2xl font-black text-white uppercase mb-6 flex items-center gap-3">
-            <BookOpen size={24} className="text-rose-800" /> Reflection Journal
+            <BookOpen data-icon-tone="bronze" size={24} className="text-rose-800" /> Reflection Journal
           </h2>
           <div className="bg-slate-900/30 border border-white/5 p-6 rounded-2xl">
             <div className="mb-6">
@@ -1848,7 +1848,7 @@ export default function BondedAscentApp() {
               className="w-full bg-red-950/50 border border-rose-700/30 text-rose-400 hover:bg-rose-900/50"
             >
               {createJournalMutation.isPending ? (
-                <Loader2 className="animate-spin" size={16} />
+                <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} />
               ) : (
                 "Save Journal Entry"
               )}
@@ -1885,7 +1885,7 @@ export default function BondedAscentApp() {
       return (
         <div className="animate-in slide-in-from-right duration-500 space-y-8">
           <h2 className="text-2xl font-black text-white uppercase mb-6 flex items-center gap-3">
-            <Activity size={24} className="text-red-600" /> Bond Statistics
+            <Activity data-icon-tone="ember" size={24} className="text-red-600" /> Bond Statistics
           </h2>
 
           <div className="grid grid-cols-2 gap-4">
@@ -1985,7 +1985,7 @@ export default function BondedAscentApp() {
 
     return (
       <div className="h-[60vh] flex flex-col items-center justify-center text-center p-8 opacity-50 border-2 border-dashed border-white/10 rounded-3xl bg-black/20 m-4 animate-in fade-in">
-        <Key size={64} className="mb-6 text-slate-600" />
+        <Key data-icon-tone="security" size={64} className="mb-6 text-slate-600" />
         <h2 className="text-3xl font-black uppercase text-slate-700">
           Module Active
         </h2>
@@ -2002,7 +2002,7 @@ export default function BondedAscentApp() {
 
       {isCrisisMode && (
         <div className="fixed inset-0 z-[100] bg-red-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-8 animate-in fade-in duration-300">
-          <ShieldAlert size={64} className="text-white mb-5" />
+          <ShieldAlert data-icon-tone="crimson" size={64} className="text-white mb-5" />
           <h1 className="text-3xl font-bold text-white tracking-tight mb-3 text-center">
             Crisis Mode Active
           </h1>
@@ -2024,7 +2024,7 @@ export default function BondedAscentApp() {
       <aside className="w-16 lg:w-52 bg-[#0c0c0e] border-r border-white/[0.07] hidden md:flex flex-col py-5 px-2.5 z-20 shrink-0">
         <div className="flex items-center gap-2.5 px-2.5 mb-7">
           <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center shrink-0">
-            <Lock className="text-red-500" size={16} />
+            <Lock data-icon-tone="security" className="text-red-500" size={16} />
           </div>
           <span className="hidden lg:inline text-sm font-bold text-white tracking-tight truncate">
             Bonded<span className="text-red-500">Ascent</span>
@@ -2033,45 +2033,45 @@ export default function BondedAscentApp() {
 
         <nav className="flex flex-col gap-1 flex-1">
           <SidebarIcon
-            icon={<Home />}
+            icon={<Home data-icon-tone="neutral" />}
             label="Dynamic"
             active={activeView === "dashboard"}
             onClick={goToDynamic}
           />
           <SidebarIcon
-            icon={<Zap />}
+            icon={<Zap data-icon-tone="ember" />}
             label="Command Center"
             active={activeView === "command-center"}
             onClick={goToCommandCenter}
           />
           <SidebarIcon
-            icon={<Flame />}
+            icon={<Flame data-icon-tone="ember" />}
             label="Playroom"
             active={activeView === "playroom"}
             onClick={goToPlayroom}
           />
           <div className="my-2 border-t border-white/[0.06]" />
           <SidebarIcon
-            icon={<Terminal />}
+            icon={<Terminal data-icon-tone="neutral" />}
             label="Protocols"
             active={activeView === "resume"}
             onClick={() => goToDynamicView("resume")}
           />
           <SidebarIcon
-            icon={<BookOpen />}
+            icon={<BookOpen data-icon-tone="bronze" />}
             label="Journal"
             active={activeView === "journal"}
             onClick={() => goToDynamicView("journal")}
           />
           <SidebarIcon
-            icon={<Activity />}
+            icon={<Activity data-icon-tone="ember" />}
             label="Stats"
             active={activeView === "stats"}
             onClick={() => goToDynamicView("stats")}
           />
           {userRole === "sub" && (
             <SidebarIcon
-              icon={<Gift />}
+              icon={<Gift data-icon-tone="gold" />}
               label="Rewards"
               active={activeView === "reward-chest"}
               onClick={() => goToDynamicView("reward-chest")}
@@ -2079,7 +2079,7 @@ export default function BondedAscentApp() {
           )}
           <div className="mt-auto pt-4 border-t border-white/[0.07]">
             <SidebarIcon
-              icon={<Settings />}
+              icon={<Settings data-icon-tone="neutral" />}
               label="Profile & Settings"
               active={activeView === "profile"}
               onClick={() => goToDynamicView("profile")}
@@ -2093,7 +2093,7 @@ export default function BondedAscentApp() {
           <div className="max-w-5xl mx-auto w-full flex justify-between items-center gap-3">
             <div className="flex items-center gap-2.5">
               <div className="flex items-center gap-2 md:hidden">
-                <Lock className="text-red-500" size={15} />
+                <Lock data-icon-tone="security" className="text-red-500" size={15} />
                 <span className="text-sm font-semibold text-white">
                   Bonded<span className="text-red-500">Ascent</span>
                 </span>
@@ -2116,7 +2116,7 @@ export default function BondedAscentApp() {
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-950/50 hover:bg-red-900/60 border border-red-800/50 text-red-300 text-xs font-medium transition-colors cursor-pointer"
                 title="Safeword / Emergency — tap to immediately pause everything"
               >
-                <ShieldAlert size={14} className="text-red-400" />
+                <ShieldAlert data-icon-tone="crimson" size={14} className="text-red-400" />
                 <span>Safeword</span>
               </button>
 
@@ -2133,7 +2133,7 @@ export default function BondedAscentApp() {
                   {user?.profilePic ? (
                     <img src={user.profilePic} alt={user?.username || ""} className="w-full h-full object-cover" />
                   ) : (
-                    <User size={14} className="text-zinc-400" />
+                    <User data-icon-tone="neutral" size={14} className="text-zinc-400" />
                   )}
                 </div>
                 <span className="text-xs font-medium text-zinc-200 hidden sm:inline">
@@ -2167,19 +2167,19 @@ export default function BondedAscentApp() {
 
         <div className="md:hidden absolute bottom-0 w-full bg-[#0c0c0e]/95 backdrop-blur-xl border-t border-white/[0.08] px-1 pt-2 pb-5 flex justify-around items-center z-30">
           <MobileNavIcon
-            icon={<Home />}
+            icon={<Home data-icon-tone="neutral" />}
             label="Dynamic"
             active={activeView === "dashboard"}
             onClick={goToDynamic}
           />
           <MobileNavIcon
-            icon={<Zap />}
+            icon={<Zap data-icon-tone="ember" />}
             label="Command"
             active={activeView === "command-center"}
             onClick={goToCommandCenter}
           />
           <MobileNavIcon
-            icon={<Flame />}
+            icon={<Flame data-icon-tone="ember" />}
             label="Playroom"
             active={activeView === "playroom"}
             onClick={goToPlayroom}
@@ -2190,7 +2190,7 @@ export default function BondedAscentApp() {
             data-testid="mobile-whisper-nav"
           >
             <div className="relative p-1 text-[#b87333]">
-              <MessageSquare size={20} />
+              <MessageSquare data-icon-tone="communication" size={20} />
               {(unreadWhisperData?.count ?? 0) > 0 && (
                 <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-[16px] rounded-full bg-red-600 flex items-center justify-center text-[9px] font-semibold text-white px-1">
                   {unreadWhisperData?.count}
@@ -2200,7 +2200,7 @@ export default function BondedAscentApp() {
             <span className="text-[10px] text-[#b87333] font-medium">Whisper</span>
           </button>
           <MobileNavIcon
-            icon={<Settings />}
+            icon={<Settings data-icon-tone="neutral" />}
             label="Profile"
             active={activeView === "profile"}
             onClick={() => goToDynamicView("profile")}
@@ -2215,7 +2215,7 @@ export default function BondedAscentApp() {
             onClick={() => closeModal()}
             className="absolute top-4 right-4 z-50 w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all backdrop-blur-sm cursor-pointer"
           >
-            <X size={20} />
+            <X data-icon-tone="neutral" size={20} />
           </button>
           <div className="absolute top-4 left-0 right-0 z-40 flex justify-center pointer-events-none">
             <h2 className="text-[10px] font-black text-slate-400/60 uppercase tracking-[0.4em]">
@@ -2260,12 +2260,12 @@ export default function BondedAscentApp() {
               }}
               className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors cursor-pointer z-50"
             >
-              <X size={24} />
+              <X data-icon-tone="neutral" size={24} />
             </button>
 
             {modal === "safeword" && (
               <div className="text-center p-4">
-                <ShieldAlert
+                <ShieldAlert data-icon-tone="crimson"
                   size={64}
                   className="mx-auto text-slate-300 mb-6 animate-bounce"
                 />
@@ -2288,7 +2288,7 @@ export default function BondedAscentApp() {
             {modal === "pair" && (
               <div className="p-4 space-y-6">
                 <div className="text-center mb-4">
-                  <Anchor size={48} className="mx-auto text-red-500 mb-2" />
+                  <Anchor data-icon-tone="bronze" size={48} className="mx-auto text-red-500 mb-2" />
                   <h2 className="text-xl font-black text-white uppercase">
                     Connect to Partner
                   </h2>
@@ -2299,12 +2299,12 @@ export default function BondedAscentApp() {
 
                 {pairError && (
                   <div className="bg-red-900/20 border border-red-500/30 p-3 rounded-lg text-xs text-red-400 flex items-center gap-2">
-                    <AlertCircle size={14} /> {pairError}
+                    <AlertCircle data-icon-tone="crimson" size={14} /> {pairError}
                   </div>
                 )}
                 {pairSuccess && (
                   <div className="bg-red-900/20 border border-red-500/30 p-3 rounded-lg text-xs text-red-400 flex items-center gap-2">
-                    <CheckCircle size={14} /> {pairSuccess}
+                    <CheckCircle data-icon-tone="neutral" size={14} /> {pairSuccess}
                   </div>
                 )}
 
@@ -2345,7 +2345,7 @@ export default function BondedAscentApp() {
                         disabled={generatePairCodeMutation.isPending}
                       >
                         {generatePairCodeMutation.isPending ? (
-                          <Loader2 className="animate-spin" size={16} />
+                          <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} />
                         ) : (
                           "Generate Invite Code"
                         )}
@@ -2432,7 +2432,7 @@ export default function BondedAscentApp() {
                         }
                       >
                         {joinPairCodeMutation.isPending ? (
-                          <Loader2 className="animate-spin" size={16} />
+                          <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} />
                         ) : (
                           "Join"
                         )}
@@ -2446,7 +2446,7 @@ export default function BondedAscentApp() {
             {modal === "dom_tasks" && (
               <div className="p-4 space-y-6 overflow-y-auto">
                 <div className="text-center mb-4">
-                  <List size={48} className="mx-auto text-slate-500 mb-2" />
+                  <List data-icon-tone="neutral" size={48} className="mx-auto text-slate-500 mb-2" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Assign Protocols
                   </h2>
@@ -2494,7 +2494,7 @@ export default function BondedAscentApp() {
                         }}
                         disabled={createPartnerTaskMutation.isPending}
                       >
-                        <Check size={16} />
+                        <Check data-icon-tone="neutral" size={16} />
                       </Button>
                     </div>
                     <div className="space-y-2">
@@ -2512,9 +2512,9 @@ export default function BondedAscentApp() {
                             {t.text}
                           </span>
                           {t.done ? (
-                            <CheckCircle size={16} className="text-red-500" />
+                            <CheckCircle data-icon-tone="neutral" size={16} className="text-red-500" />
                           ) : (
-                            <Clock size={16} className="text-slate-600" />
+                            <Clock data-icon-tone="neutral" size={16} className="text-slate-600" />
                           )}
                         </div>
                       ))}
@@ -2532,7 +2532,7 @@ export default function BondedAscentApp() {
             {modal === "grant_rewards" && (
               <div className="p-4 space-y-4 overflow-y-auto">
                 <div className="text-center mb-2">
-                  <Gift size={48} className="mx-auto text-red-500 mb-2" />
+                  <Gift data-icon-tone="gold" size={48} className="mx-auto text-red-500 mb-2" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Grant Rewards
                   </h2>
@@ -2554,7 +2554,7 @@ export default function BondedAscentApp() {
                         {rewards.map((r) => (
                           <div key={r.id} className="flex justify-between items-center p-3 bg-slate-900/50 border border-white/5 rounded-xl">
                             <div className="flex items-center gap-3">
-                              <div className="p-2 bg-red-500/10 rounded-full text-red-400"><Star size={14} /></div>
+                              <div className="p-2 bg-red-500/10 rounded-full text-red-400"><Star data-icon-tone="gold" size={14} /></div>
                               <div>
                                 <span className="text-sm font-bold text-slate-300">{r.name}</span>
                                 {(r.category || r.duration) && (
@@ -2584,7 +2584,7 @@ export default function BondedAscentApp() {
                           <button key={i} data-testid={`button-prebuilt-reward-${i}`} onClick={() => { createPartnerRewardMutation.mutate({ name: r.name, category: r.category, duration: r.duration }); setRewardSearch(''); setRewardCategoryFilter(null); }} className="w-full text-left p-2.5 bg-slate-900/50 hover:bg-red-950/30 border border-white/5 hover:border-red-500/30 rounded-lg transition-all cursor-pointer group">
                             <div className="flex justify-between items-start">
                               <span className="text-xs font-medium text-slate-300 group-hover:text-red-300 leading-tight">{r.name}</span>
-                              <Plus size={12} className="text-slate-600 group-hover:text-red-400 shrink-0 ml-2 mt-0.5" />
+                              <Plus data-icon-tone="neutral" size={12} className="text-slate-600 group-hover:text-red-400 shrink-0 ml-2 mt-0.5" />
                             </div>
                             <div className="flex gap-2 mt-1">
                               <span className="text-[9px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">{r.category}</span>
@@ -2601,7 +2601,7 @@ export default function BondedAscentApp() {
                       <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2">Custom Reward</h3>
                       <div className="flex gap-2">
                         <input data-testid="input-reward-name" type="text" value={newRewardName} onChange={(e) => setNewRewardName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && newRewardName.trim() && (() => { createPartnerRewardMutation.mutate({ name: newRewardName }); setNewRewardName(""); })()} placeholder="Custom reward name..." className="flex-1 bg-black/40 border border-slate-700 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-red-500" style={{ fontSize: '16px' }} />
-                        <Button data-testid="button-create-reward" className="bg-red-700 hover:bg-red-500 cursor-pointer" onClick={() => { if (newRewardName.trim()) { createPartnerRewardMutation.mutate({ name: newRewardName }); setNewRewardName(""); } }} disabled={createPartnerRewardMutation.isPending}><Plus size={16} /></Button>
+                        <Button data-testid="button-create-reward" className="bg-red-700 hover:bg-red-500 cursor-pointer" onClick={() => { if (newRewardName.trim()) { createPartnerRewardMutation.mutate({ name: newRewardName }); setNewRewardName(""); } }} disabled={createPartnerRewardMutation.isPending}><Plus data-icon-tone="neutral" size={16} /></Button>
                       </div>
                     </div>
                   </>
@@ -2612,7 +2612,7 @@ export default function BondedAscentApp() {
             {modal === "assign_punish" && (
               <div className="p-4 space-y-4">
                 <div className="text-center mb-2">
-                  <Gavel size={48} className="mx-auto text-red-600 mb-2" />
+                  <Gavel data-icon-tone="crimson" size={48} className="mx-auto text-red-600 mb-2" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Discipline
                   </h2>
@@ -2629,7 +2629,7 @@ export default function BondedAscentApp() {
                 ) : (
                   <>
                     <div className="relative">
-                      <Search
+                      <Search data-icon-tone="neutral"
                         size={14}
                         className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
                       />
@@ -2706,12 +2706,12 @@ export default function BondedAscentApp() {
                                   •
                                 </span>
                                 <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
-                                  <Clock size={8} />
+                                  <Clock data-icon-tone="neutral" size={8} />
                                   {p.duration}
                                 </span>
                               </div>
                             </div>
-                            <Gavel
+                            <Gavel data-icon-tone="crimson"
                               size={12}
                               className="text-red-900 group-hover:text-red-400 transition-colors shrink-0"
                             />
@@ -2761,7 +2761,7 @@ export default function BondedAscentApp() {
                           }}
                           disabled={createPartnerPunishmentMutation.isPending}
                         >
-                          <Plus size={16} />
+                          <Plus data-icon-tone="neutral" size={16} />
                         </Button>
                       </div>
                     </div>
@@ -2773,7 +2773,7 @@ export default function BondedAscentApp() {
             {modal === "review_checkins" && (
               <div className="p-4 space-y-6 overflow-y-auto">
                 <div className="text-center mb-4">
-                  <FileSignature
+                  <FileSignature data-icon-tone="bronze"
                     size={48}
                     className="mx-auto text-red-600 mb-2"
                   />
@@ -2842,7 +2842,7 @@ export default function BondedAscentApp() {
                               }
                               disabled={reviewPartnerCheckInMutation.isPending}
                             >
-                              <Check size={14} className="mr-1" /> Approve (+10
+                              <Check data-icon-tone="neutral" size={14} className="mr-1" /> Approve (+10
                               XP)
                             </Button>
                             <Button
@@ -2859,7 +2859,7 @@ export default function BondedAscentApp() {
                               }
                               disabled={reviewPartnerCheckInMutation.isPending}
                             >
-                              <XCircle size={14} className="mr-1" /> Reject
+                              <XCircle data-icon-tone="crimson" size={14} className="mr-1" /> Reject
                             </Button>
                           </div>
                         </div>
@@ -2878,7 +2878,7 @@ export default function BondedAscentApp() {
             {modal === "dom_inspect" && (
               <div className="p-4 space-y-6 overflow-y-auto">
                 <div className="text-center">
-                  <Crosshair
+                  <Crosshair data-icon-tone="ember"
                     size={48}
                     className="mx-auto text-red-600 mb-4"
                   />
@@ -2932,9 +2932,9 @@ export default function BondedAscentApp() {
                           disabled={createAccusationMutation.isPending}
                         >
                           {createAccusationMutation.isPending ? (
-                            <Loader2 size={16} className="animate-spin" />
+                            <Loader2 data-icon-tone="neutral" size={16} className="animate-spin" />
                           ) : (
-                            <SendHorizonal size={16} />
+                            <SendHorizonal data-icon-tone="communication" size={16} />
                           )}
                         </Button>
                       </div>
@@ -3038,7 +3038,7 @@ export default function BondedAscentApp() {
                                     reviewPartnerCheckInMutation.isPending
                                   }
                                 >
-                                  <Check size={14} className="mr-1" /> Approve
+                                  <Check data-icon-tone="neutral" size={14} className="mr-1" /> Approve
                                   (+10 XP)
                                 </Button>
                                 <Button
@@ -3057,7 +3057,7 @@ export default function BondedAscentApp() {
                                     reviewPartnerCheckInMutation.isPending
                                   }
                                 >
-                                  <XCircle size={14} className="mr-1" /> Reject
+                                  <XCircle data-icon-tone="crimson" size={14} className="mr-1" /> Reject
                                 </Button>
                               </div>
                             </div>
@@ -3069,7 +3069,7 @@ export default function BondedAscentApp() {
                       .length === 0 &&
                       partnerAccusations.length === 0 && (
                         <div className="text-center py-6">
-                          <CheckCircle
+                          <CheckCircle data-icon-tone="neutral"
                             size={32}
                             className="mx-auto text-red-800 mb-2"
                           />
@@ -3086,7 +3086,7 @@ export default function BondedAscentApp() {
             {modal === "dom_direct" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Film size={48} className="mx-auto text-red-500 mb-4" />
+                  <Film data-icon-tone="ember" size={48} className="mx-auto text-red-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Scene Director
                   </h2>
@@ -3165,7 +3165,7 @@ export default function BondedAscentApp() {
                           </div>
                         </div>
                         {scenePhase > i && (
-                          <Check size={14} className="text-red-500" />
+                          <Check data-icon-tone="neutral" size={14} className="text-red-500" />
                         )}
                         {scenePhase === i && (
                           <div className="w-2 h-2 rounded-full bg-current animate-pulse" />
@@ -3180,7 +3180,7 @@ export default function BondedAscentApp() {
                     onClick={startScene}
                     className="w-full bg-red-700 hover:bg-red-500 font-bold uppercase cursor-pointer"
                   >
-                    <Play size={16} className="mr-2" /> Begin Scene
+                    <Play data-icon-tone="ember" size={16} className="mr-2" /> Begin Scene
                   </Button>
                 )}
               </div>
@@ -3189,7 +3189,7 @@ export default function BondedAscentApp() {
             {modal === "dom_surveil" && (
               <div className="p-4 space-y-6 overflow-y-auto">
                 <div className="text-center">
-                  <FileText size={48} className="mx-auto text-slate-500 mb-4" />
+                  <FileText data-icon-tone="neutral" size={48} className="mx-auto text-slate-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Surveillance
                   </h2>
@@ -3219,18 +3219,18 @@ export default function BondedAscentApp() {
                         </span>
                         <div className="mt-0.5">
                           {log.action.includes("task") ? (
-                            <CheckCircle size={12} className="text-red-500" />
+                            <CheckCircle data-icon-tone="neutral" size={12} className="text-red-500" />
                           ) : log.action.includes("dare") ? (
-                            <Dices size={12} className="text-red-500" />
+                            <Dices data-icon-tone="ember" size={12} className="text-red-500" />
                           ) : log.action.includes("check") ? (
-                            <MessageSquare
+                            <MessageSquare data-icon-tone="communication"
                               size={12}
                               className="text-slate-500"
                             />
                           ) : log.action.includes("scene") ? (
-                            <Film size={12} className="text-red-400" />
+                            <Film data-icon-tone="ember" size={12} className="text-red-400" />
                           ) : (
-                            <Activity size={12} className="text-slate-400" />
+                            <Activity data-icon-tone="ember" size={12} className="text-slate-400" />
                           )}
                         </div>
                         <div>
@@ -3247,7 +3247,7 @@ export default function BondedAscentApp() {
                     ))}
                     {partnerActivity.length === 0 && (
                       <div className="text-center py-8">
-                        <Eye
+                        <Eye data-icon-tone="security"
                           size={32}
                           className="mx-auto text-slate-700 mb-2"
                         />
@@ -3264,7 +3264,7 @@ export default function BondedAscentApp() {
             {modal === "dom_enforce" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Activity size={48} className="mx-auto text-rose-500 mb-4" />
+                  <Activity data-icon-tone="ember" size={48} className="mx-auto text-rose-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Enforcement
                   </h2>
@@ -3332,7 +3332,7 @@ export default function BondedAscentApp() {
                           className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black
                           ${selected ? "bg-rose-500 text-white" : i < 2 ? "bg-red-900/30 text-red-400" : i < 4 ? "bg-slate-800/30 text-slate-400" : "bg-red-900/30 text-red-400"}`}
                         >
-                          {selected ? <Check size={14} /> : lvlNum}
+                          {selected ? <Check data-icon-tone="neutral" size={14} /> : lvlNum}
                         </div>
                         <div className="text-left flex-1">
                           <span className="text-sm font-bold text-slate-300 uppercase tracking-wider">
@@ -3353,7 +3353,7 @@ export default function BondedAscentApp() {
                 </div>
                 {setEnforcementLevelMutation.isPending && (
                   <div className="text-center py-2">
-                    <Loader2
+                    <Loader2 data-icon-tone="neutral"
                       size={18}
                       className="mx-auto text-rose-500 animate-spin"
                     />
@@ -3395,7 +3395,7 @@ export default function BondedAscentApp() {
             {modal === "dom_bestow" && (
               <div className="p-4 space-y-4 overflow-y-auto">
                 <div className="text-center">
-                  <Gift size={48} className="mx-auto text-slate-300 mb-4" />
+                  <Gift data-icon-tone="gold" size={48} className="mx-auto text-slate-300 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Bestow Rewards
                   </h2>
@@ -3415,7 +3415,7 @@ export default function BondedAscentApp() {
                         {rewards.map((r) => (
                           <div key={r.id} className="flex justify-between items-center p-3 bg-red-800/10 border border-slate-800/20 rounded-xl">
                             <div className="flex items-center gap-3">
-                              <div className="p-2 bg-slate-300/10 rounded-full text-slate-400"><Star size={14} /></div>
+                              <div className="p-2 bg-slate-300/10 rounded-full text-slate-400"><Star data-icon-tone="gold" size={14} /></div>
                               <div>
                                 <span className="text-sm font-bold text-red-400">{r.name}</span>
                                 <div className="flex gap-2 mt-0.5">
@@ -3425,7 +3425,7 @@ export default function BondedAscentApp() {
                                 </div>
                               </div>
                             </div>
-                            {r.unlocked ? <Check size={14} className="text-slate-400" /> : <Lock size={14} className="text-slate-600" />}
+                            {r.unlocked ? <Check data-icon-tone="neutral" size={14} className="text-slate-400" /> : <Lock data-icon-tone="security" size={14} className="text-slate-600" />}
                           </div>
                         ))}
                       </div>
@@ -3444,7 +3444,7 @@ export default function BondedAscentApp() {
                           <button key={i} data-testid={`button-bestow-prebuilt-reward-${i}`} onClick={() => { createPartnerRewardMutation.mutate({ name: r.name, category: r.category, duration: r.duration }); setRewardSearch(''); setRewardCategoryFilter(null); }} className="w-full text-left p-2.5 bg-red-800/10 hover:bg-red-800/30 border border-red-700/10 hover:border-slate-300/30 rounded-lg transition-all cursor-pointer group">
                             <div className="flex justify-between items-start">
                               <span className="text-xs font-medium text-red-400 group-hover:text-red-400 leading-tight">{r.name}</span>
-                              <Plus size={12} className="text-red-400 group-hover:text-slate-400 shrink-0 ml-2 mt-0.5" />
+                              <Plus data-icon-tone="neutral" size={12} className="text-red-400 group-hover:text-slate-400 shrink-0 ml-2 mt-0.5" />
                             </div>
                             <div className="flex gap-2 mt-1">
                               <span className="text-[9px] text-slate-400 bg-slate-300/10 px-1.5 py-0.5 rounded">{r.category}</span>
@@ -3461,7 +3461,7 @@ export default function BondedAscentApp() {
                       <h3 className="text-[10px] font-bold text-red-500 uppercase tracking-widest mb-2">Custom Reward</h3>
                       <div className="flex gap-2">
                         <input data-testid="input-dom-bestow-reward" type="text" value={newRewardName} onChange={(e) => setNewRewardName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && newRewardName.trim() && (() => { createPartnerRewardMutation.mutate({ name: newRewardName }); setNewRewardName(""); })()} placeholder="Custom reward to bestow..." className="flex-1 bg-black/40 border border-red-700/30 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-slate-300" style={{ fontSize: '16px' }} />
-                        <Button data-testid="button-dom-bestow-create" className="bg-red-800 hover:bg-slate-300 cursor-pointer" onClick={() => { if (newRewardName.trim()) { createPartnerRewardMutation.mutate({ name: newRewardName }); setNewRewardName(""); } }} disabled={createPartnerRewardMutation.isPending}><Plus size={16} /></Button>
+                        <Button data-testid="button-dom-bestow-create" className="bg-red-800 hover:bg-slate-300 cursor-pointer" onClick={() => { if (newRewardName.trim()) { createPartnerRewardMutation.mutate({ name: newRewardName }); setNewRewardName(""); } }} disabled={createPartnerRewardMutation.isPending}><Plus data-icon-tone="neutral" size={16} /></Button>
                       </div>
                     </div>
                   </>
@@ -3472,7 +3472,7 @@ export default function BondedAscentApp() {
             {modal === "dom_decree" && (
               <div className="p-4 space-y-4">
                 <div className="text-center">
-                  <Gavel size={48} className="mx-auto text-red-500 mb-4" />
+                  <Gavel data-icon-tone="crimson" size={48} className="mx-auto text-red-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Issue Decree
                   </h2>
@@ -3489,7 +3489,7 @@ export default function BondedAscentApp() {
                 ) : (
                   <>
                     <div className="relative">
-                      <Search
+                      <Search data-icon-tone="neutral"
                         size={14}
                         className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
                       />
@@ -3570,12 +3570,12 @@ export default function BondedAscentApp() {
                                   •
                                 </span>
                                 <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
-                                  <Clock size={8} />
+                                  <Clock data-icon-tone="neutral" size={8} />
                                   {p.duration}
                                 </span>
                               </div>
                             </div>
-                            <Gavel
+                            <Gavel data-icon-tone="crimson"
                               size={12}
                               className="text-red-900 group-hover:text-red-400 transition-colors shrink-0"
                             />
@@ -3625,7 +3625,7 @@ export default function BondedAscentApp() {
                           }}
                           disabled={createPartnerPunishmentMutation.isPending}
                         >
-                          <Plus size={16} />
+                          <Plus data-icon-tone="neutral" size={16} />
                         </Button>
                       </div>
                     </div>
@@ -3639,7 +3639,7 @@ export default function BondedAscentApp() {
                             key={p.id}
                             className="flex items-center gap-3 bg-slate-900/30 border border-white/5 p-2 rounded-lg"
                           >
-                            <Gavel
+                            <Gavel data-icon-tone="crimson"
                               size={12}
                               className="text-red-400 shrink-0"
                             />
@@ -3649,7 +3649,7 @@ export default function BondedAscentApp() {
                               </span>
                               {p.duration && (
                                 <span className="text-[9px] text-slate-600 flex items-center gap-0.5">
-                                  <Clock size={8} />
+                                  <Clock data-icon-tone="neutral" size={8} />
                                   {p.duration}
                                 </span>
                               )}
@@ -3671,7 +3671,7 @@ export default function BondedAscentApp() {
             {modal === "dom_override" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <ShieldAlert
+                  <ShieldAlert data-icon-tone="crimson"
                     size={48}
                     className="mx-auto text-red-600 mb-4"
                   />
@@ -3729,12 +3729,12 @@ export default function BondedAscentApp() {
                       </div>
                     </div>
                     {overrideRevokeRewardsMutation.isPending ? (
-                      <Loader2
+                      <Loader2 data-icon-tone="neutral"
                         size={14}
                         className="text-red-500 animate-spin"
                       />
                     ) : (
-                      <ChevronRight
+                      <ChevronRight data-icon-tone="neutral"
                         size={14}
                         className="text-slate-700 group-hover:text-red-500"
                       />
@@ -3755,12 +3755,12 @@ export default function BondedAscentApp() {
                       </div>
                     </div>
                     {overrideClearTasksMutation.isPending ? (
-                      <Loader2
+                      <Loader2 data-icon-tone="neutral"
                         size={14}
                         className="text-red-500 animate-spin"
                       />
                     ) : (
-                      <ChevronRight
+                      <ChevronRight data-icon-tone="neutral"
                         size={14}
                         className="text-slate-700 group-hover:text-red-500"
                       />
@@ -3781,12 +3781,12 @@ export default function BondedAscentApp() {
                       </div>
                     </div>
                     {overrideForceCheckInMutation.isPending ? (
-                      <Loader2
+                      <Loader2 data-icon-tone="neutral"
                         size={14}
                         className="text-red-500 animate-spin"
                       />
                     ) : (
-                      <ChevronRight
+                      <ChevronRight data-icon-tone="neutral"
                         size={14}
                         className="text-slate-700 group-hover:text-red-500"
                       />
@@ -3798,7 +3798,7 @@ export default function BondedAscentApp() {
 
             {modal === "bond" && (
               <div className="text-center p-4">
-                <Anchor size={48} className="mx-auto text-red-600 mb-4" />
+                <Anchor data-icon-tone="bronze" size={48} className="mx-auto text-red-600 mb-4" />
                 <h2 className="text-xl font-black text-white uppercase">
                   Level {level}
                 </h2>
@@ -3827,7 +3827,7 @@ export default function BondedAscentApp() {
 
             {modal === "wheel" && (
               <div className="text-center p-4">
-                <Dices
+                <Dices data-icon-tone="ember"
                   size={48}
                   className={`mx-auto text-red-500 mb-4 ${isSpinning ? "animate-spin" : ""}`}
                 />
@@ -3893,7 +3893,7 @@ export default function BondedAscentApp() {
             {modal === "checkin" && (
               <div className="p-4 space-y-6">
                 <div className="text-center mb-6">
-                  <MessageSquare
+                  <MessageSquare data-icon-tone="communication"
                     size={32}
                     className="mx-auto text-slate-500 mb-2"
                   />
@@ -3912,7 +3912,7 @@ export default function BondedAscentApp() {
                         </span>
                       </div>
                       <div className="flex gap-4 items-center">
-                        <Frown size={16} className="text-slate-600" />
+                        <Frown data-icon-tone="crimson" size={16} className="text-slate-600" />
                         <Slider
                           defaultValue={[checkInData.mood]}
                           min={1}
@@ -3923,7 +3923,7 @@ export default function BondedAscentApp() {
                           }
                           className="flex-1"
                         />
-                        <Smile size={16} className="text-slate-600" />
+                        <Smile data-icon-tone="neutral" size={16} className="text-slate-600" />
                       </div>
                     </div>
                     <Button
@@ -3948,7 +3948,7 @@ export default function BondedAscentApp() {
                         </span>
                       </div>
                       <div className="flex gap-4 items-center">
-                        <Ban size={16} className="text-slate-600" />
+                        <Ban data-icon-tone="crimson" size={16} className="text-slate-600" />
                         <Slider
                           defaultValue={[checkInData.obedience]}
                           min={1}
@@ -3962,7 +3962,7 @@ export default function BondedAscentApp() {
                           }
                           className="flex-1"
                         />
-                        <CheckCircle size={16} className="text-slate-600" />
+                        <CheckCircle data-icon-tone="neutral" size={16} className="text-slate-600" />
                       </div>
                     </div>
                     <div className="flex gap-2">
@@ -4037,7 +4037,7 @@ export default function BondedAscentApp() {
                         className="flex-1 bg-slate-600 hover:bg-slate-500"
                       >
                         {createCheckInMutation.isPending ? (
-                          <Loader2 className="animate-spin" size={16} />
+                          <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} />
                         ) : (
                           "Submit Check-In"
                         )}
@@ -4050,7 +4050,7 @@ export default function BondedAscentApp() {
 
             {modal === "badges" && (
               <div className="text-center p-4">
-                <Award size={48} className="mx-auto text-red-500 mb-4" />
+                <Award data-icon-tone="gold" size={48} className="mx-auto text-red-500 mb-4" />
                 <h2 className="text-xl font-bold text-white uppercase mb-6">
                   Achievements
                 </h2>
@@ -4058,32 +4058,32 @@ export default function BondedAscentApp() {
                   {[
                     {
                       name: "First Task",
-                      icon: <Check size={20} />,
+                      icon: <Check data-icon-tone="neutral" size={20} />,
                       unlocked: (stats?.completedTasks ?? 0) > 0,
                     },
                     {
                       name: "First Check-In",
-                      icon: <MessageSquare size={20} />,
+                      icon: <MessageSquare data-icon-tone="communication" size={20} />,
                       unlocked: (stats?.totalCheckIns ?? 0) > 0,
                     },
                     {
                       name: "First Dare",
-                      icon: <Dices size={20} />,
+                      icon: <Dices data-icon-tone="ember" size={20} />,
                       unlocked: (stats?.totalDares ?? 0) > 0,
                     },
                     {
                       name: "Journalist",
-                      icon: <BookOpen size={20} />,
+                      icon: <BookOpen data-icon-tone="bronze" size={20} />,
                       unlocked: (stats?.totalJournalEntries ?? 0) > 0,
                     },
                     {
                       name: "Streak 5",
-                      icon: <Flame size={20} />,
+                      icon: <Flame data-icon-tone="ember" size={20} />,
                       unlocked: (stats?.completedTasks ?? 0) >= 5,
                     },
                     {
                       name: "Level Up",
-                      icon: <Zap size={20} />,
+                      icon: <Zap data-icon-tone="ember" size={20} />,
                       unlocked: level >= 2,
                     },
                   ].map((badge, i) => (
@@ -4110,7 +4110,7 @@ export default function BondedAscentApp() {
             {modal === "aftercare" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Heart size={48} className="mx-auto text-rose-700 mb-4" />
+                  <Heart data-icon-tone="communication" size={48} className="mx-auto text-rose-700 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Aftercare Protocol
                   </h2>
@@ -4121,25 +4121,25 @@ export default function BondedAscentApp() {
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     {
-                      icon: <Coffee size={24} />,
+                      icon: <Coffee data-icon-tone="bronze" size={24} />,
                       label: "Hydrate",
                       key: "hydrate",
                       desc: "Drink water",
                     },
                     {
-                      icon: <Music size={24} />,
+                      icon: <Music data-icon-tone="ember" size={24} />,
                       label: "Soothe",
                       key: "soothe",
                       desc: "Calming sounds",
                     },
                     {
-                      icon: <Heart size={24} />,
+                      icon: <Heart data-icon-tone="communication" size={24} />,
                       label: "Comfort",
                       key: "comfort",
                       desc: "Physical comfort",
                     },
                     {
-                      icon: <MessageSquare size={24} />,
+                      icon: <MessageSquare data-icon-tone="communication" size={24} />,
                       label: "Debrief",
                       key: "debrief",
                       desc: "Talk it through",
@@ -4173,7 +4173,7 @@ export default function BondedAscentApp() {
                         <span className="text-[9px] text-slate-600">
                           {done ? "Done" : item.desc}
                         </span>
-                        {done && <Check size={12} className="text-rose-600" />}
+                        {done && <Check data-icon-tone="neutral" size={12} className="text-rose-600" />}
                       </button>
                     );
                   })}
@@ -4194,7 +4194,7 @@ export default function BondedAscentApp() {
             {modal === "worship" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Star size={48} className="mx-auto text-slate-300 mb-4" />
+                  <Star data-icon-tone="gold" size={48} className="mx-auto text-slate-300 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Altar of Worship
                   </h2>
@@ -4215,7 +4215,7 @@ export default function BondedAscentApp() {
                   </div>
                   {worshipDone ? (
                     <div className="mt-6 flex items-center justify-center gap-2 text-slate-400">
-                      <Check size={18} />{" "}
+                      <Check data-icon-tone="neutral" size={18} />{" "}
                       <span className="text-xs font-bold uppercase">
                         Acknowledged
                       </span>
@@ -4252,7 +4252,7 @@ export default function BondedAscentApp() {
             {modal === "sensory" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Sliders size={48} className="mx-auto text-slate-400 mb-4" />
+                  <Sliders data-icon-tone="neutral" size={48} className="mx-auto text-slate-400 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Sensory Override
                   </h2>
@@ -4264,17 +4264,17 @@ export default function BondedAscentApp() {
                 <div className="space-y-4">
                   {[
                     {
-                      icon: <Music size={14} />,
+                      icon: <Music data-icon-tone="ember" size={14} />,
                       label: "White Noise",
                       key: "noise" as const,
                     },
                     {
-                      icon: <Eye size={14} />,
+                      icon: <Eye data-icon-tone="security" size={14} />,
                       label: "Visual Dampening",
                       key: "visual" as const,
                     },
                     {
-                      icon: <Thermometer size={14} />,
+                      icon: <Thermometer data-icon-tone="ember" size={14} />,
                       label: "Temp Control",
                       key: "temp" as const,
                     },
@@ -4325,7 +4325,7 @@ export default function BondedAscentApp() {
 
             {modal === "balance" && (
               <div className="p-4 space-y-6 text-center">
-                <Clock size={48} className="mx-auto text-slate-300 mb-2" />
+                <Clock data-icon-tone="neutral" size={48} className="mx-auto text-slate-300 mb-2" />
                 <h2 className="text-xl font-bold text-white uppercase">
                   XP Balance
                 </h2>
@@ -4360,7 +4360,7 @@ export default function BondedAscentApp() {
             {modal === "training" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Target size={48} className="mx-auto text-red-500 mb-4" />
+                  <Target data-icon-tone="ember" size={48} className="mx-auto text-red-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Training Grounds
                   </h2>
@@ -4383,32 +4383,32 @@ export default function BondedAscentApp() {
                       onClick={stopTraining}
                       className="cursor-pointer"
                     >
-                      <Square size={14} className="mr-2" /> Stop & Record
+                      <Square data-icon-tone="neutral" size={14} className="mr-2" /> Stop & Record
                     </Button>
                   </div>
                 )}
                 <div className="grid grid-cols-2 gap-3">
                   {[
                     {
-                      icon: <Timer size={20} />,
+                      icon: <Timer data-icon-tone="ember" size={20} />,
                       label: "Endurance",
                       key: "endurance",
                       desc: "Timed hold exercises",
                     },
                     {
-                      icon: <Hand size={20} />,
+                      icon: <Hand data-icon-tone="bronze" size={20} />,
                       label: "Posture",
                       key: "posture",
                       desc: "Position training",
                     },
                     {
-                      icon: <Ear size={20} />,
+                      icon: <Ear data-icon-tone="neutral" size={20} />,
                       label: "Obedience",
                       key: "obedience",
                       desc: "Response drills",
                     },
                     {
-                      icon: <HeartPulse size={20} />,
+                      icon: <HeartPulse data-icon-tone="ember" size={20} />,
                       label: "Breathing",
                       key: "breathing",
                       desc: "Controlled breathing",
@@ -4450,7 +4450,7 @@ export default function BondedAscentApp() {
                           {completed ? "Completed" : item.desc}
                         </span>
                         {completed && (
-                          <Check size={12} className="text-red-500" />
+                          <Check data-icon-tone="neutral" size={12} className="text-red-500" />
                         )}
                       </button>
                     );
@@ -4467,7 +4467,7 @@ export default function BondedAscentApp() {
             {modal === "scene" && (
               <div className="p-4 space-y-4 overflow-y-auto">
                 <div className="text-center">
-                  <Film size={48} className="mx-auto text-red-500 mb-4" />
+                  <Film data-icon-tone="ember" size={48} className="mx-auto text-red-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Scene Builder
                   </h2>
@@ -4511,7 +4511,7 @@ export default function BondedAscentApp() {
                 {scenePhase < 0 && (
                   <>
                     <div className="relative">
-                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                      <Search data-icon-tone="neutral" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                       <input
                         data-testid="input-scene-search"
                         type="text"
@@ -4572,7 +4572,7 @@ export default function BondedAscentApp() {
                                 <span className="text-[9px] text-slate-600 uppercase">{s.category}</span>
                                 <span className="text-[9px] text-slate-600">•</span>
                                 <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
-                                  <Clock size={8} />{s.duration}
+                                  <Clock data-icon-tone="neutral" size={8} />{s.duration}
                                 </span>
                                 <span className="text-[9px] text-slate-600">•</span>
                                 <div className="flex gap-0.5">
@@ -4590,7 +4590,7 @@ export default function BondedAscentApp() {
                                 )}
                               </div>
                             </div>
-                            <Flame size={12} className="text-red-900 group-hover:text-red-400 transition-colors shrink-0" />
+                            <Flame data-icon-tone="ember" size={12} className="text-red-900 group-hover:text-red-400 transition-colors shrink-0" />
                           </button>
                         ))}
                       {PREBUILT_SCENES
@@ -4638,7 +4638,7 @@ export default function BondedAscentApp() {
                           <div className="text-xs font-bold uppercase tracking-widest">{phase.label}</div>
                           <div className="text-[9px] opacity-60 mt-0.5">{phase.desc}</div>
                         </div>
-                        {scenePhase > i && <Check size={14} className="text-red-500" />}
+                        {scenePhase > i && <Check data-icon-tone="neutral" size={14} className="text-red-500" />}
                         {scenePhase === i && <div className="w-2 h-2 rounded-full bg-current animate-pulse" />}
                       </div>
                     </div>
@@ -4650,7 +4650,7 @@ export default function BondedAscentApp() {
                     onClick={startScene}
                     className="w-full bg-red-700 hover:bg-red-500 font-bold uppercase cursor-pointer"
                   >
-                    <Play size={16} className="mr-2" /> Start Live Scene
+                    <Play data-icon-tone="ember" size={16} className="mr-2" /> Start Live Scene
                   </Button>
                 )}
               </div>
@@ -4659,7 +4659,7 @@ export default function BondedAscentApp() {
             {modal === "ladders" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Activity size={48} className="mx-auto text-rose-500 mb-4" />
+                  <Activity data-icon-tone="ember" size={48} className="mx-auto text-rose-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Escalation Ladders
                   </h2>
@@ -4711,7 +4711,7 @@ export default function BondedAscentApp() {
                           className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black
                           ${selected ? "bg-rose-500 text-white" : i < 2 ? "bg-red-900/30 text-red-400" : i < 4 ? "bg-slate-800/30 text-slate-400" : "bg-red-900/30 text-red-400"}`}
                         >
-                          {selected ? <Check size={14} /> : lvlNum}
+                          {selected ? <Check data-icon-tone="neutral" size={14} /> : lvlNum}
                         </div>
                         <div className="text-left">
                           <span className="text-sm font-bold text-slate-300 uppercase tracking-wider">
@@ -4724,7 +4724,7 @@ export default function BondedAscentApp() {
                           </div>
                         </div>
                         {!unlocked && (
-                          <Lock size={12} className="ml-auto text-slate-700" />
+                          <Lock data-icon-tone="security" size={12} className="ml-auto text-slate-700" />
                         )}
                       </button>
                     );
@@ -4736,7 +4736,7 @@ export default function BondedAscentApp() {
             {modal === "logbook" && (
               <div className="p-4 space-y-6 overflow-y-auto">
                 <div className="text-center">
-                  <FileText size={48} className="mx-auto text-rose-700 mb-4" />
+                  <FileText data-icon-tone="neutral" size={48} className="mx-auto text-rose-700 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     Session Logbook
                   </h2>
@@ -4777,7 +4777,7 @@ export default function BondedAscentApp() {
             {modal === "vault" && (
               <div className="p-4 space-y-6">
                 <div className="text-center">
-                  <Box size={48} className="mx-auto text-red-500 mb-4" />
+                  <Box data-icon-tone="neutral" size={48} className="mx-auto text-red-500 mb-4" />
                   <h2 className="text-xl font-bold text-white uppercase">
                     The Vault
                   </h2>
@@ -4789,32 +4789,32 @@ export default function BondedAscentApp() {
                   {[
                     {
                       label: "First Task",
-                      icon: <Check size={16} />,
+                      icon: <Check data-icon-tone="neutral" size={16} />,
                       unlocked: (stats?.completedTasks ?? 0) > 0,
                     },
                     {
                       label: "Check-In",
-                      icon: <MessageSquare size={16} />,
+                      icon: <MessageSquare data-icon-tone="communication" size={16} />,
                       unlocked: (stats?.totalCheckIns ?? 0) > 0,
                     },
                     {
                       label: "Dare Done",
-                      icon: <Dices size={16} />,
+                      icon: <Dices data-icon-tone="ember" size={16} />,
                       unlocked: (stats?.completedDares ?? 0) > 0,
                     },
                     {
                       label: "Level 3",
-                      icon: <Award size={16} />,
+                      icon: <Award data-icon-tone="gold" size={16} />,
                       unlocked: level >= 3,
                     },
                     {
                       label: "Journal",
-                      icon: <BookOpen size={16} />,
+                      icon: <BookOpen data-icon-tone="bronze" size={16} />,
                       unlocked: (stats?.totalJournalEntries ?? 0) > 0,
                     },
                     {
                       label: "Bonded",
-                      icon: <Heart size={16} />,
+                      icon: <Heart data-icon-tone="communication" size={16} />,
                       unlocked: !!partner,
                     },
                   ].map((badge, i) => (
@@ -4833,7 +4833,7 @@ export default function BondedAscentApp() {
                         {badge.label}
                       </span>
                       {badge.unlocked && (
-                        <Unlock size={10} className="text-red-400" />
+                        <Unlock data-icon-tone="security" size={10} className="text-red-400" />
                       )}
                     </div>
                   ))}
@@ -4843,7 +4843,7 @@ export default function BondedAscentApp() {
 
             {modal === "countdowns" && (
               <div className="p-4 space-y-6 text-center">
-                <Zap size={48} className="mx-auto text-red-500 mb-2" />
+                <Zap data-icon-tone="ember" size={48} className="mx-auto text-red-500 mb-2" />
                 <h2 className="text-xl font-bold text-white uppercase">
                   Active Timers
                 </h2>
@@ -5485,7 +5485,7 @@ function PushNotificationToggle() {
     <div className="bg-gradient-to-r from-slate-900/50 to-black border border-slate-800/50 p-6 rounded-2xl flex items-center justify-between shadow-lg">
       <div className="flex items-center gap-5">
         <div className="bg-slate-800/30 p-3 rounded-full shadow-[0_0_15px_rgba(59,130,246,0.2)]">
-          <Bell size={24} className="text-slate-400" />
+          <Bell data-icon-tone="crimson" size={24} className="text-slate-400" />
         </div>
         <div>
           <div className="font-bold text-slate-400 text-lg uppercase tracking-wide">
@@ -5555,7 +5555,7 @@ function CategorySection({
         className="w-full flex items-center justify-between px-4 py-3 cursor-pointer hover:bg-white/[0.02] transition-colors"
       >
         <h3 className={`text-[10px] font-bold ${color} uppercase tracking-[0.2em]`}>{title}</h3>
-        <ChevronDown size={14} className={`${color} transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+        <ChevronDown data-icon-tone="neutral" size={14} className={`${color} transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
       </button>
       <div className={`transition-all duration-200 ease-in-out ${isOpen ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"} overflow-hidden`}>
         <div className="px-3 pb-3">
@@ -5607,7 +5607,7 @@ function FeatureLink({
           {badge}
         </span>
       )}
-      <ChevronRight size={14} className="text-slate-700 group-hover:text-slate-400 transition-colors shrink-0" />
+      <ChevronRight data-icon-tone="neutral" size={14} className="text-slate-700 group-hover:text-slate-400 transition-colors shrink-0" />
     </WouterLink>
   );
 }
@@ -5672,7 +5672,7 @@ function ProfileItem({
           {label}
         </span>
       </div>
-      <ChevronRight
+      <ChevronRight data-icon-tone="neutral"
         size={16}
         className="text-slate-700 group-hover:text-white"
       />

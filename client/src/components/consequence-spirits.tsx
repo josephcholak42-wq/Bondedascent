@@ -28,7 +28,7 @@ export default function ConsequenceSpirits({
             : "Punishments"
         }
       >
-        <Gavel size={14} className="text-red-500" />
+        <Gavel data-icon-tone="crimson" size={14} className="text-red-500" />
         <span className="hidden sm:inline">Punishments</span>
         {hasActivePunishments && (
           <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-semibold flex items-center justify-center">
@@ -49,7 +49,7 @@ export default function ConsequenceSpirits({
             : "Rewards"
         }
       >
-        <Gift size={14} className="text-[#d4a24e]" />
+        <Gift data-icon-tone="gold" size={14} className="text-[#d4a24e]" />
         <span className="hidden sm:inline">Rewards</span>
         {hasActiveRewards && (
           <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#92400e] text-[#fde68a] text-[10px] font-semibold flex items-center justify-center">

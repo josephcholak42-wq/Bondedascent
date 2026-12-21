@@ -83,7 +83,7 @@ export default function LockedMediaPage() {
             {isDom ? "Upload locked photos & videos for your Sub to unlock" : "Unlock your Dom's hidden content with XP"}
           </p>
           <div className="flex items-center justify-center gap-2 mt-2">
-            <Coins size={14} className="text-red-400" />
+            <Coins data-icon-tone="gold" size={14} className="text-red-400" />
             <span className="text-xs text-red-400 font-bold">Your XP: {user?.xp || 0}</span>
             <span className="text-xs text-slate-500">|</span>
             <span className="text-xs text-slate-400 font-bold">Sticker Points: {user?.stickerBalance || 0}</span>
@@ -112,7 +112,7 @@ export default function LockedMediaPage() {
                 disabled={uploadMutation.isPending}
                 className="bg-gradient-to-r from-red-700 to-red-800 hover:from-red-600 hover:to-red-700"
               >
-                <Upload size={14} className="mr-1" />
+                <Upload data-icon-tone="neutral" size={14} className="mr-1" />
                 {uploadMutation.isPending ? "Uploading..." : "Upload"}
               </Button>
               <input
@@ -152,17 +152,17 @@ export default function LockedMediaPage() {
                           <img src={m.url} alt="" className="w-full h-full object-cover" />
                         )}
                         <div className="absolute top-2 right-2">
-                          <Unlock size={14} className="text-red-400" />
+                          <Unlock data-icon-tone="security" size={14} className="text-red-400" />
                         </div>
                       </div>
                     ) : (
                       <div className="aspect-square flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 to-black">
-                        <Lock size={24} className="text-red-400" />
+                        <Lock data-icon-tone="security" size={24} className="text-red-400" />
                         <span className="text-[10px] text-red-400 font-bold">{m.unlockCost} XP</span>
                         {m.mimeType?.startsWith("video") ? (
-                          <Video size={14} className="text-slate-500" />
+                          <Video data-icon-tone="ember" size={14} className="text-slate-500" />
                         ) : (
-                          <Image size={14} className="text-slate-500" />
+                          <Image data-icon-tone="neutral" size={14} className="text-slate-500" />
                         )}
                         <Button
                           data-testid={`unlock-media-${m.id}`}
@@ -204,9 +204,9 @@ export default function LockedMediaPage() {
                     <div className="absolute bottom-0 left-0 right-0 bg-black/70 px-2 py-1 flex items-center justify-between">
                       <span className="text-[9px] text-slate-300">{m.unlockCost} XP</span>
                       {m.isLocked ? (
-                        <Lock size={10} className="text-red-400" />
+                        <Lock data-icon-tone="security" size={10} className="text-red-400" />
                       ) : (
-                        <Unlock size={10} className="text-red-400" />
+                        <Unlock data-icon-tone="security" size={10} className="text-red-400" />
                       )}
                     </div>
                   </div>
@@ -217,7 +217,7 @@ export default function LockedMediaPage() {
 
           {media.length === 0 && (
             <div className="text-center py-12">
-              <Lock size={48} className="mx-auto text-slate-700 mb-3" />
+              <Lock data-icon-tone="security" size={48} className="mx-auto text-slate-700 mb-3" />
               <p className="text-sm text-slate-500">No locked media yet</p>
               <p className="text-[10px] text-slate-600 mt-1">Upload photos or videos for your partner to unlock</p>
             </div>

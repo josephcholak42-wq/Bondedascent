@@ -106,7 +106,7 @@ function SealedEnvelope({ whisper, onOpen }: { whisper: Whisper; onOpen: () => v
         boxShadow: canOpen ? "0 0 15px rgba(120,53,15,0.3)" : "none",
       }}
     >
-      <Lock size={20} style={{ color: canOpen ? "#b87333" : "#57534e", margin: "0 auto 8px" }} />
+      <Lock data-icon-tone="security" size={20} style={{ color: canOpen ? "#b87333" : "#57534e", margin: "0 auto 8px" }} />
       <div style={{
         fontFamily: "'Playfair Display', Georgia, serif",
         fontStyle: "italic",
@@ -126,7 +126,7 @@ function SealedEnvelope({ whisper, onOpen }: { whisper: Whisper; onOpen: () => v
           color: "#78350f",
           fontFamily: "'Courier New', monospace",
         }}>
-          <Clock size={12} />
+          <Clock data-icon-tone="neutral" size={12} />
           {remaining}
         </div>
       )}
@@ -301,7 +301,7 @@ export default function WhisperChamber({
               padding: "4px",
             }}
           >
-            <X size={20} />
+            <X data-icon-tone="neutral" size={20} />
           </button>
         </div>
 
@@ -427,10 +427,10 @@ export default function WhisperChamber({
                       {w.createdAt ? new Date(w.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}
                     </span>
                     {w.type === "sealed" && (
-                      <Lock size={9} style={{ color: "#78350f" }} />
+                      <Lock data-icon-tone="security" size={9} style={{ color: "#78350f" }} />
                     )}
                     {w.etched && (
-                      <Stamp size={9} style={{ color: "#d4af37" }} />
+                      <Stamp data-icon-tone="bronze" size={9} style={{ color: "#d4af37" }} />
                     )}
                     {w.readAt && isMine && (
                       <span style={{ fontSize: "8px", color: "#57534e" }}>read</span>
@@ -481,7 +481,7 @@ export default function WhisperChamber({
               border: "1px solid rgba(120,53,15,0.2)",
               borderRadius: "8px",
             }}>
-              <Lock size={14} style={{ color: "#78350f" }} />
+              <Lock data-icon-tone="security" size={14} style={{ color: "#78350f" }} />
               <span style={{ fontSize: "11px", color: "#a8a29e", fontFamily: "'Courier New', monospace" }}>
                 Seal for:
               </span>
@@ -564,7 +564,7 @@ export default function WhisperChamber({
                 transition: "all 0.2s",
               }}
             >
-              <Lock size={16} />
+              <Lock data-icon-tone="security" size={16} />
             </button>
 
             {userRole === "dom" && (
@@ -582,7 +582,7 @@ export default function WhisperChamber({
                   transition: "all 0.2s",
                 }}
               >
-                <Zap size={16} />
+                <Zap data-icon-tone="ember" size={16} />
               </button>
             )}
 
@@ -600,7 +600,7 @@ export default function WhisperChamber({
                 transition: "all 0.2s",
               }}
             >
-              <Send size={16} />
+              <Send data-icon-tone="communication" size={16} />
             </button>
           </div>
         </div>

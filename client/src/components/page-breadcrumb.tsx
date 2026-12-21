@@ -27,7 +27,7 @@ export function PageBreadcrumb({ current, side }: { current: string; side?: AppS
               }`}
               data-testid={isPlayroom ? "breadcrumb-playroom" : "breadcrumb-dashboard"}
             >
-              {isPlayroom ? <Flame size={13} className="text-red-500" /> : <Home size={13} />}
+              {isPlayroom ? <Flame data-icon-tone="ember" size={13} className="text-red-500" /> : <Home data-icon-tone="neutral" size={13} />}
               {isPlayroom ? "Playroom" : "Dynamic"}
             </Link>
           </BreadcrumbLink>

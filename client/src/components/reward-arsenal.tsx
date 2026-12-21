@@ -49,7 +49,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
         onClick={onBack}
         className="flex items-center gap-2 text-slate-400 hover:text-white mb-2 uppercase text-xs font-bold tracking-widest cursor-pointer"
       >
-        <ChevronRight className="rotate-180" size={14} /> Back
+        <ChevronRight data-icon-tone="neutral" className="rotate-180" size={14} /> Back
       </button>
 
       <div className="text-center relative">
@@ -64,7 +64,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
             boxShadow: "0 0 40px rgba(212,162,78,0.25), 0 0 80px rgba(184,115,51,0.1), inset 0 0 20px rgba(212,162,78,0.1)",
           }}
         >
-          <Crown size={36} className="text-[#d4a24e] drop-shadow-[0_0_12px_rgba(212,162,78,0.6)]" />
+          <Crown data-icon-tone="gold" size={36} className="text-[#d4a24e] drop-shadow-[0_0_12px_rgba(212,162,78,0.6)]" />
         </div>
         <h2 data-testid="text-reward-arsenal-title" className="text-2xl font-black uppercase tracking-tight" style={{
           background: "linear-gradient(135deg, #d4a24e, #e8d5b0, #b87333)",
@@ -82,7 +82,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
       {arsenalRewards.length > 0 ? (
         <div className="space-y-3">
           <h3 className="text-[10px] font-bold uppercase tracking-widest pl-2 flex items-center gap-2" style={{ color: "rgba(212,162,78,0.7)" }}>
-            <Star size={12} /> Stockpiled Treasures
+            <Star data-icon-tone="gold" size={12} /> Stockpiled Treasures
           </h3>
           <div className="grid gap-3">
             {arsenalRewards.map((r: Reward) => (
@@ -115,7 +115,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
                       )}
                       {r.duration && (
                         <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
-                          <Clock size={8} />
+                          <Clock data-icon-tone="neutral" size={8} />
                           {r.duration}
                         </span>
                       )}
@@ -139,7 +139,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
                       e.currentTarget.style.boxShadow = "0 0 12px rgba(212,162,78,0.2)";
                     }}
                   >
-                    <Sparkles size={12} className="inline mr-1 -mt-0.5" />
+                    <Sparkles data-icon-tone="ember" size={12} className="inline mr-1 -mt-0.5" />
                     Grant
                   </button>
                 </div>
@@ -156,7 +156,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
             background: "rgba(69,26,3,0.3)",
             border: "1px solid rgba(184,115,51,0.2)",
           }}>
-            <Gift size={28} style={{ color: "rgba(184,115,51,0.4)" }} />
+            <Gift data-icon-tone="gold" size={28} style={{ color: "rgba(184,115,51,0.4)" }} />
           </div>
           <p data-testid="text-arsenal-empty" className="text-sm font-bold uppercase tracking-widest" style={{ color: "rgba(184,115,51,0.4)" }}>
             Arsenal Empty
@@ -170,7 +170,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-[10px] font-bold uppercase tracking-widest pl-2 flex items-center gap-2" style={{ color: "rgba(212,162,78,0.7)" }}>
-            <Plus size={12} /> Add to Arsenal
+            <Plus data-icon-tone="neutral" size={12} /> Add to Arsenal
           </h3>
           <button
             data-testid="button-toggle-library"
@@ -244,7 +244,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
           <div className="space-y-3 animate-in slide-in-from-top-2 duration-300">
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-600" />
+                <Search data-icon-tone="neutral" size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-600" />
                 <input
                   data-testid="input-search-prebuilt-rewards"
                   type="text"
@@ -258,7 +258,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
                 />
                 {searchQuery && (
                   <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-600 hover:text-white cursor-pointer">
-                    <X size={12} />
+                    <X data-icon-tone="neutral" size={12} />
                   </button>
                 )}
               </div>
@@ -325,12 +325,12 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-[8px] uppercase" style={{ color: "rgba(212,162,78,0.5)" }}>{r.category}</span>
                         <span className="text-[8px] text-slate-600 flex items-center gap-0.5">
-                          <Clock size={7} />
+                          <Clock data-icon-tone="neutral" size={7} />
                           {r.duration}
                         </span>
                       </div>
                     </div>
-                    <Plus size={14} className="shrink-0 transition-colors" style={{ color: "rgba(184,115,51,0.3)" }} />
+                    <Plus data-icon-tone="neutral" size={14} className="shrink-0 transition-colors" style={{ color: "rgba(184,115,51,0.3)" }} />
                   </div>
                 </button>
               ))}

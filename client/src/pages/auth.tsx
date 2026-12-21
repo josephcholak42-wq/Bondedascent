@@ -7,7 +7,7 @@ export default function AuthPage() {
       <main className="mx-auto flex min-h-[calc(100vh-6rem)] w-full max-w-3xl flex-col justify-center">
         <header className="mx-auto max-w-xl text-center">
           <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-zinc-900">
-            <Lock className="text-red-500" size={20} />
+            <Lock data-icon-tone="security" className="text-red-500" size={20} />
           </div>
           <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Bonded<span className="text-red-500">Ascent</span>
@@ -19,7 +19,7 @@ export default function AuthPage() {
 
         <section className="mx-auto mt-9 w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#111113] p-6 shadow-xl sm:p-7">
           <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
-            <Shield size={14} className="text-red-500" />
+            <Shield data-icon-tone="neutral" size={14} className="text-red-500" />
             Private, 18+ and consent-first
           </div>
 
@@ -29,7 +29,7 @@ export default function AuthPage() {
               className="flex h-11 items-center justify-center gap-2 rounded-lg bg-red-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-red-700"
               data-testid="link-clerk-sign-in"
             >
-              Sign in <ArrowRight size={15} />
+              Sign in <ArrowRight data-icon-tone="neutral" size={15} />
             </Link>
             <Link
               href="/sign-up"

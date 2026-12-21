@@ -272,9 +272,9 @@ function TrendArrow({ data }: { data?: number[] }) {
   if (!data || data.length < 2) return null;
   const last = data[data.length - 1];
   const prev = data[data.length - 2];
-  if (last > prev) return <ArrowUp size={10} className="text-red-400" />;
-  if (last < prev) return <ArrowDown size={10} className="text-red-400" />;
-  return <Minus size={8} className="text-slate-500" />;
+  if (last > prev) return <ArrowUp data-icon-tone="neutral" size={10} className="text-red-400" />;
+  if (last < prev) return <ArrowDown data-icon-tone="neutral" size={10} className="text-red-400" />;
+  return <Minus data-icon-tone="neutral" size={8} className="text-slate-500" />;
 }
 
 function timeAgo(date: string | Date): string {
@@ -531,14 +531,14 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
         <div className="absolute inset-0 flex items-center justify-end pr-5 bg-gradient-to-l from-red-900/90 to-red-950/70 rounded-r-xl z-0">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-black text-red-200 uppercase tracking-widest">{swipeActionLabel}</span>
-            <CheckCircle size={18} className="text-red-300" />
+            <CheckCircle data-icon-tone="neutral" size={18} className="text-red-300" />
           </div>
         </div>
       )}
       {swipeX > 10 && (
         <div className="absolute inset-0 flex items-center pl-5 bg-gradient-to-r from-red-700/90 to-red-900/70 rounded-r-xl z-0">
           <div className="flex items-center gap-2">
-            <Trash2 size={18} className="text-red-200" />
+            <Trash2 data-icon-tone="crimson" size={18} className="text-red-200" />
             <span className="text-[10px] font-black text-red-200 uppercase tracking-widest">{swipeDeleteLabel}</span>
           </div>
         </div>
@@ -572,7 +572,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
       <div className="p-3.5 flex items-start gap-3">
         {isSelecting && (
           <button onClick={() => onToggleSelect?.(item.id)} className="mt-1 shrink-0 cursor-pointer" data-testid={`select-${item.id}`}>
-            {isSelected ? <CheckSquare size={16} className="text-red-400" /> : <Square size={16} className="text-slate-600" />}
+            {isSelected ? <CheckSquare data-icon-tone="neutral" size={16} className="text-red-400" /> : <Square data-icon-tone="neutral" size={16} className="text-slate-600" />}
           </button>
         )}
         <div className={`mt-0.5 ${isRead ? "text-neutral-600" : config.color} shrink-0 cursor-pointer`} onClick={() => {
@@ -596,7 +596,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
             )}
             {item.data?.simulationId && (
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#e87640]/20 border border-[#e87640]/40" data-testid={`sim-badge-${item.id}`}>
-                <Flame size={8} className="text-[#e87640]" />
+                <Flame data-icon-tone="ember" size={8} className="text-[#e87640]" />
                 <span className="text-[8px] font-black text-[#e87640] uppercase tracking-wider">SIM</span>
               </span>
             )}
@@ -606,7 +606,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
                 <span className="text-[8px] font-black text-red-400 uppercase tracking-wider">LIVE</span>
               </span>
             )}
-            {isPinned && <Pin size={9} className="text-red-400" />}
+            {isPinned && <Pin data-icon-tone="neutral" size={9} className="text-red-400" />}
             {item.countdown !== undefined && item.countdown > 0 && <CountdownTimer seconds={item.countdown} />}
           </div>
           <p className={`text-sm font-bold leading-snug ${isRead ? "text-neutral-500" : "text-white/90"}`}>
@@ -623,7 +623,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
               />
               <Button data-testid={`accusation-send-${item.id}`} size="sm" className="bg-rose-600 hover:bg-rose-500 h-8 px-3 shadow-lg shadow-rose-500/20"
                 onClick={() => { if (responseText.trim()) { handleAction(item.id, "respond", responseText.trim()); setResponseText(""); } }}>
-                <Send size={12} />
+                <Send data-icon-tone="communication" size={12} />
               </Button>
             </div>
           )}
@@ -648,7 +648,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
           {onTogglePin && !isSelecting && (
             <button onClick={() => onTogglePin(item.id)} className={`p-1 transition-colors cursor-pointer ${isPinned ? "text-red-400" : "text-slate-700 hover:text-slate-400 opacity-0 group-hover:opacity-100"}`}
               data-testid={`pin-${item.id}`}>
-              <Pin size={12} />
+              <Pin data-icon-tone="neutral" size={12} />
             </button>
           )}
           {item.type === "demand" && (
@@ -666,7 +666,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
               className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all cursor-pointer ${
                 item.data?.done ? "border-red-700 bg-red-900/30" : "border-slate-600/40 hover:border-red-700 hover:bg-red-950/30"
               }`} onClick={() => item.data?.done ? handleAction(item.id, "toggle") : initiateCompletion("toggle")}>
-              {item.data?.done && <CheckCircle size={14} className="text-red-400" />}
+              {item.data?.done && <CheckCircle data-icon-tone="neutral" size={14} className="text-red-400" />}
             </button>
           )}
           {item.type === "punishment" && item.data?.status !== "completed" && (
@@ -687,12 +687,12 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
           {isUnread && (
             <button data-testid={`notification-viewed-${item.id}`} className="text-slate-400 hover:text-white transition-colors p-1 cursor-pointer flex items-center gap-1 bg-slate-700/50 hover:bg-slate-600/60 rounded-md px-2 py-1"
               onClick={() => handleAction(item.id, "mark_read")} title="Mark as viewed">
-              <Eye size={12} /><span className="text-[9px] font-bold uppercase tracking-wider">Viewed</span>
+              <Eye data-icon-tone="security" size={12} /><span className="text-[9px] font-bold uppercase tracking-wider">Viewed</span>
             </button>
           )}
           {isNotification && (
             <button data-testid={`notification-dismiss-${item.id}`} className="text-slate-600 hover:text-white transition-colors p-1 cursor-pointer"
-              onClick={() => handleAction(item.id, "dismiss")}><X size={14} /></button>
+              onClick={() => handleAction(item.id, "dismiss")}><X data-icon-tone="neutral" size={14} /></button>
           )}
         </div>
       </div>
@@ -765,7 +765,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
                     <button onClick={() => { setEditTitle(item.title); setIsEditing(true); }}
                       className="flex items-center gap-1 text-[9px] text-slate-500 hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
                       data-testid={`edit-${item.id}`}>
-                      <Pencil size={10} /> Edit
+                      <Pencil data-icon-tone="neutral" size={10} /> Edit
                     </button>
                   )}
                   {canDelete && onDelete && (
@@ -781,7 +781,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
                       <button onClick={() => setShowDeleteConfirm(true)}
                         className="flex items-center gap-1 text-[9px] text-slate-600 hover:text-red-400 transition-colors cursor-pointer uppercase tracking-wider"
                         data-testid={`delete-${item.id}`}>
-                        <Trash2 size={10} /> Remove
+                        <Trash2 data-icon-tone="crimson" size={10} /> Remove
                       </button>
                     )
                   )}
@@ -807,14 +807,14 @@ function DrawerFeatureLink({ icon, label, desc, href, color, badge, locked, requ
         className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/60 border border-white/[0.04] rounded-lg opacity-50 cursor-not-allowed no-underline"
       >
         <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-zinc-900 text-zinc-600">
-          <Lock size={14} />
+          <Lock data-icon-tone="security" size={14} />
         </div>
         <div className="flex-1 text-left min-w-0">
           <div className="text-xs font-medium text-zinc-400 truncate">{label}</div>
           <div className="text-[11px] text-zinc-600 truncate">Unlocks at Level {requiredLevel}</div>
         </div>
         <span className="text-[10px] font-medium text-zinc-500 bg-zinc-900 border border-white/[0.06] px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0">
-          <Lock size={9} /> Lv.{requiredLevel}
+          <Lock data-icon-tone="security" size={9} /> Lv.{requiredLevel}
         </span>
       </div>
     );
@@ -836,7 +836,7 @@ function DrawerFeatureLink({ icon, label, desc, href, color, badge, locked, requ
       {badge !== undefined && badge > 0 && (
         <span className="min-w-[18px] h-[18px] flex items-center justify-center rounded-full bg-red-600 text-[10px] font-semibold text-white px-1.5 shrink-0">{badge}</span>
       )}
-      <ChevronRight size={14} className="text-zinc-600 group-hover:text-zinc-400 transition-colors shrink-0" />
+      <ChevronRight data-icon-tone="neutral" size={14} className="text-zinc-600 group-hover:text-zinc-400 transition-colors shrink-0" />
     </WouterLink>
   );
 }
@@ -1191,7 +1191,7 @@ export function CommandProtocols({
         <div className="relative grid gap-5 p-4 pt-5 sm:gap-6 sm:p-6 sm:pt-7 lg:grid-cols-[minmax(15rem,0.78fr)_minmax(0,1.55fr)] lg:items-center lg:gap-8 lg:p-7">
           <div className="flex items-start gap-4 lg:pr-2">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-500/40 bg-red-950/90 text-red-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(127,29,29,0.28)] sm:h-14 sm:w-14">
-              <Zap size={22} />
+              <Zap data-icon-tone="ember" size={22} />
             </div>
             <div className="min-w-0 pt-0.5">
               <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-red-600/40 bg-red-950/70 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-red-300 sm:text-[10px]">
@@ -1230,7 +1230,7 @@ export function CommandProtocols({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0">
-                <Zap size={17} className="text-red-400" />
+                <Zap data-icon-tone="ember" size={17} className="text-red-400" />
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white leading-tight">
@@ -1249,7 +1249,7 @@ export function CommandProtocols({
                   data-testid="admin-panel-link"
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-950/60 border border-red-800/40 hover:bg-red-900/60 transition-colors cursor-pointer text-xs font-medium text-red-300"
                 >
-                  <Shield size={13} />
+                  <Shield data-icon-tone="neutral" size={13} />
                   <span>Admin</span>
                 </a>
               )}
@@ -1266,7 +1266,7 @@ export function CommandProtocols({
                 data-testid="cp-search-toggle"
                 title="Search protocols"
               >
-                <Search size={14} />
+                <Search data-icon-tone="neutral" size={14} />
               </button>
               <button
                 onClick={() => { setIsSelecting(!isSelecting); if (isSelecting) setSelectedIds(new Set()); }}
@@ -1278,7 +1278,7 @@ export function CommandProtocols({
                 data-testid="cp-select-toggle"
                 title="Select items"
               >
-                <CheckSquare size={14} />
+                <CheckSquare data-icon-tone="neutral" size={14} />
               </button>
               <button
                 data-testid="cp-edit-layout"
@@ -1289,7 +1289,7 @@ export function CommandProtocols({
                     : "bg-zinc-900 border-white/[0.07] text-zinc-400 hover:text-zinc-200"
                 }`}
               >
-                <Sliders size={13} />
+                <Sliders data-icon-tone="neutral" size={13} />
                 <span>{editingLayout ? "Done" : "Layout"}</span>
               </button>
               {editingLayout && (
@@ -1298,7 +1298,7 @@ export function CommandProtocols({
                   onClick={resetLayout}
                   className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/[0.07] bg-zinc-900 text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
                 >
-                  <RotateCcw size={12} />
+                  <RotateCcw data-icon-tone="neutral" size={12} />
                   <span>Reset</span>
                 </button>
               )}
@@ -1327,7 +1327,7 @@ export function CommandProtocols({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setBannerExpanded(!bannerExpanded); }}
               >
-                <Flame size={15} className="text-[#e87640] shrink-0" />
+                <Flame data-icon-tone="ember" size={15} className="text-[#e87640] shrink-0" />
                 <div className="flex-1 text-left text-xs">
                   <span className="font-semibold text-[#e87640]">Auto-Dom Level {activeSimulation.level} Active</span>
                   <span className="text-zinc-500 ml-2">
@@ -1341,7 +1341,7 @@ export function CommandProtocols({
                 >
                   Manage
                 </button>
-                {bannerExpanded ? <ChevronUp size={14} className="text-zinc-500 shrink-0" /> : <ChevronDown size={14} className="text-zinc-500 shrink-0" />}
+                {bannerExpanded ? <ChevronUp data-icon-tone="neutral" size={14} className="text-zinc-500 shrink-0" /> : <ChevronDown data-icon-tone="neutral" size={14} className="text-zinc-500 shrink-0" />}
               </div>
               {bannerExpanded && (
                 <div className="px-4 pb-3 pt-2 border-t border-white/[0.06] space-y-2.5">
@@ -1390,7 +1390,7 @@ export function CommandProtocols({
 
           {searchOpen && (
             <div className="relative">
-              <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <Search data-icon-tone="neutral" size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500" />
               <input
                 ref={searchInputRef}
                 data-testid="cp-search-input"
@@ -1406,7 +1406,7 @@ export function CommandProtocols({
                   onClick={() => { setSearchQuery(""); setDebouncedSearch(""); }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white cursor-pointer"
                 >
-                  <X size={14} />
+                  <X data-icon-tone="neutral" size={14} />
                 </button>
               )}
             </div>
@@ -1444,7 +1444,7 @@ export function CommandProtocols({
           <div>
             {debouncedSearch && sorted.length === 0 && (
               <div className="flex flex-col items-center justify-center py-8 px-4">
-                <Search size={24} className="text-zinc-700 mb-2" />
+                <Search data-icon-tone="neutral" size={24} className="text-zinc-700 mb-2" />
                 <p className="text-sm font-medium text-zinc-400">No matching results</p>
                 <p className="text-xs text-zinc-600 mt-0.5">Nothing matches "{debouncedSearch}"</p>
               </div>
@@ -1489,7 +1489,7 @@ export function CommandProtocols({
                               className="p-1 rounded hover:bg-white/10 transition-colors cursor-pointer text-zinc-400 hover:text-white"
                               title="Move up"
                             >
-                              <ArrowUp size={11} />
+                              <ArrowUp data-icon-tone="neutral" size={11} />
                             </button>
                             <button
                               data-testid={`cp-window-move-down-${win.key}`}
@@ -1497,7 +1497,7 @@ export function CommandProtocols({
                               className="p-1 rounded hover:bg-white/10 transition-colors cursor-pointer text-zinc-400 hover:text-white"
                               title="Move down"
                             >
-                              <ArrowDown size={11} />
+                              <ArrowDown data-icon-tone="neutral" size={11} />
                             </button>
                             <div className="w-px h-3 bg-white/10 mx-0.5" />
                             {SIZE_CYCLE.map(s => {
@@ -1615,24 +1615,24 @@ export function CommandProtocols({
                   onClick={() => { setSelectedIds(new Set()); setIsSelecting(false); }}
                   className="p-1 text-zinc-400 hover:text-white cursor-pointer"
                 >
-                  <X size={15} />
+                  <X data-icon-tone="neutral" size={15} />
                 </button>
               </div>
             </div>
           )}
 
           <div className="space-y-2" data-testid="cp-feature-drawers">
-            <FeatureDrawer title="Protocol & Structure" icon={<Flame size={15} className="text-red-400" />}>
+            <FeatureDrawer title="Protocol & Structure" icon={<Flame data-icon-tone="ember" size={15} className="text-red-400" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <DrawerFeatureLink icon={<Flame size={15} />} label="Rituals" desc="Mandated routines" href="/rituals" color="text-red-400" />
-                <DrawerFeatureLink icon={<FileSignature size={15} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" />
-                <DrawerFeatureLink icon={<Shield size={15} />} label="Limits" desc="Hard boundaries" href="/limits" color="text-zinc-300" />
-                <DrawerFeatureLink icon={<Hand size={15} />} label="Permissions" desc="Requests & grants" href="/permission-requests" color="text-red-400" />
-                <DrawerFeatureLink icon={<Target size={15} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<Flame data-icon-tone="ember" size={15} />} label="Rituals" desc="Mandated routines" href="/rituals" color="text-red-400" />
+                <DrawerFeatureLink icon={<FileSignature data-icon-tone="bronze" size={15} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" />
+                <DrawerFeatureLink icon={<Shield data-icon-tone="neutral" size={15} />} label="Limits" desc="Hard boundaries" href="/limits" color="text-zinc-300" />
+                <DrawerFeatureLink icon={<Hand data-icon-tone="bronze" size={15} />} label="Permissions" desc="Requests & grants" href="/permission-requests" color="text-red-400" />
+                <DrawerFeatureLink icon={<Target data-icon-tone="ember" size={15} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-[#b87333]" />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Communication & Bond" icon={<HeartPulse size={15} className="text-[#b87333]" />}>
+            <FeatureDrawer title="Communication & Bond" icon={<HeartPulse data-icon-tone="ember" size={15} className="text-[#b87333]" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
                 {onLaunchOverlay && (
                   <>
@@ -1642,7 +1642,7 @@ export function CommandProtocols({
                       className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                     >
                       <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
-                        <MessageSquare size={15} />
+                        <MessageSquare data-icon-tone="communication" size={15} />
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-medium text-zinc-200">Whisper Chamber</div>
@@ -1655,7 +1655,7 @@ export function CommandProtocols({
                       className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                     >
                       <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
-                        <Eye size={15} />
+                        <Eye data-icon-tone="security" size={15} />
                       </div>
                       <div className="min-w-0">
                         <div className="text-xs font-medium text-zinc-200">Confession Booth</div>
@@ -1664,21 +1664,21 @@ export function CommandProtocols({
                     </button>
                   </>
                 )}
-                <DrawerFeatureLink icon={<Heart size={15} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#b87333]" />
-                <DrawerFeatureLink icon={<AlertTriangle size={15} />} label="Conflicts" desc="Dispute resolution" href="/conflicts" color="text-red-400" />
-                <DrawerFeatureLink icon={<FileSignature size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<BookOpen size={15} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<Heart data-icon-tone="communication" size={15} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<AlertTriangle data-icon-tone="crimson" size={15} />} label="Conflicts" desc="Dispute resolution" href="/conflicts" color="text-red-400" />
+                <DrawerFeatureLink icon={<FileSignature data-icon-tone="bronze" size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" />
+                <DrawerFeatureLink icon={<BookOpen data-icon-tone="bronze" size={15} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#b87333]" />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Records & Growth" icon={<Award size={15} className="text-[#d4a24e]" />}>
+            <FeatureDrawer title="Records & Growth" icon={<Award data-icon-tone="gold" size={15} className="text-[#d4a24e]" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <DrawerFeatureLink icon={<Star size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<Award size={15} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<BarChart3 size={15} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#e87640]" />
-                <DrawerFeatureLink icon={<Timer size={15} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#e87640]" />
-                <DrawerFeatureLink icon={<Lock size={15} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-400" />
-                <DrawerFeatureLink icon={<GraduationCap size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<Star data-icon-tone="gold" size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" />
+                <DrawerFeatureLink icon={<Award data-icon-tone="gold" size={15} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#d4a24e]" />
+                <DrawerFeatureLink icon={<BarChart3 data-icon-tone="gold" size={15} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#e87640]" />
+                <DrawerFeatureLink icon={<Timer data-icon-tone="ember" size={15} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#e87640]" />
+                <DrawerFeatureLink icon={<Lock data-icon-tone="security" size={15} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-400" />
+                <DrawerFeatureLink icon={<GraduationCap data-icon-tone="gold" size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" />
                 {onNavigate && (
                   <button
                     data-testid="drawer-link-ascension-path"
@@ -1686,7 +1686,7 @@ export function CommandProtocols({
                     className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#d4a24e]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                   >
                     <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/[0.06] flex items-center justify-center shrink-0 text-[#d4a24e]">
-                      <Crown size={15} />
+                      <Crown data-icon-tone="gold" size={15} />
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-medium text-zinc-200">Ascension Path</div>
@@ -1699,7 +1699,7 @@ export function CommandProtocols({
 
             {authUser?.isAdmin && (
               <div className="pt-2 border-t border-white/[0.06]">
-                <DrawerFeatureLink icon={<Shield size={15} />} label="Admin Panel" desc="Master controls" href="/admin" color="text-red-400" />
+                <DrawerFeatureLink icon={<Shield data-icon-tone="neutral" size={15} />} label="Admin Panel" desc="Master controls" href="/admin" color="text-red-400" />
               </div>
             )}
           </div>
@@ -1713,17 +1713,17 @@ export function CommandProtocols({
                   className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-[#0d0d0f] border border-white/[0.07] text-xs font-medium text-zinc-300 hover:bg-zinc-900 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <Crown size={14} className="text-red-500" />
+                    <Crown data-icon-tone="gold" size={14} className="text-red-500" />
                     Direct Control
                   </span>
-                  {showControlPanel ? <ChevronUp size={14} className="text-zinc-500" /> : <ChevronDown size={14} className="text-zinc-500" />}
+                  {showControlPanel ? <ChevronUp data-icon-tone="neutral" size={14} className="text-zinc-500" /> : <ChevronDown data-icon-tone="neutral" size={14} className="text-zinc-500" />}
                 </button>
 
                 {showControlPanel && (
                   <div className="space-y-3 pt-1">
                     <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5">
                       <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
-                        <Zap size={12} className="text-red-400" /> Instant Order
+                        <Zap data-icon-tone="ember" size={12} className="text-red-400" /> Instant Order
                       </div>
                       <div className="flex gap-2">
                         <input
@@ -1741,14 +1741,14 @@ export function CommandProtocols({
                           disabled={!commandInput.trim()}
                           onClick={() => { if (commandInput.trim() && onQuickCommand) { onQuickCommand(commandInput); setCommandInput(""); } }}
                         >
-                          <SendHorizonal size={14} />
+                          <SendHorizonal data-icon-tone="communication" size={14} />
                         </Button>
                       </div>
                     </div>
 
                     <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5">
                       <div className="text-xs font-medium text-zinc-400 mb-2 flex items-center gap-1.5">
-                        <Timer size={12} className="text-red-400" /> Timed Demand
+                        <Timer data-icon-tone="ember" size={12} className="text-red-400" /> Timed Demand
                       </div>
                       <div className="space-y-2">
                         <input
@@ -1786,7 +1786,7 @@ export function CommandProtocols({
                       <div className="flex-1 bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3.5 flex items-center justify-between">
                         <div>
                           <div className="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
-                            <Lock size={12} className="text-red-400" /> Lockdown
+                            <Lock data-icon-tone="security" size={12} className="text-red-400" /> Lockdown
                           </div>
                           <p className="text-[11px] text-zinc-500 mt-0.5">Restrict to directives</p>
                         </div>

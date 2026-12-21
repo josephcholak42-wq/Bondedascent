@@ -303,7 +303,7 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
             onClick={resetForm}
             className="text-slate-500 hover:text-white transition-colors cursor-pointer"
           >
-            <X size={14} />
+            <X data-icon-tone="neutral" size={14} />
           </button>
         </div>
       )}
@@ -318,7 +318,7 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
               onClick={() => setShowPicker(!showPicker)}
               className="shrink-0 w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center hover:bg-white/[0.08] transition-colors cursor-pointer"
             >
-              <Layers size={16} className="text-slate-400" />
+              <Layers data-icon-tone="bronze" size={16} className="text-slate-400" />
             </button>
             <div className="flex-1 relative">
               <input
@@ -389,7 +389,7 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
                 }
               }}
             >
-              <Plus size={16} />
+              <Plus data-icon-tone="neutral" size={16} />
             </Button>
           </div>
 
@@ -453,7 +453,7 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
             />
             <Button data-testid="creator-submit" size="sm" disabled={isCreating || !inputValue.trim()}
               className="bg-red-600 hover:bg-red-500 shadow-lg shadow-red-500/20 rounded-xl px-4 h-10" onClick={handleSubmit}>
-              <Send size={14} />
+              <Send data-icon-tone="communication" size={14} />
             </Button>
           </div>
         );
@@ -652,7 +652,7 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
               <Button data-testid="creator-spin-dare" size="sm"
                 className="bg-red-800 hover:bg-red-700 h-10 px-3 text-[10px] font-bold"
                 onClick={() => { updateFormField("spinRandom", true); handleSubmit(); }}>
-                <Sparkles size={14} className="mr-1" /> Spin
+                <Sparkles data-icon-tone="ember" size={14} className="mr-1" /> Spin
               </Button>
             </div>
             <div className="flex gap-2 justify-end">
@@ -778,7 +778,7 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
                 className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
                   formData.blurred ? "bg-red-900/30 text-red-300 border-red-800/40" : "bg-white/[0.03] text-slate-500 border-white/5"
                 }`}>
-                <Eye size={10} className="inline mr-1" /> {formData.blurred ? "Blurred" : "Preview"}
+                <Eye data-icon-tone="security" size={10} className="inline mr-1" /> {formData.blurred ? "Blurred" : "Preview"}
               </button>
             </div>
             <div className="flex gap-2 justify-end">

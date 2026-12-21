@@ -73,7 +73,7 @@ export default function RatingsPage() {
       <PageBreadcrumb current="Ratings" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Star className="text-red-600" size={28} />
+        <Star data-icon-tone="gold" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-tighter" data-testid="text-page-title">
           {userRole === 'dom' ? 'Performance Ratings' : 'My Ratings'}
         </h1>
@@ -94,7 +94,7 @@ export default function RatingsPage() {
           className={`flex-1 uppercase tracking-wider text-sm ${activeTab === 'given' ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800'}`}
           onClick={() => setActiveTab('given')}
         >
-          <BarChart size={14} className="mr-2" />
+          <BarChart data-icon-tone="gold" size={14} className="mr-2" />
           {userRole === 'dom' ? 'My Ratings' : 'Given'}
         </Button>
         <Button
@@ -102,7 +102,7 @@ export default function RatingsPage() {
           className={`flex-1 uppercase tracking-wider text-sm ${activeTab === 'received' ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800'}`}
           onClick={() => setActiveTab('received')}
         >
-          <Star size={14} className="mr-2" />
+          <Star data-icon-tone="gold" size={14} className="mr-2" />
           Received
         </Button>
       </div>
@@ -115,7 +115,7 @@ export default function RatingsPage() {
           className="mb-6 bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => setShowForm(!showForm)}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           New Rating
         </RoleGatedButton>
       )}
@@ -184,7 +184,7 @@ export default function RatingsPage() {
               onClick={handleCreate}
               disabled={createRatingMutation.isPending || !partner}
             >
-              <Plus size={16} className="mr-2" />
+              <Plus data-icon-tone="neutral" size={16} className="mr-2" />
               Submit Rating
             </Button>
             <Button
@@ -211,7 +211,7 @@ export default function RatingsPage() {
           >
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <Star size={16} className="text-red-400" />
+                <Star data-icon-tone="gold" size={16} className="text-red-400" />
                 <span className="text-white font-bold text-lg" data-testid={`text-rating-overall-${rating.id}`}>
                   {rating.overall}/10
                 </span>

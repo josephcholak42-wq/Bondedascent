@@ -124,7 +124,7 @@ function PreviewSection({ level, mode }: { level: number; mode: SimulationMode }
   return (
     <div className="bg-black/40 border border-red-900/20 rounded-xl p-4 space-y-3" data-testid="simulation-preview">
       <div className="flex items-center gap-2">
-        <Shield size={14} className="text-red-400/60" />
+        <Shield data-icon-tone="neutral" size={14} className="text-red-400/60" />
         <span className="text-[10px] font-black uppercase tracking-[0.15em] text-slate-400">Estimated Output</span>
       </div>
 
@@ -201,13 +201,13 @@ export default function AutoDomSimulation({
             style={{ boxShadow: "0 0 60px rgba(180, 20, 20, 0.15), inset 0 1px 0 rgba(255,255,255,0.03)" }}>
 
             <button onClick={onClose} className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors cursor-pointer" data-testid="autodom-close">
-              <X size={20} />
+              <X data-icon-tone="neutral" size={20} />
             </button>
 
             <div className="text-center space-y-2">
               <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600/30 to-red-900/30 border border-red-700/40 flex items-center justify-center mx-auto"
                 style={{ animation: "sexyThrob 2s ease-in-out infinite", boxShadow: "0 0 30px rgba(220,38,38,0.3)" }}>
-                <Flame size={28} className="text-red-400" />
+                <Flame data-icon-tone="ember" size={28} className="text-red-400" />
               </div>
               <h2 className="text-lg font-black uppercase tracking-[0.15em] text-white" data-testid="autodom-title">Auto-Dom Active</h2>
               <p className="text-xs text-slate-400">Simulation running for {formatDuration(activeSimulation.createdAt)}</p>
@@ -259,7 +259,7 @@ export default function AutoDomSimulation({
             ) : (
               <div className="space-y-3 bg-red-950/30 border border-red-700/40 rounded-xl p-4">
                 <div className="flex items-center gap-2 text-red-400">
-                  <AlertTriangle size={16} />
+                  <AlertTriangle data-icon-tone="crimson" size={16} />
                   <span className="text-sm font-bold">Confirm Deactivation</span>
                 </div>
                 <p className="text-xs text-slate-400">All generated content (tasks, rituals, orders, dares, punishments, rewards, and all other simulation items) will be removed or marked inactive.</p>
@@ -278,7 +278,7 @@ export default function AutoDomSimulation({
                     className="flex-1 bg-red-700 hover:bg-red-600 h-10 font-bold"
                     data-testid="button-confirm-deactivate"
                   >
-                    {isDeactivating ? <Loader2 size={16} className="animate-spin" /> : "Confirm"}
+                    {isDeactivating ? <Loader2 data-icon-tone="neutral" size={16} className="animate-spin" /> : "Confirm"}
                   </Button>
                 </div>
               </div>
@@ -296,12 +296,12 @@ export default function AutoDomSimulation({
           style={{ boxShadow: "0 0 60px rgba(180, 20, 20, 0.15), inset 0 1px 0 rgba(255,255,255,0.03)" }}>
 
           <button onClick={onClose} className="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors cursor-pointer" data-testid="autodom-close">
-            <X size={20} />
+            <X data-icon-tone="neutral" size={20} />
           </button>
 
           <div className="text-center space-y-2">
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600/20 to-red-900/20 border border-red-700/30 flex items-center justify-center mx-auto">
-              <Flame size={28} className="text-red-400" />
+              <Flame data-icon-tone="ember" size={28} className="text-red-400" />
             </div>
             <h2 className="text-lg font-black uppercase tracking-[0.15em] text-white" data-testid="autodom-title">Auto-Dom Simulation</h2>
             <p className="text-xs text-slate-500">Generate a complete schedule of tasks, rituals, and orders{partnerName ? ` for you and ${partnerName}` : ""}</p>
@@ -377,12 +377,12 @@ export default function AutoDomSimulation({
           >
             {isActivating ? (
               <span className="flex items-center gap-2">
-                <Loader2 size={18} className="animate-spin" />
+                <Loader2 data-icon-tone="neutral" size={18} className="animate-spin" />
                 Generating...
               </span>
             ) : (
               <span className="flex items-center gap-2">
-                <Zap size={18} />
+                <Zap data-icon-tone="ember" size={18} />
                 Activate Level {selectedLevel}
               </span>
             )}

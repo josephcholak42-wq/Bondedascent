@@ -183,10 +183,10 @@ export default function DynamicHomeOverview({
               data-testid="dynamic-open-command-center"
             >
               <span className="flex items-center gap-2.5 text-sm font-semibold text-[#f1ece5]">
-                <Check className="h-4 w-4 text-[#d76b58]" />
+                <Check data-icon-tone="neutral" className="h-4 w-4 text-[#d76b58]" />
                 Open Command Center
               </span>
-              <ArrowRight className="h-4 w-4 text-[#a36b60] transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight data-icon-tone="neutral" className="h-4 w-4 text-[#a36b60] transition-transform group-hover:translate-x-0.5" />
             </button>
             {!partner && (
               <button
@@ -196,10 +196,10 @@ export default function DynamicHomeOverview({
                 data-testid="dynamic-pair-partner"
               >
                 <span className="flex items-center gap-2.5">
-                  <Users className="h-4 w-4 text-[#b87333]" />
+                  <Users data-icon-tone="communication" className="h-4 w-4 text-[#b87333]" />
                   Pair with someone
                 </span>
-                <ChevronRight className="h-4 w-4 text-zinc-600 transition-transform group-hover:translate-x-0.5" />
+                <ChevronRight data-icon-tone="neutral" className="h-4 w-4 text-zinc-600 transition-transform group-hover:translate-x-0.5" />
               </button>
             )}
           </div>
@@ -213,9 +213,9 @@ export default function DynamicHomeOverview({
           className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
           data-testid="dynamic-quick-checkin"
         >
-          <Heart className="h-4 w-4 text-[#bf6255] transition-transform group-hover:scale-105" />
+          <Heart data-icon-tone="communication" className="h-4 w-4 text-[#bf6255] transition-transform group-hover:scale-105" />
           Check in
-          <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
+          <ArrowRight data-icon-tone="neutral" className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
         <button
           type="button"
@@ -223,9 +223,9 @@ export default function DynamicHomeOverview({
           className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
           data-testid="dynamic-quick-whisper"
         >
-          <MessageCircle className="h-4 w-4 text-[#b87333] transition-transform group-hover:scale-105" />
+          <MessageCircle data-icon-tone="communication" className="h-4 w-4 text-[#b87333] transition-transform group-hover:scale-105" />
           Whisper
-          <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
+          <ArrowRight data-icon-tone="neutral" className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
         <button
           type="button"
@@ -233,9 +233,9 @@ export default function DynamicHomeOverview({
           className="group flex min-h-[62px] items-center justify-center gap-2 px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
           data-testid="dynamic-quick-journal"
         >
-          <BookOpen className="h-4 w-4 text-[#d4a24e] transition-transform group-hover:scale-105" />
+          <BookOpen data-icon-tone="bronze" className="h-4 w-4 text-[#d4a24e] transition-transform group-hover:scale-105" />
           Journal
-          <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
+          <ArrowRight data-icon-tone="neutral" className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
       </div>
     </section>

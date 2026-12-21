@@ -203,7 +203,7 @@ export default function ContractsPage() {
           className="text-slate-500 hover:text-slate-300 text-sm mb-6 flex items-center gap-1 transition"
           data-testid="button-back-to-list"
         >
-          <X size={14} /> Back to contracts
+          <X data-icon-tone="neutral" size={14} /> Back to contracts
         </button>
 
         <h1
@@ -335,7 +335,7 @@ export default function ContractsPage() {
 
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <Shield className="text-red-900" size={28} />
+          <Shield data-icon-tone="neutral" className="text-red-900" size={28} />
           <h1
             className="text-2xl font-bold text-slate-100 uppercase tracking-[0.2em]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
@@ -350,7 +350,7 @@ export default function ContractsPage() {
           style={{ backgroundColor: "#7f1d1d" }}
           data-testid="button-new-contract"
         >
-          <Plus size={16} /> NEW CONTRACT
+          <Plus data-icon-tone="neutral" size={16} /> NEW CONTRACT
         </button>
       </div>
 
@@ -360,7 +360,7 @@ export default function ContractsPage() {
 
       {!isLoading && contracts.length === 0 && (
         <div className="text-center py-16" data-testid="text-empty-state">
-          <FileText className="mx-auto text-slate-700 mb-4" size={48} />
+          <FileText data-icon-tone="neutral" className="mx-auto text-slate-700 mb-4" size={48} />
           <p className="text-slate-500 text-sm">No contracts yet. Create your first contract.</p>
         </div>
       )}
@@ -389,7 +389,7 @@ export default function ContractsPage() {
                 <div className="flex items-center gap-2">
                   {daysLeft !== null && (
                     <span className="text-xs text-slate-500 flex items-center gap-1" data-testid={`text-days-remaining-${contract.id}`}>
-                      <Clock size={12} /> {daysLeft}d remaining
+                      <Clock data-icon-tone="neutral" size={12} /> {daysLeft}d remaining
                     </span>
                   )}
                   <span
@@ -411,15 +411,15 @@ export default function ContractsPage() {
                 {contract.duration && <span>Duration: {contract.duration}</span>}
                 {contract.safeword && (
                   <span className="flex items-center gap-1">
-                    <AlertTriangle size={10} /> Safeword set
+                    <AlertTriangle data-icon-tone="crimson" size={10} /> Safeword set
                   </span>
                 )}
                 <span className="flex items-center gap-1">
-                  {contract.signedByCreator ? <Check size={10} className="text-red-700" /> : <X size={10} />}
+                  {contract.signedByCreator ? <Check data-icon-tone="neutral" size={10} className="text-red-700" /> : <X data-icon-tone="neutral" size={10} />}
                   Creator
                 </span>
                 <span className="flex items-center gap-1">
-                  {contract.signedByPartner ? <Check size={10} className="text-red-700" /> : <X size={10} />}
+                  {contract.signedByPartner ? <Check data-icon-tone="neutral" size={10} className="text-red-700" /> : <X data-icon-tone="neutral" size={10} />}
                   Partner
                 </span>
               </div>

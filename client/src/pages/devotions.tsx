@@ -63,7 +63,7 @@ export default function DevotionsPage() {
       <PageBreadcrumb current="Devotions" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Heart className="text-red-600" size={28} />
+        <Heart data-icon-tone="communication" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           {userRole === 'dom' ? "Sub's Devotions" : 'Devotions'}
         </h1>
@@ -80,7 +80,7 @@ export default function DevotionsPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => { setShowForm(!showForm); setShowPrebuilt(false); }}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Custom Devotion
         </RoleGatedButton>
         <RoleGatedButton
@@ -90,7 +90,7 @@ export default function DevotionsPage() {
           className="bg-slate-800 hover:bg-slate-700 text-white uppercase tracking-wider border border-slate-700"
           onClick={() => { setShowPrebuilt(!showPrebuilt); setShowForm(false); }}
         >
-          <BookOpen size={16} className="mr-2" />
+          <BookOpen data-icon-tone="bronze" size={16} className="mr-2" />
           Browse Library
         </RoleGatedButton>
       </div>
@@ -122,7 +122,7 @@ export default function DevotionsPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Check size={16} className="mr-2" />
+              <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -140,7 +140,7 @@ export default function DevotionsPage() {
       {userRole === 'sub' && showPrebuilt && (
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-prebuilt-devotions">
           <div className="relative mb-4">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <Input
               data-testid="input-search-prebuilt"
               placeholder="Search devotions..."
@@ -194,7 +194,7 @@ export default function DevotionsPage() {
                   onClick={() => handleQuickAssign(devotion)}
                   disabled={createMutation.isPending}
                 >
-                  <Plus size={14} className="mr-1" />
+                  <Plus data-icon-tone="neutral" size={14} className="mr-1" />
                   Add
                 </Button>
               </div>
@@ -244,7 +244,7 @@ export default function DevotionsPage() {
                   onClick={() => handleToggleCompleted(devotion)}
                   disabled={updateMutation.isPending}
                 >
-                  <Check size={16} />
+                  <Check data-icon-tone="neutral" size={16} />
                 </Button>
               </RoleGatedAction>
             </div>

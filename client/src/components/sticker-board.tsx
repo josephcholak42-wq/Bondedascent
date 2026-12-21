@@ -120,7 +120,7 @@ function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticke
       {isDom && (
         <div data-testid="sticker-compose" className="bg-gradient-to-b from-slate-900/80 to-black border border-white/10 rounded-2xl p-5 space-y-3">
           <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-2">
-            <MessageSquare size={12} />
+            <MessageSquare data-icon-tone="communication" size={12} />
             Post a Note
           </div>
           <div className="grid grid-cols-4 gap-2">
@@ -159,7 +159,7 @@ function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticke
             disabled={!selectedType || isSending}
             className="w-full bg-gradient-to-r from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 text-white font-bold uppercase tracking-wider text-xs border border-amber-600/30 disabled:opacity-30"
           >
-            <Send size={14} className="mr-2" />
+            <Send data-icon-tone="communication" size={14} className="mr-2" />
             {isSending ? "Posting..." : "Pin to Board"}
           </Button>
         </div>
@@ -168,7 +168,7 @@ function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticke
       {boardStickers.length === 0 ? (
         <div data-testid="sticker-board-empty" className="text-center py-12">
           <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-amber-950/20 border border-amber-900/20 flex items-center justify-center">
-            <StickyNote size={28} className="text-amber-800/40" />
+            <StickyNote data-icon-tone="bronze" size={28} className="text-amber-800/40" />
           </div>
           <p className="text-sm font-bold text-slate-500 uppercase tracking-wider">No notes yet</p>
           <p className="text-xs text-slate-600 mt-1">
@@ -321,7 +321,7 @@ function AchievementWall({ achievements = [], ratings = [] }: { achievements?: A
     return (
       <div data-testid="achievement-wall-empty" className="text-center py-12">
         <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-amber-950/20 border border-amber-900/20 flex items-center justify-center">
-          <Trophy size={28} className="text-amber-800/40" />
+          <Trophy data-icon-tone="gold" size={28} className="text-amber-800/40" />
         </div>
         <p className="text-sm font-bold text-slate-500 uppercase tracking-wider">No achievements yet</p>
         <p className="text-xs text-slate-600 mt-1">Complete feats to earn trophies</p>
@@ -333,7 +333,7 @@ function AchievementWall({ achievements = [], ratings = [] }: { achievements?: A
     <div className="space-y-4">
       {highRatedCount > 0 && (
         <div data-testid="text-high-rated-count" className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-amber-950/30 to-transparent border border-amber-900/20 rounded-xl">
-          <Star size={16} className="text-amber-400" />
+          <Star data-icon-tone="gold" size={16} className="text-amber-400" />
           <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">{highRatedCount} highly-rated performance{highRatedCount !== 1 ? "s" : ""}</span>
         </div>
       )}
@@ -453,11 +453,11 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
 
   const getDocIcon = (type: string) => {
     switch (type) {
-      case "limit": return <Shield size={14} className="text-red-400" />;
-      case "contract": return <ScrollText size={14} className="text-amber-400" />;
-      case "desired-change": return <Scale size={14} className="text-[#b87333]" />;
-      case "permission": return <FileText size={14} className="text-slate-400" />;
-      default: return <FileText size={14} className="text-slate-400" />;
+      case "limit": return <Shield data-icon-tone="neutral" size={14} className="text-red-400" />;
+      case "contract": return <ScrollText data-icon-tone="bronze" size={14} className="text-amber-400" />;
+      case "desired-change": return <Scale data-icon-tone="neutral" size={14} className="text-[#b87333]" />;
+      case "permission": return <FileText data-icon-tone="neutral" size={14} className="text-slate-400" />;
+      default: return <FileText data-icon-tone="neutral" size={14} className="text-slate-400" />;
     }
   };
 
@@ -485,7 +485,7 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
     return (
       <div data-testid="documents-wall-empty" className="text-center py-12">
         <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-slate-900/40 border border-slate-800/30 flex items-center justify-center">
-          <FileText size={28} className="text-slate-700" />
+          <FileText data-icon-tone="neutral" size={28} className="text-slate-700" />
         </div>
         <p className="text-sm font-bold text-slate-500 uppercase tracking-wider">No documents filed</p>
         <p className="text-xs text-slate-600 mt-1">Limits, contracts, and decisions appear here</p>
@@ -513,7 +513,7 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
               onClick={() => setExpandedDoc(null)}
               className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 flex items-center justify-center transition-colors cursor-pointer"
             >
-              <X size={16} className="text-slate-700" />
+              <X data-icon-tone="neutral" size={16} className="text-slate-700" />
             </button>
             {(() => {
               const doc = documents.find(d => d.id === expandedDoc);
@@ -660,7 +660,7 @@ export default function StickerBoard({ stickers, isDom, partnerName, userId, onS
     <div data-testid="enhanced-sticker-board" className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center gap-4 mb-3">
         <div className="p-3 rounded-xl bg-amber-900/20 border border-amber-700/30">
-          <StickyNote size={24} className="text-amber-400" />
+          <StickyNote data-icon-tone="bronze" size={24} className="text-amber-400" />
         </div>
         <div>
           <h2 data-testid="text-sticker-board-title" className="text-xl font-black text-white uppercase tracking-wider">

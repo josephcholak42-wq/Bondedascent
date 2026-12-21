@@ -71,7 +71,7 @@ export default function SubStatusPage() {
 
   const sections: StatusSection[] = [
     {
-      icon: <Siren size={18} />,
+      icon: <Siren data-icon-tone="ember" size={18} />,
       label: 'Demand Timers',
       domLabel: 'Active Demands',
       count: activeDemandTimers.length,
@@ -84,7 +84,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <ListChecks size={18} />,
+      icon: <ListChecks data-icon-tone="neutral" size={18} />,
       label: 'Active Tasks',
       domLabel: 'Assigned Tasks',
       count: activeTasks.length,
@@ -97,7 +97,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <FileSignature size={18} />,
+      icon: <FileSignature data-icon-tone="bronze" size={18} />,
       label: 'Standing Orders',
       domLabel: 'Standing Orders',
       count: activeOrders.length,
@@ -110,7 +110,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Flame size={18} />,
+      icon: <Flame data-icon-tone="ember" size={18} />,
       label: 'Rituals',
       domLabel: 'Assigned Rituals',
       count: activeRituals.length,
@@ -123,7 +123,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <AlertTriangle size={18} />,
+      icon: <AlertTriangle data-icon-tone="crimson" size={18} />,
       label: 'Punishments',
       domLabel: 'Active Punishments',
       count: pendingPunishments.length,
@@ -136,7 +136,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Shield size={18} />,
+      icon: <Shield data-icon-tone="neutral" size={18} />,
       label: 'Obedience Trials',
       domLabel: 'Issued Trials',
       count: activeTrials.length,
@@ -149,7 +149,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Hourglass size={18} />,
+      icon: <Hourglass data-icon-tone="ember" size={18} />,
       label: 'Endurance Challenges',
       domLabel: 'Active Challenges',
       count: activeChallenges.length,
@@ -162,7 +162,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Lock size={18} />,
+      icon: <Lock data-icon-tone="security" size={18} />,
       label: 'Sealed Orders',
       domLabel: 'Sealed Orders',
       count: pendingSealedOrders.length,
@@ -175,7 +175,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Layers size={18} />,
+      icon: <Layers data-icon-tone="bronze" size={18} />,
       label: 'Intensity Sessions',
       domLabel: 'Intensity Sessions',
       count: activeSessions.length,
@@ -188,7 +188,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Dices size={18} />,
+      icon: <Dices data-icon-tone="ember" size={18} />,
       label: 'Active Wagers',
       domLabel: 'Wagers',
       count: activeWagers.length,
@@ -201,7 +201,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Target size={18} />,
+      icon: <Target data-icon-tone="ember" size={18} />,
       label: 'Required Changes',
       domLabel: 'Desired Changes',
       count: pendingChanges.length,
@@ -214,7 +214,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Clock size={18} />,
+      icon: <Clock data-icon-tone="neutral" size={18} />,
       label: 'Upcoming Events',
       domLabel: 'Countdown Events',
       count: upcomingCountdowns.length,
@@ -227,7 +227,7 @@ export default function SubStatusPage() {
       })),
     },
     {
-      icon: <Activity size={18} />,
+      icon: <Activity data-icon-tone="ember" size={18} />,
       label: 'Scheduled Sessions',
       domLabel: 'Planned Sessions',
       count: upcomingSessions.length,
@@ -264,7 +264,7 @@ export default function SubStatusPage() {
       <PageBreadcrumb current="Sub Status" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Eye className="text-red-600" size={28} />
+        <Eye data-icon-tone="security" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           {userRole === 'dom' ? 'Sub Overview' : 'My Protocols'}
         </h1>
@@ -293,7 +293,7 @@ export default function SubStatusPage() {
 
       {isLockedDown && (
         <div className="bg-red-950/40 border-2 border-red-500/40 rounded-xl p-4 mb-6 flex items-center gap-3 animate-pulse" data-testid="lockdown-banner">
-          <Lock size={20} className="text-red-500 shrink-0" />
+          <Lock data-icon-tone="security" size={20} className="text-red-500 shrink-0" />
           <div>
             <div className="text-sm font-black text-red-400 uppercase tracking-wider">Lockdown Active</div>
             <div className="text-[10px] text-red-300/60">Access restricted to tasks only</div>
@@ -304,7 +304,7 @@ export default function SubStatusPage() {
       {activeDemandTimers.length > 0 && (
         <div className="bg-red-950/30 border border-red-600/40 rounded-xl p-4 mb-6" data-testid="demand-timers-urgent">
           <div className="flex items-center gap-2 mb-3">
-            <Siren size={16} className="text-red-500" />
+            <Siren data-icon-tone="ember" size={16} className="text-red-500" />
             <span className="text-xs font-black text-red-400 uppercase tracking-widest">Urgent Demands</span>
             <span className="ml-auto bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">{activeDemandTimers.length}</span>
           </div>
@@ -334,7 +334,7 @@ export default function SubStatusPage() {
               </div>
               <div className="flex items-center gap-2">
                 <span className={`text-lg font-black ${section.color}`}>{section.count}</span>
-                <ChevronRight size={14} className="text-slate-600" />
+                <ChevronRight data-icon-tone="neutral" size={14} className="text-slate-600" />
               </div>
             </div>
             {section.items.length > 0 && (

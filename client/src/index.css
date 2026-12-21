@@ -60,6 +60,13 @@
   --accent-ember-deep: #431407;
   --accent-ash: #c4b5a0;
   --accent-ash-dark: #a89480;
+  --icon-ember: #e87640;
+  --icon-gold: #d4a24e;
+  --icon-bronze: #b87333;
+  --icon-crimson: #dc2626;
+  --icon-security: #9d9b98;
+  --icon-communication: #a7a7a4;
+  --icon-neutral: #92969b;
   --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
   --smooth-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --tab-accent: #b87333;
@@ -425,17 +432,45 @@
   filter: brightness(0.85);
 }
 
+/* Lucide marks carry a semantic tone independent of whichever tab is open.
+   Keep the palette muted and material: ember, old gold, bronze, wine, and ash. */
+svg.lucide:not([data-icon-tone]) {
+  color: var(--icon-neutral);
+}
+[data-icon-tone="ember"] { color: var(--icon-ember) !important; }
+[data-icon-tone="gold"] { color: var(--icon-gold) !important; }
+[data-icon-tone="bronze"] { color: var(--icon-bronze) !important; }
+[data-icon-tone="crimson"] { color: var(--icon-crimson) !important; }
+[data-icon-tone="security"] { color: var(--icon-security) !important; }
+[data-icon-tone="communication"] { color: var(--icon-communication) !important; }
+[data-icon-tone="neutral"] { color: var(--icon-neutral) !important; }
+
+/* These recognizable marks keep their literal meaning even when they appear
+   inside a communication or tab-themed surface. */
+svg.lucide-heart[data-icon-tone],
+svg.lucide-heart-pulse[data-icon-tone],
+svg.lucide-siren[data-icon-tone] {
+  color: var(--icon-crimson) !important;
+}
+svg.lucide-check[data-icon-tone],
+svg.lucide-circle-check[data-icon-tone],
+svg.lucide-circle-check-big[data-icon-tone],
+svg.lucide-square-check[data-icon-tone],
+svg.lucide-square-check-big[data-icon-tone] {
+  color: var(--icon-gold) !important;
+}
+svg.lucide-shield[data-icon-tone="neutral"] {
+  color: var(--icon-security) !important;
+}
+
 /* Active navigation follows the selected space, while the role border keeps
-   Dom and Sub states legible without introducing a competing palette. */
+   Dom and Sub states legible without introducing a competing palette. Icon
+   tones remain semantic rather than being recolored to match the selected tab. */
 [data-nav-tab].is-active {
   color: #f3eee8 !important;
   background: var(--tab-accent-soft) !important;
   border-color: var(--tab-accent-line) !important;
   box-shadow: inset 2px 0 0 var(--tab-accent);
-}
-[data-nav-tab].is-active svg,
-[data-nav-tab].is-active .nav-icon {
-  color: var(--tab-accent-ink) !important;
 }
 [data-nav-tab].is-active .nav-label {
   color: #f3eee8 !important;
@@ -451,9 +486,6 @@
 }
 [data-view="dashboard"] [data-testid="dynamic-home-overview"] [role="progressbar"] > div {
   background: linear-gradient(90deg, var(--tab-accent-deep), var(--tab-accent-ink)) !important;
-}
-[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:last-child svg {
-  color: var(--tab-accent-ink);
 }
 :root[data-role="sub"][data-view="dashboard"] [data-testid="dynamic-home-overview"] {
   background: linear-gradient(135deg, #130a0c 0%, #0c0b0a 56%, #10090c 100%);

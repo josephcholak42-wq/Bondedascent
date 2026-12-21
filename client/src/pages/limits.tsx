@@ -83,7 +83,7 @@ export default function LimitsPage() {
       <PageBreadcrumb current="Limits" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Shield className="text-red-600" size={28} />
+        <Shield data-icon-tone="neutral" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-tighter" data-testid="text-page-title">
           {userRole === 'dom' ? 'Limits & Boundaries' : 'My Limits'}
         </h1>
@@ -98,7 +98,7 @@ export default function LimitsPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => { setShowForm(!showForm); setShowPrebuilt(false); }}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Custom Limit
         </Button>
         <Button
@@ -106,7 +106,7 @@ export default function LimitsPage() {
           className="bg-slate-800 hover:bg-slate-700 text-white uppercase tracking-wider border border-slate-700"
           onClick={() => { setShowPrebuilt(!showPrebuilt); setShowForm(false); }}
         >
-          <BookOpen size={16} className="mr-2" />
+          <BookOpen data-icon-tone="bronze" size={16} className="mr-2" />
           Browse Library
         </Button>
       </div>
@@ -158,7 +158,7 @@ export default function LimitsPage() {
               onClick={handleCreate}
               disabled={createLimitMutation.isPending}
             >
-              <Plus size={16} className="mr-2" />
+              <Plus data-icon-tone="neutral" size={16} className="mr-2" />
               Add
             </Button>
             <Button
@@ -176,7 +176,7 @@ export default function LimitsPage() {
       {showPrebuilt && (
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-prebuilt-limits">
           <div className="relative mb-4">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <Input
               data-testid="input-search-prebuilt"
               placeholder="Search limits..."
@@ -230,7 +230,7 @@ export default function LimitsPage() {
                   onClick={() => handleQuickAssign(limit)}
                   disabled={createLimitMutation.isPending}
                 >
-                  <Plus size={14} className="mr-1" />
+                  <Plus data-icon-tone="neutral" size={14} className="mr-1" />
                   Add
                 </Button>
               </div>
@@ -246,7 +246,7 @@ export default function LimitsPage() {
           return (
             <div key={cat} data-testid={`section-category-${cat}`}>
               <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <AlertTriangle size={14} className="text-red-600" />
+                <AlertTriangle data-icon-tone="crimson" size={14} className="text-red-600" />
                 {cat}
               </h2>
               <div className="space-y-2">
@@ -282,7 +282,7 @@ export default function LimitsPage() {
                       onClick={() => handleDelete(limit.id)}
                       disabled={deleteLimitMutation.isPending}
                     >
-                      <Trash2 size={16} />
+                      <Trash2 data-icon-tone="crimson" size={16} />
                     </Button>
                   </div>
                 ))}

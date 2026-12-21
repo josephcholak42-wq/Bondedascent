@@ -71,7 +71,7 @@ export default function WagersPage() {
       <PageBreadcrumb current="Wagers" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Dices className="text-red-600" size={28} />
+        <Dices data-icon-tone="ember" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           {userRole === 'dom' ? 'Wagers' : 'Active Wagers'}
         </h1>
@@ -88,7 +88,7 @@ export default function WagersPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => { setShowForm(!showForm); setShowPrebuilt(false); }}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Custom Wager
         </RoleGatedButton>
         <RoleGatedButton
@@ -98,7 +98,7 @@ export default function WagersPage() {
           className="bg-slate-800 hover:bg-slate-700 text-white uppercase tracking-wider border border-slate-700"
           onClick={() => { setShowPrebuilt(!showPrebuilt); setShowForm(false); }}
         >
-          <BookOpen size={16} className="mr-2" />
+          <BookOpen data-icon-tone="bronze" size={16} className="mr-2" />
           Browse Library
         </RoleGatedButton>
       </div>
@@ -133,7 +133,7 @@ export default function WagersPage() {
               onClick={handleCreate}
               disabled={createWagerMutation.isPending}
             >
-              <Plus size={16} className="mr-2" />
+              <Plus data-icon-tone="neutral" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -142,7 +142,7 @@ export default function WagersPage() {
               className="text-slate-400 hover:text-white"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -152,7 +152,7 @@ export default function WagersPage() {
       {userRole === 'dom' && showPrebuilt && (
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-prebuilt-wagers">
           <div className="relative mb-4">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <Input
               data-testid="input-search-prebuilt"
               placeholder="Search wagers..."
@@ -197,7 +197,7 @@ export default function WagersPage() {
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded">{wager.category}</span>
                     <span className="text-xs text-red-400/80">
-                      <Trophy size={10} className="inline mr-1" />
+                      <Trophy data-icon-tone="gold" size={10} className="inline mr-1" />
                       {wager.stakes}
                     </span>
                   </div>
@@ -209,7 +209,7 @@ export default function WagersPage() {
                   onClick={() => handleQuickAssign(wager)}
                   disabled={createWagerMutation.isPending}
                 >
-                  <Plus size={14} className="mr-1" />
+                  <Plus data-icon-tone="neutral" size={14} className="mr-1" />
                   Assign
                 </Button>
               </div>
@@ -249,7 +249,7 @@ export default function WagersPage() {
                 )}
                 {wager.stakes && (
                   <p className="text-sm text-red-400/80 mb-2" data-testid={`text-wager-stakes-${wager.id}`}>
-                    <Trophy size={12} className="inline mr-1" />
+                    <Trophy data-icon-tone="gold" size={12} className="inline mr-1" />
                     Stakes: {wager.stakes}
                   </p>
                 )}
@@ -259,17 +259,17 @@ export default function WagersPage() {
               <div className="flex gap-2 mt-3 pt-3 border-t border-slate-800">
                 <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can resolve wagers">
                   <Button data-testid={`button-resolve-won-${wager.id}`} size="sm" className="bg-red-700 hover:bg-red-600 text-white text-xs uppercase tracking-wider" onClick={() => handleResolve(wager.id, 'won')} disabled={updateWagerMutation.isPending}>
-                    <Trophy size={14} className="mr-1" /> Won
+                    <Trophy data-icon-tone="gold" size={14} className="mr-1" /> Won
                   </Button>
                 </RoleGatedAction>
                 <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can resolve wagers">
                   <Button data-testid={`button-resolve-lost-${wager.id}`} size="sm" className="bg-red-600 hover:bg-red-700 text-white text-xs uppercase tracking-wider" onClick={() => handleResolve(wager.id, 'lost')} disabled={updateWagerMutation.isPending}>
-                    <X size={14} className="mr-1" /> Lost
+                    <X data-icon-tone="neutral" size={14} className="mr-1" /> Lost
                   </Button>
                 </RoleGatedAction>
                 <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can resolve wagers">
                   <Button data-testid={`button-resolve-draw-${wager.id}`} size="sm" className="bg-red-800 hover:bg-red-700 text-white text-xs uppercase tracking-wider" onClick={() => handleResolve(wager.id, 'draw')} disabled={updateWagerMutation.isPending}>
-                    <Dices size={14} className="mr-1" /> Draw
+                    <Dices data-icon-tone="ember" size={14} className="mr-1" /> Draw
                   </Button>
                 </RoleGatedAction>
               </div>

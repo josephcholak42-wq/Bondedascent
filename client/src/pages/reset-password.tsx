@@ -101,7 +101,7 @@ export default function ResetPasswordPage() {
         <div className="text-center mb-10">
           <div className="flex justify-center mb-4">
             <div className="w-20 h-20 bg-gradient-to-br from-slate-900 to-black rounded-2xl border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(220,38,38,0.2)]">
-              <KeyRound size={40} className="text-red-600 drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]" />
+              <KeyRound data-icon-tone="security" size={40} className="text-red-600 drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]" />
             </div>
           </div>
           <h1 className="text-3xl font-black text-white tracking-tighter uppercase mb-2">
@@ -128,7 +128,7 @@ export default function ResetPasswordPage() {
               <div className="space-y-2">
                 <Label className="text-xs uppercase font-bold text-slate-400 ml-1">Username</Label>
                 <div className="relative group">
-                  <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
+                  <User data-icon-tone="neutral" size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
                   <input
                     data-testid="input-reset-username"
                     type="text"
@@ -147,11 +147,11 @@ export default function ResetPasswordPage() {
                 className="w-full py-6 bg-gradient-to-r from-red-800 to-red-950 hover:from-red-700 hover:to-red-900 border-t border-red-500/30 text-white font-black uppercase tracking-widest rounded-xl shadow-lg group"
               >
                 {isLoading ? (
-                  <Loader2 className="animate-spin" size={16} />
+                  <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} />
                 ) : (
                   <>
                     Get Reset Code
-                    <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
+                    <ArrowRight data-icon-tone="neutral" className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
                   </>
                 )}
               </Button>
@@ -170,7 +170,7 @@ export default function ResetPasswordPage() {
               <div className="space-y-2">
                 <Label className="text-xs uppercase font-bold text-slate-400 ml-1">Reset Code</Label>
                 <div className="relative group">
-                  <ShieldCheck size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
+                  <ShieldCheck data-icon-tone="security" size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
                   <input
                     data-testid="input-reset-code"
                     type="text"
@@ -191,7 +191,7 @@ export default function ResetPasswordPage() {
                 className="w-full py-6 bg-gradient-to-r from-red-800 to-red-950 hover:from-red-700 hover:to-red-900 border-t border-red-500/30 text-white font-black uppercase tracking-widest rounded-xl shadow-lg group"
               >
                 Verify Code
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
+                <ArrowRight data-icon-tone="neutral" className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
               </Button>
             </form>
           )}
@@ -208,7 +208,7 @@ export default function ResetPasswordPage() {
               <div className="space-y-2">
                 <Label className="text-xs uppercase font-bold text-slate-400 ml-1">New Password</Label>
                 <div className="relative group">
-                  <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
+                  <Lock data-icon-tone="security" size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
                   <input
                     data-testid="input-new-password"
                     type="password"
@@ -223,7 +223,7 @@ export default function ResetPasswordPage() {
               <div className="space-y-2">
                 <Label className="text-xs uppercase font-bold text-slate-400 ml-1">Confirm Password</Label>
                 <div className="relative group">
-                  <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
+                  <Lock data-icon-tone="security" size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-white transition-colors" />
                   <input
                     data-testid="input-confirm-password"
                     type="password"
@@ -242,11 +242,11 @@ export default function ResetPasswordPage() {
                 className="w-full py-6 bg-gradient-to-r from-red-800 to-red-950 hover:from-red-700 hover:to-red-900 border-t border-red-500/30 text-white font-black uppercase tracking-widest rounded-xl shadow-lg group"
               >
                 {isLoading ? (
-                  <Loader2 className="animate-spin" size={16} />
+                  <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} />
                 ) : (
                   <>
                     Reset Password
-                    <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
+                    <ArrowRight data-icon-tone="neutral" className="ml-2 group-hover:translate-x-1 transition-transform" size={16} />
                   </>
                 )}
               </Button>
@@ -255,7 +255,7 @@ export default function ResetPasswordPage() {
 
           {step === 'done' && (
             <div className="text-center space-y-6 animate-in zoom-in-95 duration-300">
-              <CheckCircle size={64} className="mx-auto text-red-500" />
+              <CheckCircle data-icon-tone="neutral" size={64} className="mx-auto text-red-500" />
               <div>
                 <h3 className="text-lg font-black text-white uppercase tracking-wider mb-2">Password Reset</h3>
                 <p className="text-sm text-slate-400">Your old password has been changed. Sign in to Clerk, then use it once to link your existing profile.</p>
@@ -276,7 +276,7 @@ export default function ResetPasswordPage() {
               onClick={() => setLocation('/auth')}
               className="text-xs text-slate-500 hover:text-red-400 uppercase tracking-wider font-bold transition-colors cursor-pointer inline-flex items-center gap-1"
             >
-              <ArrowLeft size={12} />
+              <ArrowLeft data-icon-tone="neutral" size={12} />
               Back to Home
             </button>
           </div>

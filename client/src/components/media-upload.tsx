@@ -45,9 +45,9 @@ export function MediaUpload({ entityType, entityId, compact }: MediaUploadProps)
         }`}
       >
         {uploadMutation.isPending ? (
-          <Loader2 size={compact ? 12 : 16} className="animate-spin" />
+          <Loader2 data-icon-tone="neutral" size={compact ? 12 : 16} className="animate-spin" />
         ) : (
-          <Camera size={compact ? 12 : 16} />
+          <Camera data-icon-tone="neutral" size={compact ? 12 : 16} />
         )}
         <span>{uploadMutation.isPending ? 'Uploading...' : (compact ? 'Attach' : 'Upload Photo or Video')}</span>
       </button>
@@ -77,7 +77,7 @@ export function MediaUpload({ entityType, entityId, compact }: MediaUploadProps)
                 onClick={() => deleteMutation.mutate(m.id)}
                 className="absolute top-1 right-1 bg-black/70 rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
               >
-                <Trash2 size={10} className="text-red-500" />
+                <Trash2 data-icon-tone="crimson" size={10} className="text-red-500" />
               </button>
             </div>
           ))}
@@ -93,7 +93,7 @@ export function MediaUpload({ entityType, entityId, compact }: MediaUploadProps)
             className="absolute top-4 right-4 text-white hover:text-red-500 cursor-pointer"
             onClick={() => setPreview(null)}
           >
-            <X size={28} />
+            <X data-icon-tone="neutral" size={28} />
           </button>
           <img src={preview} alt="Preview" className="max-w-full max-h-[90vh] rounded-xl" />
         </div>

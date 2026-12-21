@@ -33,7 +33,7 @@ export function FeatureDrawer({ title, icon, count, defaultOpen = false, childre
             </span>
           )}
         </div>
-        <ChevronDown
+        <ChevronDown data-icon-tone="neutral"
           size={15}
           className={`text-zinc-500 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />

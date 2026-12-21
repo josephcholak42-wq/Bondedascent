@@ -52,7 +52,7 @@ export default function ConflictsPage() {
       <PageBreadcrumb current="Conflicts" />
 
       <div className="flex items-center gap-3 mb-2">
-        <AlertTriangle className="text-red-600" size={28} />
+        <AlertTriangle data-icon-tone="crimson" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           Conflict Resolution
         </h1>
@@ -66,7 +66,7 @@ export default function ConflictsPage() {
         className="mb-6 bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
         onClick={() => setShowForm(!showForm)}
       >
-        <Plus size={16} className="mr-2" />
+        <Plus data-icon-tone="neutral" size={16} className="mr-2" />
         New Conflict
       </Button>
 
@@ -93,7 +93,7 @@ export default function ConflictsPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Check size={16} className="mr-2" />
+              <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -154,7 +154,7 @@ export default function ConflictsPage() {
                       onClick={() => handleSetDiscussing(conflict.id)}
                       disabled={updateMutation.isPending}
                     >
-                      <MessageSquare size={16} />
+                      <MessageSquare data-icon-tone="communication" size={16} />
                     </Button>
                   )}
                   <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can resolve conflicts">
@@ -165,7 +165,7 @@ export default function ConflictsPage() {
                       className="text-red-500 hover:text-red-400"
                       onClick={() => setResolvingId(resolvingId === conflict.id ? null : conflict.id)}
                     >
-                      <Check size={16} />
+                      <Check data-icon-tone="neutral" size={16} />
                     </Button>
                   </RoleGatedAction>
                 </div>
@@ -186,7 +186,7 @@ export default function ConflictsPage() {
                   onClick={() => handleResolve(conflict.id)}
                   disabled={updateMutation.isPending}
                 >
-                  <Check size={16} />
+                  <Check data-icon-tone="neutral" size={16} />
                 </Button>
               </div>
             )}

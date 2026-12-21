@@ -49,12 +49,12 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
         onClick={onBack}
         className="flex items-center gap-2 text-slate-400 hover:text-white mb-2 uppercase text-xs font-bold tracking-widest cursor-pointer"
       >
-        <ChevronRight className="rotate-180" size={14} /> Back
+        <ChevronRight data-icon-tone="neutral" className="rotate-180" size={14} /> Back
       </button>
 
       <div className="text-center">
         <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-red-900/60 to-red-950/80 border-2 border-red-700/50 shadow-[0_0_30px_rgba(220,38,38,0.3)] mb-4">
-          <Swords size={36} className="text-red-500" />
+          <Swords data-icon-tone="ember" size={36} className="text-red-500" />
         </div>
         <h2 data-testid="text-punishment-chest-title" className="text-2xl font-black text-white uppercase tracking-tight">
           Punishment Arsenal
@@ -67,7 +67,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
       {chestPunishments.length > 0 ? (
         <div className="space-y-3">
           <h3 className="text-[10px] font-bold text-red-500/70 uppercase tracking-widest pl-2 flex items-center gap-2">
-            <Shield size={12} /> Stockpiled Weapons
+            <Shield data-icon-tone="neutral" size={12} /> Stockpiled Weapons
           </h3>
           <div className="grid gap-3">
             {chestPunishments.map((p: Punishment) => (
@@ -94,7 +94,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
                       )}
                       {p.duration && (
                         <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
-                          <Clock size={8} />
+                          <Clock data-icon-tone="neutral" size={8} />
                           {p.duration}
                         </span>
                       )}
@@ -109,7 +109,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
                       hover:from-red-600 hover:to-red-800 hover:shadow-[0_0_15px_rgba(220,38,38,0.4)]
                       active:scale-95 disabled:opacity-50"
                   >
-                    <Flame size={12} className="inline mr-1 -mt-0.5" />
+                    <Flame data-icon-tone="ember" size={12} className="inline mr-1 -mt-0.5" />
                     Deploy
                   </button>
                 </div>
@@ -120,7 +120,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
       ) : (
         <div className="text-center py-12 rounded-2xl border border-red-900/20 bg-gradient-to-b from-red-950/10 to-black">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-950/40 border border-red-900/30 mb-4">
-            <Skull size={28} className="text-red-800/60" />
+            <Skull data-icon-tone="crimson" size={28} className="text-red-800/60" />
           </div>
           <p data-testid="text-arsenal-empty" className="text-sm font-bold text-red-900/60 uppercase tracking-widest">
             Arsenal Empty
@@ -134,7 +134,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-[10px] font-bold text-red-500/70 uppercase tracking-widest pl-2 flex items-center gap-2">
-            <Plus size={12} /> Add to Arsenal
+            <Plus data-icon-tone="neutral" size={12} /> Add to Arsenal
           </h3>
           <button
             data-testid="button-toggle-quick-add"
@@ -192,7 +192,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
           <div className="space-y-3 animate-in slide-in-from-top-2 duration-300">
             <div className="flex gap-2">
               <div className="relative flex-1">
-                <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-600" />
+                <Search data-icon-tone="neutral" size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-600" />
                 <input
                   data-testid="input-search-prebuilt"
                   type="text"
@@ -203,7 +203,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
                 />
                 {searchQuery && (
                   <button onClick={() => setSearchQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-600 hover:text-white cursor-pointer">
-                    <X size={12} />
+                    <X data-icon-tone="neutral" size={12} />
                   </button>
                 )}
               </div>
@@ -254,12 +254,12 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
                       <div className="flex items-center gap-2 mt-0.5">
                         <span className="text-[8px] text-red-500/50 uppercase">{p.category}</span>
                         <span className="text-[8px] text-slate-600 flex items-center gap-0.5">
-                          <Clock size={7} />
+                          <Clock data-icon-tone="neutral" size={7} />
                           {p.duration}
                         </span>
                       </div>
                     </div>
-                    <Plus size={14} className="text-red-700/40 group-hover:text-red-500 shrink-0 transition-colors" />
+                    <Plus data-icon-tone="neutral" size={14} className="text-red-700/40 group-hover:text-red-500 shrink-0 transition-colors" />
                   </div>
                 </button>
               ))}

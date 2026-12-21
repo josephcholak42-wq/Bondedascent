@@ -121,7 +121,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
               className="bg-rose-600 hover:bg-rose-500 h-8 px-3 shadow-lg shadow-rose-500/20"
               onClick={() => { if (responseText.trim()) { onAction(item.id, "respond", responseText.trim()); setResponseText(""); } }}
             >
-              <Send size={12} />
+              <Send data-icon-tone="communication" size={12} />
             </Button>
           </div>
         )}
@@ -191,7 +191,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
             }`}
             onClick={() => onAction(item.id, "toggle")}
           >
-            {item.data?.done && <CheckCircle size={14} className="text-red-400" />}
+            {item.data?.done && <CheckCircle data-icon-tone="neutral" size={14} className="text-red-400" />}
           </button>
         )}
         {item.type === "punishment" && (
@@ -230,7 +230,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
             className="text-slate-600 hover:text-white transition-colors p-1"
             onClick={() => onAction(item.id, "dismiss")}
           >
-            <X size={14} />
+            <X data-icon-tone="neutral" size={14} />
           </button>
         )}
       </div>
@@ -305,7 +305,7 @@ export function ActionFeed({ items, onAction, role }: ActionFeedProps) {
       {sorted.length === 0 ? (
         <div className="text-center py-10" data-testid="feed-empty">
           <div className="w-16 h-16 rounded-full bg-red-600/10 flex items-center justify-center mx-auto mb-3">
-            <CheckCircle size={28} className="text-red-600/40" />
+            <CheckCircle data-icon-tone="neutral" size={28} className="text-red-600/40" />
           </div>
           <p className="text-xs text-slate-500 font-bold uppercase tracking-[0.2em]">All clear</p>
           <p className="text-[10px] text-slate-600 mt-1">Nothing requires your attention</p>

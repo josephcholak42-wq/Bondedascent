@@ -85,7 +85,7 @@ export default function ProtocolLockboxPage() {
 
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-3">
-          <Shield className="text-red-600" size={28} />
+          <Shield data-icon-tone="neutral" className="text-red-600" size={28} />
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
             {userRole === 'dom' ? 'Protocol Lockbox' : 'Sealed Orders'}
           </h1>
@@ -98,7 +98,7 @@ export default function ProtocolLockboxPage() {
           className="border-red-600 text-red-500 hover:bg-red-600 hover:text-white"
           onClick={() => setShowForm(!showForm)}
         >
-          <Plus size={16} className="mr-1" /> New Order
+          <Plus data-icon-tone="neutral" size={16} className="mr-1" /> New Order
         </RoleGatedButton>
       </div>
       <p className="text-sm text-slate-400 mb-8" data-testid="text-page-description">
@@ -184,7 +184,7 @@ export default function ProtocolLockboxPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Lock size={16} className="mr-2" />
+              <Lock data-icon-tone="security" size={16} className="mr-2" />
               Seal Order
             </Button>
             <Button
@@ -193,7 +193,7 @@ export default function ProtocolLockboxPage() {
               className="text-slate-400"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -204,7 +204,7 @@ export default function ProtocolLockboxPage() {
         <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
           <div className="bg-slate-900 border border-red-700/50 rounded-lg p-6 max-w-sm w-full space-y-4">
             <div className="flex items-center gap-2 text-red-400">
-              <AlertTriangle size={24} />
+              <AlertTriangle data-icon-tone="crimson" size={24} />
               <h3 className="text-lg font-bold uppercase tracking-wider">Emergency Unseal</h3>
             </div>
             <p className="text-slate-300 text-sm">
@@ -228,7 +228,7 @@ export default function ProtocolLockboxPage() {
                 onClick={() => handleEmergencyUnseal(confirmUnsealId)}
                 disabled={updateMutation.isPending}
               >
-                <Unlock size={16} className="mr-2" />
+                <Unlock data-icon-tone="security" size={16} className="mr-2" />
                 Confirm Unseal
               </Button>
               <Button
@@ -267,7 +267,7 @@ export default function ProtocolLockboxPage() {
             <React.Fragment key={order.id}>
               {hasPrevious && (
                 <div className="flex justify-center -my-2">
-                  <Link2 size={16} className="text-red-400/50" />
+                  <Link2 data-icon-tone="communication" size={16} className="text-red-400/50" />
                 </div>
               )}
               <div
@@ -276,16 +276,16 @@ export default function ProtocolLockboxPage() {
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    {status === 'sealed' && <Lock size={18} className="text-red-300/70" />}
-                    {status === 'unlocked' && <Unlock size={18} className="text-red-400" />}
-                    {status === 'emergency' && <AlertTriangle size={18} className="text-red-400" />}
-                    {status === 'completed' && <Check size={18} className="text-slate-500" />}
+                    {status === 'sealed' && <Lock data-icon-tone="security" size={18} className="text-red-300/70" />}
+                    {status === 'unlocked' && <Unlock data-icon-tone="security" size={18} className="text-red-400" />}
+                    {status === 'emergency' && <AlertTriangle data-icon-tone="crimson" size={18} className="text-red-400" />}
+                    {status === 'completed' && <Check data-icon-tone="neutral" size={18} className="text-slate-500" />}
                     <h3 className="text-white font-semibold text-lg" data-testid={`text-title-${order.id}`}>
                       {order.title}
                     </h3>
                     {hasChain && (
                       <span className="text-xs text-red-300/70 bg-red-800/10 px-2 py-0.5 rounded flex items-center gap-1">
-                        <Link2 size={10} />
+                        <Link2 data-icon-tone="communication" size={10} />
                         #{order.chainOrder}
                       </span>
                     )}
@@ -328,7 +328,7 @@ export default function ProtocolLockboxPage() {
 
                 {status === 'sealed' && countdown && (
                   <div className="flex items-center gap-4 mt-3" data-testid={`text-countdown-${order.id}`}>
-                    <Lock size={14} className="text-red-400/60" />
+                    <Lock data-icon-tone="security" size={14} className="text-red-400/60" />
                     <div className="flex gap-3">
                       <div className="text-center">
                         <div className="text-xl font-bold text-red-400 font-mono">{countdown.days}</div>
@@ -363,7 +363,7 @@ export default function ProtocolLockboxPage() {
                       onClick={() => setConfirmUnsealId(order.id)}
                       disabled={updateMutation.isPending}
                     >
-                      <AlertTriangle size={14} className="mr-1.5" />
+                      <AlertTriangle data-icon-tone="crimson" size={14} className="mr-1.5" />
                       Emergency Unseal ({order.xpCost} XP)
                     </Button>
                   )}
@@ -375,7 +375,7 @@ export default function ProtocolLockboxPage() {
                       onClick={() => handleComplete(order.id)}
                       disabled={updateMutation.isPending}
                     >
-                      <Check size={14} className="mr-1.5" />
+                      <Check data-icon-tone="neutral" size={14} className="mr-1.5" />
                       Mark Complete
                     </Button>
                   )}
@@ -387,7 +387,7 @@ export default function ProtocolLockboxPage() {
                       onClick={() => handleComplete(order.id)}
                       disabled={updateMutation.isPending}
                     >
-                      <Check size={14} className="mr-1.5" />
+                      <Check data-icon-tone="neutral" size={14} className="mr-1.5" />
                       Mark Complete
                     </Button>
                   )}

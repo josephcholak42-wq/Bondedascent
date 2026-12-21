@@ -82,7 +82,7 @@ export function ProtocolScroll({ rituals, standingOrders, tasks, role, onComplet
     >
       <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <Scroll className="w-4 h-4 text-[#b87333]" />
+          <Scroll data-icon-tone="bronze" className="w-4 h-4 text-[#b87333]" />
           <div>
             <h2 className="text-sm font-semibold text-zinc-100 leading-tight">Protocol Scroll</h2>
             <p className="text-[11px] text-zinc-500">
@@ -122,9 +122,9 @@ export function ProtocolScroll({ rituals, standingOrders, tasks, role, onComplet
                   {group.items.length}
                 </span>
                 {isExpanded ? (
-                  <ChevronUp className="w-3.5 h-3.5 text-zinc-500" />
+                  <ChevronUp data-icon-tone="neutral" className="w-3.5 h-3.5 text-zinc-500" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5 text-zinc-500" />
+                  <ChevronDown data-icon-tone="neutral" className="w-3.5 h-3.5 text-zinc-500" />
                 )}
               </button>
 
@@ -175,14 +175,14 @@ function ScrollItem({
           onClick={() => onComplete(item.type, item.id)}
           data-testid={`scroll-complete-${item.id}`}
         >
-          <Circle className="w-4 h-4" />
+          <Circle data-icon-tone="neutral" className="w-4 h-4" />
         </button>
       )}
       {isCompleted && (
-        <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: groupColor }} />
+        <CheckCircle2 data-icon-tone="neutral" className="w-4 h-4 shrink-0 mt-0.5" style={{ color: groupColor }} />
       )}
       {!isRitual && (
-        <Shield className="w-3.5 h-3.5 shrink-0 mt-1 text-zinc-500" />
+        <Shield data-icon-tone="neutral" className="w-3.5 h-3.5 shrink-0 mt-1 text-zinc-500" />
       )}
 
       <div className="flex-1 min-w-0">
@@ -195,13 +195,13 @@ function ScrollItem({
         <div className="flex items-center gap-2.5 mt-1">
           {item.timeOfDay && (
             <span className="flex items-center gap-1 text-[11px] text-zinc-500">
-              <Clock className="w-3 h-3" />
+              <Clock data-icon-tone="neutral" className="w-3 h-3" />
               {item.timeOfDay}
             </span>
           )}
           {isRitual && item.streak === "active" && item.missedCount === 0 && (
             <span className="flex items-center gap-0.5 text-[11px] text-[#e87640]">
-              <Flame className="w-3 h-3" />
+              <Flame data-icon-tone="ember" className="w-3 h-3" />
               streak
             </span>
           )}

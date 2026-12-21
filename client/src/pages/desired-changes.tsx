@@ -80,7 +80,7 @@ export default function DesiredChangesPage() {
       <PageBreadcrumb current="Desired Changes" />
 
       <div className="flex items-center gap-3 mb-8">
-        <Target className="text-red-600" size={28} />
+        <Target data-icon-tone="ember" className="text-red-600" size={28} />
         <div>
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
             {userRole === 'dom' ? 'Desired Changes' : 'Required Changes'}
@@ -99,7 +99,7 @@ export default function DesiredChangesPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => { setShowForm(!showForm); setShowPrebuilt(false); }}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Custom Change
         </RoleGatedButton>
         <RoleGatedButton
@@ -109,7 +109,7 @@ export default function DesiredChangesPage() {
           className="bg-slate-800 hover:bg-slate-700 text-white uppercase tracking-wider border border-slate-700"
           onClick={() => { setShowPrebuilt(!showPrebuilt); setShowForm(false); }}
         >
-          <BookOpen size={16} className="mr-2" />
+          <BookOpen data-icon-tone="bronze" size={16} className="mr-2" />
           Browse Library
         </RoleGatedButton>
       </div>
@@ -155,7 +155,7 @@ export default function DesiredChangesPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Check size={16} className="mr-2" />
+              <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -164,7 +164,7 @@ export default function DesiredChangesPage() {
               className="text-slate-400 hover:text-white"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -174,7 +174,7 @@ export default function DesiredChangesPage() {
       {showPrebuilt && userRole === 'dom' && (
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-prebuilt-changes">
           <div className="relative mb-4">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <Input
               data-testid="input-search-prebuilt"
               placeholder="Search desired changes..."
@@ -228,7 +228,7 @@ export default function DesiredChangesPage() {
                   onClick={() => handleQuickAssign(change)}
                   disabled={createMutation.isPending}
                 >
-                  <Plus size={14} className="mr-1" />
+                  <Plus data-icon-tone="neutral" size={14} className="mr-1" />
                   Assign
                 </Button>
               </div>
@@ -286,7 +286,7 @@ export default function DesiredChangesPage() {
                       onClick={() => handleStatusUpdate(change.id, 'achieved')}
                       disabled={updateMutation.isPending}
                     >
-                      <Check size={16} />
+                      <Check data-icon-tone="neutral" size={16} />
                     </Button>
                   </RoleGatedAction>
                   <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can dismiss changes">
@@ -298,7 +298,7 @@ export default function DesiredChangesPage() {
                       onClick={() => handleStatusUpdate(change.id, 'dismissed')}
                       disabled={updateMutation.isPending}
                     >
-                      <X size={16} />
+                      <X data-icon-tone="neutral" size={16} />
                     </Button>
                   </RoleGatedAction>
                 </div>

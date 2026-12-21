@@ -83,7 +83,7 @@ export default function IntensityLadderPage() {
 
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-3">
-          <Flame className="text-red-600" size={28} />
+          <Flame data-icon-tone="ember" className="text-red-600" size={28} />
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider">
             Intensity Ladder
           </h1>
@@ -96,7 +96,7 @@ export default function IntensityLadderPage() {
           className="border-red-600 text-red-500 hover:bg-red-600 hover:text-white"
           onClick={() => setShowForm(!showForm)}
         >
-          <Plus size={16} className="mr-1" /> New Session
+          <Plus data-icon-tone="neutral" size={16} className="mr-1" /> New Session
         </RoleGatedButton>
       </div>
       <p className="text-sm text-slate-400 mb-8">
@@ -140,7 +140,7 @@ export default function IntensityLadderPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Zap size={16} className="mr-1" /> Start Session
+              <Zap data-icon-tone="ember" size={16} className="mr-1" /> Start Session
             </Button>
             <Button
               variant="ghost"
@@ -157,11 +157,11 @@ export default function IntensityLadderPage() {
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Zap className="text-red-500" size={20} />
+              <Zap data-icon-tone="ember" className="text-red-500" size={20} />
               <span className="text-sm text-slate-400 uppercase tracking-wider font-semibold">Active Session</span>
             </div>
             <div className="flex items-center gap-2 text-slate-400 text-sm">
-              <Clock size={14} />
+              <Clock data-icon-tone="neutral" size={14} />
               {formatDuration(elapsed)}
             </div>
           </div>
@@ -190,7 +190,7 @@ export default function IntensityLadderPage() {
 
           <div className="flex items-center justify-between text-sm text-slate-400 mb-4">
             <span>
-              <Trophy size={14} className="inline mr-1" />
+              <Trophy data-icon-tone="gold" size={14} className="inline mr-1" />
               Max reached: <span className={`font-bold ${TIER_COLORS[activeSession.maxTierReached - 1]}`}>
                 {TIER_NAMES[activeSession.maxTierReached - 1]}
               </span>
@@ -211,7 +211,7 @@ export default function IntensityLadderPage() {
                 onClick={handleEscalate}
                 disabled={activeSession.currentTier >= 5 || updateMutation.isPending}
               >
-                <ChevronUp size={16} className="mr-1" /> Escalate
+                <ChevronUp data-icon-tone="neutral" size={16} className="mr-1" /> Escalate
               </Button>
               <Button
                 data-testid="button-complete-session"
@@ -219,7 +219,7 @@ export default function IntensityLadderPage() {
                 onClick={handleComplete}
                 disabled={updateMutation.isPending}
               >
-                <Check size={16} className="mr-1" /> Complete Session
+                <Check data-icon-tone="neutral" size={16} className="mr-1" /> Complete Session
               </Button>
             </div>
           )}
@@ -228,7 +228,7 @@ export default function IntensityLadderPage() {
             <div className="pt-3 border-t border-slate-800">
               <RoleGatedAction allowed={false} tooltipText="Only your Dom can control the session">
                 <Button className="bg-slate-700 text-slate-400" disabled>
-                  <ChevronUp size={16} className="mr-1" /> Escalate
+                  <ChevronUp data-icon-tone="neutral" size={16} className="mr-1" /> Escalate
                 </Button>
               </RoleGatedAction>
             </div>
@@ -270,7 +270,7 @@ export default function IntensityLadderPage() {
             <div className="flex items-center gap-4 text-sm text-slate-400">
               {session.durationSeconds != null && session.durationSeconds > 0 && (
                 <span className="flex items-center gap-1">
-                  <Clock size={14} />
+                  <Clock data-icon-tone="neutral" size={14} />
                   {formatDuration(session.durationSeconds)}
                 </span>
               )}

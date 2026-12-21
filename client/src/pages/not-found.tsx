@@ -9,7 +9,7 @@ export default function NotFound() {
       <Card className="w-full max-w-md mx-4 border-red-900/40 bg-zinc-950/85 text-slate-200">
         <CardContent className="pt-6">
           <div className="flex mb-4 gap-3 items-center">
-            <AlertCircle className="h-8 w-8 text-red-500" />
+            <AlertCircle data-icon-tone="crimson" className="h-8 w-8 text-red-500" />
             <h1 className="text-2xl font-black uppercase tracking-[0.08em] text-white">404 Page Not Found</h1>
           </div>
 
@@ -19,7 +19,7 @@ export default function NotFound() {
 
           <Button asChild className="mt-6 w-full bg-red-900 hover:bg-red-800 text-white font-black uppercase tracking-[0.1em]">
             <Link href="/">
-              <Home size={16} className="mr-2" />
+              <Home data-icon-tone="neutral" size={16} className="mr-2" />
               Return to Dashboard
             </Link>
           </Button>

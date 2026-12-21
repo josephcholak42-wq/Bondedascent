@@ -439,7 +439,7 @@ export default function SceneScriptsPage() {
           onClick={() => setView('list')}
           data-testid="button-back-from-library"
         >
-          <ArrowLeft className="w-4 h-4 mr-2" /> Back to Scripts
+          <ArrowLeft data-icon-tone="neutral" className="w-4 h-4 mr-2" /> Back to Scripts
         </Button>
 
         <h1 className="text-2xl font-bold mb-1" style={{ color: '#e87640' }} data-testid="text-library-title">Pre-Built Scene Scripts</h1>
@@ -447,7 +447,7 @@ export default function SceneScriptsPage() {
 
         <div className="flex gap-3 mb-6">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+            <Search data-icon-tone="neutral" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
             <Input
               value={librarySearch}
               onChange={(e) => setLibrarySearch(e.target.value)}
@@ -526,7 +526,7 @@ export default function SceneScriptsPage() {
           onClick={() => { setView('list'); setEditingScript(null); }}
           data-testid="button-back-to-list"
         >
-          <ArrowLeft className="w-4 h-4 mr-2" /> Back to Scripts
+          <ArrowLeft data-icon-tone="neutral" className="w-4 h-4 mr-2" /> Back to Scripts
         </Button>
 
         <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-5 mb-6" data-testid="script-header">
@@ -637,7 +637,7 @@ export default function SceneScriptsPage() {
               <label className="text-xs text-slate-400 block mb-2">Bind to Play Session</label>
               {playSessionId && linkedSession ? (
                 <div className="flex items-center gap-2 bg-slate-900 border border-[#e87640]/30 rounded-lg p-3" data-testid="linked-session">
-                  <Link2 className="w-4 h-4 shrink-0" style={{ color: '#e87640' }} />
+                  <Link2 data-icon-tone="communication" className="w-4 h-4 shrink-0" style={{ color: '#e87640' }} />
                   <span className="text-white text-sm flex-1">{linkedSession.title || 'Untitled Session'}</span>
                   <Button
                     variant="ghost"
@@ -646,7 +646,7 @@ export default function SceneScriptsPage() {
                     onClick={() => { setPlaySessionId(null); setTimeout(handleSaveHeader, 0); }}
                     data-testid="button-unlink-session"
                   >
-                    <Unlink className="w-4 h-4" />
+                    <Unlink data-icon-tone="communication" className="w-4 h-4" />
                   </Button>
                 </div>
               ) : (
@@ -674,7 +674,7 @@ export default function SceneScriptsPage() {
             style={{ backgroundColor: '#e87640' }}
             data-testid="button-add-step"
           >
-            <Plus className="w-4 h-4 mr-1" /> ADD STEP
+            <Plus data-icon-tone="neutral" className="w-4 h-4 mr-1" /> ADD STEP
           </Button>
         </div>
 
@@ -716,7 +716,7 @@ export default function SceneScriptsPage() {
                   className="text-slate-500 hover:text-red-500 mt-1"
                   data-testid={`button-delete-step-${index}`}
                 >
-                  <X className="w-4 h-4" />
+                  <X data-icon-tone="neutral" className="w-4 h-4" />
                 </button>
               </div>
 
@@ -805,7 +805,7 @@ export default function SceneScriptsPage() {
             className="bg-slate-800 hover:bg-slate-700 text-white flex-1"
             data-testid="button-preview"
           >
-            <Eye className="w-4 h-4 mr-1" /> PREVIEW
+            <Eye data-icon-tone="security" className="w-4 h-4 mr-1" /> PREVIEW
           </Button>
           <Button
             onClick={handleMarkReady}
@@ -813,14 +813,14 @@ export default function SceneScriptsPage() {
             style={{ backgroundColor: '#e87640' }}
             data-testid="button-mark-ready"
           >
-            <Check className="w-4 h-4 mr-1" /> MARK READY
+            <Check data-icon-tone="neutral" className="w-4 h-4 mr-1" /> MARK READY
           </Button>
           <Button
             onClick={() => { window.location.href = '/play-sessions'; }}
             className="bg-red-700 hover:bg-red-600 text-white flex-1"
             data-testid="button-execute"
           >
-            <Play className="w-4 h-4 mr-1" /> EXECUTE
+            <Play data-icon-tone="ember" className="w-4 h-4 mr-1" /> EXECUTE
           </Button>
         </div>
       </div>
@@ -839,7 +839,7 @@ export default function SceneScriptsPage() {
             style={{ backgroundColor: '#431407', borderColor: '#e87640', borderWidth: 1 }}
             data-testid="button-open-library"
           >
-            <BookOpen className="w-4 h-4 mr-1" /> PRE-BUILT
+            <BookOpen data-icon-tone="bronze" className="w-4 h-4 mr-1" /> PRE-BUILT
           </Button>
           <Button
             onClick={handleCreate}
@@ -847,7 +847,7 @@ export default function SceneScriptsPage() {
             style={{ backgroundColor: '#e87640' }}
             data-testid="button-create-script"
           >
-            <Plus className="w-4 h-4 mr-1" /> CREATE
+            <Plus data-icon-tone="neutral" className="w-4 h-4 mr-1" /> CREATE
           </Button>
         </div>
       </div>
@@ -861,7 +861,7 @@ export default function SceneScriptsPage() {
             style={{ backgroundColor: '#e87640' }}
             data-testid="button-browse-library"
           >
-            <BookOpen className="w-4 h-4 mr-1" /> Browse Pre-Built Scripts
+            <BookOpen data-icon-tone="bronze" className="w-4 h-4 mr-1" /> Browse Pre-Built Scripts
           </Button>
         </div>
       ) : (
@@ -899,7 +899,7 @@ export default function SceneScriptsPage() {
                     )}
                     {session && (
                       <div className="flex items-center gap-1 mt-1 text-xs" style={{ color: '#e87640' }} data-testid={`text-linked-${script.id}`}>
-                        <Link2 className="w-3 h-3" /> Linked: {session.title || 'Untitled Session'}
+                        <Link2 data-icon-tone="communication" className="w-3 h-3" /> Linked: {session.title || 'Untitled Session'}
                       </div>
                     )}
                   </div>
@@ -920,7 +920,7 @@ export default function SceneScriptsPage() {
                       className="text-slate-600 hover:text-red-500 p-1"
                       data-testid={`button-delete-script-${script.id}`}
                     >
-                      <X className="w-4 h-4" />
+                      <X data-icon-tone="neutral" className="w-4 h-4" />
                     </button>
                   </div>
                 </div>

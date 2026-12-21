@@ -61,7 +61,7 @@ export default function ProfileLinkPage() {
       <main className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-md flex-col justify-center">
         <header className="mb-6 text-center">
           <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-zinc-900">
-            <Lock size={19} className="text-red-500" />
+            <Lock data-icon-tone="security" size={19} className="text-red-500" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-white">
             Finish your profile
@@ -161,7 +161,7 @@ export default function ProfileLinkPage() {
                         : "border-white/10 bg-zinc-950 text-zinc-400"
                     }`}
                   >
-                    <Crown size={18} className={role === "dom" ? "text-red-500" : "text-zinc-500"} />
+                    <Crown data-icon-tone="gold" size={18} className={role === "dom" ? "text-red-500" : "text-zinc-500"} />
                     <span className="text-xs font-semibold">Dominant</span>
                   </button>
                   <button
@@ -175,7 +175,7 @@ export default function ProfileLinkPage() {
                         : "border-white/10 bg-zinc-950 text-zinc-400"
                     }`}
                   >
-                    <Heart size={18} className={role === "sub" ? "text-red-500" : "text-zinc-500"} />
+                    <Heart data-icon-tone="communication" size={18} className={role === "sub" ? "text-red-500" : "text-zinc-500"} />
                     <span className="text-xs font-semibold">Submissive</span>
                   </button>
                 </div>
@@ -187,10 +187,10 @@ export default function ProfileLinkPage() {
               disabled={isPending || !username.trim() || (mode === "link" && !password)}
               className="mt-1 h-11 w-full bg-red-800 text-sm font-semibold text-white hover:bg-red-700"
             >
-              {isPending ? <Loader2 className="animate-spin" size={16} /> : (
+              {isPending ? <Loader2 data-icon-tone="neutral" className="animate-spin" size={16} /> : (
                 <>
                   {mode === "link" ? "Verify and link profile" : "Create profile"}
-                  <ArrowRight className="ml-2" size={15} />
+                  <ArrowRight data-icon-tone="neutral" className="ml-2" size={15} />
                 </>
               )}
             </Button>
@@ -211,7 +211,7 @@ export default function ProfileLinkPage() {
             onClick={() => clerk.signOut({ redirectUrl: "/" })}
             className="mt-5 flex w-full items-center justify-center gap-1.5 border-t border-white/[0.07] pt-4 text-xs text-zinc-600 transition-colors hover:text-zinc-400"
           >
-            <Shield size={12} />
+            <Shield data-icon-tone="neutral" size={12} />
             Sign out of this Clerk account
           </button>
         </section>

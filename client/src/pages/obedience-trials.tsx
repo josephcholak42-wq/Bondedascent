@@ -139,7 +139,7 @@ export default function ObedienceTrialsPage() {
       <PageBreadcrumb current="Obedience Trials" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Shield className="text-red-600" size={28} />
+        <Shield data-icon-tone="neutral" className="text-red-600" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           {userRole === 'dom' ? 'Obedience Trials' : 'Trial Orders'}
         </h1>
@@ -156,7 +156,7 @@ export default function ObedienceTrialsPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => setShowForm(!showForm)}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Custom Trial
         </RoleGatedButton>
         {userRole === 'dom' && (
@@ -166,9 +166,9 @@ export default function ObedienceTrialsPage() {
             className="border-red-600/40 text-red-400 hover:bg-red-600/20 uppercase tracking-wider"
             onClick={() => setShowLibrary(!showLibrary)}
           >
-            <Shield size={16} className="mr-2" />
+            <Shield data-icon-tone="neutral" size={16} className="mr-2" />
             Trial Library ({PREBUILT_OBEDIENCE_TRIALS.length})
-            {showLibrary ? <ChevronUp size={14} className="ml-1" /> : <ChevronDown size={14} className="ml-1" />}
+            {showLibrary ? <ChevronUp data-icon-tone="neutral" size={14} className="ml-1" /> : <ChevronDown data-icon-tone="neutral" size={14} className="ml-1" />}
           </Button>
         )}
       </div>
@@ -176,7 +176,7 @@ export default function ObedienceTrialsPage() {
       {userRole === 'dom' && showLibrary && (
         <div className="mb-6 bg-slate-900/50 border border-red-900/20 rounded-lg p-4 space-y-3">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               data-testid="input-library-search"
               type="text"
@@ -280,7 +280,7 @@ export default function ObedienceTrialsPage() {
                 className="bg-red-600 hover:bg-red-700 text-white shrink-0"
                 onClick={handleAddStep}
               >
-                <Plus size={14} className="mr-1" /> Add Step
+                <Plus data-icon-tone="neutral" size={14} className="mr-1" /> Add Step
               </Button>
             </div>
             {steps.length > 0 && (
@@ -293,7 +293,7 @@ export default function ObedienceTrialsPage() {
                       className="text-slate-500 hover:text-red-500"
                       onClick={() => handleRemoveStep(i)}
                     >
-                      <X size={14} />
+                      <X data-icon-tone="neutral" size={14} />
                     </button>
                   </div>
                 ))}
@@ -323,7 +323,7 @@ export default function ObedienceTrialsPage() {
               onClick={handleCreate}
               disabled={createTrialMutation.isPending || !title.trim() || steps.length === 0}
             >
-              <Shield size={16} className="mr-2" />
+              <Shield data-icon-tone="neutral" size={16} className="mr-2" />
               Issue Trial
             </Button>
             <Button
@@ -331,7 +331,7 @@ export default function ObedienceTrialsPage() {
               className="text-slate-400 hover:text-white"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -354,7 +354,7 @@ export default function ObedienceTrialsPage() {
               </div>
               {activeTrial.status === 'active' && countdown !== null && (
                 <div className="flex items-center gap-1 text-sm">
-                  <Clock size={14} className={countdown <= 60 ? 'text-red-500' : 'text-slate-400'} />
+                  <Clock data-icon-tone="neutral" size={14} className={countdown <= 60 ? 'text-red-500' : 'text-slate-400'} />
                   <span className={countdown <= 60 ? 'text-red-500 font-bold' : 'text-slate-400'}>
                     {formatTime(countdown)}
                   </span>
@@ -368,7 +368,7 @@ export default function ObedienceTrialsPage() {
                 className="bg-red-700 hover:bg-red-600 text-white text-xs uppercase tracking-wider"
                 onClick={() => handleStart(activeTrial.id)}
               >
-                <Play size={14} className="mr-1" /> Start
+                <Play data-icon-tone="ember" size={14} className="mr-1" /> Start
               </Button>
             )}
           </div>
@@ -391,7 +391,7 @@ export default function ObedienceTrialsPage() {
                   {step.instruction}
                 </span>
                 {step.status === 'completed' ? (
-                  <Check size={14} className="text-red-500" />
+                  <Check data-icon-tone="neutral" size={14} className="text-red-500" />
                 ) : (
                   activeTrial.status === 'active' && userRole === 'sub' && (
                     <Button
@@ -402,7 +402,7 @@ export default function ObedienceTrialsPage() {
                       onClick={() => handleCompleteStep(step.id)}
                       disabled={updateStepMutation.isPending}
                     >
-                      <Check size={14} />
+                      <Check data-icon-tone="neutral" size={14} />
                     </Button>
                   )
                 )}
@@ -419,7 +419,7 @@ export default function ObedienceTrialsPage() {
                 onClick={() => handleResolve(activeTrial.id, 'passed')}
                 disabled={updateTrialMutation.isPending}
               >
-                <Trophy size={14} className="mr-1" /> Pass
+                <Trophy data-icon-tone="gold" size={14} className="mr-1" /> Pass
               </Button>
               <Button
                 data-testid={`button-fail-${activeTrial.id}`}
@@ -428,7 +428,7 @@ export default function ObedienceTrialsPage() {
                 onClick={() => handleResolve(activeTrial.id, 'failed')}
                 disabled={updateTrialMutation.isPending}
               >
-                <XCircle size={14} className="mr-1" /> Fail
+                <XCircle data-icon-tone="crimson" size={14} className="mr-1" /> Fail
               </Button>
             </div>
           )}

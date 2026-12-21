@@ -91,7 +91,7 @@ export default function AdminPanel() {
     return (
       <div className="min-h-screen bg-[#030303] flex items-center justify-center">
         <div className="text-center">
-          <Shield size={48} className="text-red-500/30 mx-auto mb-4" />
+          <Shield data-icon-tone="neutral" size={48} className="text-red-500/30 mx-auto mb-4" />
           <h1 className="text-xl font-black text-red-500 uppercase tracking-wider">Access Denied</h1>
           <p className="text-slate-600 text-sm mt-2">Admin privileges required</p>
           <Button onClick={() => navigate("/")} className="mt-4 bg-red-900/30 border border-red-500/30 text-red-400 hover:bg-red-900/50 cursor-pointer">
@@ -116,7 +116,7 @@ export default function AdminPanel() {
       <div className="sticky top-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-red-500/20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Shield size={20} className="text-red-500" />
+            <Shield data-icon-tone="neutral" size={20} className="text-red-500" />
             <h1 className="text-sm font-black uppercase tracking-[0.2em] text-red-500" data-testid="admin-title">Master Admin</h1>
           </div>
           <Button onClick={() => navigate("/")} className="bg-transparent border border-white/10 text-slate-500 hover:text-white text-xs cursor-pointer">
@@ -164,9 +164,9 @@ export default function AdminPanel() {
                     className="cursor-pointer"
                   >
                     {settings?.restrictionsEnabled ? (
-                      <ToggleRight size={36} className="text-red-500" />
+                      <ToggleRight data-icon-tone="neutral" size={36} className="text-red-500" />
                     ) : (
-                      <ToggleLeft size={36} className="text-green-500" />
+                      <ToggleLeft data-icon-tone="neutral" size={36} className="text-green-500" />
                     )}
                   </button>
                 </div>
@@ -181,9 +181,9 @@ export default function AdminPanel() {
                     className="cursor-pointer"
                   >
                     {settings?.maintenanceMode ? (
-                      <ToggleRight size={36} className="text-amber-500" />
+                      <ToggleRight data-icon-tone="neutral" size={36} className="text-amber-500" />
                     ) : (
-                      <ToggleLeft size={36} className="text-slate-600" />
+                      <ToggleLeft data-icon-tone="neutral" size={36} className="text-slate-600" />
                     )}
                   </button>
                 </div>
@@ -227,7 +227,7 @@ export default function AdminPanel() {
                           </p>
                         </div>
                       </div>
-                      {expandedUser === u.id ? <ChevronUp size={14} className="text-slate-600" /> : <ChevronDown size={14} className="text-slate-600" />}
+                      {expandedUser === u.id ? <ChevronUp data-icon-tone="neutral" size={14} className="text-slate-600" /> : <ChevronDown data-icon-tone="neutral" size={14} className="text-slate-600" />}
                     </div>
                     {expandedUser === u.id && (
                       <div className="mt-3 pl-11 space-y-2">
@@ -257,7 +257,7 @@ export default function AdminPanel() {
                             onClick={() => setAwardTarget(awardTarget === u.id ? "" : u.id)}
                             className="flex items-center gap-1 px-2 py-1 bg-[#d4a24e]/10 border border-[#d4a24e]/30 rounded text-[10px] text-[#d4a24e] hover:bg-[#d4a24e]/20 cursor-pointer"
                           >
-                            <Gift size={10} /> Award
+                            <Gift data-icon-tone="gold" size={10} /> Award
                           </button>
                         </div>
                         {awardTarget === u.id && (
@@ -455,7 +455,7 @@ export default function AdminPanel() {
                 onClick={() => setShowNewSticker(!showNewSticker)}
                 className="flex items-center gap-1 px-3 py-1.5 bg-[#d4a24e]/10 border border-[#d4a24e]/30 rounded-lg text-[10px] font-bold text-[#d4a24e] hover:bg-[#d4a24e]/20 cursor-pointer"
               >
-                <Plus size={12} /> Add Sticker
+                <Plus data-icon-tone="neutral" size={12} /> Add Sticker
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -489,7 +489,7 @@ export default function AdminPanel() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
               {(adminStickers as any[])?.filter((s: any) => (stickerCatFilter === "all" || s.category === stickerCatFilter) && (stickerRarityFilter === "all" || s.rarity === stickerRarityFilter)).map((s: any) => (
                 <div key={s.id} className="rounded-xl border bg-[#0a0a0a] p-3 relative group" style={{ borderColor: RARITY_COLORS[s.rarity] + "30" }}>
-                  <button onClick={() => deleteSticker.mutate(s.id)} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"><Trash2 size={12} className="text-red-500/50 hover:text-red-500" /></button>
+                  <button onClick={() => deleteSticker.mutate(s.id)} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"><Trash2 data-icon-tone="crimson" size={12} className="text-red-500/50 hover:text-red-500" /></button>
                   <div className="text-2xl mb-1">{s.emoji}</div>
                   <p className="text-xs font-bold text-white">{s.name}</p>
                   <p className="text-[9px] mt-0.5" style={{ color: RARITY_COLORS[s.rarity] }}>{s.rarity} · {s.category}</p>
@@ -509,7 +509,7 @@ export default function AdminPanel() {
                 onClick={() => setShowNewTrinket(!showNewTrinket)}
                 className="flex items-center gap-1 px-3 py-1.5 bg-[#b87333]/10 border border-[#b87333]/30 rounded-lg text-[10px] font-bold text-[#b87333] hover:bg-[#b87333]/20 cursor-pointer"
               >
-                <Plus size={12} /> Add Trinket
+                <Plus data-icon-tone="neutral" size={12} /> Add Trinket
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -557,7 +557,7 @@ export default function AdminPanel() {
                     }}
                   >
                     {isLeg && <div className="absolute inset-0 pointer-events-none" style={{ background: `conic-gradient(from 0deg, transparent, ${rc}08, transparent, ${rc}06, transparent)`, animation: "spin 8s linear infinite" }} />}
-                    <button onClick={() => deleteTrinket.mutate(t.id)} className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20"><Trash2 size={12} className="text-red-500/50 hover:text-red-500" /></button>
+                    <button onClick={() => deleteTrinket.mutate(t.id)} className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20"><Trash2 data-icon-tone="crimson" size={12} className="text-red-500/50 hover:text-red-500" /></button>
                     <div className="relative z-10 p-4">
                       <div className="flex items-center gap-3 mb-3">
                         <div
@@ -591,7 +591,7 @@ export default function AdminPanel() {
                       {t.description && <p className="text-[10px] text-slate-500 leading-relaxed">{t.description}</p>}
                       {t.profileReward && (
                         <div className="mt-2.5 pt-2 border-t flex items-center gap-1.5" style={{ borderColor: rc + "15" }}>
-                          <Award size={10} style={{ color: rc }} />
+                          <Award data-icon-tone="gold" size={10} style={{ color: rc }} />
                           <span className="text-[9px] font-bold" style={{ color: rc + "cc" }}>{t.profileReward}</span>
                         </div>
                       )}

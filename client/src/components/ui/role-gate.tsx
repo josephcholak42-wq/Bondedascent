@@ -58,7 +58,7 @@ export function RoleGatedButton({
               size={size}
               disabled
             >
-              <Lock size={12} className="mr-1.5 shrink-0" />
+              <Lock data-icon-tone="security" size={12} className="mr-1.5 shrink-0" />
               {children}
             </Button>
           </span>
@@ -106,7 +106,7 @@ export function RoleGatedAction({
           side="top"
         >
           <div className="flex items-center gap-1.5">
-            <Lock size={10} className="shrink-0" />
+            <Lock data-icon-tone="security" size={10} className="shrink-0" />
             {tooltipText}
           </div>
         </TooltipContent>

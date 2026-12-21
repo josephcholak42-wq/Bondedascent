@@ -51,7 +51,7 @@ export function AscensionAnimation({ featureName, onClose }: { featureName: stri
 
       <div className={`text-center transition-all duration-1000 ${phase === "enter" ? "scale-50 opacity-0" : phase === "reveal" ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}>
         <div className="mb-4">
-          <Unlock size={48} className="text-[#fbbf24] mx-auto" style={{ filter: "drop-shadow(0 0 20px rgba(251,191,36,0.6))" }} />
+          <Unlock data-icon-tone="security" size={48} className="text-[#fbbf24] mx-auto" style={{ filter: "drop-shadow(0 0 20px rgba(251,191,36,0.6))" }} />
         </div>
         <div className="text-[10px] font-black text-[#d4a24e] uppercase tracking-[0.3em] mb-2">Ascension Unlocked</div>
         <div className="text-3xl font-black text-white uppercase tracking-wider" style={{ textShadow: "0 0 30px rgba(251,191,36,0.5), 0 0 60px rgba(212,162,78,0.3)" }}>
@@ -93,7 +93,7 @@ export function AscensionPath({ onClose }: { onClose?: () => void }) {
           className="flex items-center gap-2 text-slate-400 hover:text-white mb-2 uppercase text-xs font-bold tracking-widest cursor-pointer"
           data-testid="button-close-ascension"
         >
-          <X size={14} /> Close
+          <X data-icon-tone="neutral" size={14} /> Close
         </button>
       )}
 
@@ -154,7 +154,7 @@ export function AscensionPath({ onClose }: { onClose?: () => void }) {
                         className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg transition-all bg-white/[0.03] border border-white/5"
                         data-testid={`ascension-feature-${feat.feature}`}
                       >
-                        <Unlock size={10} className={config.color} style={{ filter: `drop-shadow(0 0 4px ${config.glow})` }} />
+                        <Unlock data-icon-tone="security" size={10} className={config.color} style={{ filter: `drop-shadow(0 0 4px ${config.glow})` }} />
                         <span className="text-[9px] font-bold text-slate-300">
                           {feat.label}
                         </span>

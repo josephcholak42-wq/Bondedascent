@@ -535,7 +535,7 @@ export default function BodyMap3D({ zones, onZoneUpdate, onReset }: BodyMap3DPro
       {loading && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-black">
           <div className="flex flex-col items-center gap-3">
-            <Loader2 size={24} className="text-red-500/50 animate-spin" />
+            <Loader2 data-icon-tone="neutral" size={24} className="text-red-500/50 animate-spin" />
             <span className="text-red-500/50 text-[10px] uppercase tracking-[0.3em] font-bold">Loading Model</span>
           </div>
         </div>
@@ -593,14 +593,14 @@ export default function BodyMap3D({ zones, onZoneUpdate, onReset }: BodyMap3DPro
           onClick={onReset}
           className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all backdrop-blur-sm cursor-pointer"
         >
-          <RotateCcw size={16} />
+          <RotateCcw data-icon-tone="neutral" size={16} />
         </button>
         <button
           data-testid="button-body-map-share"
           onClick={handleShare}
           className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all backdrop-blur-sm cursor-pointer"
         >
-          <Share2 size={16} />
+          <Share2 data-icon-tone="communication" size={16} />
         </button>
       </div>
 

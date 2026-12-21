@@ -77,7 +77,7 @@ export default function DomOverviewPage() {
 
   const sections: OverviewSection[] = [
     {
-      icon: <Siren size={18} />,
+      icon: <Siren data-icon-tone="ember" size={18} />,
       label: 'Active Demands',
       count: activeDemandTimers.length,
       color: 'text-red-500',
@@ -89,7 +89,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <ListChecks size={18} />,
+      icon: <ListChecks data-icon-tone="neutral" size={18} />,
       label: 'Assigned Tasks',
       count: activeTasks.length,
       color: 'text-slate-400',
@@ -101,7 +101,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <FileSignature size={18} />,
+      icon: <FileSignature data-icon-tone="bronze" size={18} />,
       label: 'Standing Orders',
       count: activeOrders.length,
       color: 'text-red-400',
@@ -113,7 +113,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Flame size={18} />,
+      icon: <Flame data-icon-tone="ember" size={18} />,
       label: 'Assigned Rituals',
       count: activeRituals.length,
       color: 'text-red-400',
@@ -125,7 +125,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <AlertTriangle size={18} />,
+      icon: <AlertTriangle data-icon-tone="crimson" size={18} />,
       label: 'Active Punishments',
       count: pendingPunishments.length,
       color: 'text-rose-400',
@@ -137,7 +137,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Shield size={18} />,
+      icon: <Shield data-icon-tone="neutral" size={18} />,
       label: 'Issued Trials',
       count: activeTrials.length,
       color: 'text-slate-400',
@@ -149,7 +149,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Hourglass size={18} />,
+      icon: <Hourglass data-icon-tone="ember" size={18} />,
       label: 'Active Challenges',
       count: activeChallenges.length,
       color: 'text-red-500',
@@ -161,7 +161,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Lock size={18} />,
+      icon: <Lock data-icon-tone="security" size={18} />,
       label: 'Sealed Orders',
       count: pendingSealedOrders.length,
       color: 'text-slate-400',
@@ -173,7 +173,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Layers size={18} />,
+      icon: <Layers data-icon-tone="bronze" size={18} />,
       label: 'Intensity Sessions',
       count: activeSessions.length,
       color: 'text-red-500',
@@ -185,7 +185,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Dices size={18} />,
+      icon: <Dices data-icon-tone="ember" size={18} />,
       label: 'Wagers',
       count: activeWagers.length,
       color: 'text-slate-400',
@@ -197,7 +197,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Target size={18} />,
+      icon: <Target data-icon-tone="ember" size={18} />,
       label: 'Desired Changes',
       count: pendingChanges.length,
       color: 'text-slate-400',
@@ -209,7 +209,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Clock size={18} />,
+      icon: <Clock data-icon-tone="neutral" size={18} />,
       label: 'Countdown Events',
       count: upcomingCountdowns.length,
       color: 'text-slate-400',
@@ -221,7 +221,7 @@ export default function DomOverviewPage() {
       })),
     },
     {
-      icon: <Activity size={18} />,
+      icon: <Activity data-icon-tone="ember" size={18} />,
       label: 'Planned Sessions',
       count: upcomingSessions.length,
       color: 'text-red-400',
@@ -258,7 +258,7 @@ export default function DomOverviewPage() {
       <PageBreadcrumb current="Dom Overview" />
 
       <div className="flex items-center gap-3 mb-2">
-        <Crown className="text-red-500" size={28} />
+        <Crown data-icon-tone="gold" className="text-red-500" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
           Command Center
         </h1>
@@ -289,7 +289,7 @@ export default function DomOverviewPage() {
 
       {isLockedDown && (
         <div className="bg-red-950/40 border-2 border-red-500/40 rounded-xl p-4 mb-6 flex items-center gap-3" data-testid="lockdown-banner">
-          <Lock size={20} className="text-red-500 shrink-0 animate-pulse" />
+          <Lock data-icon-tone="security" size={20} className="text-red-500 shrink-0 animate-pulse" />
           <div>
             <div className="text-sm font-black text-red-400 uppercase tracking-wider">Lockdown Active</div>
             <div className="text-[10px] text-red-300/60">{partner?.username || 'Sub'} is restricted to tasks only</div>
@@ -300,7 +300,7 @@ export default function DomOverviewPage() {
       {(pendingCheckins.length > 0 || pendingAccusations.length > 0 || unacknowledgedCommands.length > 0) && (
         <div className="bg-red-950/30 border border-red-600/40 rounded-xl p-4 mb-6" data-testid="needs-attention">
           <div className="flex items-center gap-2 mb-3">
-            <Gauge size={16} className="text-red-500" />
+            <Gauge data-icon-tone="ember" size={16} className="text-red-500" />
             <span className="text-xs font-black text-red-400 uppercase tracking-widest">Needs Your Attention</span>
           </div>
           {pendingCheckins.length > 0 && (
@@ -310,10 +310,10 @@ export default function DomOverviewPage() {
               className="w-full bg-red-950/40 border border-red-800/40 rounded-lg p-3 mb-2 flex items-center justify-between cursor-pointer hover:bg-red-950/60 transition-colors"
             >
               <div className="flex items-center gap-2">
-                <Users size={14} className="text-red-400" />
+                <Users data-icon-tone="communication" size={14} className="text-red-400" />
                 <span className="text-sm text-white">{pendingCheckins.length} check-in{pendingCheckins.length > 1 ? 's' : ''} awaiting review</span>
               </div>
-              <ChevronRight size={14} className="text-slate-600" />
+              <ChevronRight data-icon-tone="neutral" size={14} className="text-slate-600" />
             </button>
           )}
           {pendingAccusations.length > 0 && (
@@ -323,15 +323,15 @@ export default function DomOverviewPage() {
               className="w-full bg-red-950/40 border border-red-800/40 rounded-lg p-3 mb-2 flex items-center justify-between cursor-pointer hover:bg-red-950/60 transition-colors"
             >
               <div className="flex items-center gap-2">
-                <AlertTriangle size={14} className="text-red-400" />
+                <AlertTriangle data-icon-tone="crimson" size={14} className="text-red-400" />
                 <span className="text-sm text-white">{pendingAccusations.length} accusation{pendingAccusations.length > 1 ? 's' : ''} pending response</span>
               </div>
-              <ChevronRight size={14} className="text-slate-600" />
+              <ChevronRight data-icon-tone="neutral" size={14} className="text-slate-600" />
             </button>
           )}
           {unacknowledgedCommands.length > 0 && (
             <div className="bg-red-950/40 border border-red-800/40 rounded-lg p-3 flex items-center gap-2">
-              <Siren size={14} className="text-red-400" />
+              <Siren data-icon-tone="ember" size={14} className="text-red-400" />
               <span className="text-sm text-white">{unacknowledgedCommands.length} command{unacknowledgedCommands.length > 1 ? 's' : ''} not yet acknowledged</span>
             </div>
           )}
@@ -341,7 +341,7 @@ export default function DomOverviewPage() {
       {activeDemandTimers.length > 0 && (
         <div className="bg-red-950/30 border border-red-600/40 rounded-xl p-4 mb-6" data-testid="demand-timers-active">
           <div className="flex items-center gap-2 mb-3">
-            <Siren size={16} className="text-red-500" />
+            <Siren data-icon-tone="ember" size={16} className="text-red-500" />
             <span className="text-xs font-black text-red-400 uppercase tracking-widest">Active Demands</span>
             <span className="ml-auto bg-red-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">{activeDemandTimers.length}</span>
           </div>
@@ -373,7 +373,7 @@ export default function DomOverviewPage() {
               </div>
               <div className="flex items-center gap-2">
                 <span className={`text-lg font-black ${section.color}`}>{section.count}</span>
-                <ChevronRight size={14} className="text-slate-600" />
+                <ChevronRight data-icon-tone="neutral" size={14} className="text-slate-600" />
               </div>
             </div>
             {section.items.length > 0 && (

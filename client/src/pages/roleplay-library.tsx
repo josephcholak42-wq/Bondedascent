@@ -47,14 +47,14 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
           <p className="text-slate-500 text-xs truncate">{beat.mood}</p>
         </div>
         <span className="text-slate-500 text-xs shrink-0">{beat.durationNote}</span>
-        {expanded ? <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />}
+        {expanded ? <ChevronUp data-icon-tone="neutral" className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronDown data-icon-tone="neutral" className="w-4 h-4 text-slate-500 shrink-0" />}
       </button>
 
       {expanded && (
         <div className="px-4 pb-4 space-y-4">
           <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-3">
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="w-3.5 h-3.5" style={{ color: '#d4a24e' }} />
+              <Sparkles data-icon-tone="ember" className="w-3.5 h-3.5" style={{ color: '#d4a24e' }} />
               <span className="text-xs font-medium uppercase tracking-wider" style={{ color: '#d4a24e' }}>Mood</span>
             </div>
             <p className="text-slate-300 text-sm italic" data-testid={`beat-mood-${index}`}>{beat.mood}</p>
@@ -63,7 +63,7 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
           <div className="grid grid-cols-1 gap-3">
             <div className="bg-[#0a0a0a] border border-red-900/30 rounded-lg p-3">
               <div className="flex items-center gap-2 mb-2">
-                <MessageSquareQuote className="w-3.5 h-3.5 text-red-400" />
+                <MessageSquareQuote data-icon-tone="communication" className="w-3.5 h-3.5 text-red-400" />
                 <span className="text-xs font-medium uppercase tracking-wider text-red-400">Dom Says</span>
               </div>
               <p className="text-slate-200 text-sm leading-relaxed" data-testid={`beat-dom-dialogue-${index}`}>{beat.domDialogue}</p>
@@ -71,7 +71,7 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
 
             <div className="bg-[#0a0a0a] border border-red-900/30 rounded-lg p-3">
               <div className="flex items-center gap-2 mb-2">
-                <Hand className="w-3.5 h-3.5 text-red-400" />
+                <Hand data-icon-tone="bronze" className="w-3.5 h-3.5 text-red-400" />
                 <span className="text-xs font-medium uppercase tracking-wider text-red-400">Dom Does</span>
               </div>
               <p className="text-slate-300 text-sm leading-relaxed" data-testid={`beat-dom-action-${index}`}>{beat.domAction}</p>
@@ -79,7 +79,7 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
 
             <div className="bg-[#0a0a0a] border border-blue-900/30 rounded-lg p-3">
               <div className="flex items-center gap-2 mb-2">
-                <MessageSquareQuote className="w-3.5 h-3.5 text-blue-400" />
+                <MessageSquareQuote data-icon-tone="communication" className="w-3.5 h-3.5 text-blue-400" />
                 <span className="text-xs font-medium uppercase tracking-wider text-blue-400">Sub Says</span>
               </div>
               <p className="text-slate-200 text-sm leading-relaxed" data-testid={`beat-sub-dialogue-${index}`}>{beat.subDialogue}</p>
@@ -87,7 +87,7 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
 
             <div className="bg-[#0a0a0a] border border-blue-900/30 rounded-lg p-3">
               <div className="flex items-center gap-2 mb-2">
-                <Hand className="w-3.5 h-3.5 text-blue-400" />
+                <Hand data-icon-tone="bronze" className="w-3.5 h-3.5 text-blue-400" />
                 <span className="text-xs font-medium uppercase tracking-wider text-blue-400">Sub Does</span>
               </div>
               <p className="text-slate-300 text-sm leading-relaxed" data-testid={`beat-sub-action-${index}`}>{beat.subAction}</p>
@@ -161,7 +161,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
         onClick={onBack}
         data-testid="button-back-from-detail"
       >
-        <ArrowLeft className="w-4 h-4 mr-2" /> Back to Library
+        <ArrowLeft data-icon-tone="neutral" className="w-4 h-4 mr-2" /> Back to Library
       </Button>
 
       <div className="mb-6">
@@ -174,7 +174,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
             {script.category}
           </span>
           <span className="flex items-center gap-1 text-xs" style={{ color: intensityColor(script.intensity) }}>
-            <Flame className="w-3 h-3" /> {intensityLabel(script.intensity)} ({script.intensity}/10)
+            <Flame data-icon-tone="ember" className="w-3 h-3" /> {intensityLabel(script.intensity)} ({script.intensity}/10)
           </span>
         </div>
         <h1 className="text-2xl font-bold text-white mb-2" data-testid="text-detail-title">{script.title}</h1>
@@ -182,10 +182,10 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
         <div className="flex items-center gap-4 text-sm text-slate-500 mb-4">
           <span className="flex items-center gap-1" data-testid="text-detail-duration">
-            <Clock className="w-3.5 h-3.5" /> {script.duration}
+            <Clock data-icon-tone="neutral" className="w-3.5 h-3.5" /> {script.duration}
           </span>
           <span className="flex items-center gap-1">
-            <Theater className="w-3.5 h-3.5" /> {script.beats.length} scenes
+            <Theater data-icon-tone="ember" className="w-3.5 h-3.5" /> {script.beats.length} scenes
           </span>
         </div>
 
@@ -202,7 +202,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-setting">
         <h3 className="text-white font-semibold text-sm mb-2 flex items-center gap-2">
-          <Theater className="w-4 h-4" style={{ color: '#e87640' }} /> Setting
+          <Theater data-icon-tone="ember" className="w-4 h-4" style={{ color: '#e87640' }} /> Setting
         </h3>
         <p className="text-slate-300 text-sm leading-relaxed">{script.setting}</p>
       </div>
@@ -210,13 +210,13 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
         <div className="bg-[#0a0a0a] border border-red-900/30 rounded-lg p-4" data-testid="section-dom-attire">
           <h3 className="text-red-400 font-semibold text-sm mb-2 flex items-center gap-2">
-            <Shirt className="w-4 h-4" /> Dom Wears
+            <Shirt data-icon-tone="bronze" className="w-4 h-4" /> Dom Wears
           </h3>
           <p className="text-slate-300 text-sm leading-relaxed">{script.domAttire}</p>
         </div>
         <div className="bg-[#0a0a0a] border border-blue-900/30 rounded-lg p-4" data-testid="section-sub-attire">
           <h3 className="text-blue-400 font-semibold text-sm mb-2 flex items-center gap-2">
-            <Shirt className="w-4 h-4" /> Sub Wears
+            <Shirt data-icon-tone="bronze" className="w-4 h-4" /> Sub Wears
           </h3>
           <p className="text-slate-300 text-sm leading-relaxed">{script.subAttire}</p>
         </div>
@@ -224,7 +224,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-props">
         <h3 className="text-white font-semibold text-sm mb-2 flex items-center gap-2">
-          <Package className="w-4 h-4" style={{ color: '#e87640' }} /> Props Needed
+          <Package data-icon-tone="bronze" className="w-4 h-4" style={{ color: '#e87640' }} /> Props Needed
         </h3>
         <div className="flex flex-wrap gap-2">
           {script.props.map((prop, i) => (
@@ -241,14 +241,14 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="bg-[#0a0a0a] border border-yellow-900/30 rounded-lg p-4 mb-6" data-testid="section-safety">
         <h3 className="text-yellow-500 font-semibold text-sm mb-2 flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4" /> Safety Notes
+          <ShieldAlert data-icon-tone="crimson" className="w-4 h-4" /> Safety Notes
         </h3>
         <p className="text-slate-300 text-sm leading-relaxed">{script.safetyNotes}</p>
       </div>
 
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-white font-bold text-lg flex items-center gap-2">
-          <Users className="w-5 h-5" style={{ color: '#e87640' }} /> Scene Breakdown
+          <Users data-icon-tone="communication" className="w-5 h-5" style={{ color: '#e87640' }} /> Scene Breakdown
         </h2>
         <Button
           variant="ghost"
@@ -303,7 +303,7 @@ export default function RoleplayLibraryPage() {
 
       <div className="flex gap-3 mb-4">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search data-icon-tone="neutral" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -365,13 +365,13 @@ export default function RoleplayLibraryPage() {
                     {script.category}
                   </span>
                   <span className="text-slate-500 text-xs flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> {script.duration}
+                    <Clock data-icon-tone="neutral" className="w-3 h-3" /> {script.duration}
                   </span>
                   <span className="text-xs flex items-center gap-1" style={{ color: intensityColor(script.intensity) }}>
-                    <Flame className="w-3 h-3" /> {script.intensity}/10
+                    <Flame data-icon-tone="ember" className="w-3 h-3" /> {script.intensity}/10
                   </span>
                   <span className="text-slate-500 text-xs flex items-center gap-1">
-                    <Theater className="w-3 h-3" /> {script.beats.length} scenes
+                    <Theater data-icon-tone="ember" className="w-3 h-3" /> {script.beats.length} scenes
                   </span>
                 </div>
               </div>
@@ -381,11 +381,11 @@ export default function RoleplayLibraryPage() {
             </p>
             <div className="flex items-center gap-3 mt-3 pt-3 border-t border-slate-800">
               <div className="flex items-center gap-1.5">
-                <Shirt className="w-3 h-3 text-red-400" />
+                <Shirt data-icon-tone="bronze" className="w-3 h-3 text-red-400" />
                 <span className="text-slate-500 text-xs truncate max-w-[140px]">Dom: {script.domAttire.split('.')[0]}</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Shirt className="w-3 h-3 text-blue-400" />
+                <Shirt data-icon-tone="bronze" className="w-3 h-3 text-blue-400" />
                 <span className="text-slate-500 text-xs truncate max-w-[140px]">Sub: {script.subAttire.split('.')[0]}</span>
               </div>
             </div>

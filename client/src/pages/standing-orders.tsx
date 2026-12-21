@@ -85,7 +85,7 @@ export default function StandingOrdersPage() {
       <PageBreadcrumb current="Standing Orders" />
 
       <div className="flex items-center gap-3 mb-8">
-        <FileSignature className="text-red-600" size={28} />
+        <FileSignature data-icon-tone="bronze" className="text-red-600" size={28} />
         <div>
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
             Standing Orders
@@ -104,7 +104,7 @@ export default function StandingOrdersPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => { setShowForm(!showForm); setShowPrebuilt(false); }}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Issue Order
         </RoleGatedButton>
         <RoleGatedButton
@@ -114,9 +114,9 @@ export default function StandingOrdersPage() {
           className="bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 uppercase tracking-wider"
           onClick={() => { setShowPrebuilt(!showPrebuilt); setShowForm(false); }}
         >
-          <BookOpen size={16} className="mr-2" />
+          <BookOpen data-icon-tone="bronze" size={16} className="mr-2" />
           Browse Library
-          {showPrebuilt ? <ChevronUp size={14} className="ml-1" /> : <ChevronDown size={14} className="ml-1" />}
+          {showPrebuilt ? <ChevronUp data-icon-tone="neutral" size={14} className="ml-1" /> : <ChevronDown data-icon-tone="neutral" size={14} className="ml-1" />}
         </RoleGatedButton>
       </div>
 
@@ -154,7 +154,7 @@ export default function StandingOrdersPage() {
               onClick={handleCreate}
               disabled={createMutation.isPending}
             >
-              <Check size={16} className="mr-2" />
+              <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -163,7 +163,7 @@ export default function StandingOrdersPage() {
               className="text-slate-400 hover:text-white"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -173,7 +173,7 @@ export default function StandingOrdersPage() {
       {showPrebuilt && userRole === 'dom' && (
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 mb-6" data-testid="panel-prebuilt-orders">
           <div className="relative mb-4">
-            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <Input
               data-testid="input-search-prebuilt"
               placeholder="Search standing orders..."
@@ -239,7 +239,7 @@ export default function StandingOrdersPage() {
                   onClick={() => handleQuickAssign(order)}
                   disabled={createMutation.isPending}
                 >
-                  <Plus size={14} className="mr-1" />
+                  <Plus data-icon-tone="neutral" size={14} className="mr-1" />
                   Assign
                 </Button>
               </div>
@@ -305,7 +305,7 @@ export default function StandingOrdersPage() {
                     onClick={() => handleToggleActive(order)}
                     disabled={updateMutation.isPending}
                   >
-                    {order.active ? <Check size={16} /> : <X size={16} />}
+                    {order.active ? <Check data-icon-tone="neutral" size={16} /> : <X data-icon-tone="neutral" size={16} />}
                   </Button>
                 </RoleGatedAction>
                 <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can delete orders">
@@ -317,7 +317,7 @@ export default function StandingOrdersPage() {
                     onClick={() => handleDelete(order.id)}
                     disabled={deleteMutation.isPending}
                   >
-                    <Trash2 size={16} />
+                    <Trash2 data-icon-tone="crimson" size={16} />
                   </Button>
                 </RoleGatedAction>
               </div>

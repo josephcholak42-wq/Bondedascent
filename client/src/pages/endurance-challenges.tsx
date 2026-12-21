@@ -152,7 +152,7 @@ export default function EnduranceChallengesPage() {
 
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-3">
-          <Shield className="text-red-600" size={28} />
+          <Shield data-icon-tone="neutral" className="text-red-600" size={28} />
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider">
             {userRole === 'dom' ? 'Endurance Challenges' : 'Endurance Trials'}
           </h1>
@@ -170,7 +170,7 @@ export default function EnduranceChallengesPage() {
           className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => setShowForm(!showForm)}
         >
-          <Plus size={16} className="mr-1" /> Custom Challenge
+          <Plus data-icon-tone="neutral" size={16} className="mr-1" /> Custom Challenge
         </RoleGatedButton>
         {userRole === 'dom' && (
           <Button
@@ -179,9 +179,9 @@ export default function EnduranceChallengesPage() {
             className="border-red-600/40 text-red-400 hover:bg-red-600/20 uppercase tracking-wider"
             onClick={() => setShowLibrary(!showLibrary)}
           >
-            <Flame size={16} className="mr-2" />
+            <Flame data-icon-tone="ember" size={16} className="mr-2" />
             Endurance Library ({PREBUILT_ENDURANCE_CHALLENGES.length})
-            {showLibrary ? <ChevronUp size={14} className="ml-1" /> : <ChevronDown size={14} className="ml-1" />}
+            {showLibrary ? <ChevronUp data-icon-tone="neutral" size={14} className="ml-1" /> : <ChevronDown data-icon-tone="neutral" size={14} className="ml-1" />}
           </Button>
         )}
       </div>
@@ -189,7 +189,7 @@ export default function EnduranceChallengesPage() {
       {userRole === 'dom' && showLibrary && (
         <div className="mb-6 bg-slate-900/50 border border-red-900/20 rounded-lg p-4 space-y-3">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               data-testid="input-endurance-library-search"
               type="text"
@@ -397,7 +397,7 @@ export default function EnduranceChallengesPage() {
                 <div className="flex items-center gap-4 mt-3 flex-wrap">
                   {remaining ? (
                     <div className="flex items-center gap-1.5 text-sm text-slate-400">
-                      <Clock size={14} className="text-red-500" />
+                      <Clock data-icon-tone="neutral" size={14} className="text-red-500" />
                       <span className="font-mono text-white">
                         {remaining.hours}h {remaining.mins}m {remaining.secs}s
                       </span>
@@ -414,7 +414,7 @@ export default function EnduranceChallengesPage() {
 
                 {challenge.missedCheckins > 0 && (
                   <div className="flex items-center gap-1.5 mt-2 text-red-400 text-sm">
-                    <AlertTriangle size={14} />
+                    <AlertTriangle data-icon-tone="crimson" size={14} />
                     <span>{challenge.missedCheckins} missed check-in{challenge.missedCheckins > 1 ? 's' : ''}</span>
                   </div>
                 )}
@@ -446,7 +446,7 @@ export default function EnduranceChallengesPage() {
                           onClick={() => handleComplete(challenge.id)}
                           disabled={updateMutation.isPending}
                         >
-                          <CheckCircle size={16} className="mr-1" /> Complete
+                          <CheckCircle data-icon-tone="neutral" size={16} className="mr-1" /> Complete
                         </Button>
                       </RoleGatedAction>
                       <RoleGatedAction allowed={userRole === 'dom'} tooltipText="">
@@ -457,7 +457,7 @@ export default function EnduranceChallengesPage() {
                           onClick={() => handleFail(challenge.id)}
                           disabled={updateMutation.isPending}
                         >
-                          <XCircle size={16} className="mr-1" /> Fail
+                          <XCircle data-icon-tone="crimson" size={16} className="mr-1" /> Fail
                         </Button>
                       </RoleGatedAction>
                     </>
@@ -495,7 +495,7 @@ export default function EnduranceChallengesPage() {
                       <h3 className="text-white font-semibold">{challenge.title}</h3>
                       {isPersonalBest && (
                         <span className="flex items-center gap-1 text-xs text-red-400 bg-red-800/10 border border-red-700/30 px-2 py-0.5 rounded-full">
-                          <Trophy size={12} /> Personal Best
+                          <Trophy data-icon-tone="gold" size={12} /> Personal Best
                         </span>
                       )}
                     </div>

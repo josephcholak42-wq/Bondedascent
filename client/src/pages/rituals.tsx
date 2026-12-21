@@ -64,7 +64,7 @@ export default function RitualsPage() {
       <PageBreadcrumb current="Rituals" />
 
       <div className="flex items-center gap-3 mb-8">
-        <Flame className="text-red-600" size={28} />
+        <Flame data-icon-tone="ember" className="text-red-600" size={28} />
         <div>
           <h1 className="text-2xl font-bold text-white uppercase tracking-wider" data-testid="text-page-title">
             {userRole === 'dom' ? 'Rituals & Protocols' : 'My Rituals'}
@@ -78,7 +78,7 @@ export default function RitualsPage() {
       {userRole === 'dom' && (
         <div className="space-y-4 mb-8">
           <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search data-icon-tone="neutral" size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               data-testid="input-ritual-search"
               type="text"
@@ -129,11 +129,11 @@ export default function RitualsPage() {
                     <span className="text-[9px] text-slate-600 uppercase">{ritual.category}</span>
                     <span className="text-[9px] text-slate-600">•</span>
                     <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
-                      <Clock size={8} />{ritual.frequency}
+                      <Clock data-icon-tone="neutral" size={8} />{ritual.frequency}
                     </span>
                   </div>
                 </div>
-                <Plus size={14} className="text-slate-600 group-hover:text-red-400 transition-colors flex-shrink-0" />
+                <Plus data-icon-tone="neutral" size={14} className="text-slate-600 group-hover:text-red-400 transition-colors flex-shrink-0" />
               </button>
             ))}
             {filteredPrebuilt.length === 0 && (
@@ -147,7 +147,7 @@ export default function RitualsPage() {
               className="w-full bg-slate-800 hover:bg-slate-700 text-white uppercase tracking-wider"
               onClick={() => setShowForm(!showForm)}
             >
-              <Plus size={16} className="mr-2" />
+              <Plus data-icon-tone="neutral" size={16} className="mr-2" />
               {showForm ? 'Hide Custom Form' : 'Create Custom Ritual'}
             </Button>
           </div>
@@ -162,7 +162,7 @@ export default function RitualsPage() {
           className="mb-6 bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
           onClick={() => {}}
         >
-          <Plus size={16} className="mr-2" />
+          <Plus data-icon-tone="neutral" size={16} className="mr-2" />
           Assign Ritual
         </RoleGatedButton>
       )}
@@ -209,7 +209,7 @@ export default function RitualsPage() {
               onClick={handleCreate}
               disabled={createRitualMutation.isPending}
             >
-              <Check size={16} className="mr-2" />
+              <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create
             </Button>
             <Button
@@ -218,7 +218,7 @@ export default function RitualsPage() {
               className="text-slate-400 hover:text-white"
               onClick={() => setShowForm(false)}
             >
-              <X size={16} className="mr-2" />
+              <X data-icon-tone="neutral" size={16} className="mr-2" />
               Cancel
             </Button>
           </div>
@@ -281,7 +281,7 @@ export default function RitualsPage() {
                   onClick={() => handleToggleActive(ritual)}
                   disabled={updateRitualMutation.isPending}
                 >
-                  {ritual.active ? <Check size={16} /> : <X size={16} />}
+                  {ritual.active ? <Check data-icon-tone="neutral" size={16} /> : <X data-icon-tone="neutral" size={16} />}
                 </Button>
                 <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can delete rituals">
                   <Button
@@ -292,7 +292,7 @@ export default function RitualsPage() {
                     onClick={() => handleDelete(ritual.id)}
                     disabled={deleteRitualMutation.isPending}
                   >
-                    <Trash2 size={16} />
+                    <Trash2 data-icon-tone="crimson" size={16} />
                   </Button>
                 </RoleGatedAction>
               </div>
