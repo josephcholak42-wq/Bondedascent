@@ -135,7 +135,7 @@ export default function ObedienceTrialsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 p-6 max-w-2xl mx-auto">
+    <div className="playroom-surface min-h-[100dvh] bg-slate-950 p-4 sm:p-6 max-w-2xl mx-auto" data-playroom-role={userRole}>
       <PageBreadcrumb current="Obedience Trials" />
 
       <div className="flex items-center gap-3 mb-2">

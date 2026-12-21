@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest, getQueryFn } from '@/lib/queryClient';
+import { useAuth } from '@/lib/hooks';
 import type { SceneScript, ScriptStep, PlaySession } from '@shared/schema';
 import { PREBUILT_SCENE_SCRIPTS, SCENE_SCRIPT_CATEGORIES, type PrebuiltSceneScript } from '@/lib/prebuilt-scene-steps';
 
@@ -41,6 +42,8 @@ function seriousnessColor(level: number): string {
 }
 
 export default function SceneScriptsPage() {
+  const { data: user } = useAuth();
+  const userRole = (user?.role || 'sub') as 'sub' | 'dom';
   const queryClient = useQueryClient();
   const [view, setView] = useState<'list' | 'builder' | 'preview' | 'library'>('list');
   const [editingScript, setEditingScript] = useState<SceneScript | null>(null);
@@ -371,7 +374,7 @@ export default function SceneScriptsPage() {
   if (view === 'preview' && steps.length > 0) {
     const step = steps[currentStep];
     return (
-      <div className="min-h-screen bg-[#030303] flex flex-col items-center justify-center p-6" data-testid="preview-mode">
+      <div className="playroom-surface min-h-[100dvh] bg-[#030303] flex flex-col items-center justify-center p-4 sm:p-6" data-playroom-role={userRole} data-testid="preview-mode">
         <div className="w-full max-w-2xl">
           <div className="text-center mb-8">
             <p className="text-slate-400 text-sm mb-2" data-testid="preview-step-indicator">
@@ -431,7 +434,7 @@ export default function SceneScriptsPage() {
     });
 
     return (
-      <div className="min-h-screen bg-[#030303] p-6 max-w-3xl mx-auto" data-testid="prebuilt-library">
+      <div className="playroom-surface min-h-[100dvh] bg-[#030303] p-4 sm:p-6 max-w-3xl mx-auto" data-playroom-role={userRole} data-testid="prebuilt-library">
         <PageBreadcrumb current="Scene Scripts" />
         <Button
           variant="ghost"
@@ -518,7 +521,7 @@ export default function SceneScriptsPage() {
 
   if (view === 'builder') {
     return (
-      <div className="min-h-screen bg-[#030303] p-6 max-w-2xl mx-auto" data-testid="script-builder">
+      <div className="playroom-surface min-h-[100dvh] bg-[#030303] p-4 sm:p-6 max-w-2xl mx-auto" data-playroom-role={userRole} data-testid="script-builder">
         <PageBreadcrumb current="Scene Scripts" />
         <Button
           variant="ghost"
@@ -828,7 +831,7 @@ export default function SceneScriptsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#030303] p-6 max-w-2xl mx-auto" data-testid="script-list">
+    <div className="playroom-surface min-h-[100dvh] bg-[#030303] p-4 sm:p-6 max-w-2xl mx-auto" data-playroom-role={userRole} data-testid="script-list">
       <PageBreadcrumb current="Scene Scripts" />
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-white" data-testid="text-page-title">Scene Scripts</h1>

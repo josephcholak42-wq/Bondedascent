@@ -117,7 +117,7 @@ export default function PlaySessionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 p-6 max-w-2xl mx-auto">
+    <div className="playroom-surface min-h-[100dvh] bg-slate-950 p-4 sm:p-6 max-w-2xl mx-auto" data-playroom-role={userRole}>
       <PageBreadcrumb current="Play Sessions" />
 
       <div className="flex items-center justify-between mb-2">

@@ -170,7 +170,7 @@ export default function SensationRoulettePage() {
   const displayCard = isSpinning && activeCards.length > 0 ? activeCards[displayIndex % activeCards.length] : null;
 
   return (
-    <div className="min-h-screen bg-slate-950 p-4 sm:p-6 max-w-2xl mx-auto pb-20">
+    <div className="playroom-surface min-h-[100dvh] bg-slate-950 p-4 sm:p-6 max-w-2xl mx-auto pb-20" data-playroom-role={userRole}>
       <PageBreadcrumb current="Sensation Roulette" />
 
       <div className="flex items-center gap-3 mb-2">

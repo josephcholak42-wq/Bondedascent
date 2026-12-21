@@ -569,3 +569,146 @@ svg.lucide-shield[data-icon-tone="neutral"] {
     transition: none !important;
   }
 }
+
+/* Playroom setup: a warm, low-light workbench with a quiet ember seam.
+   Kept scoped to these surfaces so the rest of BondedAscent is untouched. */
+.playroom-surface {
+  --pr-accent: #e87640;
+  --pr-accent-ink: #ee9468;
+  --pr-accent-soft: rgba(154, 52, 18, 0.2);
+  --pr-accent-line: rgba(232, 118, 64, 0.36);
+  --pr-deep: #713018;
+  color: #e8e0d8;
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(117, 43, 27, 0.16), transparent 46%),
+    #080707 !important;
+}
+.playroom-surface[data-playroom-role="sub"] {
+  --pr-accent: #a84954;
+  --pr-accent-ink: #d28a91;
+  --pr-accent-soft: rgba(98, 32, 42, 0.28);
+  --pr-accent-line: rgba(175, 76, 88, 0.34);
+  --pr-deep: #4b1a25;
+  background:
+    radial-gradient(ellipse at 50% -12%, rgba(95, 27, 42, 0.22), transparent 48%),
+    #080707 !important;
+}
+.playroom-surface :is(.bg-slate-900, .bg-\[\#0a0a0a\], .bg-\[\#0d090b\], .bg-\[\#0e0a0c\]) {
+  background-color: #110d0d !important;
+  border-color: rgba(200, 157, 125, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 225, 205, 0.025), 0 16px 38px rgba(0, 0, 0, 0.17);
+}
+.playroom-surface :is(.bg-slate-800, .bg-slate-800\/50, .bg-slate-900\/50) {
+  background-color: #191313 !important;
+  border-color: rgba(200, 157, 125, 0.12) !important;
+}
+.playroom-surface :is(input:not([type="range"]), textarea, select) {
+  color: #eee5dc !important;
+  background-color: #0b0909 !important;
+  border-color: rgba(200, 157, 125, 0.2) !important;
+  border-radius: 0.65rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.playroom-surface :is(input:not([type="range"]), textarea, select):focus {
+  border-color: var(--pr-accent) !important;
+  box-shadow: 0 0 0 3px var(--pr-accent-soft);
+}
+.playroom-surface :is(input, textarea, select)::placeholder {
+  color: #756b66 !important;
+}
+.playroom-surface :is(button.bg-red-600, button.bg-red-700, button[style*="background-color: rgb(232, 118, 64)"]) {
+  background: linear-gradient(135deg, var(--pr-accent), var(--pr-deep)) !important;
+  color: #fff8f2 !important;
+  border: 1px solid color-mix(in srgb, var(--pr-accent-ink) 34%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 224, 0.16), 0 8px 20px rgba(95, 32, 18, 0.24);
+  transition: transform 180ms var(--smooth-ease), filter 180ms ease, box-shadow 180ms ease;
+}
+.playroom-surface :is(button.bg-red-600, button.bg-red-700):hover:not(:disabled) {
+  filter: brightness(1.12);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 224, 0.2), 0 11px 24px rgba(95, 32, 18, 0.34);
+  transform: translateY(-1px);
+}
+.playroom-surface button:active:not(:disabled) {
+  transform: scale(0.985);
+}
+.playroom-surface button:disabled {
+  cursor: not-allowed;
+}
+.playroom-surface :is(button, [role="button"]):not(:disabled):focus-visible {
+  outline: 2px solid var(--pr-accent-ink);
+  outline-offset: 3px;
+}
+.playroom-surface [class*="border-red-900"],
+.playroom-surface [class*="border-slate-800"] {
+  border-color: rgba(190, 129, 95, 0.17) !important;
+}
+.playroom-surface [class*="text-red-400"],
+.playroom-surface [class*="text-red-500"] {
+  color: var(--pr-accent-ink) !important;
+}
+.playroom-surface [class*="accent-red-600"] {
+  accent-color: var(--pr-accent) !important;
+}
+.playroom-surface h1 {
+  color: #f3eae1;
+  letter-spacing: -0.035em;
+}
+.playroom-surface [data-testid^="card-session-"],
+.playroom-surface [data-testid^="card-trial-"],
+.playroom-surface [data-testid^="card-challenge-"],
+.playroom-surface [data-testid^="step-card-"] {
+  border-radius: 0.9rem;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--smooth-ease);
+}
+.playroom-surface [data-testid^="card-session-"]:hover,
+.playroom-surface [data-testid^="card-trial-"]:hover,
+.playroom-surface [data-testid^="card-challenge-"]:hover,
+.playroom-surface [data-testid^="step-card-"]:hover {
+  border-color: var(--pr-accent-line) !important;
+}
+.playroom-surface [type="range"] {
+  accent-color: var(--pr-accent);
+}
+
+/* The home view uses a strong first action, then lets its tools recede. */
+[data-testid="playroom-home"] > section:first-child {
+  background:
+    radial-gradient(ellipse 70% 100% at 100% 0%, rgba(157, 67, 38, 0.16), transparent 64%),
+    linear-gradient(125deg, #170e0c 0%, #100b0b 55%, #0b0909 100%) !important;
+  border-radius: 1.15rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(239, 185, 143, 0.06);
+}
+:root[data-role="sub"] [data-testid="playroom-home"] > section:first-child {
+  background:
+    radial-gradient(ellipse 70% 100% at 100% 0%, rgba(118, 39, 54, 0.2), transparent 64%),
+    linear-gradient(125deg, #190d10 0%, #100a0c 55%, #0b0909 100%) !important;
+}
+[data-testid="playroom-home"] > section:first-child button {
+  min-height: 2.75rem;
+  background: linear-gradient(135deg, var(--tab-accent, #e87640), var(--tab-accent-deep, #713018)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 239, 226, 0.18), 0 9px 24px rgba(93, 37, 20, 0.32);
+  transition: transform 180ms var(--smooth-ease), filter 180ms ease;
+}
+[data-testid="playroom-home"] > section:first-child button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+[data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button,
+[data-testid="playroom-home"] a[data-testid^="playroom-link-"] {
+  transition: transform 180ms var(--smooth-ease), border-color 180ms ease, background-color 180ms ease;
+}
+[data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button:hover,
+[data-testid="playroom-home"] a[data-testid^="playroom-link-"]:hover {
+  transform: translateY(-2px);
+  border-color: var(--tab-accent-line, rgba(232, 118, 64, 0.36));
+}
+@media (prefers-reduced-motion: reduce) {
+  .playroom-surface *,
+  [data-testid="playroom-home"] * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
