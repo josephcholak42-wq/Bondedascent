@@ -2,20 +2,20 @@
 
 ## Overview
 
-BondedAscent is a full-stack web application designed for dynamic protocol management between paired users, featuring a gamified system with XP tracking, leveling, dares, rewards, punishments, journaling, notifications, and activity logging. It supports two distinct user roles ("sub" and "dom") with role-based interfaces and interactions. The entire app is usable through the Command Center — a central hub integrating all app functionality. The aesthetic is dark, adult, rated-R: deep reds, blacks, crimsons, burgundy, charcoal, and blood-red accents only.
+BondedAscent is a full-stack web application designed for dynamic protocol management between paired users, featuring a gamified system with XP tracking, leveling, dares, rewards, punishments, journaling, notifications, and activity logging. It supports two distinct user roles ("sub" and "dom") with role-based interfaces and interactions. The entire app is usable through the Command Center — a central hub integrating all app functionality. The aesthetic is dark, adult, and polished: Pitch Asphalt and Carbon surfaces, Electric Vermilion action, Hot Coral warmth, Solar Amber status, and Crisp White text.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
-Color palette: Five dark accent families — NO bright/playful colors.
-  - **Blood Red**: #dc2626, #991b1b, #7f1d1d (demands, commands, punishments, conflicts)
-  - **Dark Gold**: #d4a24e, #92400e, #451a03 (rewards, achievements, ratings, stickers, wagers)
-  - **Blood Orange/Ember**: #e87640, #c2410c, #9a3412, #431407 (dares, sessions, countdowns)
-  - **Deep Bronze**: #b87333, #78350f, #451a03 (rituals, devotions, journal, desired changes)
-  - **Ash/Slate**: slate-300/400/500/600 (info, permissions, limits, secrets)
-  - **Blacks**: #030303, #0a0a0a backgrounds; ash-white text (slate-300/400, #c8bfb6)
-  - CSS variables: --accent-gold, --accent-bronze, --accent-ember, --accent-ash (defined in index.css)
-Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
+Color palette: one unified brand system shared by the website and planned iPhone app. This replaces all former red/gold/bronze/ember/wine accent families. Do not introduce competing accent colors.
+  - **Pitch Asphalt**: #09090B (app background)
+  - **Carbon**: #141418 (cards and raised surfaces)
+  - **Electric Vermilion**: #FF2A3C (active states, controls, touch targets, urgent/action states)
+  - **Hot Coral**: #FF6B57 (warm highlights, play, gradient endpoints)
+  - **Solar Amber**: #FFB800 (status badges, achievements, streaks, and locked directives)
+  - **Crisp White**: #F8F9FA (primary text); use neutral ash/opacity derived from this palette for readable muted copy.
+  - Role changes must not introduce a second palette. Use the same brand colors for Dom and Sub.
+  - CSS variables: --brand-asphalt, --brand-carbon, --brand-vermilion, --brand-coral, --brand-amber, and --brand-white (defined in client/src/index.css).
 
 ## System Architecture
 
@@ -28,7 +28,7 @@ Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
 - **Role-Based Access Control**: Content access and creation are managed through `created_as_role` on content tables, ensuring appropriate data visibility for "sub" and "dom" users. **Exception**: Rewards and punishments are role-neutral — both dom and sub can create, assign, view, complete, and manage them. Reward/punishment data persists across profile type switches (Master↔Sub).
 - **Pair-Aware Data Sharing**: Most data endpoints are designed to fetch and display information relevant to both paired users.
 - **Gamification Mechanics**: The application incorporates XP, leveling, dares, rewards, punishments, check-ins, streaks, altar cycles, and relics to drive user engagement.
-- **Dark Aesthetic**: The UI adheres strictly to a dark color palette, predominantly crimson, charcoal, and black, with a deep wine/burgundy theme for the "sub" role.
+- **BondedAscent Brand System**: The dark adult UI uses Pitch Asphalt (#09090B), Carbon (#141418), Electric Vermilion (#FF2A3C), Hot Coral (#FF6B57), Solar Amber (#FFB800), and Crisp White (#F8F9FA). This exact palette applies to all web views and future iPhone app work; role-specific tinting must not add competing colors.
 - **PWA Support**: The application is designed to be installable on home screens via a manifest file.
 - **Feature Toggles**: Dom users have the ability to enable or disable specific features for their sub.
 - **Ascension Path**: Features are progressively unlocked based on user levels (1, 3, 5, 7, 10, 15), with corresponding UI lock overlays and backend authorization.
@@ -44,14 +44,14 @@ Sub role theme: deep wine/burgundy (hue ~345), NOT purple/pink.
 - **Real-time Interactions**: Server-Sent Events (SSE) for partner-synced features like Live Sessions, Interrogation Mode, Confession Booth, and Whisper Chamber.
 - **Key Features**:
     - **Command Center**: Multi-window layout with 7 category panels (URGENT, DIRECTIVES, SCENES, PARTNER WATCH, CONNECTION, STRUCTURE, JOURNAL), expandable feed cards, global search, live activity timeline, sparkline trend charts, bulk actions, level-gated feature locks, and adjustable window sizing/ordering (5 size presets: compact/standard/tall/wide/large, with reorder controls and localStorage persistence). DIRECTIVES window shows only one-off tasks; rituals/standing orders moved to Protocol Scroll. Punishments and rewards are separate Consequence Panels above the CC.
-    - **Protocol Scroll**: 3D scroll-styled section above the Command Center showing all daily/weekly/monthly rituals and standing orders organized by frequency, with completion tracking, streak indicators, and bronze/ember aesthetic. Component: `client/src/components/protocol-scroll.tsx`.
+    - **Protocol Scroll**: 3D scroll-styled section above the Command Center showing all daily/weekly/monthly rituals and standing orders organized by frequency, with completion tracking, streak indicators, and the shared vermilion/coral/amber palette. Component: `client/src/components/protocol-scroll.tsx`.
     - **Live Session Engine**: Full-screen immersive session mode with Dom control and Sub receiver views, intensity effects, phase management, and safe word support.
     - **Interrogation Mode**: Dom setup, Sub Q&A, and results.
     - **Confession Booth**: Sub typing and Dom review/response.
     - **Aftercare Checklist**: Post-session checklist.
     - **Auto-Dom Simulation**: AI-driven task generation at varying intensities and roles.
     - **Reward/Punishment Chests**: UI for managing rewards and punishments.
-    - **Rewards Arsenal**: Dark gold/bronze themed stockpile for pre-built and custom rewards with library browser, category filtering, search, and one-click deploy to partner. Component: `client/src/components/reward-arsenal.tsx`.
+    - **Rewards Arsenal**: Carbon-surfaced stockpile using Solar Amber for reward/status highlights, with library browser, category filtering, search, and one-click deploy to partner. Component: `client/src/components/reward-arsenal.tsx`.
     - **Sticker Board**: Three-tab corkboard (realistic wood frame, cork texture, pushpin/tape graphics, paper shadows) for Dom notes, achievements, and documents. Doubled in visual size.
     - **Devotion Flames**: Visual streak system with animated flame levels.
     - **Whisper Chamber**: Dark, themed messaging overlay with real-time delivery and special message features.
