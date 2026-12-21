@@ -44,12 +44,12 @@
 }
 
 :root {
-  --role-primary-h: 355;
+  --role-primary-h: 7;
   --role-primary-s: 100%;
-  --role-primary-l: 58%;
-  --role-glow: rgba(255, 42, 60, 0.24);
-  --role-accent-bg: rgba(255, 42, 60, 0.12);
-  --role-accent-border: rgba(255, 42, 60, 0.38);
+  --role-primary-l: 67%;
+  --role-glow: rgba(255, 107, 87, 0.24);
+  --role-accent-bg: rgba(255, 107, 87, 0.12);
+  --role-accent-border: rgba(255, 107, 87, 0.38);
   --brand-asphalt: #09090b;
   --brand-carbon: #141418;
   --brand-vermilion: #ff2a3c;
@@ -69,15 +69,47 @@
   --icon-bronze: #ff6b57;
   --icon-crimson: #ff2a3c;
   --icon-security: #c5c5cb;
-  --icon-communication: #c5c5cb;
+  --icon-communication: #ff6b57;
   --icon-neutral: #a6a6ad;
   --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
   --smooth-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --tab-accent: #ff6b57;
+  --tab-accent-soft: rgba(255, 107, 87, 0.14);
+  --tab-accent-line: rgba(255, 107, 87, 0.38);
+  --tab-accent-ink: #ffb800;
+  --tab-accent-deep: #ff6b57;
+}
+
+:root[data-view="dashboard"],
+:root[data-view="playroom"],
+:root[data-view="profile"],
+:root[data-view="journal"] {
+  --tab-accent: #ff6b57;
+  --tab-accent-soft: rgba(255, 107, 87, 0.14);
+  --tab-accent-line: rgba(255, 107, 87, 0.38);
+  --tab-accent-ink: #ffb800;
+  --tab-accent-deep: #ff6b57;
+}
+
+:root[data-view="command-center"],
+:root[data-view="punishments"],
+:root[data-view="punishment-chest"] {
   --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.12);
-  --tab-accent-line: rgba(255, 42, 60, 0.34);
+  --tab-accent-soft: rgba(255, 42, 60, 0.14);
+  --tab-accent-line: rgba(255, 42, 60, 0.4);
   --tab-accent-ink: #ff6b57;
   --tab-accent-deep: #ff2a3c;
+}
+
+:root[data-view="resume"],
+:root[data-view="stats"],
+:root[data-view="reward-chest"],
+:root[data-view="reward-arsenal"] {
+  --tab-accent: #ffb800;
+  --tab-accent-soft: rgba(255, 184, 0, 0.13);
+  --tab-accent-line: rgba(255, 184, 0, 0.38);
+  --tab-accent-ink: #ffb800;
+  --tab-accent-deep: #ffb800;
 }
 
 @layer base {
@@ -374,8 +406,7 @@
   filter: brightness(0.85);
 }
 
-/* Lucide marks carry a semantic tone independent of whichever tab is open.
-   Keep the palette muted and material: ember, old gold, bronze, wine, and ash. */
+/* Lucide marks keep semantic brand tones: Vermilion, Coral, Amber, and ash. */
 svg.lucide:not([data-icon-tone]) {
   color: var(--icon-neutral);
 }
@@ -390,7 +421,9 @@ svg.lucide:not([data-icon-tone]) {
 /* These recognizable marks keep their literal meaning even when they appear
    inside a communication or tab-themed surface. */
 svg.lucide-heart[data-icon-tone],
-svg.lucide-heart-pulse[data-icon-tone],
+svg.lucide-heart-pulse[data-icon-tone] {
+  color: var(--brand-coral) !important;
+}
 svg.lucide-siren[data-icon-tone] {
   color: var(--icon-crimson) !important;
 }
@@ -405,15 +438,42 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   color: var(--icon-security) !important;
 }
 
-/* Active navigation and controls use the same brand accent in either role. */
+/* Active navigation uses a distinct semantic accent for each destination. */
+[data-nav-tab="dynamic"].is-active,
+[data-nav-tab="playroom"].is-active,
+[data-nav-tab="journal"].is-active,
+[data-nav-tab="profile-&-settings"].is-active,
+[data-nav-tab="profile"].is-active,
+[data-nav-tab="whisper"].is-active {
+  --nav-accent: var(--brand-coral);
+}
+[data-nav-tab="command-center"].is-active,
+[data-nav-tab="command"].is-active,
+[data-nav-tab="punishments"].is-active {
+  --nav-accent: var(--brand-vermilion);
+}
+[data-nav-tab="protocols"].is-active,
+[data-nav-tab="stats"].is-active,
+[data-nav-tab="rewards"].is-active {
+  --nav-accent: var(--brand-amber);
+}
 [data-nav-tab].is-active {
   color: var(--brand-white) !important;
-  background: var(--brand-vermilion) !important;
-  border-color: var(--brand-vermilion) !important;
-  box-shadow: inset 3px 0 0 var(--brand-coral);
+  background: color-mix(in srgb, var(--nav-accent, var(--brand-coral)) 18%, var(--brand-carbon)) !important;
+  border-color: color-mix(in srgb, var(--nav-accent, var(--brand-coral)) 48%, transparent) !important;
+  box-shadow: inset 3px 0 0 var(--nav-accent, var(--brand-coral));
+}
+[data-nav-tab].is-active svg,
+[data-nav-tab].is-active .nav-icon {
+  color: var(--nav-accent, var(--brand-coral)) !important;
 }
 [data-nav-tab].is-active .nav-label {
   color: var(--brand-white) !important;
+}
+@media (max-width: 767px) {
+  [data-nav-tab].is-active {
+    box-shadow: inset 0 -2px 0 var(--nav-accent, var(--brand-coral));
+  }
 }
 
 /* Dynamic overview: Carbon with a restrained coral/vermilion lead. */
@@ -423,7 +483,7 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 107, 87, 0.045);
 }
 [data-view="dashboard"] [data-testid="dynamic-home-overview"] [role="progressbar"] > div {
-  background: linear-gradient(90deg, var(--brand-vermilion), var(--brand-coral)) !important;
+  background: linear-gradient(90deg, var(--brand-coral), var(--brand-amber)) !important;
 }
 
 /* Command Center gets a clear, bright primary action in the shared palette. */
@@ -466,10 +526,11 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   color: var(--brand-coral) !important;
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child button {
-  background-color: var(--brand-vermilion);
+  background-color: var(--brand-coral);
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child button:hover {
-  background-color: var(--brand-coral);
+  background-color: var(--brand-amber);
+  color: var(--brand-asphalt);
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child h1 {
   text-shadow: 0 8px 30px rgba(255, 42, 60, 0.18);
@@ -499,11 +560,11 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 /* Playroom setup: a warm, low-light workbench with a quiet ember seam.
    Kept scoped to these surfaces so the rest of BondedAscent is untouched. */
 .playroom-surface {
-  --pr-accent: var(--brand-vermilion);
-  --pr-accent-ink: var(--brand-coral);
-  --pr-accent-soft: rgba(255, 42, 60, 0.14);
-  --pr-accent-line: rgba(255, 42, 60, 0.36);
-  --pr-deep: #d91f32;
+  --pr-accent: var(--brand-coral);
+  --pr-accent-ink: var(--brand-amber);
+  --pr-accent-soft: rgba(255, 107, 87, 0.16);
+  --pr-accent-line: rgba(255, 107, 87, 0.42);
+  --pr-deep: var(--brand-coral);
   color: var(--brand-white);
   background:
     radial-gradient(ellipse at 50% -12%, rgba(255, 107, 87, 0.1), transparent 46%),
@@ -853,11 +914,11 @@ body { background-color: var(--brand-asphalt); color: var(--brand-white); }
 .after-dark-panel,
 .after-dark-card { background-color: var(--brand-carbon); }
 .playroom-surface {
-  --pr-accent: #ff2a3c;
-  --pr-accent-ink: #ff6b57;
-  --pr-accent-soft: rgba(255, 42, 60, 0.14);
-  --pr-accent-line: rgba(255, 42, 60, 0.36);
-  --pr-deep: #ff2a3c;
+  --pr-accent: #ff6b57;
+  --pr-accent-ink: #ffb800;
+  --pr-accent-soft: rgba(255, 107, 87, 0.16);
+  --pr-accent-line: rgba(255, 107, 87, 0.42);
+  --pr-deep: #ff6b57;
   color: var(--brand-white);
   background: radial-gradient(ellipse at 50% -12%, rgba(255, 107, 87, 0.1), transparent 46%), var(--brand-asphalt) !important;
 }

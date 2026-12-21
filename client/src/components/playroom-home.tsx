@@ -142,7 +142,7 @@ export function PlayroomHome({
                 feedbackTap();
                 onLaunchOverlay("live-session");
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF6B57] hover:bg-[#FFB800] hover:text-[#09090B] text-[#F8F9FA] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               <Play data-icon-tone="ember" size={14} className="fill-current" />
               {activeLiveSession ? "Rejoin Live Session" : "Start Live Session"}

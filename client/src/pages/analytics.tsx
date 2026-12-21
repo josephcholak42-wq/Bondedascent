@@ -469,8 +469,10 @@ export default function AnalyticsPage() {
               cursor: "pointer",
               fontSize: 13,
               fontWeight: 600,
-              backgroundColor: tab === t.key ? "#FF2A3C" : "transparent",
-              color: tab === t.key ? "#F8F9FA" : "#a6a6ad",
+              backgroundColor: tab === t.key ? "var(--tab-accent)" : "transparent",
+              color: tab === t.key && ["stats", "reward-chest"].includes(document.documentElement.dataset.view ?? "")
+                ? "#09090B"
+                : tab === t.key ? "#F8F9FA" : "#a6a6ad",
               transition: "all 0.2s",
             }}
           >

@@ -2030,7 +2030,7 @@ export default function BondedAscentApp() {
             <Lock data-icon-tone="security" className="text-red-500" size={16} />
           </div>
           <span className="hidden lg:inline text-sm font-bold text-white tracking-tight truncate">
-            Bonded<span className="text-red-500">Ascent</span>
+            Bonded<span className="text-[#FF6B57]">Ascent</span>
           </span>
         </div>
 
@@ -2098,7 +2098,7 @@ export default function BondedAscentApp() {
               <div className="flex items-center gap-2 md:hidden">
                 <Lock data-icon-tone="security" className="text-red-500" size={15} />
                 <span className="text-sm font-semibold text-white">
-                  Bonded<span className="text-red-500">Ascent</span>
+                  Bonded<span className="text-[#FF6B57]">Ascent</span>
                 </span>
               </div>
               <div className="hidden md:block text-xs font-medium text-zinc-400">
@@ -2144,7 +2144,7 @@ export default function BondedAscentApp() {
                 </span>
                 <span
                   data-testid="text-role-badge"
-                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-red-950/50 text-red-300 border border-red-800/40"
+                  className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-[#FF6B57]/10 text-[#FF6B57] border border-[#FF6B57]/30"
                 >
                   {user?.profileType || (userRole === "dom" ? "Master" : "Sub")}
                 </span>

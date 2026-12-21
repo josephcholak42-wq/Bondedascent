@@ -15,6 +15,7 @@ Color palette: one unified brand system shared by the website and planned iPhone
   - **Solar Amber**: #FFB800 (status badges, achievements, streaks, and locked directives)
   - **Crisp White**: #F8F9FA (primary text); use neutral ash/opacity derived from this palette for readable muted copy.
   - Role changes must not introduce a second palette. Use the same brand colors for Dom and Sub.
+- Distribute accents by purpose: Vermilion for urgent actions and Command Center emphasis, Coral for Dynamic, Playroom, and communication, Amber for rewards, streaks, metrics, and locked states. Do not flood a screen or the whole app with one accent.
   - CSS variables: --brand-asphalt, --brand-carbon, --brand-vermilion, --brand-coral, --brand-amber, and --brand-white (defined in client/src/index.css).
 
 ## System Architecture
