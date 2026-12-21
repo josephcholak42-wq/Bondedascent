@@ -748,6 +748,99 @@ svg.lucide:not([data-icon-tone]) { color: var(--tone-slate); }
   }
 }
 
+/* Entry / overview / Playroom art direction: intimate, low-lit and tactile. */
+.auth-after-dark {
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(167, 139, 250, 0.08), transparent 32%),
+    var(--surface-obsidian) !important;
+}
+.auth-story {
+  background-image:
+    linear-gradient(0deg, rgba(8, 11, 17, 0.94) 0%, rgba(8, 11, 17, 0.43) 48%, rgba(8, 11, 17, 0.05) 100%),
+    linear-gradient(90deg, rgba(8, 11, 17, 0.34), transparent 75%),
+    url('/images/bondedascent-after-dark.jpg');
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 24px 70px rgba(0,0,0,.32);
+  animation: entryReveal 700ms var(--smooth-ease) both;
+}
+.auth-entry-card {
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(167,139,250,.07), transparent 44%),
+    color-mix(in srgb, var(--surface-carbon) 94%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 22px 58px rgba(0,0,0,.3);
+  backdrop-filter: blur(18px);
+  animation: entryReveal 850ms 100ms var(--smooth-ease) both;
+}
+.auth-primary-link {
+  color: var(--text-primary);
+  border: 1px solid var(--tone-violet-line);
+  background: linear-gradient(110deg, var(--tone-violet-action), color-mix(in srgb, var(--tone-violet-action) 78%, var(--surface-raised)));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.2);
+}
+.auth-primary-link:hover {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+@keyframes entryReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] {
+  border-color: var(--ba-panel-line-soft);
+  background: var(--surface-carbon);
+  box-shadow: 0 20px 56px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.045);
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:first-child {
+  background-position: center right;
+  background-size: cover;
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] [data-testid="dynamic-open-command-center"] {
+  border-color: var(--tone-orange-line);
+  background: var(--tone-orange-soft);
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] [data-testid="dynamic-open-command-center"]:hover {
+  border-color: var(--tone-orange);
+  background: color-mix(in srgb, var(--tone-orange) 19%, var(--surface-carbon));
+}
+[data-view="dashboard"] [data-testid="dynamic-home-overview"] [role="progressbar"] > div {
+  background: linear-gradient(90deg, var(--tone-sky), var(--tone-emerald)) !important;
+}
+
+[data-view="playroom"] .playroom-home-hero {
+  isolation: isolate;
+  border-color: var(--tone-violet-line);
+  background:
+    linear-gradient(90deg, rgba(11,18,32,.97) 0%, rgba(11,18,32,.84) 55%, rgba(11,18,32,.42) 100%),
+    url('/images/bondedascent-after-dark.jpg') center 54% / cover;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.075), 0 22px 56px rgba(0,0,0,.28);
+}
+[data-view="playroom"] .playroom-home-hero > * {
+  position: relative;
+  z-index: 1;
+}
+[data-view="playroom"] .playroom-home-hero button {
+  border: 1px solid var(--tone-violet-line);
+  background: var(--tone-violet-action) !important;
+}
+[data-view="playroom"] [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button,
+[data-view="playroom"] [data-testid^="playroom-link-"] {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 22px rgba(0,0,0,.12);
+}
+[data-view="playroom"] [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button:hover,
+[data-view="playroom"] [data-testid^="playroom-link-"]:hover {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 28px rgba(0,0,0,.22);
+}
+
+@media (max-width: 767px) {
+  .auth-story { min-height: 40vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-story, .auth-entry-card { animation: none; }
+  .auth-primary-link { transition: none; }
+}
+
 /* BondedAscent semantic color system — final authority for legacy utilities. */
 html, body, .after-dark-shell {
   background-color: var(--brand-asphalt) !important;
@@ -939,4 +1032,29 @@ button[style*="background-color: rgb(255, 184, 0)"],
 button[class*="bg-[#FFB800]"], button[class*="bg-[#ffb800]"] {
   background: var(--action-gold) !important;
   color: var(--text-primary) !important;
+}
+
+/* Keep the single Playroom art moment above legacy route-level treatments. */
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
+  border-color: var(--tone-violet-line) !important;
+  background:
+    linear-gradient(90deg, rgba(11,18,32,.97) 0%, rgba(11,18,32,.84) 55%, rgba(11,18,32,.42) 100%),
+    url('/images/bondedascent-after-dark.jpg') center 54% / cover !important;
+}
+[data-view="playroom"] [data-testid="playroom-home"] > section:first-child button {
+  background: var(--tone-violet-action) !important;
+  border: 1px solid var(--tone-violet-line);
+}
+
+/* The legacy sign-in selector is deliberately rose; the entry CTA is Violet. */
+a.auth-primary-link[data-testid="link-clerk-sign-in"] {
+  background: linear-gradient(
+    110deg,
+    var(--tone-violet-action),
+    color-mix(in srgb, var(--tone-violet-action) 78%, var(--surface-raised))
+  ) !important;
+  border-color: var(--tone-violet-line) !important;
+}
+a.auth-primary-link[data-testid="link-clerk-sign-in"]:hover {
+  filter: brightness(1.13);
 }

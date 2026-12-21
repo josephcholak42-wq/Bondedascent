@@ -115,11 +115,7 @@ export function PlayroomHome({
     <div className="space-y-8 pb-16" data-testid="playroom-home">
       {/* Moody, understated Playroom header */}
       <section
-        className="relative rounded-2xl border border-[#FF6B57]/30 bg-[#141418] px-6 py-7 overflow-hidden"
-        style={{
-          backgroundImage:
-            "radial-gradient(ellipse 80% 70% at 50% -15%, rgba(255, 107, 87, 0.15), transparent 72%)",
-        }}
+        className="playroom-home-hero relative rounded-2xl border border-white/[0.1] bg-[#141418] px-6 py-7 overflow-hidden"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>

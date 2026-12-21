@@ -7,6 +7,7 @@ BondedAscent is a full-stack web application designed for dynamic protocol manag
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Visual direction: Aesthetics are a priority. Use sensual imagery or animation where appropriate, and do not let any single color dominate the interface.
 Color palette: one unified semantic system shared by every web route and future iPhone app work. Dark Obsidian Slate is the foundation; each accent has a consistent meaning and softly tinted backgrounds (about 10–15%), never arbitrary per-component coloring.
   - **Obsidian** #0B1220: page background; **Carbon** #111827: primary surface; **Raised Slate** #1E293B: raised surface; **Border Slate** #334155: visible boundaries.
   - **Primary text** #F8FAFC; **muted text** #B6C2D2.

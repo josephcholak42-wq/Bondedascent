@@ -92,7 +92,7 @@ export default function DynamicHomeOverview({
         className="relative overflow-hidden px-5 py-6 sm:px-7 sm:py-7"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 72% 110% at 100% 0%, rgba(255, 107, 87, 0.14), transparent 72%), linear-gradient(115deg, rgba(255, 42, 60, 0.08), transparent 58%)",
+            "linear-gradient(90deg, var(--surface-carbon) 0%, rgba(17, 24, 39, 0.96) 48%, rgba(17, 24, 39, 0.58) 100%), url('/images/bondedascent-after-dark.jpg')",
         }}
       >
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
