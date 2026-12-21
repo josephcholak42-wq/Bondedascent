@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { useAuth as useClerkAuth, useClerk } from "@clerk/react";
 import { apiRequest, getQueryFn, queryClient } from "./queryClient";
 import { useToast } from "@/hooks/use-toast";
-import type { User, Task, CheckIn, Dare, Reward, Punishment, JournalEntry, Notification, ActivityLogEntry, Ritual, Limit, Secret, Wager, Rating, CountdownEvent, StandingOrder, PermissionRequest, Devotion, Conflict, DesiredChange, Achievement, PlaySession, Accusation, IntensitySession, ObedienceTrial, TrialStep, SensationCard, SensationSpin, SealedOrder, EnduranceChallenge, EnduranceCheckin, Media, Sticker, FeatureSetting, Contract, Confession, TrainingProgram, TrainingDay, TrainingEnrollment, SceneScript, ScriptStep, InterrogationSession, InterrogationQuestion, AftercareItem, Streak } from "@shared/schema";
+import type { User, Task, CheckIn, Dare, Reward, Punishment, JournalEntry, Notification, ActivityLogEntry, Ritual, Limit, Secret, Wager, Rating, CountdownEvent, StandingOrder, PermissionRequest, Devotion, Conflict, DesiredChange, Achievement, PlaySession, Accusation, IntensitySession, ObedienceTrial, TrialStep, SensationCard, SensationSpin, SealedOrder, EnduranceChallenge, EnduranceCheckin, Media, Sticker, FeatureSetting, Contract, Confession, TrainingProgram, TrainingDay, TrainingEnrollment, SceneScript, ScriptStep, InterrogationSession, InterrogationQuestion, AftercareItem, Streak, PracticeFocusKind } from "@shared/schema";
 
 type SafeUser = Omit<User, "password" | "clerkUserId">;
 
@@ -69,6 +69,32 @@ export function useAuth() {
     queryFn: getQueryFn({ on401: "returnNull" }),
     staleTime: Infinity,
     enabled: isLoaded && Boolean(isSignedIn),
+  });
+}
+
+export interface PairPracticeFocusState {
+  paired: boolean;
+  focus: PracticeFocusKind | null;
+  updatedAt: string | null;
+  updatedBy: string | null;
+}
+
+export function usePairPracticeFocus() {
+  return useQuery<PairPracticeFocusState>({
+    queryKey: ["/api/practice-focus"],
+  });
+}
+
+export function useSetPairPracticeFocus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (focus: PracticeFocusKind | null) => {
+      const res = await apiRequest("PUT", "/api/practice-focus", { focus });
+      return res.json() as Promise<PairPracticeFocusState>;
+    },
+    onSuccess: (data) => {
+      qc.setQueryData(["/api/practice-focus"], data);
+    },
   });
 }
 

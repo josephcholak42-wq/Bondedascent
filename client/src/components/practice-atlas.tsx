@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePairPracticeFocus, useSetPairPracticeFocus } from "@/lib/hooks";
+import type { PracticeFocusKind } from "@shared/schema";
 
-export type PracticeMark = "command" | "communication" | "rituals" | "rewards" | "play";
+export type PracticeMark = PracticeFocusKind;
 
 type PracticeEntry = {
   kind: PracticeMark;
@@ -136,7 +138,7 @@ export function PracticeSigil({
 
 export default function PracticeAtlas() {
   const [activeKind, setActiveKind] = useState<PracticeMark>("command");
-  const [focusedKind, setFocusedKind] = useState<PracticeMark | null>(() => {
+  const [localFocus, setLocalFocus] = useState<PracticeMark | null>(() => {
     try {
       const saved = window.localStorage.getItem(focusStorageKey);
       return entries.some((entry) => entry.kind === saved) ? saved as PracticeMark : null;
@@ -145,17 +147,46 @@ export default function PracticeAtlas() {
     }
   });
   const [showPrompt, setShowPrompt] = useState(false);
+  const practiceFocusQuery = usePairPracticeFocus();
+  const savePairFocus = useSetPairPracticeFocus();
+  const isPaired = practiceFocusQuery.data?.paired === true;
+  const focusedKind =
+    practiceFocusQuery.isLoading || practiceFocusQuery.isError
+      ? null
+      : isPaired
+        ? practiceFocusQuery.data?.focus ?? null
+        : localFocus;
   const item = entries.find((entry) => entry.kind === activeKind) ?? entries[0];
   const isFocused = focusedKind === item.kind;
+  const focusActionDisabled =
+    practiceFocusQuery.isLoading ||
+    practiceFocusQuery.isError ||
+    typeof practiceFocusQuery.data?.paired !== "boolean" ||
+    savePairFocus.isPending;
+
+  useEffect(() => {
+    const sharedFocus = practiceFocusQuery.data?.focus;
+    if (practiceFocusQuery.data?.paired && sharedFocus) {
+      setActiveKind(sharedFocus);
+      setShowPrompt(false);
+    }
+  }, [practiceFocusQuery.data?.focus, practiceFocusQuery.data?.paired]);
 
   const toggleFocus = () => {
     const nextFocus = isFocused ? null : item.kind;
-    setFocusedKind(nextFocus);
-    try {
-      if (nextFocus) window.localStorage.setItem(focusStorageKey, nextFocus);
-      else window.localStorage.removeItem(focusStorageKey);
-    } catch {
-      // Keep the selection usable when browser storage is unavailable.
+    if (isPaired) {
+      savePairFocus.mutate(nextFocus);
+      return;
+    }
+
+    if (practiceFocusQuery.data?.paired === false) {
+      setLocalFocus(nextFocus);
+      try {
+        if (nextFocus) window.localStorage.setItem(focusStorageKey, nextFocus);
+        else window.localStorage.removeItem(focusStorageKey);
+      } catch {
+        // Keep the selection usable when browser storage is unavailable.
+      }
     }
   };
 
@@ -256,8 +287,9 @@ export default function PracticeAtlas() {
             <button
               type="button"
               onClick={toggleFocus}
+              disabled={focusActionDisabled}
               aria-pressed={isFocused}
-              className="min-h-10 border px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57]"
+              className="min-h-10 border px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57] disabled:cursor-not-allowed disabled:opacity-50"
               style={{
                 borderColor: isFocused ? item.color : "rgba(255,255,255,.18)",
                 backgroundColor: isFocused ? `${item.color}24` : "transparent",
@@ -265,7 +297,13 @@ export default function PracticeAtlas() {
               }}
               data-testid="practice-atlas-focus"
             >
-              {isFocused ? "Current focus · clear" : "Set as current focus"}
+              {practiceFocusQuery.isLoading
+                ? "Loading focus…"
+                : savePairFocus.isPending
+                  ? "Saving…"
+                  : isFocused
+                    ? `Current ${isPaired ? "shared" : "local"} focus · clear`
+                    : `Set ${isPaired ? "shared" : "local"} focus`}
             </button>
             <button
               type="button"
@@ -276,6 +314,29 @@ export default function PracticeAtlas() {
             >
               {showPrompt ? "Close reflection" : "Open a reflection"}
             </button>
+          </div>
+          <div aria-live="polite" className="mt-2 min-h-5 text-xs leading-5 text-zinc-500">
+            {practiceFocusQuery.isError && (
+              <span role="alert" className="text-rose-300">
+                Couldn’t load your focus.{" "}
+                <button type="button" onClick={() => practiceFocusQuery.refetch()} className="underline underline-offset-2">
+                  Try again
+                </button>
+              </span>
+            )}
+            {!practiceFocusQuery.isLoading && !practiceFocusQuery.isError && !isPaired && (
+              <span>Not paired — this focus is saved only on this device.</span>
+            )}
+            {isPaired && practiceFocusQuery.data?.focus && (
+              <span>
+                Shared focus{practiceFocusQuery.data.updatedBy ? ` · last set by ${practiceFocusQuery.data.updatedBy}` : ""}.
+              </span>
+            )}
+            {savePairFocus.isError && (
+              <span role="alert" className="text-rose-300">
+                Couldn’t save the shared focus. Your previous focus is unchanged; try again.
+              </span>
+            )}
           </div>
           {showPrompt && (
             <p className="mt-3 border border-white/[0.08] bg-black/20 px-4 py-3 font-serif text-sm italic leading-6 text-zinc-400">

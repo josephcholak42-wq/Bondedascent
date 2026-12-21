@@ -21,6 +21,7 @@ export function useSSE(enabled: boolean = true) {
 
       es.onopen = () => {
         attempts = 0;
+        qc.invalidateQueries({ queryKey: ["/api/practice-focus"] });
       };
 
       es.addEventListener("live-session-started", () => {
@@ -65,6 +66,10 @@ export function useSSE(enabled: boolean = true) {
       es.addEventListener("notification", () => {
         qc.invalidateQueries({ queryKey: ["/api/notifications"] });
         qc.invalidateQueries({ queryKey: ["/api/dashboard-init"] });
+      });
+
+      es.addEventListener("practice-focus-updated", () => {
+        qc.invalidateQueries({ queryKey: ["/api/practice-focus"] });
       });
 
       es.addEventListener("presence", () => {

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, boolean, timestamp, json, jsonb, index } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, boolean, timestamp, json, jsonb, index, primaryKey } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -26,6 +26,21 @@ export const users = pgTable("users", {
   profileType: text("profile_type"),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+export const practiceFocusKinds = ["command", "communication", "rituals", "rewards", "play"] as const;
+export const practiceFocusKindSchema = z.enum(practiceFocusKinds);
+export type PracticeFocusKind = z.infer<typeof practiceFocusKindSchema>;
+export const pairPracticeFocusUpdateSchema = z.object({
+  focus: practiceFocusKindSchema.nullable(),
+});
+
+export const pairPracticeFocus = pgTable("pair_practice_focus", {
+  userOneId: varchar("user_one_id").notNull(),
+  userTwoId: varchar("user_two_id").notNull(),
+  focus: text("focus").notNull(),
+  updatedByUserId: varchar("updated_by_user_id").notNull(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (table) => [primaryKey({ columns: [table.userOneId, table.userTwoId] })]);
 
 export const legacySessions = pgTable("session", {
   sid: varchar("sid").primaryKey().notNull(),
@@ -1179,3 +1194,7 @@ export const apiKeys = pgTable("api_keys", {
 export const insertApiKeySchema = createInsertSchema(apiKeys).omit({ id: true, lastUsedAt: true, createdAt: true });
 export type ApiKey = typeof apiKeys.$inferSelect;
 export type InsertApiKey = z.infer<typeof insertApiKeySchema>;
+
+export const insertPairPracticeFocusSchema = createInsertSchema(pairPracticeFocus).omit({ updatedAt: true });
+export type PairPracticeFocusRow = typeof pairPracticeFocus.$inferSelect;
+export type InsertPairPracticeFocus = z.infer<typeof insertPairPracticeFocusSchema>;

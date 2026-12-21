@@ -5,7 +5,7 @@ import { setupAuth } from "./auth";
 import { apiKeyAuth } from "./api-key-auth";
 import { sendPushToUser, getVapidPublicKey } from "./push";
 import { addSSEClient, sendToUser, sendToUsers } from "./sse";
-import { type User, type InterrogationSession } from "@shared/schema";
+import { pairPracticeFocusUpdateSchema, type PairPracticeFocusRow, type PracticeFocusKind, type User, type InterrogationSession } from "@shared/schema";
 import { generateSimulation } from "./simulation-engine";
 import { generateApiKey, hashApiKey } from "./api-key-auth";
 import { getOpenApiSpec } from "./openapi";
@@ -881,6 +881,61 @@ export async function registerRoutes(
     }
     const { password: _, ...safePartner } = partner;
     res.json(safePartner);
+  });
+
+  app.get("/api/practice-focus", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    const partner = await storage.getPartner(user.id);
+    if (!partner || partner.partnerId !== user.id) {
+      return res.json({ paired: false, focus: null, updatedAt: null, updatedBy: null });
+    }
+
+    const savedFocus = await storage.getPairPracticeFocus(user.id, partner.id);
+    const updatedByUser = savedFocus
+      ? await storage.getUser(savedFocus.updatedByUserId)
+      : undefined;
+    return res.json({
+      paired: true,
+      focus: (savedFocus?.focus as PracticeFocusKind | undefined) ?? null,
+      updatedAt: savedFocus?.updatedAt ?? null,
+      updatedBy: updatedByUser?.username ?? null,
+    });
+  });
+
+  app.put("/api/practice-focus", requireAuth, async (req, res) => {
+    const parsed = pairPracticeFocusUpdateSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ message: "Choose a valid practice focus or clear the current focus." });
+    }
+
+    const user = req.user as User;
+    const partner = await storage.getPartner(user.id);
+    if (!partner || partner.partnerId !== user.id) {
+      return res.status(409).json({ message: "Link with a partner before setting a shared practice focus." });
+    }
+
+    let savedFocus: PairPracticeFocusRow | undefined;
+    if (parsed.data.focus) {
+      savedFocus = await storage.setPairPracticeFocus(user.id, partner.id, parsed.data.focus, user.id);
+    } else {
+      await storage.clearPairPracticeFocus(user.id, partner.id);
+      savedFocus = undefined;
+    }
+    const updatedByUser = savedFocus
+      ? await storage.getUser(savedFocus.updatedByUserId)
+      : undefined;
+    const response = {
+      paired: true,
+      focus: (savedFocus?.focus as PracticeFocusKind | undefined) ?? null,
+      updatedAt: savedFocus?.updatedAt ?? null,
+      updatedBy: updatedByUser?.username ?? null,
+    };
+
+    sendToUsers([user.id, partner.id], "practice-focus-updated", {
+      focus: response.focus,
+      updatedBy: response.updatedBy,
+    });
+    return res.json(response);
   });
 
   app.get("/api/pair/partner/stats", requireAuth, async (req, res) => {

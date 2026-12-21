@@ -1,7 +1,7 @@
 import { eq, desc, and, or, inArray, isNull, isNotNull } from "drizzle-orm";
 import { db as defaultDb, type DbExecutor } from "./db";
 import {
-  users, tasks, checkIns, dares, rewards, punishments,
+  users, pairPracticeFocus, tasks, checkIns, dares, rewards, punishments,
   journalEntries, notifications, activityLog, pairCodes,
   rituals, limits, secrets, wagers, ratings, countdownEvents,
   standingOrders, permissionRequests, devotions, conflicts,
@@ -12,7 +12,7 @@ import {
   contracts, confessions, trainingPrograms, trainingDays, trainingEnrollments,
   sceneScripts, scriptSteps, interrogationSessions, interrogationQuestions,
   aftercareItems, streaks, apiKeys,
-  type User, type InsertUser, type Task, type InsertTask,
+   type User, type InsertUser, type PairPracticeFocusRow, type PracticeFocusKind, type Task, type InsertTask,
   type CheckIn, type InsertCheckIn, type Reward, type InsertReward,
   type Punishment, type InsertPunishment, type JournalEntry,
   type InsertJournal, type Notification, type InsertNotification,
@@ -130,6 +130,9 @@ export interface IStorage {
   linkPartners(userId1: string, userId2: string): Promise<void>;
   unlinkPartner(userId: string): Promise<void>;
   getPartner(userId: string): Promise<User | undefined>;
+  getPairPracticeFocus(userId1: string, userId2: string): Promise<PairPracticeFocusRow | undefined>;
+  setPairPracticeFocus(userId1: string, userId2: string, focus: PracticeFocusKind, updatedByUserId: string): Promise<PairPracticeFocusRow>;
+  clearPairPracticeFocus(userId1: string, userId2: string): Promise<void>;
 
   getRituals(userId: string): Promise<Ritual[]>;
   getRitualById(id: string): Promise<Ritual | undefined>;
@@ -699,6 +702,44 @@ export class DatabaseStorage implements IStorage {
     const user = await this.getUser(userId);
     if (!user?.partnerId) return undefined;
     return this.getUser(user.partnerId);
+  }
+
+  async getPairPracticeFocus(userId1: string, userId2: string): Promise<PairPracticeFocusRow | undefined> {
+    const [userOneId, userTwoId] = [userId1, userId2].sort();
+    const [focus] = await this.db
+      .select()
+      .from(pairPracticeFocus)
+      .where(and(
+        eq(pairPracticeFocus.userOneId, userOneId),
+        eq(pairPracticeFocus.userTwoId, userTwoId),
+      ));
+    return focus;
+  }
+
+  async setPairPracticeFocus(
+    userId1: string,
+    userId2: string,
+    focus: PracticeFocusKind,
+    updatedByUserId: string,
+  ): Promise<PairPracticeFocusRow> {
+    const [userOneId, userTwoId] = [userId1, userId2].sort();
+    const [saved] = await this.db
+      .insert(pairPracticeFocus)
+      .values({ userOneId, userTwoId, focus, updatedByUserId })
+      .onConflictDoUpdate({
+        target: [pairPracticeFocus.userOneId, pairPracticeFocus.userTwoId],
+        set: { focus, updatedByUserId, updatedAt: new Date() },
+      })
+      .returning();
+    return saved;
+  }
+
+  async clearPairPracticeFocus(userId1: string, userId2: string): Promise<void> {
+    const [userOneId, userTwoId] = [userId1, userId2].sort();
+    await this.db.delete(pairPracticeFocus).where(and(
+      eq(pairPracticeFocus.userOneId, userOneId),
+      eq(pairPracticeFocus.userTwoId, userTwoId),
+    ));
   }
 
   async getRituals(userId: string): Promise<Ritual[]> {

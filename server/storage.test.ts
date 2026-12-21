@@ -73,6 +73,12 @@ describe("drizzle-zod insert schemas", () => {
       invalid: { username: 123 },
       omittedKey: "id",
     },
+    insertPairPracticeFocusSchema: {
+      schema: schema.insertPairPracticeFocusSchema,
+      valid: { userOneId: uid, userTwoId: pid, focus: "command", updatedByUserId: uid },
+      invalid: { userOneId: uid, userTwoId: pid },
+      omittedKey: "updatedAt",
+    },
     insertTaskSchema: {
       schema: schema.insertTaskSchema,
       valid: { userId: uid, text: "Complete daily check", assignedBy: pid, createdAsRole: "dom" },
@@ -456,6 +462,12 @@ describe("drizzle-zod insert schemas", () => {
       }
     }
   });
+
+  it("accepts only a supported practice focus or null", () => {
+    assert.equal(schema.pairPracticeFocusUpdateSchema.safeParse({ focus: "rituals" }).success, true);
+    assert.equal(schema.pairPracticeFocusUpdateSchema.safeParse({ focus: null }).success, true);
+    assert.equal(schema.pairPracticeFocusUpdateSchema.safeParse({ focus: "unknown" }).success, false);
+  });
 });
 
 describe("DatabaseStorage transaction rollback isolation", () => {
@@ -528,6 +540,17 @@ describe("DatabaseStorage core CRUD queries", () => {
       await txStorage.linkPartners(dom.id, sub.id);
       assert.equal((await txStorage.getPartner(dom.id))?.id, sub.id);
       assert.equal((await txStorage.getPartner(sub.id))?.id, dom.id);
+
+      const outsider = await createTestUser(txStorage, "sub", "outsider");
+      const sharedFocus = await txStorage.setPairPracticeFocus(dom.id, sub.id, "rituals", dom.id);
+      assert.equal(sharedFocus.focus, "rituals");
+      assert.equal((await txStorage.getPairPracticeFocus(sub.id, dom.id))?.focus, "rituals");
+      assert.equal(await txStorage.getPairPracticeFocus(dom.id, outsider.id), undefined);
+
+      await txStorage.setPairPracticeFocus(sub.id, dom.id, "play", sub.id);
+      assert.equal((await txStorage.getPairPracticeFocus(dom.id, sub.id))?.focus, "play");
+      await txStorage.clearPairPracticeFocus(dom.id, sub.id);
+      assert.equal(await txStorage.getPairPracticeFocus(sub.id, dom.id), undefined);
 
       await txStorage.unlinkPartner(dom.id);
       assert.equal(await txStorage.getPartner(dom.id), undefined);
