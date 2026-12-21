@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useLocation, Link as WouterLink } from "wouter";
 import { SexyIcon } from "@/components/sexy-icon";
+import PracticeAtlas, { PracticeSigil } from "@/components/practice-atlas";
 import {
   Lock,
   Key,
@@ -758,6 +759,7 @@ export default function BondedAscentApp() {
             onOpenPairing={() => openModal("pair")}
             onOpenCommandCenter={goToCommandCenter}
           />
+          <PracticeAtlas />
           <DailyAltar />
           {currentTribunal && (
             <TribunalNotificationCard
@@ -1134,6 +1136,7 @@ export default function BondedAscentApp() {
                 onOpenPairing={() => openModal("pair")}
                 onOpenCommandCenter={goToCommandCenter}
               />
+              <PracticeAtlas />
               <DailyAltar />
               {currentTribunal && (
                 <TribunalNotificationCard
@@ -2033,19 +2036,19 @@ export default function BondedAscentApp() {
 
         <nav className="flex flex-col gap-1 flex-1">
           <SidebarIcon
-            icon={<Home data-icon-tone="neutral" />}
+            icon={<PracticeSigil kind="communication" />}
             label="Dynamic"
             active={activeView === "dashboard"}
             onClick={goToDynamic}
           />
           <SidebarIcon
-            icon={<Zap data-icon-tone="ember" />}
+            icon={<PracticeSigil kind="command" />}
             label="Command Center"
             active={activeView === "command-center"}
             onClick={goToCommandCenter}
           />
           <SidebarIcon
-            icon={<Flame data-icon-tone="ember" />}
+            icon={<PracticeSigil kind="play" />}
             label="Playroom"
             active={activeView === "playroom"}
             onClick={goToPlayroom}
@@ -2167,19 +2170,19 @@ export default function BondedAscentApp() {
 
         <div className="md:hidden absolute bottom-0 w-full bg-[#0c0c0e]/95 backdrop-blur-xl border-t border-white/[0.08] px-1 pt-2 pb-5 flex justify-around items-center z-30">
           <MobileNavIcon
-            icon={<Home data-icon-tone="neutral" />}
+            icon={<PracticeSigil kind="communication" />}
             label="Dynamic"
             active={activeView === "dashboard"}
             onClick={goToDynamic}
           />
           <MobileNavIcon
-            icon={<Zap data-icon-tone="ember" />}
+            icon={<PracticeSigil kind="command" />}
             label="Command"
             active={activeView === "command-center"}
             onClick={goToCommandCenter}
           />
           <MobileNavIcon
-            icon={<Flame data-icon-tone="ember" />}
+            icon={<PracticeSigil kind="play" />}
             label="Playroom"
             active={activeView === "playroom"}
             onClick={goToPlayroom}
