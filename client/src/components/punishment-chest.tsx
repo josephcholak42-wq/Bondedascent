@@ -3,6 +3,8 @@ import { Swords, Flame, Clock, ChevronRight, Plus, Search, X, Skull, Shield } fr
 import { usePunishmentChest, useStockpilePunishment, useDeployPunishment } from "@/lib/hooks";
 import { PREBUILT_PUNISHMENTS, PUNISHMENT_CATEGORIES } from "@/lib/prebuilt-punishments";
 import type { Punishment } from "@shared/schema";
+import TopicBadge from "@/components/topic-badge";
+import { getSemanticTone } from "@/lib/semantic-tone";
 
 interface PunishmentChestProps {
   onBack: () => void;
@@ -88,9 +90,9 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
                     </div>
                     <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                       {p.category && (
-                        <span className="text-[9px] bg-red-900/40 text-red-400 px-2 py-0.5 rounded-full border border-red-800/30 uppercase font-bold">
+                        <TopicBadge category={p.category}>
                           {p.category}
-                        </span>
+                        </TopicBadge>
                       )}
                       {p.duration && (
                         <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
@@ -224,13 +226,10 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
               {PUNISHMENT_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  data-tone={getSemanticTone(cat)}
                   data-testid={`button-filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
                   onClick={() => setCategoryFilter(categoryFilter === cat ? null : cat)}
-                  className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer border ${
-                    categoryFilter === cat
-                      ? "bg-red-900/50 text-red-300 border-red-700/50 shadow-[0_0_8px_rgba(220,38,38,0.2)]"
-                      : "bg-black/40 text-slate-500 border-slate-800 hover:border-red-900/40"
-                  }`}
+                  className={`semantic-filter-chip ${categoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer`}
                 >
                   {cat}
                 </button>
@@ -252,7 +251,7 @@ export default function PunishmentChest({ onBack }: PunishmentChestProps) {
                         {p.name}
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[8px] text-red-500/50 uppercase">{p.category}</span>
+                        <TopicBadge category={p.category} className="text-[8px]">{p.category}</TopicBadge>
                         <span className="text-[8px] text-slate-600 flex items-center gap-0.5">
                           <Clock data-icon-tone="neutral" size={7} />
                           {p.duration}

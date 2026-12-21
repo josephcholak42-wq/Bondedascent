@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { RoleGatedButton, RoleGatedAction, PulseIndicator } from '@/components/ui/role-gate';
 import { useCountdownEvents, useCreateCountdownEvent, useDeleteCountdownEvent, useAuth } from '@/lib/hooks';
+import TopicBadge from '@/components/topic-badge';
 
 function getCountdown(targetDate: string | Date) {
   const target = new Date(targetDate).getTime();
@@ -184,12 +185,13 @@ export default function CountdownEventsPage() {
                   )}
                 </div>
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`text-xs uppercase tracking-wider px-2 py-1 rounded border ${catStyle}`}
+                  <TopicBadge
+                    category={event.category}
+                    className={`py-1 ${catStyle}`}
                     data-testid={`badge-category-${event.id}`}
                   >
                     {event.category}
-                  </span>
+                  </TopicBadge>
                   <RoleGatedAction allowed={userRole === 'dom'} tooltipText="Only your Dom can delete events">
                     <Button data-testid={`button-delete-${event.id}`} variant="ghost" size="sm" className="text-slate-500 hover:text-red-500" onClick={() => handleDelete(event.id)} disabled={deleteMutation.isPending}>
                       <Trash2 data-icon-tone="crimson" size={16} />

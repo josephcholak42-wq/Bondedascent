@@ -12,6 +12,7 @@ import {
   ArrowUp, ArrowDown, Minus, Square, CheckSquare,
   Maximize2, Minimize2, RectangleHorizontal, SquareIcon, GripVertical
 } from "lucide-react";
+import TopicBadge from "@/components/topic-badge";
 import { Link as WouterLink } from "wouter";
 import { Switch } from "@/components/ui/switch";
 import { FeatureDrawer } from "@/components/feature-drawer";
@@ -733,7 +734,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
               )}
 
               <div className="flex flex-wrap gap-1.5 text-[9px]">
-                {item.data?.category && <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-400 uppercase tracking-wider">{item.data.category}</span>}
+                {item.data?.category && <TopicBadge category={item.data.category}>{item.data.category}</TopicBadge>}
                 {item.data?.frequency && <span className="px-2 py-0.5 rounded-full bg-red-900/20 border border-red-800/30 text-red-400/80 uppercase tracking-wider">{item.data.frequency}</span>}
                 {item.data?.status && <span className={`px-2 py-0.5 rounded-full uppercase tracking-wider ${
                   item.data.status === "completed" ? "bg-red-900/20 border border-red-800/30 text-red-400" :

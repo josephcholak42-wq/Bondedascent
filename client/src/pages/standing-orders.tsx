@@ -6,6 +6,8 @@ import { RoleGatedButton, RoleGatedAction, PulseIndicator, ActionBadge } from '@
 import { useStandingOrders, useCreateStandingOrder, useUpdateStandingOrder, useDeleteStandingOrder, useAuth } from '@/lib/hooks';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { PREBUILT_STANDING_ORDERS, STANDING_ORDER_CATEGORIES } from '@/lib/prebuilt-standing-orders';
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 const priorityColors: Record<string, string> = {
   urgent: 'text-red-500',
@@ -198,13 +200,10 @@ export default function StandingOrdersPage() {
             {STANDING_ORDER_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
+                className={`semantic-filter-chip ${prebuiltCategory === cat ? 'is-selected' : ''} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors`}
                 data-testid={`pill-category-${cat.toLowerCase().replace(/\s+/g, '-')}`}
                 onClick={() => setPrebuiltCategory(cat)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${
-                  prebuiltCategory === cat
-                    ? 'bg-red-600 text-white'
-                    : 'bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700'
-                }`}
               >
                 {cat}
               </button>
@@ -226,7 +225,7 @@ export default function StandingOrdersPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm truncate">{order.name}</p>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-xs text-slate-500">{order.category}</span>
+                    <TopicBadge category={order.category}>{order.category}</TopicBadge>
                     <span className={`text-xs px-1.5 py-0.5 rounded ${priorityBgColors[order.priority] || priorityBgColors.standard}`}>
                       {order.priority}
                     </span>

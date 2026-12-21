@@ -3,6 +3,8 @@ import { Crown, Sparkles, Clock, ChevronRight, Plus, Search, X, Gift, Heart, Sta
 import { useRewardArsenal, useStockpileReward, useDeployReward } from "@/lib/hooks";
 import { PREBUILT_REWARDS, REWARD_CATEGORIES } from "@/lib/prebuilt-rewards";
 import type { Reward } from "@shared/schema";
+import TopicBadge from "@/components/topic-badge";
+import { getSemanticTone } from "@/lib/semantic-tone";
 
 interface RewardArsenalProps {
   onBack: () => void;
@@ -105,13 +107,9 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
                     </div>
                     <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                       {r.category && (
-                        <span className="text-[9px] px-2 py-0.5 rounded-full uppercase font-bold" style={{
-                          background: "rgba(255,184,0,0.1)",
-                          color: "#FFB800",
-                          border: "1px solid rgba(255,184,0,0.25)",
-                        }}>
+                        <TopicBadge category={r.category}>
                           {r.category}
-                        </span>
+                        </TopicBadge>
                       )}
                       {r.duration && (
                         <span className="text-[9px] text-slate-500 flex items-center gap-0.5">
@@ -281,15 +279,10 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
               {REWARD_CATEGORIES.map((cat) => (
                 <button
                   key={cat}
+                  data-tone={getSemanticTone(cat)}
                   data-testid={`button-filter-${cat.toLowerCase().replace(/\s+/g, "-")}`}
                   onClick={() => setCategoryFilter(categoryFilter === cat ? null : cat)}
-                  className="px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer"
-                  style={{
-                    background: categoryFilter === cat ? "rgba(255,184,0,0.12)" : "rgba(0,0,0,0.4)",
-                    color: categoryFilter === cat ? "#FFB800" : "rgba(148,163,184,0.6)",
-                    border: `1px solid ${categoryFilter === cat ? "rgba(255,184,0,0.35)" : "rgba(51,65,85,0.5)"}`,
-                    boxShadow: categoryFilter === cat ? "0 0 8px rgba(255,184,0,0.1)" : "none",
-                  }}
+                  className={`semantic-filter-chip ${categoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider transition-all cursor-pointer`}
                 >
                   {cat}
                 </button>
@@ -323,7 +316,7 @@ export default function RewardArsenal({ onBack }: RewardArsenalProps) {
                         {r.name}
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <span className="text-[8px] uppercase" style={{ color: "rgba(255,184,0,0.7)" }}>{r.category}</span>
+                        <TopicBadge category={r.category}>{r.category}</TopicBadge>
                         <span className="text-[8px] text-slate-600 flex items-center gap-0.5">
                           <Clock data-icon-tone="neutral" size={7} />
                           {r.duration}

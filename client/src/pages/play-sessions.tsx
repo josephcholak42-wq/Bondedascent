@@ -1,3 +1,5 @@
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import React, { useState } from 'react';
 import { Play, Plus, Clock, Check, Search, Flame, ChevronDown, ChevronUp, X, ListOrdered } from 'lucide-react';
@@ -158,9 +160,10 @@ export default function PlaySessionsPage() {
             {SCENE_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
                 data-testid={`button-scene-cat-${cat.toLowerCase().replace(/\s/g, '-')}`}
                 onClick={() => setSceneCategoryFilter(cat)}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${sceneCategoryFilter === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                className={`semantic-filter-chip ${sceneCategoryFilter === cat ? 'is-selected' : ''} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
               >
                 {cat}
               </button>
@@ -180,7 +183,7 @@ export default function PlaySessionsPage() {
                     {scene.name}
                   </div>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[9px] text-slate-600 uppercase">{scene.category}</span>
+                    <TopicBadge category={scene.category}>{scene.category}</TopicBadge>
                     <span className="text-[9px] text-slate-600">•</span>
                     <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
                       <Clock data-icon-tone="neutral" size={8} />{scene.duration}
@@ -244,9 +247,10 @@ export default function PlaySessionsPage() {
                   {SCENE_SCRIPT_CATEGORIES.map((cat) => (
                     <button
                       key={cat}
+                      data-tone={getSemanticTone(cat)}
                       data-testid={`button-script-cat-${cat.toLowerCase().replace(/\s/g, '-')}`}
                       onClick={() => setScriptCategoryFilter(cat)}
-                      className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${scriptCategoryFilter === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                      className={`semantic-filter-chip ${scriptCategoryFilter === cat ? 'is-selected' : ''} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
                     >
                       {cat}
                     </button>
@@ -263,7 +267,7 @@ export default function PlaySessionsPage() {
                         <div className="flex-1 min-w-0">
                           <div className="text-xs text-red-400 font-semibold group-hover:text-white transition-colors">{script.name}</div>
                           <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[9px] text-slate-500 uppercase">{script.category}</span>
+                            <TopicBadge category={script.category}>{script.category}</TopicBadge>
                             <span className="text-[9px] text-slate-600">•</span>
                             <span className="text-[9px] text-slate-500">{script.steps.length} steps</span>
                             <span className="text-[9px] text-slate-600">•</span>

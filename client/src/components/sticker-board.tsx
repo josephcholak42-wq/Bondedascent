@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { Send, MessageSquare, StickyNote, Trophy, FileText, Shield, ScrollText, Scale, ChevronDown, ChevronUp, Star, Award, Pin, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Sticker, Achievement, Limit, Contract, DesiredChange, PermissionRequest } from "@shared/schema";
+import TopicBadge from "@/components/topic-badge";
 
 const STICKER_TYPES = [
   { type: "gold-star", emoji: "⭐", label: "Gold Star", color: "#FFB800", bg: "rgba(255,184,0,0.12)", border: "rgba(255,184,0,0.35)" },
@@ -540,9 +541,9 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
                     </div>
                   )}
                   {doc.category && (
-                    <div className="inline-block px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest mb-3 ml-1 bg-slate-200/60 text-slate-600">
+                    <TopicBadge category={doc.category} className="semantic-topic-badge-light mb-3 ml-1">
                       {doc.category}
-                    </div>
+                    </TopicBadge>
                   )}
                   <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap" style={{ fontFamily: "'Georgia', serif" }}>
                     {doc.content}

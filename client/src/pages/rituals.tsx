@@ -1,3 +1,5 @@
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import React, { useState } from 'react';
 import { Flame, Plus, Trash2, Check, X, Search, Clock } from 'lucide-react';
@@ -101,9 +103,10 @@ export default function RitualsPage() {
             {RITUAL_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
                 data-testid={`button-ritual-cat-${cat.toLowerCase().replace(/\s/g, '-')}`}
                 onClick={() => setRitualCategoryFilter(cat)}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${ritualCategoryFilter === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                className={`semantic-filter-chip ${ritualCategoryFilter === cat ? 'is-selected' : ''} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
               >
                 {cat}
               </button>
@@ -126,7 +129,7 @@ export default function RitualsPage() {
                     {ritual.description}
                   </div>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[9px] text-slate-600 uppercase">{ritual.category}</span>
+                    <TopicBadge category={ritual.category}>{ritual.category}</TopicBadge>
                     <span className="text-[9px] text-slate-600">•</span>
                     <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
                       <Clock data-icon-tone="neutral" size={8} />{ritual.frequency}

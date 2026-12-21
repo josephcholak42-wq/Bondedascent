@@ -6,6 +6,8 @@ import { RoleGatedButton, RoleGatedAction, PulseIndicator } from '@/components/u
 import { useWagers, useCreateWager, useUpdateWager, useAuth } from '@/lib/hooks';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { PREBUILT_WAGERS, WAGER_CATEGORIES } from '@/lib/prebuilt-wagers';
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 const STATUS_COLORS: Record<string, string> = {
   active: 'bg-red-700/20 text-red-400',
@@ -173,8 +175,9 @@ export default function WagersPage() {
             {WAGER_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
                 data-testid={`pill-category-${cat.toLowerCase()}`}
-                className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${selectedCategory === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                className={`semantic-filter-chip ${selectedCategory === cat ? 'is-selected' : ''} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors`}
                 onClick={() => setSelectedCategory(cat)}
               >
                 {cat}
@@ -195,7 +198,7 @@ export default function WagersPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm font-medium truncate">{wager.name}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded">{wager.category}</span>
+                    <TopicBadge category={wager.category}>{wager.category}</TopicBadge>
                     <span className="text-xs text-red-400/80">
                       <Trophy data-icon-tone="gold" size={10} className="inline mr-1" />
                       {wager.stakes}

@@ -1,3 +1,5 @@
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { useState } from 'react';
 import { ArrowLeft, Clock, Flame, Theater, Shirt, ShieldAlert, Package, ChevronDown, ChevronUp, Search, Users, MessageSquareQuote, Hand, Sparkles } from 'lucide-react';
@@ -166,13 +168,9 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="mb-6">
         <div className="flex items-center gap-2 mb-1">
-          <span
-            className="px-2 py-0.5 rounded text-xs font-medium"
-            style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }}
-            data-testid="text-detail-category"
-          >
+          <TopicBadge category={script.category} data-testid="text-detail-category">
             {script.category}
-          </span>
+          </TopicBadge>
           <span className="flex items-center gap-1 text-xs" style={{ color: intensityColor(script.intensity) }}>
             <Flame data-icon-tone="ember" className="w-3 h-3" /> {intensityLabel(script.intensity)} ({script.intensity}/10)
           </span>
@@ -330,11 +328,12 @@ export default function RoleplayLibraryPage() {
         {ROLEPLAY_CATEGORIES.map(cat => (
           <button
             key={cat}
+            data-tone={getSemanticTone(cat)}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+            className={`semantic-filter-chip ${selectedCategory === cat ? 'is-selected' : ''} px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               selectedCategory === cat
-                ? 'text-white'
-                : 'bg-slate-900 text-slate-400 border border-slate-700 hover:border-slate-500'
+                ? ''
+                : 'hover:border-slate-500'
             }`}
             style={selectedCategory === cat ? { backgroundColor: '#FF2A3C' } : undefined}
             data-testid={`filter-${cat.toLowerCase()}`}
@@ -358,12 +357,9 @@ export default function RoleplayLibraryPage() {
                   {script.title}
                 </h3>
                 <div className="flex flex-wrap items-center gap-2 mt-1">
-                  <span
-                    className="px-2 py-0.5 rounded text-xs font-medium"
-                    style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }}
-                  >
+                  <TopicBadge category={script.category}>
                     {script.category}
-                  </span>
+                  </TopicBadge>
                   <span className="text-slate-500 text-xs flex items-center gap-1">
                     <Clock data-icon-tone="neutral" className="w-3 h-3" /> {script.duration}
                   </span>

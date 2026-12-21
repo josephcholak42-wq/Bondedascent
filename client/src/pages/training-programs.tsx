@@ -7,6 +7,7 @@ import type { TrainingProgram, TrainingDay, TrainingEnrollment } from '@shared/s
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PREBUILT_TRAINING_PROGRAMS, TRAINING_CATEGORIES } from '@/lib/prebuilt-training-programs';
+import TopicBadge from '@/components/topic-badge';
 
 const PREBUILT_PROGRAMS = PREBUILT_TRAINING_PROGRAMS;
 
@@ -94,7 +95,7 @@ function ProgramsList({
                   </h3>
                   <div className="flex gap-3 mt-1 text-sm" style={{ color: '#888' }}>
                     <span data-testid={`text-program-duration-${program.id}`}>{program.durationDays} days</span>
-                    {program.category && <span data-testid={`text-program-category-${program.id}`}>• {program.category}</span>}
+                    {program.category && <TopicBadge category={program.category} data-testid={`text-program-category-${program.id}`}>{program.category}</TopicBadge>}
                   </div>
                 </div>
                 <span

@@ -6,20 +6,8 @@ import { RoleGatedButton, RoleGatedAction, PulseIndicator, ActionBadge } from '@
 import { useDesiredChanges, useCreateDesiredChange, useUpdateDesiredChange, useAuth } from '@/lib/hooks';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { PREBUILT_DESIRED_CHANGES, DESIRED_CHANGE_CATEGORIES } from '@/lib/prebuilt-desired-changes';
-
-const categoryColors: Record<string, string> = {
-  behavior: 'bg-red-700/20 text-red-400',
-  communication: 'bg-red-800/20 text-red-400',
-  physical: 'bg-rose-800/20 text-rose-400',
-  emotional: 'bg-red-700/20 text-red-400',
-  attitude: 'bg-red-700/20 text-red-500',
-  skill: 'bg-red-700/20 text-red-400',
-  habit: 'bg-red-500/20 text-red-500',
-  appearance: 'bg-rose-500/20 text-rose-500',
-  mindset: 'bg-red-700/20 text-red-400',
-  routine: 'bg-red-700/20 text-red-300',
-  other: 'bg-slate-400/20 text-slate-400',
-};
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 const statusStyles: Record<string, string> = {
   active: 'text-white',
@@ -195,8 +183,9 @@ export default function DesiredChangesPage() {
             {DESIRED_CHANGE_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
+                className={`semantic-filter-chip ${selectedCategory === cat ? 'is-selected' : ''} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors`}
                 data-testid={`pill-category-${cat.toLowerCase()}`}
-                className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${selectedCategory === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
                 onClick={() => setSelectedCategory(cat)}
               >
                 {cat}
@@ -217,9 +206,9 @@ export default function DesiredChangesPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm font-medium truncate">{change.name}</p>
                   <p className="text-slate-400 text-xs mt-0.5 truncate">{change.description}</p>
-                  <span className={`text-xs px-2 py-0.5 rounded mt-1 inline-block ${categoryColors[change.category.toLowerCase()] || categoryColors.other}`}>
+                  <TopicBadge category={change.category} className="mt-1">
                     {change.category}
-                  </span>
+                  </TopicBadge>
                 </div>
                 <Button
                   data-testid={`button-assign-prebuilt-${idx}`}
@@ -255,12 +244,9 @@ export default function DesiredChangesPage() {
                   <h3 className={`font-semibold ${statusStyles[change.status] || 'text-white'}`} data-testid={`text-change-title-${change.id}`}>
                     {change.title}
                   </h3>
-                  <span
-                    data-testid={`badge-category-${change.id}`}
-                    className={`text-xs px-2 py-0.5 rounded uppercase tracking-wider ${categoryColors[change.category] || categoryColors.other}`}
-                  >
+                  <TopicBadge category={change.category} data-testid={`badge-category-${change.id}`} className="text-xs">
                     {change.category}
-                  </span>
+                  </TopicBadge>
                 </div>
                 {change.description && (
                   <p className="text-slate-400 text-sm mb-2" data-testid={`text-change-desc-${change.id}`}>

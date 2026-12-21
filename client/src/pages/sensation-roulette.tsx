@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useSensationCards, useCreateSensationCard, useDeleteSensationCard, useSensationSpins, useCreateSensationSpin, useCompleteSensationSpin, useAuth } from '@/lib/hooks';
 import { PREBUILT_SENSATIONS, SENSATION_CATEGORIES, type PrebuiltSensation } from '@/lib/prebuilt-sensations';
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 import type { SensationCard } from '@shared/schema';
 
 const CARD_TYPE_BADGE: Record<string, { className: string; icon?: React.ReactNode; label: string }> = {
@@ -351,8 +353,9 @@ export default function SensationRoulettePage() {
                 {SENSATION_CATEGORIES.map(cat => (
                   <button
                     key={cat}
+                    data-tone={getSemanticTone(cat)}
                     data-testid={`button-category-${cat.toLowerCase().replace(/\s/g, '-')}`}
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${libraryCategory === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                    className={`semantic-filter-chip ${libraryCategory === cat ? 'is-selected' : ''} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
                     onClick={() => setLibraryCategory(libraryCategory === cat ? null : cat)}
                   >
                     {cat} ({categoryCounts[cat]})
@@ -415,9 +418,9 @@ export default function SensationRoulettePage() {
                             {sensation.name}
                           </p>
                           <div className="flex items-center gap-2 mt-1.5 flex-wrap">
-                            <span className="text-[10px] bg-slate-700/60 text-slate-300 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                            <TopicBadge category={sensation.category}>
                               {sensation.category}
-                            </span>
+                            </TopicBadge>
                             {badge(sensation.cardType)}
                             <IntensityDots level={sensation.intensity} />
                             <span className="text-[10px] text-slate-500 flex items-center gap-0.5">

@@ -1,3 +1,4 @@
+import TopicBadge from '@/components/topic-badge';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Plus, X, ChevronUp, ChevronDown, Play, Eye, Check, ArrowLeft, Search, BookOpen, Link2, Unlink } from 'lucide-react';
@@ -483,7 +484,7 @@ export default function SceneScriptsPage() {
                 <div>
                   <h3 className="text-white font-semibold text-lg" data-testid={`prebuilt-name-${idx}`}>{script.name}</h3>
                   <div className="flex gap-3 mt-1 text-sm">
-                    <span className="px-2 py-0.5 rounded text-xs font-medium" style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }} data-testid={`prebuilt-category-${idx}`}>{script.category}</span>
+                    <TopicBadge category={script.category} data-testid={`prebuilt-category-${idx}`}>{script.category}</TopicBadge>
                     <span className="text-slate-400" data-testid={`prebuilt-duration-${idx}`}>{script.duration}</span>
                     <span className="text-slate-400">Intensity: {script.intensity}/10</span>
                   </div>
@@ -887,7 +888,7 @@ export default function SceneScriptsPage() {
                         <span data-testid={`text-duration-${script.id}`}>{script.estimatedDuration} min</span>
                       ) : null}
                       {script.category && (
-                        <span className="px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }} data-testid={`text-category-${script.id}`}>{script.category}</span>
+                        <TopicBadge category={script.category} data-testid={`text-category-${script.id}`}>{script.category}</TopicBadge>
                       )}
                       <span className="text-xs" style={{ color: intensityColor(script.intensityLevel) }}>
                         Int: {script.intensityLevel}/10

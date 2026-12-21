@@ -13,6 +13,8 @@ import {
   useAuth,
 } from '@/lib/hooks';
 import { PREBUILT_ENDURANCE_CHALLENGES, ENDURANCE_CATEGORIES, type PrebuiltEnduranceChallenge } from '@/lib/prebuilt-endurance';
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 function formatTimeRemaining(endsAt: string | Date, now: Date) {
   const end = new Date(endsAt).getTime();
@@ -211,9 +213,10 @@ export default function EnduranceChallengesPage() {
             {ENDURANCE_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
                 data-testid={`button-endurance-cat-${cat.toLowerCase()}`}
                 onClick={() => setLibraryCategoryFilter(cat)}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${libraryCategoryFilter === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                className={`semantic-filter-chip ${libraryCategoryFilter === cat ? 'is-selected' : ''} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
               >
                 {cat}
               </button>
@@ -231,7 +234,7 @@ export default function EnduranceChallengesPage() {
                   <div className="text-xs text-red-400 font-semibold group-hover:text-white transition-colors">{challenge.title}</div>
                   <div className="text-[10px] text-slate-500 mt-0.5">{challenge.description}</div>
                   <div className="flex items-center gap-2 mt-1.5">
-                    <span className="text-[9px] text-slate-500 uppercase">{challenge.category}</span>
+                    <TopicBadge category={challenge.category}>{challenge.category}</TopicBadge>
                     <span className="text-[9px] text-slate-600">•</span>
                     <span className="text-[9px] text-slate-500">{challenge.durationHours}h duration</span>
                     <span className="text-[9px] text-slate-600">•</span>

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { getSemanticTone } from "@/lib/semantic-tone";
 import {
   Target, Gift, Gavel, RotateCcw, FileSignature, Sparkles,
   Dices, Play, Timer, Heart, Eye, AlertTriangle, Star,
@@ -470,11 +471,9 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
             />
             <div className="flex flex-wrap gap-1.5">
               {REWARD_CATEGORIES.map(cat => (
-                <button key={cat} data-testid={`reward-cat-${cat.toLowerCase()}`}
+                <button key={cat} data-tone={getSemanticTone(cat)} data-testid={`reward-cat-${cat.toLowerCase()}`}
                   onClick={() => updateFormField("category", cat.toLowerCase())}
-                  className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
-                    formData.category === cat.toLowerCase() ? "bg-red-900/30 text-red-400 border-red-700/40" : "bg-white/[0.03] text-slate-500 border-white/5 hover:bg-white/[0.06]"
-                  }`}>
+                  className={`semantic-filter-chip ${formData.category === cat.toLowerCase() ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider transition-colors cursor-pointer`}>
                   {cat}
                 </button>
               ))}
@@ -499,11 +498,9 @@ export function UniversalCreator({ role, onCreate, isCreating, side }: Universal
             />
             <div className="flex flex-wrap gap-1.5">
               {PUNISHMENT_CATEGORIES.map(cat => (
-                <button key={cat} data-testid={`punish-cat-${cat.toLowerCase()}`}
+                <button key={cat} data-tone={getSemanticTone(cat)} data-testid={`punish-cat-${cat.toLowerCase()}`}
                   onClick={() => updateFormField("category", cat.toLowerCase())}
-                  className={`px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
-                    formData.category === cat.toLowerCase() ? "bg-red-500/20 text-red-400 border-red-500/40" : "bg-white/[0.03] text-slate-500 border-white/5 hover:bg-white/[0.06]"
-                  }`}>
+                  className={`semantic-filter-chip ${formData.category === cat.toLowerCase() ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider transition-colors cursor-pointer`}>
                   {cat}
                 </button>
               ))}

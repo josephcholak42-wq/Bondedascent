@@ -3,18 +3,7 @@ import { Gift, Sparkles, Crown, Star, Package, Pencil, Check, Dices } from "luci
 import { Button } from "@/components/ui/button";
 import { useRewardChest, useRedeemReward, useUpdateReward, useRewards } from "@/lib/hooks";
 import type { Reward } from "@shared/schema";
-
-const CATEGORY_COLORS: Record<string, string> = {
-  Pleasure: "bg-[#FF2A3C]/10 text-[#FF6B57] border-[#FF2A3C]/30",
-  Freedom: "bg-slate-700/40 text-slate-300 border-slate-600/40",
-  Pampering: "bg-[#FFB800]/10 text-[#FFB800] border-[#FFB800]/30",
-  "Quality Time": "bg-[#FFB800]/10 text-[#FFB800] border-[#FFB800]/30",
-  "Gifts & Treats": "bg-[#FFB800]/10 text-[#FFB800] border-[#FFB800]/30",
-  "Power Exchange": "bg-[#FF2A3C]/10 text-[#FF6B57] border-[#FF2A3C]/30",
-  Sensory: "bg-[#FF6B57]/10 text-[#FF6B57] border-[#FF6B57]/30",
-  Intimacy: "bg-[#FF2A3C]/10 text-[#FF6B57] border-[#FF2A3C]/30",
-  "Wager Prize": "bg-[#FFB800]/10 text-[#FFB800] border-[#FFB800]/30",
-};
+import TopicBadge from "@/components/topic-badge";
 
 function VoucherCard({ reward }: { reward: Reward }) {
   const redeemMutation = useRedeemReward();
@@ -121,7 +110,6 @@ function VoucherCard({ reward }: { reward: Reward }) {
 
 function RewardCard({ reward }: { reward: Reward }) {
   const redeemMutation = useRedeemReward();
-  const categoryStyle = CATEGORY_COLORS[reward.category || ""] || "bg-[#FFB800]/10 text-[#FFB800] border-[#FFB800]/30";
 
   if (reward.isVoucher) {
     return <VoucherCard reward={reward} />;
@@ -139,9 +127,9 @@ function RewardCard({ reward }: { reward: Reward }) {
             <Gift data-icon-tone="gold" size={18} className="text-[#FFB800]" />
           </div>
           {reward.category && (
-            <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${categoryStyle}`}>
+            <TopicBadge category={reward.category} className="text-[9px]">
               {reward.category}
-            </span>
+            </TopicBadge>
           )}
         </div>
         <h3 className="text-sm font-bold text-[#F8F9FA] leading-snug mb-1">{reward.name}</h3>

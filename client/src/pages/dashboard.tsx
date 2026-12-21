@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { useLocation, Link as WouterLink } from "wouter";
 import { SexyIcon } from "@/components/sexy-icon";
 import PracticeAtlas, { PracticeSigil } from "@/components/practice-atlas";
+import TopicBadge from "@/components/topic-badge";
+import { getSemanticTone } from "@/lib/semantic-tone";
 import {
   Lock,
   Key,
@@ -1591,9 +1593,7 @@ export default function BondedAscentApp() {
                   </div>
                   <div className="flex items-center gap-2 mt-0.5">
                     {p.category && (
-                      <span className="text-[9px] text-red-500/60 uppercase">
-                        {p.category}
-                      </span>
+                      <TopicBadge category={p.category} className="text-[9px]">{p.category}</TopicBadge>
                     )}
                     {p.duration && (
                       <span className="text-[9px] text-slate-600 flex items-center gap-0.5">
@@ -1620,7 +1620,7 @@ export default function BondedAscentApp() {
                     <div className="flex-1 min-w-0">
                       <div className="font-bold text-red-500 uppercase tracking-wide text-sm line-through">{p.name}</div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        {p.category && <span className="text-[9px] text-slate-600 uppercase">{p.category}</span>}
+                        {p.category && <TopicBadge category={p.category} className="text-[9px]">{p.category}</TopicBadge>}
                         {p.duration && <span className="text-[9px] text-slate-600 flex items-center gap-0.5"><Clock data-icon-tone="neutral" size={8} />{p.duration}</span>}
                       </div>
                     </div>
@@ -1650,7 +1650,7 @@ export default function BondedAscentApp() {
                     {r.name}
                   </div>
                   <div className="flex items-center gap-2 mt-1">
-                    {r.category && <span className="text-[9px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">{r.category}</span>}
+                    {r.category && <TopicBadge category={r.category} className="text-[9px]">{r.category}</TopicBadge>}
                     {r.duration && <span className="text-[9px] text-slate-500">{r.duration}</span>}
                   </div>
                 </div>
@@ -1671,7 +1671,7 @@ export default function BondedAscentApp() {
                     <div className="flex-1 min-w-0">
                       <div className="font-bold text-red-500 uppercase tracking-wide text-sm line-through">{r.name}</div>
                       <div className="flex items-center gap-2 mt-0.5">
-                        {r.category && <span className="text-[9px] text-slate-600">{r.category}</span>}
+                        {r.category && <TopicBadge category={r.category} className="text-[9px]">{r.category}</TopicBadge>}
                         {r.duration && <span className="text-[9px] text-slate-600">{r.duration}</span>}
                       </div>
                     </div>
@@ -2562,7 +2562,7 @@ export default function BondedAscentApp() {
                                 <span className="text-sm font-bold text-slate-300">{r.name}</span>
                                 {(r.category || r.duration) && (
                                   <div className="flex gap-2 mt-0.5">
-                                    {r.category && <span className="text-[9px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">{r.category}</span>}
+                                    {r.category && <TopicBadge category={r.category} className="text-[9px]">{r.category}</TopicBadge>}
                                     {r.duration && <span className="text-[9px] text-slate-500">{r.duration}</span>}
                                   </div>
                                 )}
@@ -2579,7 +2579,7 @@ export default function BondedAscentApp() {
                       <div className="flex flex-wrap gap-1.5 mb-3">
                         <button onClick={() => setRewardCategoryFilter(null)} className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${!rewardCategoryFilter ? "bg-red-700 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}>All</button>
                         {REWARD_CATEGORIES.map((cat) => (
-                          <button key={cat} onClick={() => setRewardCategoryFilter(rewardCategoryFilter === cat ? null : cat)} className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${rewardCategoryFilter === cat ? "bg-red-700 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}>{cat}</button>
+                          <button key={cat} data-tone={getSemanticTone(cat)} onClick={() => setRewardCategoryFilter(rewardCategoryFilter === cat ? null : cat)} className={`semantic-filter-chip ${rewardCategoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}>{cat}</button>
                         ))}
                       </div>
                       <div className="space-y-1.5 max-h-[40vh] overflow-y-auto">
@@ -2590,7 +2590,7 @@ export default function BondedAscentApp() {
                               <Plus data-icon-tone="neutral" size={12} className="text-slate-600 group-hover:text-red-400 shrink-0 ml-2 mt-0.5" />
                             </div>
                             <div className="flex gap-2 mt-1">
-                              <span className="text-[9px] text-red-400 bg-red-500/10 px-1.5 py-0.5 rounded">{r.category}</span>
+                              <TopicBadge category={r.category} className="text-[9px]">{r.category}</TopicBadge>
                               <span className="text-[9px] text-slate-500">{r.duration}</span>
                             </div>
                           </button>
@@ -2659,7 +2659,8 @@ export default function BondedAscentApp() {
                           key={cat}
                           data-testid={`button-punish-cat-${cat.toLowerCase().replace(/\s/g, "-")}`}
                           onClick={() => setPunishCategoryFilter(cat)}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${punishCategoryFilter === cat ? "bg-red-600 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}
+                          data-tone={getSemanticTone(cat)}
+                          className={`semantic-filter-chip ${punishCategoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
                         >
                           {cat}
                         </button>
@@ -2702,9 +2703,7 @@ export default function BondedAscentApp() {
                                 {p.name}
                               </div>
                               <div className="flex items-center gap-2 mt-0.5">
-                                <span className="text-[9px] text-slate-600 uppercase">
-                                  {p.category}
-                                </span>
+                                <TopicBadge category={p.category} className="text-[9px]">{p.category}</TopicBadge>
                                 <span className="text-[9px] text-slate-600">
                                   •
                                 </span>
@@ -3422,7 +3421,7 @@ export default function BondedAscentApp() {
                               <div>
                                 <span className="text-sm font-bold text-red-400">{r.name}</span>
                                 <div className="flex gap-2 mt-0.5">
-                                  {r.category && <span className="text-[9px] text-slate-400 bg-slate-300/10 px-1.5 py-0.5 rounded">{r.category}</span>}
+                                  {r.category && <TopicBadge category={r.category} className="text-[9px]">{r.category}</TopicBadge>}
                                   {r.duration && <span className="text-[9px] text-red-500">{r.duration}</span>}
                                   <span className="text-[9px] text-red-500">{r.unlocked ? "Bestowed" : `Requires Lv ${r.unlockLevel}`}</span>
                                 </div>
@@ -3439,7 +3438,7 @@ export default function BondedAscentApp() {
                       <div className="flex flex-wrap gap-1.5 mb-3">
                         <button onClick={() => setRewardCategoryFilter(null)} className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${!rewardCategoryFilter ? "bg-red-800 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}>All</button>
                         {REWARD_CATEGORIES.map((cat) => (
-                          <button key={cat} onClick={() => setRewardCategoryFilter(rewardCategoryFilter === cat ? null : cat)} className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${rewardCategoryFilter === cat ? "bg-red-800 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}>{cat}</button>
+                          <button key={cat} data-tone={getSemanticTone(cat)} onClick={() => setRewardCategoryFilter(rewardCategoryFilter === cat ? null : cat)} className={`semantic-filter-chip ${rewardCategoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}>{cat}</button>
                         ))}
                       </div>
                       <div className="space-y-1.5 max-h-[40vh] overflow-y-auto">
@@ -3450,7 +3449,7 @@ export default function BondedAscentApp() {
                               <Plus data-icon-tone="neutral" size={12} className="text-red-400 group-hover:text-slate-400 shrink-0 ml-2 mt-0.5" />
                             </div>
                             <div className="flex gap-2 mt-1">
-                              <span className="text-[9px] text-slate-400 bg-slate-300/10 px-1.5 py-0.5 rounded">{r.category}</span>
+                              <TopicBadge category={r.category} className="text-[9px]">{r.category}</TopicBadge>
                               <span className="text-[9px] text-red-500">{r.duration}</span>
                             </div>
                           </button>
@@ -3519,7 +3518,8 @@ export default function BondedAscentApp() {
                           key={cat}
                           data-testid={`button-decree-cat-${cat.toLowerCase().replace(/\s/g, "-")}`}
                           onClick={() => setPunishCategoryFilter(cat)}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${punishCategoryFilter === cat ? "bg-red-700 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}
+                          data-tone={getSemanticTone(cat)}
+                          className={`semantic-filter-chip ${punishCategoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
                         >
                           {cat}
                         </button>
@@ -3566,9 +3566,7 @@ export default function BondedAscentApp() {
                                 {p.name}
                               </div>
                               <div className="flex items-center gap-2 mt-0.5">
-                                <span className="text-[9px] text-slate-600 uppercase">
-                                  {p.category}
-                                </span>
+                                <TopicBadge category={p.category} className="text-[9px]">{p.category}</TopicBadge>
                                 <span className="text-[9px] text-slate-600">
                                   •
                                 </span>
@@ -4538,7 +4536,8 @@ export default function BondedAscentApp() {
                           key={cat}
                           data-testid={`button-scene-cat-${cat.toLowerCase().replace(/\s/g, "-")}`}
                           onClick={() => setSceneCategoryFilter(cat)}
-                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${sceneCategoryFilter === cat ? "bg-red-700 text-white" : "bg-slate-800 text-slate-400 hover:bg-slate-700"}`}
+                          data-tone={getSemanticTone(cat)}
+                          className={`semantic-filter-chip ${sceneCategoryFilter === cat ? "is-selected" : ""} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
                         >
                           {cat}
                         </button>
@@ -4572,7 +4571,7 @@ export default function BondedAscentApp() {
                                 {s.name}
                               </div>
                               <div className="flex items-center gap-2 mt-1">
-                                <span className="text-[9px] text-slate-600 uppercase">{s.category}</span>
+                                <TopicBadge category={s.category} className="text-[9px]">{s.category}</TopicBadge>
                                 <span className="text-[9px] text-slate-600">•</span>
                                 <span className="text-[9px] text-red-500/60 flex items-center gap-0.5">
                                   <Clock data-icon-tone="neutral" size={8} />{s.duration}

@@ -8,6 +8,7 @@ import {
   MessageSquare, Trash2, Plus, Award, ChevronDown, ChevronUp,
   ToggleLeft, ToggleRight, Send, Sparkles, Lock, Unlock
 } from "lucide-react";
+import TopicBadge from "@/components/topic-badge";
 import { Button } from "@/components/ui/button";
 
 const RARITY_COLORS: Record<string, string> = {
@@ -492,7 +493,11 @@ export default function AdminPanel() {
                     <button onClick={() => deleteSticker.mutate(s.id)} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"><Trash2 data-icon-tone="crimson" size={12} className="text-[#FF2A3C]/60 hover:text-[#FF2A3C]" /></button>
                   <div className="text-2xl mb-1">{s.emoji}</div>
                   <p className="text-xs font-bold text-white">{s.name}</p>
-                  <p className="text-[9px] mt-0.5" style={{ color: RARITY_COLORS[s.rarity] }}>{s.rarity} · {s.category}</p>
+                  <div className="text-[9px] mt-0.5 flex items-center gap-1.5">
+                    <span style={{ color: RARITY_COLORS[s.rarity] }}>{s.rarity}</span>
+                    <span className="text-slate-500">·</span>
+                    <TopicBadge category={s.category}>{s.category}</TopicBadge>
+                  </div>
                   {s.description && <p className="text-[9px] text-slate-600 mt-1">{s.description}</p>}
                 </div>
               ))}

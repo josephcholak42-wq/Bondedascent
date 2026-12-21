@@ -6,6 +6,8 @@ import { RoleGatedButton, RoleGatedAction, PulseIndicator } from '@/components/u
 import { useLimits, useCreateLimit, useDeleteLimit, useAuth } from '@/lib/hooks';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { PREBUILT_LIMITS, LIMIT_CATEGORIES } from '@/lib/prebuilt-limits';
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 const LEVEL_COLORS: Record<string, string> = {
   hard: 'text-red-500',
@@ -197,8 +199,9 @@ export default function LimitsPage() {
             {LIMIT_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat, "safety-limit")}
+                className={`semantic-filter-chip ${selectedCategory === cat ? 'is-selected' : ''} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors`}
                 data-testid={`pill-category-${cat.toLowerCase()}`}
-                className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${selectedCategory === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
                 onClick={() => setSelectedCategory(cat)}
               >
                 {cat}
@@ -219,7 +222,7 @@ export default function LimitsPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm font-medium truncate">{limit.name}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded">{limit.category}</span>
+                    <TopicBadge category={limit.category} context="safety-limit">{limit.category}</TopicBadge>
                     <span className={`text-xs px-2 py-0.5 rounded font-bold ${LEVEL_BG[limit.level] || 'bg-slate-700 text-slate-400'}`}>{limit.level}</span>
                   </div>
                 </div>

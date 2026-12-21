@@ -1,4 +1,5 @@
 import { Gavel, Gift, Clock, CheckCircle, ChevronRight, Flame, Sparkles } from "lucide-react";
+import TopicBadge from "@/components/topic-badge";
 
 interface ConsequencePanelsProps {
   punishments: any[];
@@ -96,9 +97,9 @@ export default function ConsequencePanels({
                   <div className="font-bold text-slate-200 text-sm tracking-wide">{p.name}</div>
                   <div className="flex items-center gap-2 mt-1">
                     {p.category && (
-                      <span className="text-[9px] text-[#FF6B57] uppercase font-semibold bg-[#FF2A3C]/10 px-1.5 py-0.5 rounded">
+                      <TopicBadge category={p.category} className="text-[9px]">
                         {p.category}
-                      </span>
+                      </TopicBadge>
                     )}
                     {p.duration && (
                       <span className="text-[9px] text-slate-600 flex items-center gap-0.5">
@@ -244,9 +245,9 @@ export default function ConsequencePanels({
                   <div className="font-bold text-slate-200 text-sm tracking-wide">{r.name}</div>
                   <div className="flex items-center gap-2 mt-1">
                     {r.category && (
-                      <span className="text-[9px] text-[#FFB800] uppercase font-semibold bg-[#FFB800]/10 px-1.5 py-0.5 rounded">
+                      <TopicBadge category={r.category} className="text-[9px]">
                         {r.category}
-                      </span>
+                      </TopicBadge>
                     )}
                     {r.duration && (
                       <span className="text-[9px] text-slate-600 flex items-center gap-0.5">

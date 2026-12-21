@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input';
 import { RoleGatedButton, RoleGatedAction, PulseIndicator } from '@/components/ui/role-gate';
 import { useObedienceTrials, useCreateObedienceTrial, useUpdateObedienceTrial, useTrialSteps, useUpdateTrialStep, useAuth } from '@/lib/hooks';
 import { PREBUILT_OBEDIENCE_TRIALS, OBEDIENCE_TRIAL_CATEGORIES, type PrebuiltObedienceTrial } from '@/lib/prebuilt-obedience-trials';
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 const STATUS_COLORS: Record<string, string> = {
   pending: 'bg-red-700/20 text-red-400',
@@ -198,9 +200,10 @@ export default function ObedienceTrialsPage() {
             {OBEDIENCE_TRIAL_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
                 data-testid={`button-trial-cat-${cat.toLowerCase()}`}
                 onClick={() => setLibraryCategoryFilter(cat)}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer ${libraryCategoryFilter === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
+                className={`semantic-filter-chip ${libraryCategoryFilter === cat ? 'is-selected' : ''} px-2.5 py-1 rounded-full text-[10px] font-bold uppercase transition-all cursor-pointer`}
               >
                 {cat}
               </button>
@@ -217,7 +220,7 @@ export default function ObedienceTrialsPage() {
                 <div className="flex-1 min-w-0">
                   <div className="text-xs text-red-400 font-semibold group-hover:text-white transition-colors">{trial.title}</div>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[9px] text-slate-500 uppercase">{trial.category}</span>
+                    <TopicBadge category={trial.category}>{trial.category}</TopicBadge>
                     <span className="text-[9px] text-slate-600">•</span>
                     <span className="text-[9px] text-slate-500">{trial.steps.length} steps</span>
                     <span className="text-[9px] text-slate-600">•</span>

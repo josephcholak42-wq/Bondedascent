@@ -6,13 +6,8 @@ import { RoleGatedButton, RoleGatedAction, PulseIndicator } from '@/components/u
 import { useDevotions, useCreateDevotion, useUpdateDevotion, useAuth } from '@/lib/hooks';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { PREBUILT_DEVOTIONS, DEVOTION_CATEGORIES } from '@/lib/prebuilt-devotions';
-
-const typeColors: Record<string, string> = {
-  affirmation: 'bg-rose-600/20 text-rose-600',
-  prayer: 'bg-red-400/20 text-red-400',
-  mantra: 'bg-slate-400/20 text-slate-400',
-  gratitude: 'bg-red-400/20 text-red-400',
-};
+import TopicBadge from '@/components/topic-badge';
+import { getSemanticTone } from '@/lib/semantic-tone';
 
 export default function DevotionsPage() {
   const { data: user } = useAuth();
@@ -161,8 +156,9 @@ export default function DevotionsPage() {
             {DEVOTION_CATEGORIES.map((cat) => (
               <button
                 key={cat}
+                data-tone={getSemanticTone(cat)}
+                className={`semantic-filter-chip ${selectedCategory === cat ? 'is-selected' : ''} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors`}
                 data-testid={`pill-category-${cat.toLowerCase().replace(/\s+/g, '-')}`}
-                className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${selectedCategory === cat ? 'bg-red-600 text-white' : 'bg-slate-800 text-slate-400 hover:bg-slate-700'}`}
                 onClick={() => setSelectedCategory(cat)}
               >
                 {cat}
@@ -183,8 +179,8 @@ export default function DevotionsPage() {
                 <div className="flex-1 min-w-0">
                   <p className="text-white text-sm font-medium truncate">{devotion.name}</p>
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded">{devotion.category}</span>
-                    <span className={`text-xs px-2 py-0.5 rounded ${typeColors[devotion.type] || typeColors.affirmation}`}>{devotion.type}</span>
+                    <TopicBadge category={devotion.category}>{devotion.category}</TopicBadge>
+                    <TopicBadge category={devotion.type}>{devotion.type}</TopicBadge>
                   </div>
                 </div>
                 <Button
@@ -218,12 +214,9 @@ export default function DevotionsPage() {
             <div className="flex items-start justify-between gap-3">
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <span
-                    data-testid={`badge-type-${devotion.id}`}
-                    className={`text-xs px-2 py-0.5 rounded uppercase tracking-wider ${typeColors[devotion.type] || typeColors.affirmation}`}
-                  >
+                  <TopicBadge category={devotion.type} data-testid={`badge-type-${devotion.id}`} className="text-xs">
                     {devotion.type}
-                  </span>
+                  </TopicBadge>
                   {devotion.completed && (
                     <span className="text-xs text-red-500 uppercase tracking-wider" data-testid={`text-completed-${devotion.id}`}>
                       Completed
