@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ChevronRight,
   Heart,
   MessageCircle,
   Users,
@@ -77,133 +78,164 @@ export default function DynamicHomeOverview({
     ? Math.min(100, Math.round((doneTasks / totalTasks) * 100))
     : 0;
   const focusTask = openTasks[0];
+  const presenceLabel = partner?.username
+    ? getPresenceLabel(partnerPresence)
+    : "Your shared space";
 
   return (
     <section
-      className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113]"
+      className="overflow-hidden rounded-2xl border border-[#78350f]/25 bg-[#0c0b0a] shadow-[0_18px_50px_rgba(0,0,0,0.22)]"
       aria-label="Dynamic overview"
       data-testid="dynamic-home-overview"
     >
-      <div className="flex flex-col gap-5 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#b87333]">
-              Dynamic
-            </p>
-            <span className="flex items-center gap-2 text-xs text-zinc-500">
-              <span
-                className={`h-1.5 w-1.5 rounded-full ${
-                  partnerPresence?.online ? "bg-[#d4a24e]" : "bg-zinc-600"
-                }`}
-              />
-              {partner?.username
-                ? `${partner.username} · ${getPresenceLabel(partnerPresence)}`
-                : "Your shared space"}
-            </span>
-          </div>
-
-          <h1 className="mt-2 text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">
-            Welcome back, {user?.username?.trim() || "there"}.
-          </h1>
-
-          {focusTask ? (
-            <p className="mt-1.5 truncate text-sm text-zinc-400">
-              <span className="text-zinc-500">Next up:</span>{" "}
-              {focusTask.text || focusTask.title || "Your next task"}
-            </p>
-          ) : (
-            <p className="mt-1.5 text-sm text-zinc-500">
-              {partner
-                ? "No open tasks right now. Take a moment to connect."
-                : "Pair with someone to start sharing your progress."}
-            </p>
-          )}
-
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <div className="flex min-w-[190px] flex-1 items-center gap-2.5">
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/[0.08]">
-                <div
-                  className="h-full rounded-full bg-[#b87333] transition-[width] duration-500"
-                  style={{ width: `${progress}%` }}
+      <div
+        className="relative overflow-hidden px-5 py-6 sm:px-7 sm:py-7"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 72% 110% at 100% 0%, rgba(120, 53, 15, 0.18), transparent 72%), linear-gradient(115deg, rgba(24, 18, 13, 0.72), transparent 58%)",
+        }}
+      >
+        <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#c18756]">
+                Everyday, together
+              </span>
+              <span className="h-1 w-1 rounded-full bg-[#78350f]" />
+              <span className="flex items-center gap-2 text-xs text-zinc-400">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    partnerPresence?.online ? "bg-[#d4a24e]" : "bg-zinc-600"
+                  }`}
                 />
-              </div>
-              <span className="shrink-0 text-xs tabular-nums text-zinc-400">
-                {doneTasks}/{totalTasks} tasks
+                {partner?.username
+                  ? `${partner.username} · ${presenceLabel}`
+                  : presenceLabel}
               </span>
             </div>
-            {stats && (
-              <span className="text-xs text-zinc-500">
-                Level {stats.level}
-                <span className="mx-1.5 text-zinc-700">·</span>
-                {stats.xp} XP
-              </span>
+
+            <h1 className="mt-3 text-[1.65rem] font-semibold tracking-[-0.035em] text-[#f1ece5] sm:text-3xl">
+              Welcome back, {user?.username?.trim() || "there"}.
+            </h1>
+            {focusTask ? (
+              <div className="mt-3 flex max-w-2xl items-start gap-2.5">
+                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b87333]" />
+                <p className="min-w-0 text-sm leading-6 text-[#c8bfb6]">
+                  <span className="text-zinc-500">Next in your rhythm</span>
+                  <span className="mx-2 text-zinc-700">/</span>
+                  <span className="break-words">{focusTask.text || focusTask.title || "Your next task"}</span>
+                </p>
+              </div>
+            ) : (
+              <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-400">
+                {partner
+                  ? "Your shared list is clear. Take a moment to connect."
+                  : "Pair with someone to begin building a shared rhythm."}
+              </p>
             )}
-            {stats && (
-              <span className="text-xs text-zinc-500">
-                {stats.totalCheckIns} check-ins
-              </span>
-            )}
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="w-full max-w-[330px] sm:min-w-[240px] sm:flex-1">
+                <div className="mb-2 flex items-center justify-between text-[11px]">
+                  <span className="font-medium uppercase tracking-[0.12em] text-zinc-500">Today’s agreements</span>
+                  <span className="tabular-nums text-zinc-300">{doneTasks}<span className="text-zinc-600"> / {totalTasks}</span></span>
+                </div>
+                <div
+                  className="h-1.5 overflow-hidden rounded-full bg-white/[0.08]"
+                  role="progressbar"
+                  aria-label="Task progress"
+                  aria-valuenow={progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[#78350f] to-[#c18756] transition-[width] duration-500"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+              </div>
+              {stats && (
+                <div className="flex items-center gap-4 border-l border-white/[0.08] pl-4">
+                  <div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-zinc-600">Level</p>
+                    <p className="mt-0.5 text-sm font-medium tabular-nums text-zinc-300">{stats.level}<span className="ml-1.5 text-xs font-normal text-zinc-600">{stats.xp} XP</span></p>
+                  </div>
+                  <div className="h-7 w-px bg-white/[0.07]" />
+                  <div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-zinc-600">Check-ins</p>
+                    <p className="mt-0.5 text-sm font-medium tabular-nums text-zinc-300">{stats.totalCheckIns}</p>
+                  </div>
+                  <div className="h-7 w-px bg-white/[0.07]" />
+                  <div>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-zinc-600">Journal</p>
+                    <p className="mt-0.5 text-sm font-medium tabular-nums text-zinc-300">{stats.totalJournalEntries}</p>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
 
-        <div className="flex flex-col gap-2 lg:w-[230px] lg:shrink-0">
-          <button
-            type="button"
-            onClick={onOpenCommandCenter}
-            className="flex items-center justify-between gap-3 rounded-lg border border-red-900/40 bg-red-950/35 px-3.5 py-2.5 text-left transition-colors hover:bg-red-950/60"
-            data-testid="dynamic-open-command-center"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-medium text-zinc-100">
-              <Check className="h-4 w-4 text-red-400" />
-              Open Command Center
-            </span>
-            <ArrowRight className="h-4 w-4 text-zinc-500" />
-          </button>
-
-          {!partner && (
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:w-[225px] lg:flex-col">
             <button
               type="button"
-              onClick={onOpenPairing}
-              className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-zinc-950/60 px-3.5 py-2.5 text-left text-sm text-zinc-300 transition-colors hover:border-[#78350f]/50 hover:text-white"
-              data-testid="dynamic-pair-partner"
+              onClick={onOpenCommandCenter}
+              className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#8f291f]/45 bg-[#461915]/45 px-4 py-3 text-left transition-colors hover:border-[#b33b2f]/60 hover:bg-[#541d18]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333]"
+              data-testid="dynamic-open-command-center"
             >
-              <span className="flex items-center gap-2.5">
-                <Users className="h-4 w-4 text-[#b87333]" />
-                Pair with someone
+              <span className="flex items-center gap-2.5 text-sm font-semibold text-[#f1ece5]">
+                <Check className="h-4 w-4 text-[#d76b58]" />
+                Open Command Center
               </span>
-              <ArrowRight className="h-4 w-4 text-zinc-600" />
+              <ArrowRight className="h-4 w-4 text-[#a36b60] transition-transform group-hover:translate-x-0.5" />
             </button>
-          )}
+            {!partner && (
+              <button
+                type="button"
+                onClick={onOpenPairing}
+                className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-white/[0.09] bg-black/20 px-4 py-3 text-left text-sm text-zinc-300 transition-colors hover:border-[#78350f]/60 hover:bg-white/[0.03] hover:text-[#f1ece5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333]"
+                data-testid="dynamic-pair-partner"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Users className="h-4 w-4 text-[#b87333]" />
+                  Pair with someone
+                </span>
+                <ChevronRight className="h-4 w-4 text-zinc-600 transition-transform group-hover:translate-x-0.5" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 border-t border-white/[0.07]">
+      <div className="grid grid-cols-3 border-t border-white/[0.07] bg-black/20">
         <button
           type="button"
           onClick={onOpenCheckIn}
-          className="flex items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.03] hover:text-zinc-100 sm:text-sm"
+          className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
           data-testid="dynamic-quick-checkin"
         >
-          <Heart className="h-4 w-4 text-red-400" />
+          <Heart className="h-4 w-4 text-[#bf6255] transition-transform group-hover:scale-105" />
           Check in
+          <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
         <button
           type="button"
           onClick={onOpenWhisper}
-          className="flex items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.03] hover:text-zinc-100 sm:text-sm"
+          className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
           data-testid="dynamic-quick-whisper"
         >
-          <MessageCircle className="h-4 w-4 text-[#b87333]" />
+          <MessageCircle className="h-4 w-4 text-[#b87333] transition-transform group-hover:scale-105" />
           Whisper
+          <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
         <button
           type="button"
           onClick={onOpenJournal}
-          className="flex items-center justify-center gap-2 px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.03] hover:text-zinc-100 sm:text-sm"
+          className="group flex min-h-[62px] items-center justify-center gap-2 px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
           data-testid="dynamic-quick-journal"
         >
-          <BookOpen className="h-4 w-4 text-[#d4a24e]" />
+          <BookOpen className="h-4 w-4 text-[#d4a24e] transition-transform group-hover:scale-105" />
           Journal
+          <ArrowRight className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
       </div>
     </section>
