@@ -29,9 +29,9 @@ export default function ConnectionPulsePage() {
   };
 
   const getBondColor = (rate: number) => {
-    if (rate >= 80) return 'text-[#d4a24e] shadow-[0_0_30px_rgba(180,120,40,0.4)]';
-    if (rate >= 50) return 'text-[#e87640] shadow-[0_0_30px_rgba(194,65,12,0.4)]';
-    return 'text-red-500 shadow-[0_0_30px_rgba(239,68,68,0.4)]';
+    if (rate >= 80) return 'text-[#FFB800] shadow-[0_0_20px_rgba(255,184,0,0.15)]';
+    if (rate >= 50) return 'text-[#FF6B57] shadow-[0_0_20px_rgba(255,107,87,0.15)]';
+    return 'text-[#FF2A3C] shadow-[0_0_20px_rgba(255,42,60,0.15)]';
   };
 
   if (!partner) {
@@ -40,7 +40,7 @@ export default function ConnectionPulsePage() {
         <PageBreadcrumb current="Connection Pulse" />
 
         <div className="flex items-center gap-3 mb-8">
-          <HeartPulse data-icon-tone="ember" className="text-red-600" size={28} />
+          <HeartPulse data-icon-tone="ember" className="text-[#FF2A3C]" size={28} />
           <h1 className="text-2xl font-bold text-white uppercase tracking-tighter" data-testid="text-page-title">
             Connection Pulse
           </h1>
@@ -52,7 +52,7 @@ export default function ConnectionPulsePage() {
           <p className="text-slate-400 text-lg mb-4">Not paired with a partner yet.</p>
           <Button
             data-testid="link-dashboard"
-            className="bg-red-600 hover:bg-red-700 text-white uppercase tracking-wider"
+            className="bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] uppercase tracking-wider"
             onClick={() => setLocation('/')}
           >
             Go to Dashboard
@@ -67,7 +67,7 @@ export default function ConnectionPulsePage() {
       <PageBreadcrumb current="Connection Pulse" />
 
       <div className="flex items-center gap-3 mb-8">
-        <HeartPulse data-icon-tone="ember" className="text-red-600" size={28} />
+        <HeartPulse data-icon-tone="ember" className="text-[#FF2A3C]" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-tighter" data-testid="text-page-title">
           Connection Pulse
         </h1>
@@ -88,22 +88,22 @@ export default function ConnectionPulsePage() {
 
       <div className="grid grid-cols-2 gap-3 mb-6">
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 text-center" data-testid="stat-xp">
-          <Zap data-icon-tone="ember" size={18} className="text-red-400 mx-auto mb-1" />
+          <Zap data-icon-tone="ember" size={18} className="text-[#FF6B57] mx-auto mb-1" />
           <p className="text-xs text-slate-400 uppercase tracking-wider">XP / Level</p>
           <p className="text-white font-bold text-lg">{partnerStats?.xp ?? 0} / Lv{partnerStats?.level ?? 1}</p>
         </div>
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 text-center" data-testid="stat-compliance">
-          <Activity data-icon-tone="ember" size={18} className="text-red-500 mx-auto mb-1" />
+          <Activity data-icon-tone="ember" size={18} className="text-[#FF2A3C] mx-auto mb-1" />
           <p className="text-xs text-slate-400 uppercase tracking-wider">Compliance</p>
           <p className="text-white font-bold text-lg">{Math.round(complianceRate)}%</p>
         </div>
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 text-center" data-testid="stat-checkins">
-          <HeartPulse data-icon-tone="ember" size={18} className="text-red-500 mx-auto mb-1" />
+          <HeartPulse data-icon-tone="ember" size={18} className="text-[#FF2A3C] mx-auto mb-1" />
           <p className="text-xs text-slate-400 uppercase tracking-wider">Check-ins</p>
           <p className="text-white font-bold text-lg">{partnerStats?.totalCheckIns ?? 0}</p>
         </div>
         <div className="bg-slate-900 border border-slate-800 rounded-lg p-4 text-center" data-testid="stat-tasks">
-          <Users data-icon-tone="communication" size={18} className="text-red-400 mx-auto mb-1" />
+          <Users data-icon-tone="communication" size={18} className="text-[#FF6B57] mx-auto mb-1" />
           <p className="text-xs text-slate-400 uppercase tracking-wider">Tasks Done</p>
           <p className="text-white font-bold text-lg">{partnerStats?.completedTasks ?? 0} / {partnerStats?.totalTasks ?? 0}</p>
         </div>
@@ -111,7 +111,7 @@ export default function ConnectionPulsePage() {
 
       <div>
         <h2 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2" data-testid="text-activity-heading">
-          <Activity data-icon-tone="ember" size={14} className="text-red-600" />
+          <Activity data-icon-tone="ember" size={14} className="text-[#FF2A3C]" />
           {userRole === 'dom' ? "Sub's Recent Activity" : "Dom's Recent Activity"}
         </h2>
         <div className="space-y-2">

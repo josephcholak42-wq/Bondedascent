@@ -17,10 +17,10 @@ export default function ConsequenceSpirits({
   const hasActiveRewards = activeRewards > 0;
 
   return (
-    <div className="fixed right-4 bottom-20 md:bottom-5 z-40 flex items-center gap-1.5 p-1 rounded-full bg-[#111113]/95 backdrop-blur-md border border-white/10 shadow-xl">
+    <div className="fixed right-4 bottom-20 md:bottom-5 z-40 flex items-center gap-1.5 p-1 rounded-full bg-[#141418]/95 backdrop-blur-md border border-white/10 shadow-xl">
       <button
         onClick={onPunishmentClick}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer hover:bg-red-950/60 text-zinc-300 hover:text-red-300"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer hover:bg-[#FF2A3C]/15 text-zinc-300 hover:text-[#FF6B57]"
         data-testid="spirit-devil"
         title={
           hasActivePunishments
@@ -28,10 +28,10 @@ export default function ConsequenceSpirits({
             : "Punishments"
         }
       >
-        <Gavel data-icon-tone="crimson" size={14} className="text-red-500" />
+        <Gavel data-icon-tone="crimson" size={14} className="text-[#FF2A3C]" />
         <span className="hidden sm:inline">Punishments</span>
         {hasActivePunishments && (
-          <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-semibold flex items-center justify-center">
+          <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF2A3C] text-[#F8F9FA] text-[10px] font-semibold flex items-center justify-center">
             {activePunishments}
           </span>
         )}
@@ -41,7 +41,7 @@ export default function ConsequenceSpirits({
 
       <button
         onClick={onRewardClick}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer hover:bg-[#451a03]/60 text-zinc-300 hover:text-[#d4a24e]"
+        className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer hover:bg-[#FFB800]/10 text-zinc-300 hover:text-[#FFB800]"
         data-testid="spirit-angel"
         title={
           hasActiveRewards
@@ -49,10 +49,10 @@ export default function ConsequenceSpirits({
             : "Rewards"
         }
       >
-        <Gift data-icon-tone="gold" size={14} className="text-[#d4a24e]" />
+        <Gift data-icon-tone="gold" size={14} className="text-[#FFB800]" />
         <span className="hidden sm:inline">Rewards</span>
         {hasActiveRewards && (
-          <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#92400e] text-[#fde68a] text-[10px] font-semibold flex items-center justify-center">
+          <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#FFB800] text-[#09090B] text-[10px] font-semibold flex items-center justify-center">
             {activeRewards}
           </span>
         )}

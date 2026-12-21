@@ -1299,7 +1299,7 @@ export default function BondedAscentApp() {
                     onClick={() => updateProfileTypeMutation.mutate(pt)}
                     className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border transition-all cursor-pointer ${
                       (user?.profileType || (userRole === "dom" ? "Master" : "Sub")) === pt
-                        ? "bg-[#451a03]/60 text-[#d4a24e] border-[#d4a24e]/50 shadow-[0_0_8px_rgba(212,162,78,0.25)]"
+                        ? "bg-[#FFB800]/12 text-[#FFB800] border-[#FFB800]/40 shadow-[0_0_8px_rgba(255,184,0,0.18)]"
                         : "bg-black/30 text-slate-500 border-slate-700/50 hover:border-slate-500/50 hover:text-slate-400"
                     }`}
                   >
@@ -2192,15 +2192,15 @@ export default function BondedAscentApp() {
             className="relative flex flex-col items-center gap-1 w-16 cursor-pointer"
             data-testid="mobile-whisper-nav"
           >
-            <div className="relative p-1 text-[#b87333]">
+            <div className="relative p-1 text-[#FF6B57]">
               <MessageSquare data-icon-tone="communication" size={20} />
               {(unreadWhisperData?.count ?? 0) > 0 && (
-                <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-[16px] rounded-full bg-red-600 flex items-center justify-center text-[9px] font-semibold text-white px-1">
+                  <span className="absolute -top-0.5 -right-1.5 min-w-[16px] h-[16px] rounded-full bg-[#FF2A3C] flex items-center justify-center text-[9px] font-semibold text-[#F8F9FA] px-1">
                   {unreadWhisperData?.count}
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-[#b87333] font-medium">Whisper</span>
+            <span className="text-[10px] text-[#FF6B57] font-medium">Whisper</span>
           </button>
           <MobileNavIcon
             icon={<Settings data-icon-tone="neutral" />}

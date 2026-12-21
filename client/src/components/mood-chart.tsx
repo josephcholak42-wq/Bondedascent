@@ -20,8 +20,8 @@ const COLORS = {
   background: "#0a0a0a",
   grid: "#1a1a1a",
   label: "#94a3b8",
-  mood: "#c2410c",
-  obedience: "#92400e",
+  mood: "#FF2A3C",
+  obedience: "#FF6B57",
 };
 
 function MoodChart({ data }: MoodChartProps) {

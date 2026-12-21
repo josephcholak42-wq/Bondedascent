@@ -74,7 +74,7 @@ export default function AftercareChecklist({
   const checkedCount = items.filter(i => i.checked).length;
   const progress = items.length > 0 ? (checkedCount / items.length) * 100 : 0;
 
-  const moodColor = moodRating >= 7 ? "#d4a24e" : moodRating >= 4 ? "#b87333" : "#991b1b";
+  const moodColor = moodRating >= 7 ? "#FFB800" : moodRating >= 4 ? "#FF6B57" : "#FF2A3C";
 
   return (
     <div
@@ -101,8 +101,8 @@ export default function AftercareChecklist({
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes ac-glow-pulse {
-          0%, 100% { box-shadow: 0 0 20px rgba(212,162,78,0.08); }
-          50% { box-shadow: 0 0 40px rgba(212,162,78,0.15); }
+          0%, 100% { box-shadow: 0 0 20px rgba(255,184,0,0.06); }
+          50% { box-shadow: 0 0 32px rgba(255,184,0,0.12); }
         }
         @media (prefers-reduced-motion: reduce) {
           * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -113,7 +113,7 @@ export default function AftercareChecklist({
         <div>
           <h1
             className="text-sm tracking-[0.3em] uppercase"
-            style={{ fontFamily: "'Playfair Display', serif", color: "#d4a24e", textShadow: "0 0 20px rgba(212,162,78,0.2)" }}
+            style={{ fontFamily: "'Playfair Display', serif", color: "#FFB800" }}
             data-testid="text-aftercare-header"
           >
             AFTERCARE
@@ -136,29 +136,29 @@ export default function AftercareChecklist({
           <div
             className="absolute inset-0 rounded-full"
             style={{
-              border: "2px solid rgba(212,162,78,0.15)",
+              border: "2px solid rgba(255,184,0,0.15)",
               animation: "ac-breathe 4s ease-in-out infinite",
             }}
           />
           <div
             className="absolute inset-1 rounded-full"
             style={{
-              border: "1px solid rgba(212,162,78,0.1)",
+              border: "1px solid rgba(255,184,0,0.1)",
               animation: "ac-breathe 4s ease-in-out infinite 0.5s",
             }}
           />
           <svg className="absolute inset-0 w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-            <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(212,162,78,0.1)" strokeWidth="2" />
+            <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,184,0,0.1)" strokeWidth="2" />
             <circle
               cx="32" cy="32" r="28" fill="none"
-              stroke="#d4a24e"
+              stroke="#FFB800"
               strokeWidth="2"
               strokeDasharray={`${(progress / 100) * 175.9} 175.9`}
               strokeLinecap="round"
-              style={{ transition: "stroke-dasharray 0.6s ease-out", filter: "drop-shadow(0 0 4px rgba(212,162,78,0.4))" }}
+              style={{ transition: "stroke-dasharray 0.6s ease-out", filter: "drop-shadow(0 0 4px rgba(255,184,0,0.2))" }}
             />
           </svg>
-          <span className="text-xs font-mono" style={{ color: "#d4a24e" }}>{checkedCount}/{items.length}</span>
+          <span className="text-xs font-mono" style={{ color: "#FFB800" }}>{checkedCount}/{items.length}</span>
         </div>
       </div>
 
@@ -169,10 +169,10 @@ export default function AftercareChecklist({
             onClick={() => toggleItem(index)}
             className="w-full text-left rounded-lg px-4 py-3.5 flex items-center gap-3 transition-all duration-500 group"
             style={{
-              backgroundColor: item.checked ? "rgba(184,115,51,0.06)" : "rgba(10,10,10,0.4)",
-              border: `1px solid ${item.checked ? "rgba(212,162,78,0.2)" : "rgba(200,191,182,0.06)"}`,
+              backgroundColor: item.checked ? "rgba(255,184,0,0.06)" : "rgba(10,10,10,0.4)",
+              border: `1px solid ${item.checked ? "rgba(255,184,0,0.2)" : "rgba(248,249,250,0.06)"}`,
               animation: `ac-item-in 0.4s ease-out ${index * 0.05}s both`,
-              boxShadow: item.checked ? "0 0 15px rgba(212,162,78,0.05)" : "none",
+              boxShadow: item.checked ? "0 0 15px rgba(255,184,0,0.05)" : "none",
             }}
             data-testid={`button-checklist-${item.type}`}
           >
@@ -184,17 +184,17 @@ export default function AftercareChecklist({
             </span>
             <span
               className="text-sm transition-all duration-500 flex-1"
-              style={{ color: item.checked ? "#d4a24e" : "rgba(200,191,182,0.5)" }}
+              style={{ color: item.checked ? "#FFB800" : "rgba(248,249,250,0.5)" }}
             >
               {item.label}
             </span>
             <span className="ml-auto">
               {item.checked ? (
                 <span style={{
-                  color: "#d4a24e",
+                  color: "#FFB800",
                   fontSize: "16px",
                   animation: "ac-check-pop 0.3s ease-out",
-                  textShadow: "0 0 8px rgba(212,162,78,0.4)",
+                  textShadow: "0 0 8px rgba(255,184,0,0.2)",
                 }}>✓</span>
               ) : (
                 <span className="w-4 h-4 rounded-full inline-block"
@@ -215,7 +215,7 @@ export default function AftercareChecklist({
               className="flex-1 text-sm rounded-lg px-3 py-2.5 focus:outline-none"
               style={{
                 background: "rgba(10,10,10,0.6)",
-                border: "1px solid rgba(212,162,78,0.15)",
+                border: "1px solid rgba(255,184,0,0.15)",
                 color: "#c8bfb6",
               }}
               data-testid="input-custom-item"
@@ -224,7 +224,7 @@ export default function AftercareChecklist({
             <button
               onClick={addCustomItem}
               className="px-4 py-2.5 text-sm rounded-lg transition-colors"
-              style={{ border: "1px solid rgba(212,162,78,0.2)", color: "#d4a24e" }}
+              style={{ border: "1px solid rgba(255,184,0,0.2)", color: "#FFB800" }}
               data-testid="button-confirm-custom-item"
             >
               Add
@@ -246,7 +246,7 @@ export default function AftercareChecklist({
       </div>
 
       <div className="px-6 py-4 space-y-5" style={{
-        borderTop: "1px solid rgba(212,162,78,0.08)",
+        borderTop: "1px solid rgba(255,184,0,0.08)",
         background: "rgba(26,16,8,0.5)",
       }}>
         <div>
@@ -262,7 +262,7 @@ export default function AftercareChecklist({
             className="w-full appearance-none cursor-pointer"
             style={{
               height: "4px",
-              background: `linear-gradient(to right, #991b1b, #b87333 50%, #d4a24e 100%)`,
+              background: `linear-gradient(to right, #FF2A3C, #FF6B57 50%, #FFB800 100%)`,
               borderRadius: "2px",
               outline: "none",
             }}
@@ -285,7 +285,7 @@ export default function AftercareChecklist({
             className="w-full text-sm rounded-lg px-3 py-2.5 resize-none focus:outline-none"
             style={{
               background: "rgba(10,10,10,0.5)",
-              border: "1px solid rgba(212,162,78,0.1)",
+              border: "1px solid rgba(255,184,0,0.1)",
               color: "#c8bfb6",
               fontFamily: "'Playfair Display', serif",
             }}
@@ -297,9 +297,9 @@ export default function AftercareChecklist({
           onClick={() => onComplete(notes, moodRating)}
           className="w-full py-3.5 rounded-lg text-sm uppercase tracking-[0.2em] transition-all duration-500"
           style={{
-            background: "rgba(212,162,78,0.08)",
-            border: "1px solid rgba(212,162,78,0.25)",
-            color: "#d4a24e",
+            background: "rgba(255,184,0,0.08)",
+            border: "1px solid rgba(255,184,0,0.25)",
+            color: "#FFB800",
             animation: "ac-glow-pulse 3s ease-in-out infinite",
           }}
           data-testid="button-session-complete"

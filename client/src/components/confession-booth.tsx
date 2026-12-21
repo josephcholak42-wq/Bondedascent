@@ -43,9 +43,9 @@ function TypewriterText({ text, speed = 25 }: { text: string; speed?: number }) 
 function StatusBadge({ status }: { status: string }) {
   const config: Record<string, { bg: string; color: string; border: string }> = {
     absolved: { bg: "rgba(100,116,139,0.1)", color: "#94a3b8", border: "rgba(100,116,139,0.2)" },
-    punished: { bg: "rgba(127,29,29,0.15)", color: "#fca5a5", border: "rgba(153,27,27,0.3)" },
+    punished: { bg: "rgba(255,42,60,0.12)", color: "#FF6B57", border: "rgba(255,42,60,0.3)" },
     silenced: { bg: "rgba(30,41,59,0.3)", color: "#475569", border: "rgba(51,65,85,0.3)" },
-    pending: { bg: "rgba(153,27,27,0.08)", color: "#dc2626", border: "rgba(153,27,27,0.2)" },
+    pending: { bg: "rgba(255,42,60,0.08)", color: "#FF2A3C", border: "rgba(255,42,60,0.2)" },
   };
   const c = config[status] || config.pending;
   return (
@@ -146,8 +146,8 @@ export default function ConfessionBooth({
         }
         @keyframes cb-flash {
           0% { background: #000; }
-          15% { background: #1a0505; }
-          30% { background: #450a0a; }
+          15% { background: #211014; }
+          30% { background: #35151a; }
           100% { background: #000; }
         }
         @keyframes cb-fade-in {
@@ -155,8 +155,8 @@ export default function ConfessionBooth({
           to { opacity: 1; }
         }
         @keyframes cb-confess-glow {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(153,27,27,0); }
-          50% { box-shadow: 0 0 30px 4px rgba(153,27,27,0.25); }
+          0%, 100% { box-shadow: 0 0 0 0 rgba(255,42,60,0); }
+          50% { box-shadow: 0 0 24px 3px rgba(255,42,60,0.16); }
         }
         @keyframes cb-candle-flicker {
           0%, 100% { opacity: 0.03; }
@@ -198,7 +198,7 @@ export default function ConfessionBooth({
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse at 50% 30%, rgba(153,27,27,0.04) 0%, transparent 60%)",
+            background: "radial-gradient(ellipse at 50% 30%, rgba(255,42,60,0.04) 0%, transparent 60%)",
             animation: "cb-candle-flicker 3s ease-in-out infinite",
           }}
         />
@@ -208,10 +208,10 @@ export default function ConfessionBooth({
         }} />
 
         <div className="absolute top-0 left-0 right-0 h-[1px] pointer-events-none" style={{
-          background: "linear-gradient(90deg, transparent, rgba(153,27,27,0.2), transparent)",
+          background: "linear-gradient(90deg, transparent, rgba(255,42,60,0.16), transparent)",
         }} />
         <div className="absolute bottom-0 left-0 right-0 h-[1px] pointer-events-none" style={{
-          background: "linear-gradient(90deg, transparent, rgba(153,27,27,0.2), transparent)",
+          background: "linear-gradient(90deg, transparent, rgba(255,42,60,0.16), transparent)",
         }} />
 
         <button
@@ -251,13 +251,13 @@ export default function ConfessionBooth({
               <>
                 <div className="absolute top-10 text-center">
                   <div className="text-[10px] uppercase tracking-[0.4em]" style={{
-                    color: "rgba(153,27,27,0.5)",
-                    textShadow: "0 0 15px rgba(153,27,27,0.2)",
+                    color: "rgba(255,42,60,0.7)",
+                    textShadow: "0 0 15px rgba(255,42,60,0.16)",
                   }}>
                     CONFESS YOUR SINS
                   </div>
                   <div className="w-16 h-[1px] mx-auto mt-3" style={{
-                    background: "linear-gradient(90deg, transparent, rgba(153,27,27,0.3), transparent)",
+                    background: "linear-gradient(90deg, transparent, rgba(255,42,60,0.2), transparent)",
                   }} />
                 </div>
 
@@ -280,7 +280,7 @@ export default function ConfessionBooth({
                         fontFamily: "'Courier New', monospace",
                         resize: "none",
                         lineHeight: 2,
-                        caretColor: "#dc2626",
+                        caretColor: "#FF2A3C",
                         letterSpacing: "0.5px",
                       }}
                     />
@@ -289,7 +289,7 @@ export default function ConfessionBooth({
                         style={{
                           position: "absolute",
                           fontSize: "18px",
-                          color: "#dc2626",
+                          color: "#FF2A3C",
                           pointerEvents: "none",
                         }}
                         className="cb-cursor"
@@ -307,9 +307,9 @@ export default function ConfessionBooth({
                     style={{
                       marginTop: "40px",
                       padding: "14px 56px",
-                      background: content.trim() ? "rgba(153,27,27,0.4)" : "rgba(28,25,23,0.6)",
-                      color: content.trim() ? "#fca5a5" : "#57534e",
-                      border: content.trim() ? "1px solid rgba(153,27,27,0.5)" : "1px solid rgba(28,25,23,0.4)",
+                      background: content.trim() ? "rgba(255,42,60,0.14)" : "rgba(28,25,23,0.6)",
+                      color: content.trim() ? "#FF6B57" : "#57534e",
+                      border: content.trim() ? "1px solid rgba(255,42,60,0.4)" : "1px solid rgba(28,25,23,0.4)",
                       fontFamily: "'Courier New', monospace",
                       fontSize: "13px",
                       letterSpacing: "4px",
@@ -367,17 +367,17 @@ export default function ConfessionBooth({
                   style={{
                     fontSize: "11px",
                     letterSpacing: "6px",
-                    color: "#991b1b",
+                    color: "#FF2A3C",
                     textTransform: "uppercase" as const,
                     marginBottom: "32px",
                     textAlign: "center",
-                    textShadow: "0 0 15px rgba(153,27,27,0.3)",
+                    textShadow: "0 0 15px rgba(255,42,60,0.16)",
                   }}
                 >
                   PENDING CONFESSIONS
                 </h2>
                 <div className="w-24 h-[1px] mx-auto mb-8" style={{
-                  background: "linear-gradient(90deg, transparent, rgba(153,27,27,0.3), transparent)",
+                  background: "linear-gradient(90deg, transparent, rgba(255,42,60,0.2), transparent)",
                 }} />
 
                 {pendingConfessions.length === 0 && (
@@ -394,7 +394,7 @@ export default function ConfessionBooth({
                     data-testid={`card-confession-${confession.id}`}
                     style={{
                       background: "rgba(10,10,10,0.6)",
-                      border: "1px solid rgba(153,27,27,0.15)",
+                      border: "1px solid rgba(255,42,60,0.15)",
                       padding: "20px",
                       marginBottom: "16px",
                       transition: "all 0.3s ease",
@@ -455,16 +455,16 @@ export default function ConfessionBooth({
                         style={{
                           flex: 1,
                           padding: "12px",
-                          background: "rgba(127,29,29,0.15)",
-                          color: "#fca5a5",
-                          border: "1px solid rgba(153,27,27,0.3)",
+                          background: "rgba(255,42,60,0.1)",
+                          color: "#FF6B57",
+                          border: "1px solid rgba(255,42,60,0.3)",
                           fontFamily: "'Courier New', monospace",
                           fontSize: "10px",
                           letterSpacing: "3px",
                           cursor: "pointer",
                           textTransform: "uppercase" as const,
                           transition: "all 0.3s ease",
-                          boxShadow: "0 0 10px rgba(153,27,27,0.1)",
+                          boxShadow: "0 0 10px rgba(255,42,60,0.08)",
                         }}
                       >
                         PENANCE
@@ -573,11 +573,11 @@ function ArchiveView({ confessions }: { confessions: Confession[] }) {
           {c.response && (
             <p style={{
               fontSize: "12px",
-              color: "#991b1b",
+              color: "#FF2A3C",
               fontStyle: "italic",
               borderTop: "1px solid rgba(31,41,55,0.3)",
               paddingTop: "10px",
-              textShadow: "0 0 10px rgba(153,27,27,0.15)",
+              textShadow: "0 0 10px rgba(255,42,60,0.1)",
             }}>
               "{c.response}"
             </p>

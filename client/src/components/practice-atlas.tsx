@@ -22,7 +22,7 @@ const entries: PracticeEntry[] = [
     description: "A shared direction begins when someone is willing to name it. Command gives intention a voice, then makes room for a deliberate response.",
     practice: "Name one thing you want to lead today. Keep it small enough to honor.",
     prompt: "Where would a little more certainty change the day?",
-    color: "#b33b35",
+    color: "#FF2A3C",
   },
   {
     kind: "communication",
@@ -32,7 +32,7 @@ const entries: PracticeEntry[] = [
     description: "The bond is strengthened by honest exchange: a question asked without armor, and an answer given with care.",
     practice: "Trade one observation each. Listen all the way to the end.",
     prompt: "What have you been meaning to say plainly?",
-    color: "#a7a7a4",
+    color: "#FF6B57",
   },
   {
     kind: "rituals",
@@ -42,7 +42,7 @@ const entries: PracticeEntry[] = [
     description: "Small repeated gestures turn intention into a place you can find again. Rituals are the quiet architecture of trust.",
     practice: "Choose a beginning or ending gesture to repeat tonight.",
     prompt: "Which moment deserves to feel more deliberate?",
-    color: "#b87333",
+    color: "#FF6B57",
   },
   {
     kind: "rewards",
@@ -52,7 +52,7 @@ const entries: PracticeEntry[] = [
     description: "A reward is not a tally. It is a considered sign that effort was seen, and that care has been returned.",
     practice: "Notice one effort that might otherwise go unnamed.",
     prompt: "What would make someone feel truly seen?",
-    color: "#d4a24e",
+    color: "#FFB800",
   },
   {
     kind: "play",
@@ -62,7 +62,7 @@ const entries: PracticeEntry[] = [
     description: "Play makes room for curiosity, intensity, and release. The point is not a perfect script, but being fully there together.",
     practice: "Set aside a short window with one simple shared intention.",
     prompt: "What kind of energy would feel good to explore?",
-    color: "#e87640",
+    color: "#FF6B57",
   },
 ];
 
@@ -163,15 +163,15 @@ export default function PracticeAtlas() {
     <section
       aria-labelledby="practice-atlas-title"
       data-testid="practice-atlas"
-      className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0b0a0a] shadow-[0_18px_48px_rgba(0,0,0,0.28)]"
+      className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[#141418] shadow-[0_18px_48px_rgba(0,0,0,0.28)]"
     >
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 py-4 sm:px-7">
         <div className="flex items-center gap-3">
-          <span className="grid h-8 w-8 place-items-center rounded-full border border-[#78350f]/70 bg-[#1a110c]">
+          <span className="grid h-8 w-8 place-items-center rounded-full border border-[#FF6B57]/35 bg-[#FF6B57]/10">
             <PracticeSigil kind="rituals" size={24} />
           </span>
           <div>
-            <h2 id="practice-atlas-title" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#c18756]">
+            <h2 id="practice-atlas-title" className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF6B57]">
               Practice atlas
             </h2>
             <p className="mt-0.5 text-[11px] text-zinc-500">A private vocabulary for your shared rhythm</p>
@@ -195,7 +195,7 @@ export default function PracticeAtlas() {
                     setShowPrompt(false);
                   }}
                   aria-pressed={selected}
-                  className={`group flex min-h-[58px] items-center gap-2 rounded-lg border px-2 py-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333] ${
+                  className={`group flex min-h-[58px] items-center gap-2 rounded-lg border px-2 py-2 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57] ${
                     selected
                       ? "border-white/[0.1] bg-white/[0.055] text-zinc-100"
                       : "border-transparent text-zinc-500 hover:border-white/[0.07] hover:bg-white/[0.025] hover:text-zinc-300"
@@ -224,7 +224,7 @@ export default function PracticeAtlas() {
         >
           <div className="pointer-events-none absolute aspect-square w-[min(82%,260px)] rounded-full border border-white/[0.07]" />
           <div className="pointer-events-none absolute aspect-square w-[min(66%,210px)] rounded-full border border-dashed border-white/[0.07]" />
-          <span className="absolute left-[19%] top-[19%] h-1 w-1 rounded-full bg-[#b87333]/60" />
+          <span className="absolute left-[19%] top-[19%] h-1 w-1 rounded-full bg-[#FF6B57]/60" />
           <span className="absolute bottom-[20%] right-[18%] h-1 w-1 rounded-full bg-[#a7a7a4]/60" />
           <div key={item.kind} className="relative flex flex-col items-center">
             <div className="grid h-36 w-36 place-items-center rounded-full border border-white/[0.07] bg-[#10100f] shadow-[0_12px_38px_rgba(0,0,0,0.35)] sm:h-40 sm:w-40">
@@ -257,7 +257,7 @@ export default function PracticeAtlas() {
               type="button"
               onClick={toggleFocus}
               aria-pressed={isFocused}
-              className="min-h-10 border px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333]"
+              className="min-h-10 border px-3.5 py-2 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57]"
               style={{
                 borderColor: isFocused ? item.color : "rgba(255,255,255,.18)",
                 backgroundColor: isFocused ? `${item.color}24` : "transparent",
@@ -271,7 +271,7 @@ export default function PracticeAtlas() {
               type="button"
               onClick={() => setShowPrompt((open) => !open)}
               aria-expanded={showPrompt}
-              className="min-h-10 px-1 py-2 font-serif text-sm italic text-zinc-500 transition-colors hover:text-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333]"
+              className="min-h-10 px-1 py-2 font-serif text-sm italic text-zinc-500 transition-colors hover:text-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57]"
               data-testid="practice-atlas-reflection"
             >
               {showPrompt ? "Close reflection" : "Open a reflection"}

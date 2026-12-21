@@ -7,10 +7,10 @@ import { FileText, Plus, Check, X, Clock, AlertTriangle, Shield } from "lucide-r
 
 const STATUS_COLORS: Record<string, string> = {
   draft: "bg-neutral-800 text-neutral-300",
-  negotiating: "bg-red-950 text-red-400",
-  active: "bg-red-950 text-red-400",
+  negotiating: "bg-[#FFB800]/10 text-[#FFB800]",
+  active: "bg-[#FF6B57]/10 text-[#FF6B57]",
   expired: "bg-slate-700 text-slate-300",
-  terminated: "bg-red-900 text-red-300",
+  terminated: "bg-[#FF2A3C]/10 text-[#FF2A3C]",
 };
 
 const STATUS_ICONS: Record<string, typeof FileText> = {
@@ -75,7 +75,7 @@ function SigningCeremony({ contract, onClose }: { contract: Contract; onClose: (
             style={{
               width: 120,
               height: 120,
-              backgroundColor: "#7f1d1d",
+              backgroundColor: "#FF2A3C",
               transform: showSeal ? "scale(1)" : "scale(0)",
               transition: "transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)",
             }}
@@ -83,7 +83,7 @@ function SigningCeremony({ contract, onClose }: { contract: Contract; onClose: (
           >
             {showSealed && (
               <span
-                className="text-red-200 text-sm font-bold tracking-[0.3em] uppercase"
+                className="text-[#FF6B57] text-sm font-bold tracking-[0.3em] uppercase"
                 style={{ fontFamily: "Montserrat, sans-serif" }}
                 data-testid="text-sealed"
               >
@@ -190,7 +190,7 @@ export default function ContractsPage() {
   }
 
   const inputClasses =
-    "w-full bg-black border border-red-950 text-slate-200 rounded px-3 py-2 focus:border-red-800 focus:outline-none focus:ring-1 focus:ring-red-900 transition";
+    "w-full bg-black border border-white/10 text-slate-200 rounded px-3 py-2 focus:border-[#FF6B57] focus:outline-none focus:ring-1 focus:ring-[#FF6B57]/30 transition";
 
   if (view === "form") {
     return (
@@ -315,8 +315,8 @@ export default function ContractsPage() {
             <button
               onClick={() => handleSubmit("negotiating")}
               disabled={!title.trim() || createMutation.isPending || updateMutation.isPending}
-              className="flex-1 py-3 rounded text-sm font-bold uppercase tracking-wider transition disabled:opacity-50 text-red-200 hover:opacity-90"
-              style={{ backgroundColor: "#7f1d1d" }}
+              className="flex-1 py-3 rounded text-sm font-bold uppercase tracking-wider transition disabled:opacity-50 text-[#F8F9FA] hover:opacity-90"
+              style={{ backgroundColor: "#FF2A3C" }}
               data-testid="button-submit-review"
             >
               SUBMIT FOR REVIEW
@@ -335,7 +335,7 @@ export default function ContractsPage() {
 
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <Shield data-icon-tone="neutral" className="text-red-900" size={28} />
+          <Shield data-icon-tone="neutral" className="text-[#FF6B57]" size={28} />
           <h1
             className="text-2xl font-bold text-slate-100 uppercase tracking-[0.2em]"
             style={{ fontFamily: "Montserrat, sans-serif" }}
@@ -346,8 +346,8 @@ export default function ContractsPage() {
         </div>
         <button
           onClick={() => { resetForm(); setView("form"); }}
-          className="flex items-center gap-2 px-4 py-2 rounded text-sm font-bold uppercase tracking-wider text-red-200 hover:opacity-90 transition"
-          style={{ backgroundColor: "#7f1d1d" }}
+          className="flex items-center gap-2 px-4 py-2 rounded text-sm font-bold uppercase tracking-wider text-[#F8F9FA] hover:opacity-90 transition"
+          style={{ backgroundColor: "#FF2A3C" }}
           data-testid="button-new-contract"
         >
           <Plus data-icon-tone="neutral" size={16} /> NEW CONTRACT
@@ -374,14 +374,14 @@ export default function ContractsPage() {
           return (
             <div
               key={contract.id}
-              className="border border-red-950/30 rounded-lg p-5 hover:border-red-900/50 transition cursor-pointer"
+              className="border border-white/10 rounded-lg p-5 hover:border-[#FF6B57]/40 transition cursor-pointer"
               style={{ backgroundColor: "#0a0a0a" }}
               onClick={() => handleEdit(contract)}
               data-testid={`card-contract-${contract.id}`}
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <StatusIcon size={18} className="text-red-900" />
+                  <StatusIcon size={18} className="text-[#FF6B57]" />
                   <h3 className="text-slate-200 font-semibold" data-testid={`text-contract-title-${contract.id}`}>
                     {contract.title}
                   </h3>
@@ -415,11 +415,11 @@ export default function ContractsPage() {
                   </span>
                 )}
                 <span className="flex items-center gap-1">
-                  {contract.signedByCreator ? <Check data-icon-tone="neutral" size={10} className="text-red-700" /> : <X data-icon-tone="neutral" size={10} />}
+                  {contract.signedByCreator ? <Check data-icon-tone="neutral" size={10} className="text-[#FFB800]" /> : <X data-icon-tone="neutral" size={10} />}
                   Creator
                 </span>
                 <span className="flex items-center gap-1">
-                  {contract.signedByPartner ? <Check data-icon-tone="neutral" size={10} className="text-red-700" /> : <X data-icon-tone="neutral" size={10} />}
+                  {contract.signedByPartner ? <Check data-icon-tone="neutral" size={10} className="text-[#FFB800]" /> : <X data-icon-tone="neutral" size={10} />}
                   Partner
                 </span>
               </div>
@@ -427,8 +427,8 @@ export default function ContractsPage() {
               {contract.status === "negotiating" && !contract.signedByCreator && (
                 <button
                   onClick={(e) => { e.stopPropagation(); handleSign(contract); }}
-                  className="mt-3 px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded text-red-200 hover:opacity-90 transition"
-                  style={{ backgroundColor: "#7f1d1d" }}
+                  className="mt-3 px-4 py-1.5 text-xs font-bold uppercase tracking-wider rounded text-[#F8F9FA] hover:opacity-90 transition"
+                  style={{ backgroundColor: "#FF2A3C" }}
                   data-testid={`button-sign-${contract.id}`}
                 >
                   SIGN CONTRACT

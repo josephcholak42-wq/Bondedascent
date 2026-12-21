@@ -123,30 +123,30 @@ interface CommandProtocolsProps {
 }
 
 const TYPE_CONFIG: Record<string, { color: string; borderColor: string; bgColor: string; glowColor: string; icon: any; label: string; priority: number; iconBg: string; pillBg: string }> = {
-  demand: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "from-red-950/60 to-red-950/20", glowColor: "shadow-red-500/20", icon: Siren, label: "DEMAND", priority: 0, iconBg: "bg-red-900/40", pillBg: "bg-red-500/20 text-red-400" },
-  command: { color: "text-red-500", borderColor: "border-l-red-500", bgColor: "from-red-950/50 to-red-950/15", glowColor: "shadow-red-600/15", icon: Zap, label: "ORDER", priority: 1, iconBg: "bg-red-900/35", pillBg: "bg-red-500/20 text-red-400" },
-  accusation: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "from-red-950/50 to-red-950/15", glowColor: "shadow-red-600/15", icon: AlertTriangle, label: "ACCUSATION", priority: 2, iconBg: "bg-red-900/35", pillBg: "bg-red-500/20 text-red-400" },
-  checkin_review: { color: "text-slate-400", borderColor: "border-l-slate-400", bgColor: "from-slate-900/40 to-slate-900/10", glowColor: "shadow-slate-500/15", icon: MessageSquare, label: "CHECK-IN", priority: 3, iconBg: "bg-slate-800/40", pillBg: "bg-slate-500/15 text-slate-400" },
-  task: { color: "text-red-300", borderColor: "border-l-red-600", bgColor: "from-red-950/40 to-red-950/10", glowColor: "shadow-red-700/10", icon: Target, label: "DIRECTIVE", priority: 4, iconBg: "bg-red-900/30", pillBg: "bg-red-500/15 text-red-300" },
-  partner_activity: { color: "text-[#d4a24e]", borderColor: "border-l-[#d4a24e]", bgColor: "from-[#451a03]/40 to-[#451a03]/10", glowColor: "shadow-[#d4a24e]/15", icon: MaskIcon as any, label: "PARTNER", priority: 2, iconBg: "bg-[#451a03]/40", pillBg: "bg-[#d4a24e]/15 text-[#d4a24e]" },
-  ritual: { color: "text-[#c9956a]", borderColor: "border-l-[#92622a]", bgColor: "from-[#451a03]/40 to-[#451a03]/10", glowColor: "shadow-[#78350f]/15", icon: RotateCcw, label: "RITUAL", priority: 6, iconBg: "bg-[#451a03]/40", pillBg: "bg-[#78350f]/25 text-[#c9956a]" },
-  punishment: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "from-red-950/50 to-red-950/15", glowColor: "shadow-red-600/20", icon: Gavel, label: "PUNISHMENT", priority: 7, iconBg: "bg-red-900/50", pillBg: "bg-red-500/25 text-red-400" },
-  reward: { color: "text-[#d4a24e]", borderColor: "border-l-[#d4a24e]", bgColor: "from-[#451a03]/50 to-[#451a03]/15", glowColor: "shadow-[#d4a24e]/20", icon: Gift, label: "REWARD", priority: 8, iconBg: "bg-[#451a03]/50", pillBg: "bg-[#d4a24e]/25 text-[#d4a24e]" },
-  dare: { color: "text-[#e87640]", borderColor: "border-l-[#c2410c]", bgColor: "from-[#431407]/45 to-[#431407]/10", glowColor: "shadow-[#9a3412]/15", icon: Sparkles, label: "DARE", priority: 9, iconBg: "bg-[#431407]/40", pillBg: "bg-[#9a3412]/25 text-[#e87640]" },
-  notification: { color: "text-slate-500", borderColor: "border-l-slate-500", bgColor: "from-slate-900/50 to-slate-900/20", glowColor: "shadow-slate-700/5", icon: Bell, label: "INFO", priority: 10, iconBg: "bg-slate-800/30", pillBg: "bg-slate-500/10 text-slate-500" },
-  journal: { color: "text-[#b8845a]", borderColor: "border-l-[#92622a]", bgColor: "from-[#451a03]/30 to-[#451a03]/10", glowColor: "shadow-[#78350f]/10", icon: BookOpen, label: "JOURNAL", priority: 11, iconBg: "bg-[#451a03]/35", pillBg: "bg-[#78350f]/25 text-[#b8845a]" },
-  play_session: { color: "text-[#ea7e4a]", borderColor: "border-l-[#ea580c]", bgColor: "from-[#431407]/40 to-[#431407]/10", glowColor: "shadow-[#9a3412]/15", icon: Play, label: "SESSION", priority: 12, iconBg: "bg-[#431407]/40", pillBg: "bg-[#9a3412]/25 text-[#ea7e4a]" },
-  countdown_event: { color: "text-[#e06830]", borderColor: "border-l-[#ea580c]", bgColor: "from-[#431407]/30 to-[#431407]/10", glowColor: "shadow-[#9a3412]/10", icon: Timer, label: "COUNTDOWN", priority: 13, iconBg: "bg-[#431407]/35", pillBg: "bg-[#9a3412]/20 text-[#e06830]" },
-  wager: { color: "text-[#c9956a]", borderColor: "border-l-[#b8860b]", bgColor: "from-[#451a03]/30 to-[#451a03]/10", glowColor: "shadow-[#92400e]/10", icon: Dices, label: "WAGER", priority: 14, iconBg: "bg-[#451a03]/30", pillBg: "bg-[#92400e]/20 text-[#c9956a]" },
-  devotion: { color: "text-[#c9845a]", borderColor: "border-l-[#92622a]", bgColor: "from-[#451a03]/30 to-[#451a03]/10", glowColor: "shadow-[#78350f]/10", icon: Heart, label: "DEVOTION", priority: 15, iconBg: "bg-[#451a03]/35", pillBg: "bg-[#78350f]/25 text-[#c9845a]" },
-  secret: { color: "text-slate-300", borderColor: "border-l-slate-400", bgColor: "from-slate-900/30 to-slate-900/10", glowColor: "shadow-slate-600/10", icon: Eye, label: "SECRET", priority: 16, iconBg: "bg-slate-800/35", pillBg: "bg-slate-500/15 text-slate-300" },
-  conflict: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "from-red-950/30 to-red-950/10", glowColor: "shadow-red-600/10", icon: AlertTriangle, label: "CONFLICT", priority: 17, iconBg: "bg-red-900/30", pillBg: "bg-red-500/15 text-red-400" },
-  rating: { color: "text-[#d4a24e]", borderColor: "border-l-[#b8860b]", bgColor: "from-[#451a03]/30 to-[#451a03]/10", glowColor: "shadow-[#92400e]/10", icon: Star, label: "RATING", priority: 18, iconBg: "bg-[#451a03]/35", pillBg: "bg-[#92400e]/25 text-[#d4a24e]" },
-  permission_request: { color: "text-slate-400", borderColor: "border-l-slate-400", bgColor: "from-slate-900/30 to-slate-900/10", glowColor: "shadow-slate-600/10", icon: Hand, label: "PERMISSION", priority: 19, iconBg: "bg-slate-800/30", pillBg: "bg-slate-500/15 text-slate-400" },
-  desired_change: { color: "text-[#b8845a]", borderColor: "border-l-[#92622a]", bgColor: "from-[#451a03]/30 to-[#451a03]/10", glowColor: "shadow-[#78350f]/10", icon: Target, label: "CHANGE", priority: 20, iconBg: "bg-[#451a03]/30", pillBg: "bg-[#78350f]/20 text-[#b8845a]" },
-  limit: { color: "text-slate-400", borderColor: "border-l-slate-400", bgColor: "from-slate-900/40 to-slate-900/15", glowColor: "shadow-slate-500/10", icon: Shield, label: "LIMIT", priority: 21, iconBg: "bg-slate-800/35", pillBg: "bg-slate-500/15 text-slate-400" },
-  achievement: { color: "text-[#d4a24e]", borderColor: "border-l-[#b8860b]", bgColor: "from-[#451a03]/35 to-[#451a03]/10", glowColor: "shadow-[#92400e]/15", icon: Award, label: "ACHIEVEMENT", priority: 22, iconBg: "bg-[#451a03]/35", pillBg: "bg-[#92400e]/25 text-[#d4a24e]" },
-  sticker_received: { color: "text-[#d4a24e]", borderColor: "border-l-[#b8860b]", bgColor: "from-[#451a03]/30 to-[#451a03]/10", glowColor: "shadow-[#92400e]/10", icon: Sparkles, label: "STICKER", priority: 23, iconBg: "bg-[#451a03]/30", pillBg: "bg-[#92400e]/20 text-[#d4a24e]" },
+  demand: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF2A3C]/15 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/15", icon: Siren, label: "DEMAND", priority: 0, iconBg: "bg-[#FF2A3C]/15", pillBg: "bg-[#FF2A3C]/15 text-[#FF6B57]" },
+  command: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF2A3C]/13 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/12", icon: Zap, label: "ORDER", priority: 1, iconBg: "bg-[#FF2A3C]/12", pillBg: "bg-[#FF2A3C]/15 text-[#FF6B57]" },
+  accusation: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF2A3C]/12 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/12", icon: AlertTriangle, label: "ACCUSATION", priority: 2, iconBg: "bg-[#FF2A3C]/12", pillBg: "bg-[#FF2A3C]/15 text-[#FF6B57]" },
+  checkin_review: { color: "text-slate-300", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/10 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/10", icon: MessageSquare, label: "CHECK-IN", priority: 3, iconBg: "bg-[#FF6B57]/10", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  task: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF2A3C]/10 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/10", icon: Target, label: "DIRECTIVE", priority: 4, iconBg: "bg-[#FF2A3C]/10", pillBg: "bg-[#FF2A3C]/12 text-[#FF6B57]" },
+  partner_activity: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/10 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/10", icon: MaskIcon as any, label: "PARTNER", priority: 2, iconBg: "bg-[#FF6B57]/10", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  ritual: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/10 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/10", icon: RotateCcw, label: "RITUAL", priority: 6, iconBg: "bg-[#FF6B57]/10", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  punishment: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF2A3C]/12 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/12", icon: Gavel, label: "PUNISHMENT", priority: 7, iconBg: "bg-[#FF2A3C]/12", pillBg: "bg-[#FF2A3C]/15 text-[#FF6B57]" },
+  reward: { color: "text-[#FFB800]", borderColor: "border-l-[#FFB800]", bgColor: "from-[#FFB800]/10 to-[#141418]/20", glowColor: "shadow-[#FFB800]/10", icon: Gift, label: "REWARD", priority: 8, iconBg: "bg-[#FFB800]/10", pillBg: "bg-[#FFB800]/10 text-[#FFB800]" },
+  dare: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF6B57]/10 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/10", icon: Sparkles, label: "DARE", priority: 9, iconBg: "bg-[#FF6B57]/10", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  notification: { color: "text-slate-400", borderColor: "border-l-slate-500", bgColor: "from-slate-900/30 to-[#141418]/20", glowColor: "shadow-slate-700/5", icon: Bell, label: "INFO", priority: 10, iconBg: "bg-slate-800/30", pillBg: "bg-slate-500/10 text-slate-400" },
+  journal: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/8 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/8", icon: BookOpen, label: "JOURNAL", priority: 11, iconBg: "bg-[#FF6B57]/8", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  play_session: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/10 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/10", icon: Play, label: "SESSION", priority: 12, iconBg: "bg-[#FF6B57]/10", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  countdown_event: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/8 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/8", icon: Timer, label: "COUNTDOWN", priority: 13, iconBg: "bg-[#FF6B57]/8", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  wager: { color: "text-[#FFB800]", borderColor: "border-l-[#FFB800]", bgColor: "from-[#FFB800]/8 to-[#141418]/20", glowColor: "shadow-[#FFB800]/8", icon: Dices, label: "WAGER", priority: 14, iconBg: "bg-[#FFB800]/8", pillBg: "bg-[#FFB800]/10 text-[#FFB800]" },
+  devotion: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/8 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/8", icon: Heart, label: "DEVOTION", priority: 15, iconBg: "bg-[#FF6B57]/8", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  secret: { color: "text-slate-300", borderColor: "border-l-slate-400", bgColor: "from-slate-900/25 to-[#141418]/20", glowColor: "shadow-slate-600/10", icon: Eye, label: "SECRET", priority: 16, iconBg: "bg-slate-800/35", pillBg: "bg-slate-500/15 text-slate-300" },
+  conflict: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "from-[#FF2A3C]/8 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/8", icon: AlertTriangle, label: "CONFLICT", priority: 17, iconBg: "bg-[#FF2A3C]/8", pillBg: "bg-[#FF2A3C]/12 text-[#FF6B57]" },
+  rating: { color: "text-[#FFB800]", borderColor: "border-l-[#FFB800]", bgColor: "from-[#FFB800]/8 to-[#141418]/20", glowColor: "shadow-[#FFB800]/8", icon: Star, label: "RATING", priority: 18, iconBg: "bg-[#FFB800]/8", pillBg: "bg-[#FFB800]/10 text-[#FFB800]" },
+  permission_request: { color: "text-slate-300", borderColor: "border-l-slate-400", bgColor: "from-slate-900/25 to-[#141418]/20", glowColor: "shadow-slate-600/10", icon: Hand, label: "PERMISSION", priority: 19, iconBg: "bg-slate-800/30", pillBg: "bg-slate-500/15 text-slate-300" },
+  desired_change: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "from-[#FF6B57]/8 to-[#141418]/20", glowColor: "shadow-[#FF6B57]/8", icon: Target, label: "CHANGE", priority: 20, iconBg: "bg-[#FF6B57]/8", pillBg: "bg-[#FF6B57]/10 text-[#FF6B57]" },
+  limit: { color: "text-slate-300", borderColor: "border-l-slate-400", bgColor: "from-slate-900/30 to-[#141418]/20", glowColor: "shadow-slate-500/10", icon: Shield, label: "LIMIT", priority: 21, iconBg: "bg-slate-800/35", pillBg: "bg-slate-500/15 text-slate-300" },
+  achievement: { color: "text-[#FFB800]", borderColor: "border-l-[#FFB800]", bgColor: "from-[#FFB800]/10 to-[#141418]/20", glowColor: "shadow-[#FFB800]/10", icon: Award, label: "ACHIEVEMENT", priority: 22, iconBg: "bg-[#FFB800]/10", pillBg: "bg-[#FFB800]/10 text-[#FFB800]" },
+  sticker_received: { color: "text-[#FFB800]", borderColor: "border-l-[#FFB800]", bgColor: "from-[#FFB800]/8 to-[#141418]/20", glowColor: "shadow-[#FFB800]/8", icon: Sparkles, label: "STICKER", priority: 23, iconBg: "bg-[#FFB800]/8", pillBg: "bg-[#FFB800]/10 text-[#FFB800]" },
 };
 
 const FILTER_OPTIONS = [
@@ -172,12 +172,12 @@ const SIZE_PRESETS: Record<WindowSize, { colSpan: number; rowSpan: number; maxH:
 const SIZE_CYCLE: WindowSize[] = ["compact", "standard", "tall", "wide", "large"];
 
 const WINDOW_CONFIG_BASE = [
-  { key: "urgent", label: "URGENT", icon: Flame, types: ["demand", "command", "accusation"], defaultSize: "large" as WindowSize, borderColor: "#dc2626", glowColor: "rgba(220,38,38,0.25)", bgFrom: "rgba(127,29,29,0.35)", headerBg: "rgba(220,38,38,0.12)" },
-  { key: "directives", label: "DIRECTIVES", icon: Target, types: ["task"], defaultSize: "standard" as WindowSize, borderColor: "#991b1b", glowColor: "rgba(153,27,27,0.2)", bgFrom: "rgba(127,29,29,0.25)", headerBg: "rgba(153,27,27,0.12)" },
-  { key: "partner", label: "PARTNER WATCH", icon: Eye, types: ["partner_activity", "checkin_review"], defaultSize: "standard" as WindowSize, borderColor: "#d4a24e", glowColor: "rgba(212,162,78,0.15)", bgFrom: "rgba(69,26,3,0.35)", headerBg: "rgba(212,162,78,0.08)" },
-  { key: "connection", label: "CONNECTION", icon: Heart, types: ["devotion", "conflict", "rating", "achievement", "sticker_received"], defaultSize: "standard" as WindowSize, borderColor: "#b87333", glowColor: "rgba(184,115,51,0.2)", bgFrom: "rgba(69,26,3,0.3)", headerBg: "rgba(184,115,51,0.08)" },
-  { key: "structure", label: "STRUCTURE", icon: Shield, types: ["permission_request", "desired_change", "limit", "countdown_event"], defaultSize: "compact" as WindowSize, borderColor: "#475569", glowColor: "rgba(71,85,105,0.15)", bgFrom: "rgba(30,41,59,0.35)", headerBg: "rgba(71,85,105,0.08)" },
-  { key: "journal", label: "JOURNAL", icon: BookOpen, types: ["journal"], defaultSize: "standard" as WindowSize, borderColor: "#92622a", glowColor: "rgba(146,98,42,0.2)", bgFrom: "rgba(69,26,3,0.25)", headerBg: "rgba(146,98,42,0.08)" },
+  { key: "urgent", label: "URGENT", icon: Flame, types: ["demand", "command", "accusation"], defaultSize: "large" as WindowSize, borderColor: "#FF2A3C", glowColor: "rgba(255,42,60,0.18)", bgFrom: "rgba(255,42,60,0.12)", headerBg: "rgba(255,42,60,0.1)" },
+  { key: "directives", label: "DIRECTIVES", icon: Target, types: ["task"], defaultSize: "standard" as WindowSize, borderColor: "#FF2A3C", glowColor: "rgba(255,42,60,0.12)", bgFrom: "rgba(255,42,60,0.08)", headerBg: "rgba(255,42,60,0.08)" },
+  { key: "partner", label: "PARTNER WATCH", icon: Eye, types: ["partner_activity", "checkin_review"], defaultSize: "standard" as WindowSize, borderColor: "#FF6B57", glowColor: "rgba(255,107,87,0.12)", bgFrom: "rgba(255,107,87,0.08)", headerBg: "rgba(255,107,87,0.08)" },
+  { key: "connection", label: "CONNECTION", icon: Heart, types: ["devotion", "conflict", "rating", "achievement", "sticker_received"], defaultSize: "standard" as WindowSize, borderColor: "#FF6B57", glowColor: "rgba(255,107,87,0.12)", bgFrom: "rgba(255,107,87,0.07)", headerBg: "rgba(255,107,87,0.07)" },
+  { key: "structure", label: "STRUCTURE", icon: Shield, types: ["permission_request", "desired_change", "limit", "countdown_event"], defaultSize: "compact" as WindowSize, borderColor: "#FF6B57", glowColor: "rgba(255,107,87,0.08)", bgFrom: "rgba(255,107,87,0.06)", headerBg: "rgba(255,107,87,0.06)" },
+  { key: "journal", label: "JOURNAL", icon: BookOpen, types: ["journal"], defaultSize: "standard" as WindowSize, borderColor: "#FF6B57", glowColor: "rgba(255,107,87,0.1)", bgFrom: "rgba(255,107,87,0.06)", headerBg: "rgba(255,107,87,0.06)" },
 ];
 
 const VALID_WINDOW_KEYS = new Set(WINDOW_CONFIG_BASE.map(w => w.key));
@@ -249,7 +249,7 @@ function CountdownTimer({ seconds }: { seconds: number }) {
   );
 }
 
-function Sparkline({ data, color = "#ef4444", width = 48, height = 18 }: { data?: number[]; color?: string; width?: number; height?: number }) {
+function Sparkline({ data, color = "#FF2A3C", width = 48, height = 18 }: { data?: number[]; color?: string; width?: number; height?: number }) {
   const pts = data && data.length > 1 ? data : [0, 0, 0, 0, 0, 0, 0];
   const max = Math.max(...pts, 1);
   const min = Math.min(...pts, 0);
@@ -595,9 +595,9 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
               <span className="text-[8px] font-bold text-slate-600 uppercase tracking-wider">viewed</span>
             )}
             {item.data?.simulationId && (
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#e87640]/20 border border-[#e87640]/40" data-testid={`sim-badge-${item.id}`}>
-                <Flame data-icon-tone="ember" size={8} className="text-[#e87640]" />
-                <span className="text-[8px] font-black text-[#e87640] uppercase tracking-wider">SIM</span>
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[#FF6B57]/15 border border-[#FF6B57]/35" data-testid={`sim-badge-${item.id}`}>
+                <Flame data-icon-tone="ember" size={8} className="text-[#FF6B57]" />
+                <span className="text-[8px] font-black text-[#FF6B57] uppercase tracking-wider">SIM</span>
               </span>
             )}
             {isLive && (
@@ -611,7 +611,7 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
           </div>
           <p className={`text-sm font-bold leading-snug ${isRead ? "text-neutral-500" : "text-white/90"}`}>
             {searchQuery ? highlightText(item.title, searchQuery) : item.title}
-            {item.data?.simulationId && <span className="text-[9px] text-[#e87640]/60 ml-1.5 font-normal">Generated by Auto-Dom</span>}
+            {item.data?.simulationId && <span className="text-[9px] text-[#FF6B57]/70 ml-1.5 font-normal">Generated by Auto-Dom</span>}
           </p>
           {item.description && !expanded && <p className={`text-[11px] mt-1 line-clamp-1 ${isRead ? "text-neutral-600" : "text-slate-400/80"}`}>{searchQuery ? highlightText(item.description, searchQuery) : item.description}</p>}
 
@@ -653,35 +653,35 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
           )}
           {item.type === "demand" && (
             <Button data-testid={`demand-respond-${item.id}`} size="sm"
-              className="bg-red-600 hover:bg-red-500 h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-red-500/30 animate-pulse"
+              className="bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-[#FF2A3C]/20 animate-pulse"
               onClick={() => handleAction(item.id, "respond")}>RESPOND</Button>
           )}
           {item.type === "command" && (
             <Button data-testid={`command-ack-${item.id}`} size="sm"
-              className="bg-red-700 hover:bg-red-600 h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-red-800/30"
+              className="bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-[#FF2A3C]/20"
               onClick={() => handleAction(item.id, "acknowledge")}>ACK</Button>
           )}
           {item.type === "task" && (
             <button data-testid={`task-toggle-${item.id}`}
               className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all cursor-pointer ${
-                item.data?.done ? "border-red-700 bg-red-900/30" : "border-slate-600/40 hover:border-red-700 hover:bg-red-950/30"
+                item.data?.done ? "border-[#FF2A3C] bg-[#FF2A3C]/15" : "border-slate-600/40 hover:border-[#FF2A3C] hover:bg-[#FF2A3C]/10"
               }`} onClick={() => item.data?.done ? handleAction(item.id, "toggle") : initiateCompletion("toggle")}>
-              {item.data?.done && <CheckCircle data-icon-tone="neutral" size={14} className="text-red-400" />}
+              {item.data?.done && <CheckCircle data-icon-tone="neutral" size={14} className="text-[#FF6B57]" />}
             </button>
           )}
           {item.type === "punishment" && item.data?.status !== "completed" && (
-            <Button data-testid={`punishment-complete-${item.id}`} size="sm" className="bg-red-800/80 hover:bg-red-700 h-8 px-3 text-[10px] font-bold"
+            <Button data-testid={`punishment-complete-${item.id}`} size="sm" className="bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] h-8 px-3 text-[10px] font-bold"
               onClick={() => initiateCompletion("complete")}>DONE</Button>
           )}
           {item.type === "reward" && !item.data?.unlocked && !item.data?.claimedAt && (
-            <Button data-testid={`reward-claim-${item.id}`} size="sm" className="bg-[#b87333] hover:bg-[#d4a24e] text-black h-8 px-3 text-[10px] font-black shadow-lg shadow-[#b87333]/30"
+            <Button data-testid={`reward-claim-${item.id}`} size="sm" className="bg-[#FFB800] hover:bg-[#FF6B57] text-[#09090B] h-8 px-3 text-[10px] font-black shadow-lg shadow-[#FFB800]/20"
               onClick={() => handleAction(item.id, "claim")}>CLAIM</Button>
           )}
           {item.type === "reward" && item.data?.claimedAt && !item.data?.redeemedAt && (
-            <span className="text-[9px] font-bold text-[#d4a24e]/60 uppercase tracking-wider px-2">In Chest</span>
+            <span className="text-[9px] font-bold text-[#FFB800] uppercase tracking-wider px-2">In Chest</span>
           )}
           {item.type === "dare" && !item.data?.completed && (
-            <Button data-testid={`dare-complete-${item.id}`} size="sm" className="bg-red-800 hover:bg-red-700 h-8 px-3 text-[10px] font-bold shadow-lg shadow-red-900/30"
+            <Button data-testid={`dare-complete-${item.id}`} size="sm" className="bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] h-8 px-3 text-[10px] font-bold shadow-lg shadow-[#FF2A3C]/20"
               onClick={() => initiateCompletion("complete")}>DONE</Button>
           )}
           {isUnread && (
@@ -929,7 +929,7 @@ function TimelineEntry({ entry, onNavigate }: { entry: ActivityEntry; onNavigate
     entry.action.includes("session") ? "border-l-rose-800" :
     entry.action.includes("checkin") || entry.action.includes("check") ? "border-l-red-900" :
     entry.action.includes("whisper") || entry.action.includes("message") ? "border-l-slate-500" :
-    entry.action.includes("journal") ? "border-l-[#b87333]" :
+    entry.action.includes("journal") ? "border-l-[#FF6B57]" :
     "border-l-slate-700";
 
   return (
@@ -1183,19 +1183,19 @@ export function CommandProtocols({
       `}</style>
 
       <section
-        className="relative isolate overflow-hidden rounded-2xl border border-red-700/70 bg-gradient-to-br from-[#31090d] via-[#1d080b] to-[#10090a] shadow-[0_20px_56px_rgba(92,5,15,0.38)] ring-1 ring-red-950/80"
+        className="relative isolate overflow-hidden rounded-2xl border border-[#FF2A3C]/45 bg-gradient-to-br from-[#211014] via-[#171114] to-[#09090B] shadow-[0_20px_56px_rgba(255,42,60,0.14)] ring-1 ring-[#FF2A3C]/15"
         data-testid="command-creator-primary"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-950 via-red-500 to-red-800" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 bg-gradient-to-l from-red-900/20 via-red-950/10 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FF2A3C] via-[#FF6B57] to-[#FF2A3C]" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 bg-gradient-to-l from-[#FF6B57]/20 via-[#FF2A3C]/10 to-transparent" />
         <div className="relative grid gap-5 p-4 pt-5 sm:gap-6 sm:p-6 sm:pt-7 lg:grid-cols-[minmax(15rem,0.78fr)_minmax(0,1.55fr)] lg:items-center lg:gap-8 lg:p-7">
           <div className="flex items-start gap-4 lg:pr-2">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-red-500/40 bg-red-950/90 text-red-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(127,29,29,0.28)] sm:h-14 sm:w-14">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FF2A3C]/40 bg-[#FF2A3C]/12 text-[#FF6B57] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(255,42,60,0.16)] sm:h-14 sm:w-14">
               <Zap data-icon-tone="ember" size={22} />
             </div>
             <div className="min-w-0 pt-0.5">
-              <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-red-600/40 bg-red-950/70 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-red-300 sm:text-[10px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+              <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-[#FF6B57]/40 bg-[#FF2A3C]/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#FF6B57] sm:text-[10px]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A3C]" />
                 Primary action
               </div>
               <h2 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
@@ -1208,7 +1208,7 @@ export function CommandProtocols({
               </p>
             </div>
           </div>
-          <div className="command-creator-frame rounded-2xl border border-red-500/25 bg-[#080708]/85 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.32)] sm:p-4">
+          <div className="command-creator-frame rounded-2xl border border-[#FF2A3C]/25 bg-[#09090B]/85 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.32)] sm:p-4">
             <UniversalCreator
               role={role}
               side="dynamic"
@@ -1318,7 +1318,7 @@ export function CommandProtocols({
           </div>
 
           {activeSimulation && activeSimulation.active && (
-            <div className="bg-zinc-950 border border-[#e87640]/40 rounded-xl overflow-hidden">
+            <div className="bg-zinc-950 border border-[#FF6B57]/40 rounded-xl overflow-hidden">
               <div
                 data-testid="simulation-banner"
                 onClick={() => setBannerExpanded(!bannerExpanded)}
@@ -1327,9 +1327,9 @@ export function CommandProtocols({
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setBannerExpanded(!bannerExpanded); }}
               >
-                <Flame data-icon-tone="ember" size={15} className="text-[#e87640] shrink-0" />
+                <Flame data-icon-tone="ember" size={15} className="text-[#FF6B57] shrink-0" />
                 <div className="flex-1 text-left text-xs">
-                  <span className="font-semibold text-[#e87640]">Auto-Dom Level {activeSimulation.level} Active</span>
+                  <span className="font-semibold text-[#FF6B57]">Auto-Dom Level {activeSimulation.level} Active</span>
                   <span className="text-zinc-500 ml-2">
                     {activeSimulation.mode === "switch" ? "Switch Mode" : activeSimulation.mode === "sub-dom" ? "Sub & Dom" : "Dom & Sub"}
                   </span>
@@ -1369,7 +1369,7 @@ export function CommandProtocols({
                           <div className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">{domBreakdown}</div>
                         </div>
                         <div className="bg-zinc-900/70 rounded-lg p-2.5 border border-white/[0.06]">
-                          <div className="text-[11px] font-medium text-[#e87640] mb-0.5">Sub Side</div>
+                          <div className="text-[11px] font-medium text-[#FF6B57] mb-0.5">Sub Side</div>
                           <div className="text-base font-bold text-white tabular-nums">{subTotal}</div>
                           <div className="text-[11px] text-zinc-500 mt-0.5 line-clamp-2">{subBreakdown}</div>
                         </div>
@@ -1378,7 +1378,7 @@ export function CommandProtocols({
                   })()}
                   <button
                     onClick={() => setFilter("simulation")}
-                    className="w-full text-center py-1.5 rounded-lg bg-[#431407]/50 border border-[#9a3412]/50 text-xs font-medium text-[#e87640] hover:bg-[#431407]/80 transition-colors cursor-pointer"
+                    className="w-full text-center py-1.5 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 text-xs font-medium text-[#FF6B57] hover:bg-[#FF6B57]/20 transition-colors cursor-pointer"
                     data-testid="simulation-view-feed"
                   >
                     View in feed
@@ -1430,7 +1430,7 @@ export function CommandProtocols({
                   className="h-full rounded-full transition-all duration-700"
                   style={{
                     width: `${partnerStats?.complianceRate ?? 0}%`,
-                    background: `linear-gradient(90deg, #991b1b, ${(partnerStats?.complianceRate ?? 0) >= 80 ? "#d4a24e" : "#dc2626"})`,
+                    background: `linear-gradient(90deg, #FF2A3C, ${(partnerStats?.complianceRate ?? 0) >= 80 ? "#FFB800" : "#FF6B57"})`,
                   }}
                 />
               </div>
@@ -1628,20 +1628,20 @@ export function CommandProtocols({
                 <DrawerFeatureLink icon={<FileSignature data-icon-tone="bronze" size={15} />} label="Standing Orders" desc="Permanent directives" href="/standing-orders" color="text-red-500" />
                 <DrawerFeatureLink icon={<Shield data-icon-tone="neutral" size={15} />} label="Limits" desc="Hard boundaries" href="/limits" color="text-zinc-300" />
                 <DrawerFeatureLink icon={<Hand data-icon-tone="bronze" size={15} />} label="Permissions" desc="Requests & grants" href="/permission-requests" color="text-red-400" />
-                <DrawerFeatureLink icon={<Target data-icon-tone="ember" size={15} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<Target data-icon-tone="ember" size={15} />} label="Desired Changes" desc="Required modifications" href="/desired-changes" color="text-[#FF6B57]" />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Communication & Bond" icon={<HeartPulse data-icon-tone="ember" size={15} className="text-[#b87333]" />}>
+            <FeatureDrawer title="Communication & Bond" icon={<HeartPulse data-icon-tone="ember" size={15} className="text-[#FF6B57]" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
                 {onLaunchOverlay && (
                   <>
                     <button
                       data-testid="launch-whisper-chamber"
                       onClick={() => onLaunchOverlay("whisper-chamber")}
-                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#FF6B57]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                      <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 flex items-center justify-center shrink-0 text-[#FF6B57]">
                         <MessageSquare data-icon-tone="communication" size={15} />
                       </div>
                       <div className="min-w-0">
@@ -1652,9 +1652,9 @@ export function CommandProtocols({
                     <button
                       data-testid="launch-confession-booth"
                       onClick={() => onLaunchOverlay("confession-booth")}
-                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#b87333]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                      className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#FF6B57]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                     >
-                      <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center shrink-0 text-[#b87333]">
+                      <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 flex items-center justify-center shrink-0 text-[#FF6B57]">
                         <Eye data-icon-tone="security" size={15} />
                       </div>
                       <div className="min-w-0">
@@ -1664,28 +1664,28 @@ export function CommandProtocols({
                     </button>
                   </>
                 )}
-                <DrawerFeatureLink icon={<Heart data-icon-tone="communication" size={15} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<Heart data-icon-tone="communication" size={15} />} label="Devotions" desc="Acts of service" href="/devotions" color="text-[#FF6B57]" />
                 <DrawerFeatureLink icon={<AlertTriangle data-icon-tone="crimson" size={15} />} label="Conflicts" desc="Dispute resolution" href="/conflicts" color="text-red-400" />
-                <DrawerFeatureLink icon={<FileSignature data-icon-tone="bronze" size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<BookOpen data-icon-tone="bronze" size={15} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<FileSignature data-icon-tone="neutral" size={15} />} label="Contracts" desc="Binding agreements" href="/contracts" color="text-[#FF6B57]" />
+                <DrawerFeatureLink icon={<BookOpen data-icon-tone="neutral" size={15} />} label="Journal" desc="Reflections & logs" href="/journal" color="text-[#FF6B57]" />
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Records & Growth" icon={<Award data-icon-tone="gold" size={15} className="text-[#d4a24e]" />}>
+            <FeatureDrawer title="Records & Growth" icon={<Award data-icon-tone="gold" size={15} className="text-[#FFB800]" />}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <DrawerFeatureLink icon={<Star data-icon-tone="gold" size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<Award data-icon-tone="gold" size={15} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#d4a24e]" />
-                <DrawerFeatureLink icon={<BarChart3 data-icon-tone="gold" size={15} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#e87640]" />
-                <DrawerFeatureLink icon={<Timer data-icon-tone="ember" size={15} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#e87640]" />
+                <DrawerFeatureLink icon={<Star data-icon-tone="gold" size={15} />} label="Ratings" desc="Performance scores" href="/ratings" color="text-[#FFB800]" />
+                <DrawerFeatureLink icon={<Award data-icon-tone="gold" size={15} />} label="Achievements" desc="Earned marks" href="/achievements" color="text-[#FFB800]" />
+                <DrawerFeatureLink icon={<BarChart3 data-icon-tone="neutral" size={15} />} label="Analytics" desc="Charts & insights" href="/analytics" color="text-[#FF6B57]" />
+                <DrawerFeatureLink icon={<Timer data-icon-tone="ember" size={15} />} label="Countdown" desc="Upcoming events" href="/countdown-events" color="text-[#FF6B57]" />
                 <DrawerFeatureLink icon={<Lock data-icon-tone="security" size={15} />} label="Protocol Lockbox" desc="Sealed orders" href="/protocol-lockbox" color="text-red-400" />
-                <DrawerFeatureLink icon={<GraduationCap data-icon-tone="gold" size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#b87333]" />
+                <DrawerFeatureLink icon={<GraduationCap data-icon-tone="neutral" size={15} />} label="Training Programs" desc="Multi-week curricula" href="/training-programs" color="text-[#FF6B57]" />
                 {onNavigate && (
                   <button
                     data-testid="drawer-link-ascension-path"
                     onClick={() => onNavigate("ascension-path")}
-                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#d4a24e]/50 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
+                    className="flex items-center gap-3 px-3 py-2.5 bg-zinc-950/70 border border-white/[0.06] rounded-lg hover:border-[#FFB800]/45 hover:bg-zinc-900/80 transition-colors cursor-pointer text-left"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/[0.06] flex items-center justify-center shrink-0 text-[#d4a24e]">
+                    <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/[0.06] flex items-center justify-center shrink-0 text-[#FFB800]">
                       <Crown data-icon-tone="gold" size={15} />
                     </div>
                     <div className="min-w-0">
@@ -1825,15 +1825,15 @@ export function CommandProtocols({
 
 function MetricCard({ label, value, sub, color, trend }: { label: string; value: string; sub: string; color: string; trend?: number[] }) {
   const colorMap: Record<string, { text: string; sparkColor: string }> = {
-    red: { text: "text-red-400", sparkColor: "#dc2626" },
-    crimson: { text: "text-red-500", sparkColor: "#b91c1c" },
-    blood: { text: "text-red-400", sparkColor: "#991b1b" },
-    dark: { text: "text-red-300", sparkColor: "#7f1d1d" },
-    rose: { text: "text-rose-400", sparkColor: "#e11d48" },
+    red: { text: "text-[#FF2A3C]", sparkColor: "#FF2A3C" },
+    crimson: { text: "text-[#FF2A3C]", sparkColor: "#FF2A3C" },
+    blood: { text: "text-[#FF2A3C]", sparkColor: "#FF2A3C" },
+    dark: { text: "text-[#FF2A3C]", sparkColor: "#FF2A3C" },
+    rose: { text: "text-[#FF6B57]", sparkColor: "#FF6B57" },
     slate: { text: "text-zinc-300", sparkColor: "#64748b" },
-    gold: { text: "text-[#d4a24e]", sparkColor: "#d4a24e" },
-    bronze: { text: "text-[#b87333]", sparkColor: "#b87333" },
-    ember: { text: "text-[#e87640]", sparkColor: "#e87640" },
+    gold: { text: "text-[#FFB800]", sparkColor: "#FFB800" },
+    bronze: { text: "text-[#FF6B57]", sparkColor: "#FF6B57" },
+    ember: { text: "text-[#FF6B57]", sparkColor: "#FF6B57" },
   };
   const c = colorMap[color] || colorMap.red;
 

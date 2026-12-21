@@ -172,7 +172,7 @@ export function InterrogationSetup({
           onChange={(e) => setTimeLimitPerQuestion(Number(e.target.value))}
           style={{
             width: "100%",
-            accentColor: "#7f1d1d",
+            accentColor: "#FF2A3C",
           }}
         />
         <div
@@ -204,7 +204,7 @@ export function InterrogationSetup({
             height: 24,
             borderRadius: 12,
             border: "none",
-            background: autoConsequence ? "#7f1d1d" : "#333",
+            background: autoConsequence ? "#FF2A3C" : "#333",
             position: "relative",
             cursor: "pointer",
             transition: "background 0.2s",
@@ -344,7 +344,7 @@ export function InterrogationSetup({
                 style={{
                   background: "none",
                   border: "none",
-                  color: "#7f1d1d",
+                  color: "#FF2A3C",
                   fontSize: 16,
                   cursor: "pointer",
                   padding: "4px 8px",
@@ -382,7 +382,7 @@ export function InterrogationSetup({
         }
         style={{
           width: "100%",
-          background: "#7f1d1d",
+          background: "#FF2A3C",
           border: "none",
           borderRadius: 4,
           padding: "14px 24px",
@@ -530,8 +530,8 @@ export function InterrogationMode({
 
   const getTimerColor = () => {
     if (timeRatio > 0.5) return "#94a3b8";
-    if (timeRatio > 0.25) return "#92400e";
-    return "#991b1b";
+    if (timeRatio > 0.25) return "#FFB800";
+    return "#FF2A3C";
   };
 
   const getTimerAnimation = () => {
@@ -546,7 +546,7 @@ export function InterrogationMode({
 
   const getFlashColor = () => {
     if (flash === "SUBMITTED") return "#94a3b8";
-    if (flash === "FAILED") return "#dc2626";
+    if (flash === "FAILED") return "#FF2A3C";
     return "transparent";
   };
 
@@ -852,7 +852,7 @@ export function InterrogationGrading({
                 border: grade === true
                   ? "1px solid #14532d"
                   : grade === false
-                    ? "1px solid #7f1d1d"
+                    ? "1px solid #FF2A3C"
                     : "1px solid #333",
               }}
             >
@@ -877,7 +877,7 @@ export function InterrogationGrading({
                   <span
                     style={{
                       fontSize: 10,
-                      color: "#92400e",
+                      color: "#FFB800",
                       textTransform: "uppercase",
                       letterSpacing: 1,
                       fontWeight: 700,
@@ -916,7 +916,7 @@ export function InterrogationGrading({
               <div
                 style={{
                   fontSize: 13,
-                  color: q.actualAnswer ? "#e2e8f0" : "#991b1b",
+                  color: q.actualAnswer ? "#e2e8f0" : "#FF2A3C",
                   marginBottom: 12,
                   padding: "8px 12px",
                   background: "#0a0a0a",
@@ -969,8 +969,8 @@ export function InterrogationGrading({
                     flex: 1,
                     padding: "10px 16px",
                     borderRadius: 4,
-                    border: grade === false ? "2px solid #7f1d1d" : "1px solid #333",
-                    background: grade === false ? "#7f1d1d" : "#0a0a0a",
+                    border: grade === false ? "2px solid #FF2A3C" : "1px solid #333",
+                    background: grade === false ? "rgba(255,42,60,.14)" : "#09090B",
                     color: grade === false ? "#e2e8f0" : "#64748b",
                     fontSize: 13,
                     fontWeight: 700,
@@ -996,7 +996,7 @@ export function InterrogationGrading({
         style={{
           width: "100%",
           marginTop: 24,
-          background: allGraded ? "#7f1d1d" : "#222",
+          background: allGraded ? "#FF2A3C" : "#222",
           border: "none",
           borderRadius: 4,
           padding: "14px 24px",
@@ -1089,8 +1089,8 @@ export function InterrogationResults({
               session.score >= 70
                 ? "#14532d"
                 : session.score >= 40
-                  ? "#92400e"
-                  : "#991b1b",
+                  ? "#FFB800"
+                  : "#FF2A3C",
             letterSpacing: 4,
           }}
         >
@@ -1124,10 +1124,10 @@ export function InterrogationResults({
                 borderRadius: 6,
                 padding: 16,
                 border: isHesitation
-                  ? "1px solid #92400e"
+                  ? "1px solid #FFB800"
                   : q.correct
                     ? "1px solid #14532d"
-                    : "1px solid #7f1d1d",
+                    : "1px solid #FF2A3C",
               }}
             >
               <div
@@ -1153,7 +1153,7 @@ export function InterrogationResults({
                       data-testid={`badge-hesitation-${i}`}
                       style={{
                         fontSize: 10,
-                        color: "#92400e",
+                        color: "#FFB800",
                         textTransform: "uppercase",
                         letterSpacing: 1,
                         fontWeight: 700,
@@ -1165,7 +1165,7 @@ export function InterrogationResults({
                   <span
                     style={{
                       fontSize: 11,
-                      color: q.correct ? "#14532d" : "#991b1b",
+                      color: q.correct ? "#14532d" : "#FF2A3C",
                       fontWeight: 700,
                       textTransform: "uppercase",
                       letterSpacing: 1,
@@ -1207,7 +1207,7 @@ export function InterrogationResults({
                   </span>
                   <span
                     style={{
-                      color: q.correct ? "#14532d" : "#991b1b",
+                      color: q.correct ? "#14532d" : "#FF2A3C",
                     }}
                   >
                     {q.actualAnswer || "—"}
@@ -1293,7 +1293,7 @@ export function InterrogationWaiting({
       <div
         style={{
           fontSize: 14,
-          color: "#991b1b",
+          color: "#FF2A3C",
           textTransform: "uppercase",
           letterSpacing: 3,
           marginBottom: 24,

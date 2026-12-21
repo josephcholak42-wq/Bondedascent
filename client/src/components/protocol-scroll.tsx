@@ -64,10 +64,10 @@ export function ProtocolScroll({ rituals, standingOrders, tasks, role, onComplet
   }, [activeOrders, recurringTasks]);
 
   const groups: { key: FrequencyGroup; label: string; icon: any; items: any[]; color: string }[] = [
-    { key: "daily", label: "Daily Rites", icon: Flame, items: dailyItems, color: "#e87640" },
-    { key: "weekly", label: "Weekly Protocols", icon: Repeat, items: weeklyItems, color: "#d4a24e" },
-    { key: "monthly", label: "Monthly Observances", icon: Clock, items: monthlyItems, color: "#b87333" },
-    { key: "standing", label: "Standing Orders", icon: Shield, items: standingItems, color: "#dc2626" },
+    { key: "daily", label: "Daily Rites", icon: Flame, items: dailyItems, color: "#FF6B57" },
+    { key: "weekly", label: "Weekly Protocols", icon: Repeat, items: weeklyItems, color: "#FF6B57" },
+    { key: "monthly", label: "Monthly Observances", icon: Clock, items: monthlyItems, color: "#FF6B57" },
+    { key: "standing", label: "Standing Orders", icon: Shield, items: standingItems, color: "#FF2A3C" },
   ];
 
   const totalItems = dailyItems.length + weeklyItems.length + monthlyItems.length + standingItems.length;
@@ -82,7 +82,7 @@ export function ProtocolScroll({ rituals, standingOrders, tasks, role, onComplet
     >
       <div className="px-4 py-3 border-b border-white/[0.06] flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <Scroll data-icon-tone="bronze" className="w-4 h-4 text-[#b87333]" />
+          <Scroll data-icon-tone="neutral" className="w-4 h-4 text-[#FF6B57]" />
           <div>
             <h2 className="text-sm font-semibold text-zinc-100 leading-tight">Protocol Scroll</h2>
             <p className="text-[11px] text-zinc-500">
@@ -93,7 +93,7 @@ export function ProtocolScroll({ rituals, standingOrders, tasks, role, onComplet
 
         {dailyItems.length > 0 && (
           <div className="text-xs text-zinc-400 bg-zinc-900 border border-white/[0.06] rounded-md px-2.5 py-1">
-            <span className={completedToday === dailyItems.length ? "text-[#d4a24e] font-semibold" : "text-zinc-200 font-semibold"}>
+            <span className={completedToday === dailyItems.length ? "text-[#FFB800] font-semibold" : "text-zinc-200 font-semibold"}>
               {completedToday}/{dailyItems.length}
             </span>
             <span className="text-zinc-500 ml-1">today</span>
@@ -200,7 +200,7 @@ function ScrollItem({
             </span>
           )}
           {isRitual && item.streak === "active" && item.missedCount === 0 && (
-            <span className="flex items-center gap-0.5 text-[11px] text-[#e87640]">
+            <span className="flex items-center gap-0.5 text-[11px] text-[#FF6B57]">
               <Flame data-icon-tone="ember" className="w-3 h-3" />
               streak
             </span>
@@ -210,7 +210,7 @@ function ScrollItem({
               className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${
                 item.priority === "critical"
                   ? "bg-red-950/70 text-red-400 border border-red-800/40"
-                  : "bg-[#451a03]/60 text-[#d4a24e] border border-[#92400e]/40"
+                  : "bg-[#FFB800]/10 text-[#FFB800] border border-[#FFB800]/30"
               }`}
             >
               {item.priority}

@@ -9,9 +9,9 @@ import { apiRequest } from '@/lib/queryClient';
 
 function intensityColor(intensity: number): string {
   if (intensity <= 3) return '#22c55e';
-  if (intensity <= 5) return '#d4a24e';
-  if (intensity <= 7) return '#e87640';
-  return '#dc2626';
+  if (intensity <= 5) return '#FFB800';
+  if (intensity <= 7) return '#FF6B57';
+  return '#FF2A3C';
 }
 
 function intensityLabel(intensity: number): string {
@@ -28,7 +28,7 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
   return (
     <div
       className="border rounded-lg overflow-hidden transition-all"
-      style={{ borderColor: expanded ? '#e87640' : '#1e293b', backgroundColor: expanded ? '#0f0805' : '#0a0a0a' }}
+      style={{ borderColor: expanded ? '#FF6B57' : 'rgba(248,249,250,.1)', backgroundColor: expanded ? '#141418' : '#09090B' }}
       data-testid={`beat-card-${index}`}
     >
       <button
@@ -38,7 +38,7 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
       >
         <div
           className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-          style={{ backgroundColor: '#431407', color: '#e87640' }}
+          style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }}
         >
           {index + 1}
         </div>
@@ -54,25 +54,25 @@ function BeatCard({ beat, index, totalBeats }: { beat: RoleplayBeat; index: numb
         <div className="px-4 pb-4 space-y-4">
           <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-3">
             <div className="flex items-center gap-2 mb-2">
-              <Sparkles data-icon-tone="ember" className="w-3.5 h-3.5" style={{ color: '#d4a24e' }} />
-              <span className="text-xs font-medium uppercase tracking-wider" style={{ color: '#d4a24e' }}>Mood</span>
+              <Sparkles data-icon-tone="gold" className="w-3.5 h-3.5" style={{ color: '#FFB800' }} />
+              <span className="text-xs font-medium uppercase tracking-wider" style={{ color: '#FFB800' }}>Mood</span>
             </div>
             <p className="text-slate-300 text-sm italic" data-testid={`beat-mood-${index}`}>{beat.mood}</p>
           </div>
 
           <div className="grid grid-cols-1 gap-3">
-            <div className="bg-[#0a0a0a] border border-red-900/30 rounded-lg p-3">
+            <div className="bg-[#141418] border border-[#FF2A3C]/25 rounded-lg p-3">
               <div className="flex items-center gap-2 mb-2">
-                <MessageSquareQuote data-icon-tone="communication" className="w-3.5 h-3.5 text-red-400" />
-                <span className="text-xs font-medium uppercase tracking-wider text-red-400">Dom Says</span>
+                <MessageSquareQuote data-icon-tone="communication" className="w-3.5 h-3.5 text-[#FF6B57]" />
+                <span className="text-xs font-medium uppercase tracking-wider text-[#FF6B57]">Dom Says</span>
               </div>
               <p className="text-slate-200 text-sm leading-relaxed" data-testid={`beat-dom-dialogue-${index}`}>{beat.domDialogue}</p>
             </div>
 
-            <div className="bg-[#0a0a0a] border border-red-900/30 rounded-lg p-3">
+            <div className="bg-[#141418] border border-[#FF2A3C]/25 rounded-lg p-3">
               <div className="flex items-center gap-2 mb-2">
-                <Hand data-icon-tone="bronze" className="w-3.5 h-3.5 text-red-400" />
-                <span className="text-xs font-medium uppercase tracking-wider text-red-400">Dom Does</span>
+                <Hand data-icon-tone="neutral" className="w-3.5 h-3.5 text-[#FF6B57]" />
+                <span className="text-xs font-medium uppercase tracking-wider text-[#FF6B57]">Dom Does</span>
               </div>
               <p className="text-slate-300 text-sm leading-relaxed" data-testid={`beat-dom-action-${index}`}>{beat.domAction}</p>
             </div>
@@ -168,7 +168,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
         <div className="flex items-center gap-2 mb-1">
           <span
             className="px-2 py-0.5 rounded text-xs font-medium"
-            style={{ backgroundColor: '#431407', color: '#e87640' }}
+            style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }}
             data-testid="text-detail-category"
           >
             {script.category}
@@ -193,7 +193,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
           onClick={() => deployMutation.mutate()}
           disabled={deployMutation.isPending || deployMutation.isSuccess}
           className="w-full text-white font-semibold"
-          style={{ backgroundColor: deployMutation.isSuccess ? '#166534' : '#e87640' }}
+          style={{ backgroundColor: deployMutation.isSuccess ? '#166534' : '#FF2A3C' }}
           data-testid="button-deploy-roleplay"
         >
           {deployMutation.isPending ? 'Deploying...' : deployMutation.isSuccess ? 'Deployed to Scene Scripts' : 'Deploy to My Scripts'}
@@ -202,14 +202,14 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-setting">
         <h3 className="text-white font-semibold text-sm mb-2 flex items-center gap-2">
-          <Theater data-icon-tone="ember" className="w-4 h-4" style={{ color: '#e87640' }} /> Setting
+          <Theater data-icon-tone="ember" className="w-4 h-4" style={{ color: '#FF6B57' }} /> Setting
         </h3>
         <p className="text-slate-300 text-sm leading-relaxed">{script.setting}</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-        <div className="bg-[#0a0a0a] border border-red-900/30 rounded-lg p-4" data-testid="section-dom-attire">
-          <h3 className="text-red-400 font-semibold text-sm mb-2 flex items-center gap-2">
+            <div className="bg-[#141418] border border-[#FF2A3C]/25 rounded-lg p-4" data-testid="section-dom-attire">
+          <h3 className="text-[#FF6B57] font-semibold text-sm mb-2 flex items-center gap-2">
             <Shirt data-icon-tone="bronze" className="w-4 h-4" /> Dom Wears
           </h3>
           <p className="text-slate-300 text-sm leading-relaxed">{script.domAttire}</p>
@@ -224,7 +224,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-4 mb-6" data-testid="section-props">
         <h3 className="text-white font-semibold text-sm mb-2 flex items-center gap-2">
-          <Package data-icon-tone="bronze" className="w-4 h-4" style={{ color: '#e87640' }} /> Props Needed
+          <Package data-icon-tone="neutral" className="w-4 h-4" style={{ color: '#FF6B57' }} /> Props Needed
         </h3>
         <div className="flex flex-wrap gap-2">
           {script.props.map((prop, i) => (
@@ -239,8 +239,8 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
         </div>
       </div>
 
-      <div className="bg-[#0a0a0a] border border-yellow-900/30 rounded-lg p-4 mb-6" data-testid="section-safety">
-        <h3 className="text-yellow-500 font-semibold text-sm mb-2 flex items-center gap-2">
+      <div className="bg-[#141418] border border-[#FFB800]/25 rounded-lg p-4 mb-6" data-testid="section-safety">
+        <h3 className="text-[#FFB800] font-semibold text-sm mb-2 flex items-center gap-2">
           <ShieldAlert data-icon-tone="crimson" className="w-4 h-4" /> Safety Notes
         </h3>
         <p className="text-slate-300 text-sm leading-relaxed">{script.safetyNotes}</p>
@@ -248,7 +248,7 @@ function ScriptDetail({ script, onBack }: { script: RoleplayScript; onBack: () =
 
       <div className="mb-4 flex items-center justify-between">
         <h2 className="text-white font-bold text-lg flex items-center gap-2">
-          <Users data-icon-tone="communication" className="w-5 h-5" style={{ color: '#e87640' }} /> Scene Breakdown
+          <Users data-icon-tone="communication" className="w-5 h-5" style={{ color: '#FF6B57' }} /> Scene Breakdown
         </h2>
         <Button
           variant="ghost"
@@ -322,7 +322,7 @@ export default function RoleplayLibraryPage() {
               ? 'text-white'
               : 'bg-slate-900 text-slate-400 border border-slate-700 hover:border-slate-500'
           }`}
-          style={selectedCategory === 'all' ? { backgroundColor: '#e87640' } : undefined}
+          style={selectedCategory === 'all' ? { backgroundColor: '#FF2A3C' } : undefined}
           data-testid="filter-all"
         >
           All
@@ -336,7 +336,7 @@ export default function RoleplayLibraryPage() {
                 ? 'text-white'
                 : 'bg-slate-900 text-slate-400 border border-slate-700 hover:border-slate-500'
             }`}
-            style={selectedCategory === cat ? { backgroundColor: '#e87640' } : undefined}
+            style={selectedCategory === cat ? { backgroundColor: '#FF2A3C' } : undefined}
             data-testid={`filter-${cat.toLowerCase()}`}
           >
             {cat}
@@ -348,7 +348,7 @@ export default function RoleplayLibraryPage() {
         {filtered.map((script) => (
           <div
             key={script.id}
-            className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-4 cursor-pointer hover:border-[#e87640]/40 transition-all active:scale-[0.99]"
+            className="bg-[#141418] border border-white/10 rounded-lg p-4 cursor-pointer hover:border-[#FF6B57]/40 transition-all active:scale-[0.99]"
             onClick={() => setSelectedScript(script)}
             data-testid={`card-roleplay-${script.id}`}
           >
@@ -360,7 +360,7 @@ export default function RoleplayLibraryPage() {
                 <div className="flex flex-wrap items-center gap-2 mt-1">
                   <span
                     className="px-2 py-0.5 rounded text-xs font-medium"
-                    style={{ backgroundColor: '#431407', color: '#e87640' }}
+                    style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }}
                   >
                     {script.category}
                   </span>
@@ -381,7 +381,7 @@ export default function RoleplayLibraryPage() {
             </p>
             <div className="flex items-center gap-3 mt-3 pt-3 border-t border-slate-800">
               <div className="flex items-center gap-1.5">
-                <Shirt data-icon-tone="bronze" className="w-3 h-3 text-red-400" />
+                <Shirt data-icon-tone="neutral" className="w-3 h-3 text-[#FF6B57]" />
                 <span className="text-slate-500 text-xs truncate max-w-[140px]">Dom: {script.domAttire.split('.')[0]}</span>
               </div>
               <div className="flex items-center gap-1.5">

@@ -11,11 +11,11 @@ import {
 import { Button } from "@/components/ui/button";
 
 const RARITY_COLORS: Record<string, string> = {
-  common: "#94a3b8",
-  uncommon: "#22c55e",
-  rare: "#3b82f6",
-  epic: "#a855f7",
-  legendary: "#f59e0b",
+  common: "#a6a6ad",
+  uncommon: "#FF6B57",
+  rare: "#FF2A3C",
+  epic: "#FF6B57",
+  legendary: "#FFB800",
 };
 
 export default function AdminPanel() {
@@ -91,10 +91,10 @@ export default function AdminPanel() {
     return (
       <div className="min-h-screen bg-[#030303] flex items-center justify-center">
         <div className="text-center">
-          <Shield data-icon-tone="neutral" size={48} className="text-red-500/30 mx-auto mb-4" />
-          <h1 className="text-xl font-black text-red-500 uppercase tracking-wider">Access Denied</h1>
+          <Shield data-icon-tone="neutral" size={48} className="text-[#FF2A3C]/40 mx-auto mb-4" />
+          <h1 className="text-xl font-black text-[#FF2A3C] uppercase tracking-wider">Access Denied</h1>
           <p className="text-slate-600 text-sm mt-2">Admin privileges required</p>
-          <Button onClick={() => navigate("/")} className="mt-4 bg-red-900/30 border border-red-500/30 text-red-400 hover:bg-red-900/50 cursor-pointer">
+          <Button onClick={() => navigate("/")} className="mt-4 bg-[#FF2A3C]/10 border border-[#FF2A3C]/30 text-[#FF6B57] hover:bg-[#FF2A3C]/15 cursor-pointer">
             Return to Dashboard
           </Button>
         </div>
@@ -113,11 +113,11 @@ export default function AdminPanel() {
 
   return (
     <div className="min-h-screen bg-[#030303] text-slate-300">
-      <div className="sticky top-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-red-500/20">
+      <div className="sticky top-0 z-50 bg-[#141418]/95 backdrop-blur-sm border-b border-[#FF2A3C]/20">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Shield data-icon-tone="neutral" size={20} className="text-red-500" />
-            <h1 className="text-sm font-black uppercase tracking-[0.2em] text-red-500" data-testid="admin-title">Master Admin</h1>
+            <Shield data-icon-tone="neutral" size={20} className="text-[#FF2A3C]" />
+            <h1 className="text-sm font-black uppercase tracking-[0.2em] text-[#FF2A3C]" data-testid="admin-title">Master Admin</h1>
           </div>
           <Button onClick={() => navigate("/")} className="bg-transparent border border-white/10 text-slate-500 hover:text-white text-xs cursor-pointer">
             Dashboard
@@ -133,7 +133,7 @@ export default function AdminPanel() {
                 onClick={() => setActiveTab(tab.key)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap cursor-pointer ${
                   activeTab === tab.key
-                    ? "bg-red-500/20 text-red-400 border border-red-500/30"
+                    ? "bg-[#FF2A3C]/12 text-[#FF6B57] border border-[#FF2A3C]/30"
                     : "text-slate-600 hover:text-slate-400 border border-transparent"
                 }`}
               >
@@ -148,9 +148,9 @@ export default function AdminPanel() {
       <div className="max-w-6xl mx-auto px-4 py-6">
         {activeTab === "controls" && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-red-500/20 bg-[#0a0a0a] overflow-hidden">
-              <div className="px-4 py-3 border-b border-red-500/10 bg-red-500/5">
-                <h2 className="text-xs font-black uppercase tracking-wider text-red-400">Global Controls</h2>
+            <div className="rounded-xl border border-[#FF2A3C]/20 bg-[#141418] overflow-hidden">
+              <div className="px-4 py-3 border-b border-[#FF2A3C]/10 bg-[#FF2A3C]/5">
+                <h2 className="text-xs font-black uppercase tracking-wider text-[#FF6B57]">Global Controls</h2>
               </div>
               <div className="p-4 space-y-4">
                 <div className="flex items-center justify-between p-3 rounded-lg bg-black/40 border border-white/5">
@@ -164,7 +164,7 @@ export default function AdminPanel() {
                     className="cursor-pointer"
                   >
                     {settings?.restrictionsEnabled ? (
-                      <ToggleRight data-icon-tone="neutral" size={36} className="text-red-500" />
+                      <ToggleRight data-icon-tone="neutral" size={36} className="text-[#FF2A3C]" />
                     ) : (
                       <ToggleLeft data-icon-tone="neutral" size={36} className="text-green-500" />
                     )}
@@ -181,7 +181,7 @@ export default function AdminPanel() {
                     className="cursor-pointer"
                   >
                     {settings?.maintenanceMode ? (
-                      <ToggleRight data-icon-tone="neutral" size={36} className="text-amber-500" />
+                      <ToggleRight data-icon-tone="neutral" size={36} className="text-[#FFB800]" />
                     ) : (
                       <ToggleLeft data-icon-tone="neutral" size={36} className="text-slate-600" />
                     )}
@@ -196,7 +196,7 @@ export default function AdminPanel() {
                       value={settings?.globalMessage || ""}
                       onChange={(e) => updateSettings.mutate({ globalMessage: e.target.value })}
                       placeholder="Broadcast message to all users..."
-                      className="flex-1 bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none focus:border-red-500/30"
+                      className="flex-1 bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none focus:border-[#FF6B57]/40"
                     />
                   </div>
                 </div>
@@ -216,14 +216,14 @@ export default function AdminPanel() {
                   <div key={u.id} className="p-3">
                     <div className="flex items-center justify-between cursor-pointer" onClick={() => setExpandedUser(expandedUser === u.id ? null : u.id)}>
                       <div className="flex items-center gap-3">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black ${u.role === "dom" ? "bg-red-900/40 text-red-400" : "bg-[#451a03]/40 text-[#b87333]"}`}>
+                        <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black bg-[#FF2A3C]/10 text-[#FF6B57]">
                           {u.username?.charAt(0).toUpperCase()}
                         </div>
                         <div>
                           <p className="text-sm font-bold text-white">{u.username}</p>
                           <p className="text-[9px] text-slate-600">
                             {u.role.toUpperCase()} · Level {u.levelOverride || u.level} · {u.xp} XP
-                            {u.isAdmin && <span className="ml-1 text-red-400">· ADMIN</span>}
+                            {u.isAdmin && <span className="ml-1 text-[#FF2A3C]">· ADMIN</span>}
                           </p>
                         </div>
                       </div>
@@ -255,27 +255,27 @@ export default function AdminPanel() {
                           <button
                             data-testid={`award-sticker-btn-${u.id}`}
                             onClick={() => setAwardTarget(awardTarget === u.id ? "" : u.id)}
-                            className="flex items-center gap-1 px-2 py-1 bg-[#d4a24e]/10 border border-[#d4a24e]/30 rounded text-[10px] text-[#d4a24e] hover:bg-[#d4a24e]/20 cursor-pointer"
+                            className="flex items-center gap-1 px-2 py-1 bg-[#FFB800]/10 border border-[#FFB800]/30 rounded text-[10px] text-[#FFB800] hover:bg-[#FFB800]/20 cursor-pointer"
                           >
                             <Gift data-icon-tone="gold" size={10} /> Award
                           </button>
                         </div>
                         {awardTarget === u.id && (
-                          <div className="mt-2 p-4 rounded-xl bg-[#0a0a0a] border border-[#d4a24e]/30 space-y-3" style={{ boxShadow: "0 0 20px rgba(212,162,78,0.08)" }}>
+                          <div className="mt-2 p-4 rounded-xl bg-[#141418] border border-[#FFB800]/30 space-y-3">
                             <div className="flex items-center justify-between">
-                              <p className="text-[11px] font-black text-[#d4a24e] uppercase tracking-wider">Award to {u.username}</p>
+                              <p className="text-[11px] font-black text-[#FFB800] uppercase tracking-wider">Award to {u.username}</p>
                               <div className="flex gap-1">
                                 <button
                                   data-testid="award-mode-stickers"
                                   onClick={() => setAwardMode("stickers")}
-                                  className={`px-3 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-all ${awardMode === "stickers" ? "bg-[#d4a24e]/20 text-[#d4a24e] border border-[#d4a24e]/40" : "bg-black/40 text-slate-500 border border-white/5 hover:text-slate-300"}`}
+                                  className={`px-3 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-all ${awardMode === "stickers" ? "bg-[#FFB800]/10 text-[#FFB800] border border-[#FFB800]/40" : "bg-black/40 text-slate-500 border border-white/5 hover:text-slate-300"}`}
                                 >
                                   Stickers ({(adminStickers as any[])?.length || 0})
                                 </button>
                                 <button
                                   data-testid="award-mode-trinkets"
                                   onClick={() => setAwardMode("trinkets")}
-                                  className={`px-3 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-all ${awardMode === "trinkets" ? "bg-[#b87333]/20 text-[#b87333] border border-[#b87333]/40" : "bg-black/40 text-slate-500 border border-white/5 hover:text-slate-300"}`}
+                                  className={`px-3 py-1 rounded-lg text-[10px] font-bold cursor-pointer transition-all ${awardMode === "trinkets" ? "bg-[#FF6B57]/10 text-[#FF6B57] border border-[#FF6B57]/35" : "bg-black/40 text-slate-500 border border-white/5 hover:text-slate-300"}`}
                                 >
                                   Trinkets ({(adminTrinkets as any[])?.length || 0})
                                 </button>
@@ -449,27 +449,27 @@ export default function AdminPanel() {
         {activeTab === "stickers" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-black uppercase tracking-wider text-[#d4a24e]">Sticker Library ({(adminStickers as any[])?.length || 0})</h2>
+              <h2 className="text-xs font-black uppercase tracking-wider text-[#FFB800]">Sticker Library ({(adminStickers as any[])?.length || 0})</h2>
               <button
                 data-testid="add-sticker-btn"
                 onClick={() => setShowNewSticker(!showNewSticker)}
-                className="flex items-center gap-1 px-3 py-1.5 bg-[#d4a24e]/10 border border-[#d4a24e]/30 rounded-lg text-[10px] font-bold text-[#d4a24e] hover:bg-[#d4a24e]/20 cursor-pointer"
+                className="flex items-center gap-1 px-3 py-1.5 bg-[#FFB800]/10 border border-[#FFB800]/30 rounded-lg text-[10px] font-bold text-[#FFB800] hover:bg-[#FFB800]/20 cursor-pointer"
               >
                 <Plus data-icon-tone="neutral" size={12} /> Add Sticker
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
-              <select value={stickerCatFilter} onChange={e => setStickerCatFilter(e.target.value)} className="bg-black/60 border border-[#d4a24e]/20 rounded-lg px-2 py-1 text-[10px] text-[#d4a24e] outline-none cursor-pointer">
+              <select value={stickerCatFilter} onChange={e => setStickerCatFilter(e.target.value)} className="bg-black/60 border border-[#FFB800]/20 rounded-lg px-2 py-1 text-[10px] text-[#FFB800] outline-none cursor-pointer">
                 <option value="all">All Categories</option>
                 {["obedience", "discipline", "praise", "tasks", "intimacy", "endurance", "rituals", "attitude", "scenes", "communication", "special"].map(c => <option key={c} value={c}>{c}</option>)}
               </select>
-              <select value={stickerRarityFilter} onChange={e => setStickerRarityFilter(e.target.value)} className="bg-black/60 border border-[#d4a24e]/20 rounded-lg px-2 py-1 text-[10px] text-[#d4a24e] outline-none cursor-pointer">
+              <select value={stickerRarityFilter} onChange={e => setStickerRarityFilter(e.target.value)} className="bg-black/60 border border-[#FFB800]/20 rounded-lg px-2 py-1 text-[10px] text-[#FFB800] outline-none cursor-pointer">
                 <option value="all">All Rarities</option>
                 {["common", "uncommon", "rare", "epic", "legendary"].map(r => <option key={r} value={r}>{r}</option>)}
               </select>
             </div>
             {showNewSticker && (
-              <div className="rounded-xl border border-[#d4a24e]/20 bg-[#0a0a0a] p-4 space-y-3">
+              <div className="rounded-xl border border-[#FFB800]/20 bg-[#141418] p-4 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <input value={newStickerForm.name} onChange={e => setNewStickerForm(f => ({ ...f, name: e.target.value }))} placeholder="Name" className="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
                   <input value={newStickerForm.emoji} onChange={e => setNewStickerForm(f => ({ ...f, emoji: e.target.value }))} placeholder="Emoji" className="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
@@ -481,7 +481,7 @@ export default function AdminPanel() {
                   </select>
                 </div>
                 <input value={newStickerForm.description} onChange={e => setNewStickerForm(f => ({ ...f, description: e.target.value }))} placeholder="Description" className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
-                <Button onClick={() => createSticker.mutate(newStickerForm)} disabled={!newStickerForm.name || !newStickerForm.emoji} className="bg-[#d4a24e]/20 border border-[#d4a24e]/30 text-[#d4a24e] hover:bg-[#d4a24e]/30 cursor-pointer">
+                <Button onClick={() => createSticker.mutate(newStickerForm)} disabled={!newStickerForm.name || !newStickerForm.emoji} className="bg-[#FF2A3C] text-[#F8F9FA] hover:bg-[#FF6B57] cursor-pointer">
                   Create Sticker
                 </Button>
               </div>
@@ -489,7 +489,7 @@ export default function AdminPanel() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
               {(adminStickers as any[])?.filter((s: any) => (stickerCatFilter === "all" || s.category === stickerCatFilter) && (stickerRarityFilter === "all" || s.rarity === stickerRarityFilter)).map((s: any) => (
                 <div key={s.id} className="rounded-xl border bg-[#0a0a0a] p-3 relative group" style={{ borderColor: RARITY_COLORS[s.rarity] + "30" }}>
-                  <button onClick={() => deleteSticker.mutate(s.id)} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"><Trash2 data-icon-tone="crimson" size={12} className="text-red-500/50 hover:text-red-500" /></button>
+                    <button onClick={() => deleteSticker.mutate(s.id)} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"><Trash2 data-icon-tone="crimson" size={12} className="text-[#FF2A3C]/60 hover:text-[#FF2A3C]" /></button>
                   <div className="text-2xl mb-1">{s.emoji}</div>
                   <p className="text-xs font-bold text-white">{s.name}</p>
                   <p className="text-[9px] mt-0.5" style={{ color: RARITY_COLORS[s.rarity] }}>{s.rarity} · {s.category}</p>
@@ -503,23 +503,23 @@ export default function AdminPanel() {
         {activeTab === "trinkets" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-black uppercase tracking-wider text-[#b87333]">Trinket Library ({(adminTrinkets as any[])?.length || 0})</h2>
+              <h2 className="text-xs font-black uppercase tracking-wider text-[#FF6B57]">Trinket Library ({(adminTrinkets as any[])?.length || 0})</h2>
               <button
                 data-testid="add-trinket-btn"
                 onClick={() => setShowNewTrinket(!showNewTrinket)}
-                className="flex items-center gap-1 px-3 py-1.5 bg-[#b87333]/10 border border-[#b87333]/30 rounded-lg text-[10px] font-bold text-[#b87333] hover:bg-[#b87333]/20 cursor-pointer"
+                className="flex items-center gap-1 px-3 py-1.5 bg-[#FF6B57]/10 border border-[#FF6B57]/30 rounded-lg text-[10px] font-bold text-[#FF6B57] hover:bg-[#FF6B57]/20 cursor-pointer"
               >
                 <Plus data-icon-tone="neutral" size={12} /> Add Trinket
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
-              <select value={trinketRarityFilter} onChange={e => setTrinketRarityFilter(e.target.value)} className="bg-black/60 border border-[#b87333]/20 rounded-lg px-2 py-1 text-[10px] text-[#b87333] outline-none cursor-pointer">
+              <select value={trinketRarityFilter} onChange={e => setTrinketRarityFilter(e.target.value)} className="bg-black/60 border border-[#FF6B57]/20 rounded-lg px-2 py-1 text-[10px] text-[#FF6B57] outline-none cursor-pointer">
                 <option value="all">All Rarities</option>
                 {["common", "uncommon", "rare", "epic", "legendary"].map(r => <option key={r} value={r}>{r}</option>)}
               </select>
             </div>
             {showNewTrinket && (
-              <div className="rounded-xl border border-[#b87333]/20 bg-[#0a0a0a] p-4 space-y-3">
+              <div className="rounded-xl border border-[#FF6B57]/20 bg-[#141418] p-4 space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <input value={newTrinketForm.name} onChange={e => setNewTrinketForm(f => ({ ...f, name: e.target.value }))} placeholder="Name" className="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
                   <input value={newTrinketForm.imageEmoji} onChange={e => setNewTrinketForm(f => ({ ...f, imageEmoji: e.target.value }))} placeholder="Emoji icon" className="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
@@ -535,7 +535,7 @@ export default function AdminPanel() {
                 </div>
                 <input value={newTrinketForm.description} onChange={e => setNewTrinketForm(f => ({ ...f, description: e.target.value }))} placeholder="Description" className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
                 <input value={newTrinketForm.profileReward} onChange={e => setNewTrinketForm(f => ({ ...f, profileReward: e.target.value }))} placeholder="Profile reward description" className="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-700 outline-none" />
-                <Button onClick={() => createTrinket.mutate(newTrinketForm)} disabled={!newTrinketForm.name || !newTrinketForm.imageEmoji} className="bg-[#b87333]/20 border border-[#b87333]/30 text-[#b87333] hover:bg-[#b87333]/30 cursor-pointer">
+                <Button onClick={() => createTrinket.mutate(newTrinketForm)} disabled={!newTrinketForm.name || !newTrinketForm.imageEmoji} className="bg-[#FF2A3C] text-[#F8F9FA] hover:bg-[#FF6B57] cursor-pointer">
                   Create Trinket
                 </Button>
               </div>
@@ -557,7 +557,7 @@ export default function AdminPanel() {
                     }}
                   >
                     {isLeg && <div className="absolute inset-0 pointer-events-none" style={{ background: `conic-gradient(from 0deg, transparent, ${rc}08, transparent, ${rc}06, transparent)`, animation: "spin 8s linear infinite" }} />}
-                    <button onClick={() => deleteTrinket.mutate(t.id)} className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20"><Trash2 data-icon-tone="crimson" size={12} className="text-red-500/50 hover:text-red-500" /></button>
+                    <button onClick={() => deleteTrinket.mutate(t.id)} className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20"><Trash2 data-icon-tone="crimson" size={12} className="text-[#FF2A3C]/60 hover:text-[#FF2A3C]" /></button>
                     <div className="relative z-10 p-4">
                       <div className="flex items-center gap-3 mb-3">
                         <div
@@ -607,10 +607,10 @@ export default function AdminPanel() {
           <div className="space-y-4">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
-                { label: "Total Users", value: (activityStats as any)?.totalUsers || 0, color: "#dc2626" },
-                { label: "Active Pairs", value: Math.floor(((activityStats as any)?.activeUsers || 0) / 2), color: "#d4a24e" },
-                { label: "Total XP", value: (activityStats as any)?.totalXp || 0, color: "#e87640" },
-                { label: "Avg Level", value: (activityStats as any)?.averageLevel || 1, color: "#b87333" },
+                { label: "Total Users", value: (activityStats as any)?.totalUsers || 0, color: "#FF2A3C" },
+                { label: "Active Pairs", value: Math.floor(((activityStats as any)?.activeUsers || 0) / 2), color: "#FFB800" },
+                { label: "Total XP", value: (activityStats as any)?.totalXp || 0, color: "#FF6B57" },
+                { label: "Avg Level", value: (activityStats as any)?.averageLevel || 1, color: "#FF6B57" },
               ].map(stat => (
                 <div key={stat.label} className="rounded-xl border bg-[#0a0a0a] p-4" style={{ borderColor: stat.color + "30" }}>
                   <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: stat.color + "80" }}>{stat.label}</p>

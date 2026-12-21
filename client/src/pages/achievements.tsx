@@ -5,18 +5,18 @@ import { Button } from '@/components/ui/button';
 import { useAchievements, useAuth } from '@/lib/hooks';
 
 const tierConfig: Record<string, { color: string; border: string; glow: string }> = {
-  bronze: { color: 'text-[#b87333]', border: 'border-[#78350f]', glow: 'shadow-[0_0_12px_rgba(120,53,15,0.5)]' },
+  bronze: { color: 'text-[#FF6B57]', border: 'border-[#FF6B57]/40', glow: 'shadow-[0_0_12px_rgba(255,107,87,0.15)]' },
   silver: { color: 'text-slate-300', border: 'border-slate-400', glow: 'shadow-[0_0_12px_rgba(203,213,225,0.4)]' },
-  gold: { color: 'text-[#d4a24e]', border: 'border-[#92400e]', glow: 'shadow-[0_0_12px_rgba(180,120,40,0.5)]' },
-  platinum: { color: 'text-red-400', border: 'border-red-700', glow: 'shadow-[0_0_12px_rgba(220,38,38,0.5)]' },
+  gold: { color: 'text-[#FFB800]', border: 'border-[#FFB800]/40', glow: 'shadow-[0_0_12px_rgba(255,184,0,0.15)]' },
+  platinum: { color: 'text-[#FF2A3C]', border: 'border-[#FF2A3C]/40', glow: 'shadow-[0_0_12px_rgba(255,42,60,0.15)]' },
   diamond: { color: 'text-[#c4b5a0]', border: 'border-[#a89480]', glow: 'shadow-[0_0_12px_rgba(196,181,160,0.4)]' },
 };
 
 const tierIcons: Record<string, React.ReactNode> = {
-  bronze: <Medal data-icon-tone="gold" size={28} className="text-[#b87333]" />,
+  bronze: <Medal data-icon-tone="ember" size={28} className="text-[#FF6B57]" />,
   silver: <Star data-icon-tone="gold" size={28} className="text-slate-300" />,
-  gold: <Trophy data-icon-tone="gold" size={28} className="text-[#d4a24e]" />,
-  platinum: <Award data-icon-tone="gold" size={28} className="text-red-400" />,
+  gold: <Trophy data-icon-tone="gold" size={28} className="text-[#FFB800]" />,
+  platinum: <Award data-icon-tone="gold" size={28} className="text-[#FF2A3C]" />,
   diamond: <Award data-icon-tone="gold" size={28} className="text-[#c4b5a0]" />,
 };
 
@@ -30,7 +30,7 @@ export default function AchievementsPage() {
       <PageBreadcrumb current="Achievements" />
 
       <div className="flex items-center gap-3 mb-8">
-        <Award data-icon-tone="gold" className="text-red-600" size={28} />
+        <Award data-icon-tone="gold" className="text-[#FF2A3C]" size={28} />
         <h1 className="text-2xl font-bold text-white uppercase tracking-tighter">Achievements</h1>
         <p className="text-xs text-slate-500 mt-1">{userRole === 'dom' ? 'Milestones earned through authority' : 'Milestones earned through devotion'}</p>
       </div>

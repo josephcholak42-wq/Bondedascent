@@ -22,9 +22,9 @@ const CATEGORIES = ['warmup', 'impact', 'sensory', 'roleplay', 'bondage', 'proto
 const TONES = ['calm', 'tension', 'intense', 'release'];
 
 function intensityColor(intensity: number): string {
-  if (intensity <= 3) return '#1e293b';
-  if (intensity <= 6) return '#92400e';
-  return '#dc2626';
+  if (intensity <= 3) return '#141418';
+  if (intensity <= 6) return '#FF6B57';
+  return '#FF2A3C';
 }
 
 function seriousnessLabel(level: number): string {
@@ -36,9 +36,8 @@ function seriousnessLabel(level: number): string {
 }
 
 function seriousnessColor(level: number): string {
-  if (level <= 3) return '#9f1239';
-  if (level <= 6) return '#dc2626';
-  return '#dc2626';
+  if (level <= 3) return '#FF6B57';
+  return '#FF2A3C';
 }
 
 export default function SceneScriptsPage() {
@@ -383,14 +382,14 @@ export default function SceneScriptsPage() {
             <p className="text-white text-4xl font-bold mb-6" data-testid="preview-instruction">
               {step.instruction || '(no instruction)'}
             </p>
-            <div className="text-6xl font-mono text-red-500 mb-6" data-testid="preview-countdown">
+          <div className="text-6xl font-mono text-[#FF2A3C] mb-6" data-testid="preview-countdown">
               {countdown}s
             </div>
             {step.ambientTone && (
               <p className="text-slate-400 italic" data-testid="preview-tone">Tone: {step.ambientTone}</p>
             )}
           </div>
-          <div className="w-full h-4 rounded-full overflow-hidden mb-8" style={{ backgroundColor: '#1e293b' }}>
+          <div className="w-full h-4 rounded-full overflow-hidden mb-8" style={{ backgroundColor: '#141418' }}>
             <div
               className="h-full transition-all duration-300 rounded-full"
               style={{
@@ -445,7 +444,7 @@ export default function SceneScriptsPage() {
           <ArrowLeft data-icon-tone="neutral" className="w-4 h-4 mr-2" /> Back to Scripts
         </Button>
 
-        <h1 className="text-2xl font-bold mb-1" style={{ color: '#e87640' }} data-testid="text-library-title">Pre-Built Scene Scripts</h1>
+        <h1 className="text-2xl font-bold mb-1" style={{ color: '#FF6B57' }} data-testid="text-library-title">Pre-Built Scene Scripts</h1>
         <p className="text-slate-400 text-sm mb-6">Step-by-step scene outlines ready to follow. Deploy one to load it into your scripts.</p>
 
         <div className="flex gap-3 mb-6">
@@ -476,15 +475,15 @@ export default function SceneScriptsPage() {
           {filteredScripts.map((script, idx) => (
             <div
               key={idx}
-              className="bg-[#0a0a0a] border rounded-lg p-5 hover:border-[#e87640]/40 transition-colors"
-              style={{ borderColor: '#1e293b' }}
+              className="bg-[#141418] border rounded-lg p-5 hover:border-[#FF6B57]/40 transition-colors"
+              style={{ borderColor: 'rgba(248,249,250,.1)' }}
               data-testid={`prebuilt-card-${idx}`}
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h3 className="text-white font-semibold text-lg" data-testid={`prebuilt-name-${idx}`}>{script.name}</h3>
                   <div className="flex gap-3 mt-1 text-sm">
-                    <span className="px-2 py-0.5 rounded text-xs font-medium" style={{ backgroundColor: '#431407', color: '#e87640' }} data-testid={`prebuilt-category-${idx}`}>{script.category}</span>
+                    <span className="px-2 py-0.5 rounded text-xs font-medium" style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }} data-testid={`prebuilt-category-${idx}`}>{script.category}</span>
                     <span className="text-slate-400" data-testid={`prebuilt-duration-${idx}`}>{script.duration}</span>
                     <span className="text-slate-400">Intensity: {script.intensity}/10</span>
                   </div>
@@ -492,7 +491,7 @@ export default function SceneScriptsPage() {
                 <Button
                   onClick={() => handleDeployPrebuilt(script)}
                   className="text-white text-sm"
-                  style={{ backgroundColor: '#e87640' }}
+                  style={{ backgroundColor: '#FF2A3C' }}
                   data-testid={`button-deploy-${idx}`}
                 >
                   Deploy
@@ -502,8 +501,8 @@ export default function SceneScriptsPage() {
               <div className="space-y-1">
                 {script.steps.map((step, si) => (
                   <div key={si} className="flex items-start gap-2 text-sm" data-testid={`prebuilt-step-${idx}-${si}`}>
-                    <span className="text-[#e87640] font-mono text-xs mt-0.5 w-5 shrink-0">{si + 1}.</span>
-                    <span className="text-slate-300 font-medium shrink-0" style={{ color: '#d4a24e' }}>[{step.phase}]</span>
+                    <span className="text-[#FF6B57] font-mono text-xs mt-0.5 w-5 shrink-0">{si + 1}.</span>
+                    <span className="text-slate-300 font-medium shrink-0" style={{ color: '#FFB800' }}>[{step.phase}]</span>
                     <span className="text-slate-400 flex-1">{step.instruction}</span>
                     <span className="text-slate-500 text-xs shrink-0">{step.durationNote}</span>
                   </div>
@@ -595,7 +594,7 @@ export default function SceneScriptsPage() {
                   className="h-full rounded-full transition-all"
                   style={{
                     width: `${(intensityLevel / 10) * 100}%`,
-                    background: `linear-gradient(to right, #1e293b, #92400e, #dc2626)`,
+                    background: `linear-gradient(to right, #141418, #FF6B57, #FF2A3C)`,
                   }}
                 />
                 <input
@@ -619,7 +618,7 @@ export default function SceneScriptsPage() {
                   className="h-full rounded-full transition-all"
                   style={{
                     width: `${(seriousnessLevel / 10) * 100}%`,
-                    background: `linear-gradient(to right, #d4a24e, #e87640, #dc2626)`,
+                    background: `linear-gradient(to right, #FFB800, #FF6B57, #FF2A3C)`,
                   }}
                 />
                 <input
@@ -639,13 +638,13 @@ export default function SceneScriptsPage() {
             <div>
               <label className="text-xs text-slate-400 block mb-2">Bind to Play Session</label>
               {playSessionId && linkedSession ? (
-                <div className="flex items-center gap-2 bg-slate-900 border border-[#e87640]/30 rounded-lg p-3" data-testid="linked-session">
-                  <Link2 data-icon-tone="communication" className="w-4 h-4 shrink-0" style={{ color: '#e87640' }} />
+                <div className="flex items-center gap-2 bg-[#141418] border border-[#FF6B57]/30 rounded-lg p-3" data-testid="linked-session">
+                  <Link2 data-icon-tone="communication" className="w-4 h-4 shrink-0" style={{ color: '#FF6B57' }} />
                   <span className="text-white text-sm flex-1">{linkedSession.title || 'Untitled Session'}</span>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-slate-400 hover:text-red-400 h-7 px-2"
+                    className="text-slate-400 hover:text-[#FF2A3C] h-7 px-2"
                     onClick={() => { setPlaySessionId(null); setTimeout(handleSaveHeader, 0); }}
                     data-testid="button-unlink-session"
                   >
@@ -673,8 +672,8 @@ export default function SceneScriptsPage() {
           <h2 className="text-white font-semibold text-lg">Steps ({steps.length})</h2>
           <Button
             onClick={handleAddStep}
-            className="text-white"
-            style={{ backgroundColor: '#e87640' }}
+            className="text-[#F8F9FA]"
+            style={{ backgroundColor: '#FF2A3C' }}
             data-testid="button-add-step"
           >
             <Plus data-icon-tone="neutral" className="w-4 h-4 mr-1" /> ADD STEP
@@ -716,7 +715,7 @@ export default function SceneScriptsPage() {
                 </div>
                 <button
                   onClick={() => handleDeleteStep(index)}
-                  className="text-slate-500 hover:text-red-500 mt-1"
+                  className="text-slate-500 hover:text-[#FF2A3C] mt-1"
                   data-testid={`button-delete-step-${index}`}
                 >
                   <X data-icon-tone="neutral" className="w-4 h-4" />
@@ -742,7 +741,7 @@ export default function SceneScriptsPage() {
                       className="h-full rounded-full transition-all"
                       style={{
                         width: `${(step.intensity / 10) * 100}%`,
-                        background: `linear-gradient(to right, #1e293b, #92400e, #dc2626)`,
+                        background: `linear-gradient(to right, #141418, #FF6B57, #FF2A3C)`,
                       }}
                     />
                     <input
@@ -813,14 +812,14 @@ export default function SceneScriptsPage() {
           <Button
             onClick={handleMarkReady}
             className="text-white flex-1"
-            style={{ backgroundColor: '#e87640' }}
+            style={{ backgroundColor: '#FF2A3C' }}
             data-testid="button-mark-ready"
           >
             <Check data-icon-tone="neutral" className="w-4 h-4 mr-1" /> MARK READY
           </Button>
           <Button
             onClick={() => { window.location.href = '/play-sessions'; }}
-            className="bg-red-700 hover:bg-red-600 text-white flex-1"
+            className="bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] flex-1"
             data-testid="button-execute"
           >
             <Play data-icon-tone="ember" className="w-4 h-4 mr-1" /> EXECUTE
@@ -839,7 +838,7 @@ export default function SceneScriptsPage() {
           <Button
             onClick={() => setView('library')}
             className="text-white"
-            style={{ backgroundColor: '#431407', borderColor: '#e87640', borderWidth: 1 }}
+            style={{ backgroundColor: 'rgba(255,107,87,.12)', borderColor: '#FF6B57', borderWidth: 1 }}
             data-testid="button-open-library"
           >
             <BookOpen data-icon-tone="bronze" className="w-4 h-4 mr-1" /> PRE-BUILT
@@ -847,7 +846,7 @@ export default function SceneScriptsPage() {
           <Button
             onClick={handleCreate}
             className="text-white"
-            style={{ backgroundColor: '#e87640' }}
+            style={{ backgroundColor: '#FF2A3C' }}
             data-testid="button-create-script"
           >
             <Plus data-icon-tone="neutral" className="w-4 h-4 mr-1" /> CREATE
@@ -861,7 +860,7 @@ export default function SceneScriptsPage() {
           <Button
             onClick={() => setView('library')}
             className="text-white"
-            style={{ backgroundColor: '#e87640' }}
+            style={{ backgroundColor: '#FF2A3C' }}
             data-testid="button-browse-library"
           >
             <BookOpen data-icon-tone="bronze" className="w-4 h-4 mr-1" /> Browse Pre-Built Scripts
@@ -874,7 +873,7 @@ export default function SceneScriptsPage() {
             return (
               <div
                 key={script.id}
-                className="bg-[#0a0a0a] border border-slate-800 rounded-lg p-4 cursor-pointer hover:border-[#e87640]/40 transition-colors"
+                className="bg-[#141418] border border-white/[0.08] rounded-lg p-4 cursor-pointer hover:border-[#FF6B57]/40 transition-colors"
                 onClick={() => handleOpenScript(script)}
                 data-testid={`card-script-${script.id}`}
               >
@@ -888,7 +887,7 @@ export default function SceneScriptsPage() {
                         <span data-testid={`text-duration-${script.id}`}>{script.estimatedDuration} min</span>
                       ) : null}
                       {script.category && (
-                        <span className="px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: '#431407', color: '#e87640' }} data-testid={`text-category-${script.id}`}>{script.category}</span>
+                        <span className="px-1.5 py-0.5 rounded text-xs" style={{ backgroundColor: 'rgba(255,107,87,.12)', color: '#FF6B57' }} data-testid={`text-category-${script.id}`}>{script.category}</span>
                       )}
                       <span className="text-xs" style={{ color: intensityColor(script.intensityLevel) }}>
                         Int: {script.intensityLevel}/10
@@ -901,7 +900,7 @@ export default function SceneScriptsPage() {
                       <p className="text-slate-500 text-xs mt-1 truncate" data-testid={`text-goal-${script.id}`}>Goal: {script.goal}</p>
                     )}
                     {session && (
-                      <div className="flex items-center gap-1 mt-1 text-xs" style={{ color: '#e87640' }} data-testid={`text-linked-${script.id}`}>
+                      <div className="flex items-center gap-1 mt-1 text-xs" style={{ color: '#FF6B57' }} data-testid={`text-linked-${script.id}`}>
                         <Link2 data-icon-tone="communication" className="w-3 h-3" /> Linked: {session.title || 'Untitled Session'}
                       </div>
                     )}
@@ -913,14 +912,14 @@ export default function SceneScriptsPage() {
                           ? 'text-white'
                           : 'bg-slate-800 text-slate-400'
                       }`}
-                      style={script.status === 'ready' ? { backgroundColor: '#e87640' } : undefined}
+                      style={script.status === 'ready' ? { backgroundColor: '#FFB800', color: '#09090B' } : undefined}
                       data-testid={`status-badge-${script.id}`}
                     >
                       {script.status}
                     </span>
                     <button
                       onClick={(e) => { e.stopPropagation(); deleteScript.mutate(script.id); }}
-                      className="text-slate-600 hover:text-red-500 p-1"
+                      className="text-slate-600 hover:text-[#FF2A3C] p-1"
                       data-testid={`button-delete-script-${script.id}`}
                     >
                       <X data-icon-tone="neutral" className="w-4 h-4" />

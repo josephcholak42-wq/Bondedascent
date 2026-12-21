@@ -31,11 +31,11 @@ const STREAK_ICONS: Record<string, string> = {
 
 const FLAME_CONFIGS: Record<number, { color: string; glowColor: string; size: number; animClass: string }> = {
   0: { color: "#4a4a4a", glowColor: "rgba(74,74,74,0.2)", size: 16, animClass: "flame-extinguished" },
-  1: { color: "#991b1b", glowColor: "rgba(153,27,27,0.4)", size: 18, animClass: "flame-ember" },
-  2: { color: "#dc2626", glowColor: "rgba(220,38,38,0.5)", size: 20, animClass: "flame-flicker" },
-  3: { color: "#ea580c", glowColor: "rgba(234,88,12,0.5)", size: 22, animClass: "flame-blaze" },
-  4: { color: "#f59e0b", glowColor: "rgba(245,158,11,0.6)", size: 24, animClass: "flame-inferno" },
-  5: { color: "#fef3c7", glowColor: "rgba(254,243,199,0.7)", size: 26, animClass: "flame-whitehot" },
+  1: { color: "#FF2A3C", glowColor: "rgba(255,42,60,0.24)", size: 18, animClass: "flame-ember" },
+  2: { color: "#FF6B57", glowColor: "rgba(255,107,87,0.24)", size: 20, animClass: "flame-flicker" },
+  3: { color: "#FF6B57", glowColor: "rgba(255,107,87,0.5)", size: 22, animClass: "flame-blaze" },
+  4: { color: "#FFB800", glowColor: "rgba(255,184,0,0.2)", size: 24, animClass: "flame-inferno" },
+  5: { color: "#F8F9FA", glowColor: "rgba(248,249,250,0.7)", size: 26, animClass: "flame-whitehot" },
 };
 
 export function DevotionFlames({ flames }: { flames: FlameData[] }) {

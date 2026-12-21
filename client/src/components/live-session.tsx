@@ -29,9 +29,9 @@ const PHASES = ["WARM-UP", "MAIN", "COOLDOWN", "AFTERCARE"] as const;
 
 const PHASE_CONFIG: Record<string, { color: string; glow: string; label: string; subtext: string }> = {
   "WARM-UP": { color: "#94a3b8", glow: "rgba(148,163,184,0.2)", label: "WARM-UP", subtext: "Prepare yourself" },
-  "MAIN": { color: "#dc2626", glow: "rgba(220,38,38,0.4)", label: "MAIN", subtext: "Submit" },
-  "COOLDOWN": { color: "#b87333", glow: "rgba(184,115,51,0.3)", label: "COOLDOWN", subtext: "Ease down" },
-  "AFTERCARE": { color: "#d4a24e", glow: "rgba(212,162,78,0.3)", label: "AFTERCARE", subtext: "You are held" },
+  "MAIN": { color: "#FF2A3C", glow: "rgba(255,42,60,0.28)", label: "MAIN", subtext: "Submit" },
+  "COOLDOWN": { color: "#FF6B57", glow: "rgba(255,107,87,0.22)", label: "COOLDOWN", subtext: "Ease down" },
+  "AFTERCARE": { color: "#FFB800", glow: "rgba(255,184,0,0.2)", label: "AFTERCARE", subtext: "You are held" },
 };
 
 interface InstructionEntry {
@@ -194,18 +194,18 @@ export default function LiveSession({
         `}</style>
         <div style={{ animation: "session-end-fade 0.8s ease-out" }} className="text-center max-w-md">
           <div className="text-2xl font-bold tracking-[0.2em] uppercase mb-2"
-            style={{ fontFamily: "'Playfair Display', serif", color: "#d4a24e", textShadow: "0 0 20px rgba(212,162,78,0.3)" }}>
+            style={{ fontFamily: "'Playfair Display', serif", color: "#FFB800" }}>
             Session Complete
           </div>
           <p className="text-slate-500 text-sm mb-8 tracking-wider">{formatElapsed(elapsed)} elapsed</p>
-          <div className="w-32 h-[1px] mx-auto mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(212,162,78,0.4), transparent)" }} />
+          <div className="w-32 h-[1px] mx-auto mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(255,184,0,0.3), transparent)" }} />
           <p className="text-slate-400 text-xs uppercase tracking-[0.2em] mb-6">Continue to...</p>
           <div className="flex flex-col gap-3 w-64 mx-auto">
             <button
               data-testid="button-transition-confession"
               onClick={() => { feedbackSessionTransition(); onTransition("confession-booth"); }}
               className="py-3 px-6 rounded text-sm uppercase tracking-wider transition-all duration-300 border"
-              style={{ background: "rgba(127,29,29,0.15)", borderColor: "rgba(153,27,27,0.4)", color: "#fca5a5" }}
+              style={{ background: "rgba(255,42,60,0.12)", borderColor: "rgba(255,42,60,0.35)", color: "#FF6B57" }}
             >
               Confession Booth
             </button>
@@ -213,7 +213,7 @@ export default function LiveSession({
               data-testid="button-transition-interrogation"
               onClick={() => { feedbackSessionTransition(); onTransition("interrogation"); }}
               className="py-3 px-6 rounded text-sm uppercase tracking-wider transition-all duration-300 border"
-              style={{ background: "rgba(232,118,64,0.1)", borderColor: "rgba(232,118,64,0.3)", color: "#e87640" }}
+              style={{ background: "rgba(255,107,87,0.1)", borderColor: "rgba(255,107,87,0.3)", color: "#FF6B57" }}
             >
               Interrogation
             </button>
@@ -221,7 +221,7 @@ export default function LiveSession({
               data-testid="button-transition-aftercare"
               onClick={() => { feedbackSessionTransition(); onTransition("aftercare"); }}
               className="py-3 px-6 rounded text-sm uppercase tracking-wider transition-all duration-300 border"
-              style={{ background: "rgba(212,162,78,0.1)", borderColor: "rgba(212,162,78,0.3)", color: "#d4a24e" }}
+              style={{ background: "rgba(255,184,0,0.1)", borderColor: "rgba(255,184,0,0.3)", color: "#FFB800" }}
             >
               Aftercare
             </button>
@@ -376,9 +376,9 @@ export default function LiveSession({
             onClick={toggleAmbient}
             className="px-4 py-2 rounded text-xs uppercase tracking-wider transition-all duration-300"
             style={{
-              border: `1px solid ${ambientOn ? "rgba(212,162,78,0.4)" : "rgba(100,116,139,0.2)"}`,
-              color: ambientOn ? "#d4a24e" : "#475569",
-              background: ambientOn ? "rgba(212,162,78,0.08)" : "transparent",
+              border: `1px solid ${ambientOn ? "rgba(255,184,0,0.35)" : "rgba(100,116,139,0.2)"}`,
+              color: ambientOn ? "#FFB800" : "#475569",
+              background: ambientOn ? "rgba(255,184,0,0.08)" : "transparent",
             }}
           >
             {ambientOn ? "♫ ON" : "♫ OFF"}
@@ -388,10 +388,10 @@ export default function LiveSession({
             onClick={handleSafeWord}
             className="px-8 py-3 rounded font-bold uppercase tracking-wider text-sm transition-all duration-300"
             style={{
-              border: "2px solid rgb(127, 29, 29)",
-              color: "#ef4444",
-              background: "rgba(127,29,29,0.1)",
-              boxShadow: "0 0 20px rgba(127,29,29,0.2)",
+              border: "2px solid #FF2A3C",
+              color: "#FF2A3C",
+              background: "rgba(255,42,60,0.06)",
+              boxShadow: "0 0 20px rgba(255,42,60,0.1)",
             }}
           >
             SAFE WORD
@@ -409,14 +409,14 @@ export default function LiveSession({
     >
       <style>{`
         @keyframes ls-send-glow {
-          0%, 100% { box-shadow: 0 0 10px rgba(153,27,27,0.3); }
-          50% { box-shadow: 0 0 20px rgba(153,27,27,0.5); }
+          0%, 100% { box-shadow: 0 0 10px rgba(255,42,60,0.15); }
+          50% { box-shadow: 0 0 20px rgba(255,42,60,0.22); }
         }
       `}</style>
 
       <div className="flex items-center justify-between px-6 py-4" style={{
-        borderBottom: "1px solid rgba(153,27,27,0.2)",
-        background: "rgba(153,27,27,0.03)",
+        borderBottom: "1px solid rgba(255,42,60,0.2)",
+        background: "rgba(255,42,60,0.03)",
       }}>
         <div className="flex items-center gap-4">
           <h1 data-testid="text-session-title" className="text-lg font-semibold text-white"
@@ -442,7 +442,7 @@ export default function LiveSession({
             {phase}
           </span>
           <span className="text-xs text-slate-600">
-            Intensity: <span style={{ color: intensity >= 7 ? "#dc2626" : intensity >= 4 ? "#e87640" : "#64748b" }}>{intensity}</span>
+            Intensity: <span style={{ color: intensity >= 7 ? "#FF2A3C" : intensity >= 4 ? "#FF6B57" : "#64748b" }}>{intensity}</span>
           </span>
         </div>
         <div className="flex items-center gap-3">
@@ -451,8 +451,8 @@ export default function LiveSession({
             onClick={toggleAmbient}
             className="px-3 py-1.5 rounded text-[10px] uppercase tracking-wider transition-all duration-300"
             style={{
-              border: `1px solid ${ambientOn ? "rgba(212,162,78,0.4)" : "rgba(100,116,139,0.2)"}`,
-              color: ambientOn ? "#d4a24e" : "#475569",
+              border: `1px solid ${ambientOn ? "rgba(255,184,0,0.35)" : "rgba(100,116,139,0.2)"}`,
+              color: ambientOn ? "#FFB800" : "#475569",
             }}
           >
             {ambientOn ? "♫ ON" : "♫ OFF"}
@@ -508,7 +508,7 @@ export default function LiveSession({
                 className="flex-1 px-4 py-3 rounded text-white placeholder:text-neutral-600 focus:outline-none transition-all duration-300"
                 style={{
                   background: "rgba(10,10,10,0.8)",
-                  border: "1px solid rgba(153,27,27,0.2)",
+                  border: "1px solid rgba(255,42,60,0.2)",
                 }}
               />
               <button
@@ -516,8 +516,8 @@ export default function LiveSession({
                 onClick={sendInstruction}
                 className="px-6 py-3 rounded font-semibold text-xs uppercase tracking-[0.15em] transition-all duration-300"
                 style={{
-                  backgroundColor: instructionText.trim() ? "rgba(153,27,27,0.5)" : "rgba(38,38,38,0.6)",
-                  color: instructionText.trim() ? "#fca5a5" : "#6b7280",
+                  backgroundColor: instructionText.trim() ? "rgba(255,42,60,0.14)" : "rgba(38,38,38,0.6)",
+                  color: instructionText.trim() ? "#FF6B57" : "#6b7280",
                   animation: instructionText.trim() ? "ls-send-glow 2s ease-in-out infinite" : "none",
                 }}
               >
@@ -528,7 +528,7 @@ export default function LiveSession({
 
           <div>
             <label className="text-[10px] uppercase tracking-[0.2em] text-slate-500 mb-2 block">
-              Intensity: <span style={{ color: intensity >= 7 ? "#dc2626" : intensity >= 4 ? "#e87640" : "#64748b" }}>{intensity}</span>
+              Intensity: <span style={{ color: intensity >= 7 ? "#FF2A3C" : intensity >= 4 ? "#FF6B57" : "#64748b" }}>{intensity}</span>
             </label>
             <div className="relative">
               <input
@@ -540,7 +540,7 @@ export default function LiveSession({
                 onChange={(e) => onUpdateSession({ currentIntensity: parseInt(e.target.value) })}
                 className="w-full h-2 rounded-full appearance-none cursor-pointer"
                 style={{
-                  background: `linear-gradient(to right, #1e293b 0%, #991b1b ${(intensity - 1) * 11.1}%, #262626 ${(intensity - 1) * 11.1}%)`,
+                  background: `linear-gradient(to right, #141418 0%, #FF2A3C ${(intensity - 1) * 11.1}%, #262626 ${(intensity - 1) * 11.1}%)`,
                 }}
               />
               <div className="flex justify-between text-[10px] text-slate-700 mt-1">
@@ -555,9 +555,9 @@ export default function LiveSession({
               onClick={handlePause}
               className="px-5 py-3 rounded text-xs font-medium uppercase tracking-wider transition-all duration-300"
               style={{
-                backgroundColor: isPaused ? "rgba(153,27,27,0.3)" : "rgba(153,27,27,0.1)",
-                color: isPaused ? "#fca5a5" : "#dc2626",
-                border: `1px solid ${isPaused ? "rgba(153,27,27,0.5)" : "rgba(153,27,27,0.2)"}`,
+                backgroundColor: isPaused ? "rgba(255,42,60,0.16)" : "rgba(255,42,60,0.08)",
+                color: isPaused ? "#FF6B57" : "#FF2A3C",
+                border: `1px solid ${isPaused ? "rgba(255,42,60,0.35)" : "rgba(255,42,60,0.2)"}`,
               }}
             >
               {isPaused ? "RESUME" : "PAUSE"}
@@ -576,8 +576,8 @@ export default function LiveSession({
               className="px-5 py-3 rounded font-bold text-xs uppercase tracking-wider ml-auto transition-all duration-300"
               style={{
                 border: "2px solid rgba(185, 28, 28, 0.6)",
-                color: "#ef4444",
-                boxShadow: "0 0 15px rgba(127,29,29,0.2)",
+                color: "#FF2A3C",
+                boxShadow: "0 0 15px rgba(255,42,60,0.1)",
               }}
             >
               SAFE WORD
@@ -586,10 +586,10 @@ export default function LiveSession({
         </div>
 
         <div className="w-72 flex flex-col" style={{
-          borderLeft: "1px solid rgba(153,27,27,0.15)",
+          borderLeft: "1px solid rgba(255,42,60,0.15)",
           background: "rgba(10,10,10,0.5)",
         }}>
-          <div className="px-4 py-3" style={{ borderBottom: "1px solid rgba(153,27,27,0.1)" }}>
+          <div className="px-4 py-3" style={{ borderBottom: "1px solid rgba(255,42,60,0.1)" }}>
             <span className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Instruction History</span>
           </div>
           <div

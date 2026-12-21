@@ -40,8 +40,8 @@ interface TribunalOverlayProps {
 function GradeDisplay({ grade }: { grade: string | null }) {
   if (!grade) return null;
   const isGood = grade === "A" || grade === "B";
-  const color = isGood ? "#d4a24e" : grade === "C" ? "#94a3b8" : "#991b1b";
-  const glow = isGood ? "0 0 40px rgba(212,162,78,0.5)" : grade === "C" ? "none" : "0 0 40px rgba(153,27,27,0.5)";
+  const color = isGood ? "#FFB800" : grade === "C" ? "#94a3b8" : "#FF2A3C";
+  const glow = isGood ? "0 0 24px rgba(255,184,0,0.18)" : grade === "C" ? "none" : "0 0 24px rgba(255,42,60,0.16)";
 
   return (
     <div data-testid="display-grade" style={{ textAlign: "center", margin: "24px 0" }}>
@@ -84,7 +84,7 @@ function StatCard({ label, value, trend }: { label: string; value: string | numb
           {value}
         </span>
         {trend === "up" && <TrendingUp data-icon-tone="gold" size={16} color="#22c55e" />}
-        {trend === "down" && <TrendingDown data-icon-tone="crimson" size={16} color="#991b1b" />}
+        {trend === "down" && <TrendingDown data-icon-tone="crimson" size={16} color="#FF2A3C" />}
       </div>
     </div>
   );
@@ -123,14 +123,13 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
           animation: "fadeIn 0.5s ease-out",
         }}
       >
-        <Gavel data-icon-tone="crimson" size={64} color="#d4a24e" style={{ marginBottom: 24, animation: "pulse 1.5s infinite" }} />
+        <Gavel data-icon-tone="gold" size={64} color="#FFB800" style={{ marginBottom: 24, animation: "pulse 1.5s infinite" }} />
         <div
           style={{
             fontSize: 32,
             fontFamily: "'Playfair Display', serif",
             fontWeight: 700,
-            color: "#d4a24e",
-            textShadow: "0 0 30px rgba(212,162,78,0.4)",
+            color: "#FFB800",
             letterSpacing: 4,
             textTransform: "uppercase",
           }}
@@ -165,7 +164,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
       <div style={{ maxWidth: 600, margin: "0 auto", padding: 16, paddingBottom: 80 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
           <div>
-            <div style={{ fontSize: 10, color: "#d4a24e", textTransform: "uppercase", letterSpacing: 3 }}>
+            <div style={{ fontSize: 10, color: "#FFB800", textTransform: "uppercase", letterSpacing: 3 }}>
               Weekly Review
             </div>
             <h1
@@ -214,7 +213,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
         {(stats.mostCompletedRitual || stats.mostMissedRitual) && (
           <div style={{ marginBottom: 24, animation: "slideUp 0.8s ease-out" }}>
             {stats.mostCompletedRitual && (
-              <div style={{ backgroundColor: "#0a0a0a", border: "1px solid #14532d", borderRadius: 8, padding: 12, marginBottom: 8 }}>
+              <div style={{ backgroundColor: "#141418", border: "1px solid #14532d", borderRadius: 8, padding: 12, marginBottom: 8 }}>
                 <div style={{ fontSize: 10, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 4 }}>
                   Most Completed Ritual
                 </div>
@@ -222,8 +221,8 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
               </div>
             )}
             {stats.mostMissedRitual && (
-              <div style={{ backgroundColor: "#0a0a0a", border: "1px solid #7f1d1d", borderRadius: 8, padding: 12 }}>
-                <div style={{ fontSize: 10, color: "#991b1b", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 4 }}>
+              <div style={{ backgroundColor: "#141418", border: "1px solid #FF2A3C", borderRadius: 8, padding: 12 }}>
+                <div style={{ fontSize: 10, color: "#FF2A3C", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 4 }}>
                   Most Missed Ritual
                 </div>
                 <div data-testid="text-worst-ritual" style={{ color: "#e2e8f0", fontSize: 14 }}>{stats.mostMissedRitual}</div>
@@ -239,21 +238,21 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
             data-testid="section-verdict"
             style={{
               backgroundColor: "#0a0a0a",
-              border: "1px solid #92400e",
+              border: "1px solid #FFB800",
               borderRadius: 12,
               padding: 20,
               marginBottom: 24,
               animation: "slideUp 1s ease-out",
             }}
           >
-            <div style={{ fontSize: 10, color: "#d4a24e", textTransform: "uppercase", letterSpacing: 3, marginBottom: 12 }}>
+            <div style={{ fontSize: 10, color: "#FFB800", textTransform: "uppercase", letterSpacing: 3, marginBottom: 12 }}>
               Verdict
             </div>
             <blockquote
               style={{
                 margin: 0,
                 padding: "12px 16px",
-                borderLeft: "3px solid #d4a24e",
+                borderLeft: "3px solid #FFB800",
                 fontStyle: "italic",
                 color: "#e2e8f0",
                 fontSize: 15,
@@ -271,7 +270,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
             data-testid="section-sentence"
             style={{
               backgroundColor: "#0a0a0a",
-              border: "1px solid #7f1d1d",
+              border: "1px solid #FF2A3C",
               borderRadius: 12,
               padding: 20,
               marginBottom: 24,
@@ -286,10 +285,10 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
                 left: 0,
                 right: 0,
                 height: 3,
-                background: "linear-gradient(90deg, #7f1d1d, #991b1b, #7f1d1d)",
+                background: "linear-gradient(90deg, #FF2A3C, #FF6B57, #FF2A3C)",
               }}
             />
-            <div style={{ fontSize: 10, color: "#991b1b", textTransform: "uppercase", letterSpacing: 3, marginBottom: 12, marginTop: 4 }}>
+            <div style={{ fontSize: 10, color: "#FF2A3C", textTransform: "uppercase", letterSpacing: 3, marginBottom: 12, marginTop: 4 }}>
               Sentence — Decree for the Coming Week
             </div>
             <div
@@ -341,13 +340,13 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
             data-testid="section-write-verdict"
             style={{
               backgroundColor: "#0a0a0a",
-              border: "1px solid #92400e",
+              border: "1px solid #FFB800",
               borderRadius: 12,
               padding: 20,
               marginBottom: 24,
             }}
           >
-            <div style={{ fontSize: 10, color: "#d4a24e", textTransform: "uppercase", letterSpacing: 3, marginBottom: 16 }}>
+            <div style={{ fontSize: 10, color: "#FFB800", textTransform: "uppercase", letterSpacing: 3, marginBottom: 16 }}>
               Deliver Your Verdict
             </div>
 
@@ -363,8 +362,8 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
                       width: 40,
                       height: 40,
                       borderRadius: 8,
-                      border: gradeInput === g ? "2px solid #d4a24e" : "1px solid #333",
-                      backgroundColor: gradeInput === g ? "#92400e" : "#111",
+                      border: gradeInput === g ? "2px solid #FFB800" : "1px solid #333",
+                      backgroundColor: gradeInput === g ? "rgba(255,184,0,.15)" : "#141418",
                       color: gradeInput === g ? "#fff" : "#94a3b8",
                       fontSize: 18,
                       fontWeight: 700,
@@ -428,7 +427,7 @@ export function TribunalOverlay({ tribunal, userRole, onClose, onSubmitVerdict, 
               style={{
                 width: "100%",
                 padding: "12px 24px",
-                backgroundColor: verdictText.trim() && gradeInput ? "#92400e" : "#333",
+                backgroundColor: verdictText.trim() && gradeInput ? "#FF2A3C" : "#333",
                 color: verdictText.trim() && gradeInput ? "#fff" : "#666",
                 border: "none",
                 borderRadius: 8,
@@ -531,7 +530,7 @@ export function TribunalCard({ tribunal, onClick }: TribunalCardProps) {
       style={{
         width: "100%",
         backgroundColor: "#0a0a0a",
-        border: tribunal.grade ? "1px solid #92400e" : "1px solid #1a1a1a",
+        border: tribunal.grade ? "1px solid #FFB800" : "1px solid #1a1a1a",
         borderRadius: 12,
         padding: 16,
         cursor: "pointer",
@@ -560,13 +559,13 @@ export function TribunalCard({ tribunal, onClick }: TribunalCardProps) {
               fontSize: 24,
               fontWeight: 900,
               fontFamily: "'Playfair Display', serif",
-              color: tribunal.grade === "A" || tribunal.grade === "B" ? "#d4a24e" : tribunal.grade === "C" ? "#94a3b8" : "#991b1b",
+              color: tribunal.grade === "A" || tribunal.grade === "B" ? "#FFB800" : tribunal.grade === "C" ? "#94a3b8" : "#FF2A3C",
             }}
           >
             {tribunal.grade}
           </span>
         ) : (
-          <Gavel data-icon-tone="crimson" size={24} color="#d4a24e" />
+          <Gavel data-icon-tone="gold" size={24} color="#FFB800" />
         )}
       </div>
       <div style={{ flex: 1 }}>
@@ -577,7 +576,7 @@ export function TribunalCard({ tribunal, onClick }: TribunalCardProps) {
           {taskRate}% tasks · {stats.xpEarned || 0} XP · {stats.ritualsCompleted || 0} rituals
         </div>
         {!tribunal.verdict && (
-          <div style={{ color: "#d4a24e", fontSize: 11, marginTop: 4, fontWeight: 600 }}>Awaiting verdict</div>
+          <div style={{ color: "#FFB800", fontSize: 11, marginTop: 4, fontWeight: 600 }}>Awaiting verdict</div>
         )}
         {tribunal.verdict && !tribunal.plea && (
           <div style={{ color: "#94a3b8", fontSize: 11, marginTop: 4, fontStyle: "italic" }}>Awaiting plea</div>
@@ -628,7 +627,7 @@ export function TribunalNotificationCard({ tribunal, userRole, onClick }: Tribun
       style={{
         width: "100%",
         background: "linear-gradient(135deg, #1a0a00 0%, #0a0a0a 100%)",
-        border: needsAction ? "1px solid #d4a24e" : "1px solid #333",
+        border: needsAction ? "1px solid #FFB800" : "1px solid #333",
         borderRadius: 12,
         padding: 16,
         cursor: "pointer",
@@ -648,7 +647,7 @@ export function TribunalNotificationCard({ tribunal, userRole, onClick }: Tribun
             left: 0,
             right: 0,
             height: 2,
-            background: "linear-gradient(90deg, transparent, #d4a24e, transparent)",
+            background: "linear-gradient(90deg, transparent, #FF6B57, transparent)",
           }}
         />
       )}
@@ -657,18 +656,18 @@ export function TribunalNotificationCard({ tribunal, userRole, onClick }: Tribun
           width: 40,
           height: 40,
           borderRadius: 10,
-          backgroundColor: "#92400e20",
-          border: "1px solid #92400e50",
+          backgroundColor: "rgba(255,184,0,.12)",
+          border: "1px solid rgba(255,184,0,.3)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           flexShrink: 0,
         }}
       >
-        <Gavel data-icon-tone="crimson" size={20} color="#d4a24e" />
+        <Gavel data-icon-tone="gold" size={20} color="#FFB800" />
       </div>
       <div style={{ flex: 1 }}>
-        <div style={{ color: "#d4a24e", fontSize: 13, fontWeight: 700, fontFamily: "'Playfair Display', serif" }}>
+        <div style={{ color: "#FFB800", fontSize: 13, fontWeight: 700, fontFamily: "'Playfair Display', serif" }}>
           The Tribunal Has Convened
         </div>
         <div style={{ color: "#94a3b8", fontSize: 11, marginTop: 2 }}>
@@ -685,8 +684,8 @@ export function TribunalNotificationCard({ tribunal, userRole, onClick }: Tribun
             width: 8,
             height: 8,
             borderRadius: "50%",
-            backgroundColor: "#d4a24e",
-            boxShadow: "0 0 8px rgba(212,162,78,0.6)",
+            backgroundColor: "#FFB800",
+            boxShadow: "0 0 8px rgba(255,184,0,0.25)",
             animation: "pulse 2s infinite",
           }}
         />

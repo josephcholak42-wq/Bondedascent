@@ -29,14 +29,14 @@ interface ActionFeedProps {
 }
 
 const TYPE_CONFIG: Record<FeedItemType, { color: string; borderColor: string; bgColor: string; glowColor: string; icon: any; label: string }> = {
-  demand: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "bg-gradient-to-r from-red-950/60 to-red-950/20", glowColor: "shadow-red-500/20", icon: Siren, label: "DEMAND" },
-  command: { color: "text-red-400", borderColor: "border-l-red-600", bgColor: "bg-gradient-to-r from-red-950/50 to-red-950/15", glowColor: "shadow-red-800/20", icon: Zap, label: "ORDER" },
-  accusation: { color: "text-rose-400", borderColor: "border-l-rose-500", bgColor: "bg-gradient-to-r from-rose-950/50 to-rose-950/15", glowColor: "shadow-rose-500/15", icon: AlertTriangle, label: "ACCUSATION" },
-  task: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "bg-gradient-to-r from-red-950/40 to-red-950/10", glowColor: "shadow-red-500/10", icon: Target, label: "PROTOCOL" },
-  punishment: { color: "text-red-300", borderColor: "border-l-red-700", bgColor: "bg-gradient-to-r from-red-950/30 to-red-950/10", glowColor: "shadow-red-700/10", icon: Gavel, label: "PUNISHMENT" },
-  reward: { color: "text-[#d4a24e]", borderColor: "border-l-[#92400e]", bgColor: "bg-gradient-to-r from-[#451a03]/40 to-[#451a03]/10", glowColor: "shadow-[#92400e]/20", icon: Gift, label: "REWARD" },
-  dare: { color: "text-[#e87640]", borderColor: "border-l-[#9a3412]", bgColor: "bg-gradient-to-r from-[#431407]/45 to-[#431407]/10", glowColor: "shadow-[#9a3412]/15", icon: Sparkles, label: "DARE" },
-  checkin_review: { color: "text-red-400", borderColor: "border-l-red-500", bgColor: "bg-gradient-to-r from-red-950/40 to-red-950/10", glowColor: "shadow-red-500/15", icon: MessageSquare, label: "CHECK-IN" },
+  demand: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "bg-gradient-to-r from-[#FF2A3C]/12 to-[#141418]/20", glowColor: "shadow-[#FF2A3C]/10", icon: Siren, label: "DEMAND" },
+  command: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "bg-gradient-to-r from-[#FF2A3C]/10 to-[#141418]/15", glowColor: "shadow-[#FF2A3C]/10", icon: Zap, label: "ORDER" },
+  accusation: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF2A3C]", bgColor: "bg-gradient-to-r from-[#FF2A3C]/10 to-[#141418]/15", glowColor: "shadow-[#FF2A3C]/10", icon: AlertTriangle, label: "ACCUSATION" },
+  task: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "bg-gradient-to-r from-[#FF6B57]/10 to-[#141418]/10", glowColor: "shadow-[#FF6B57]/10", icon: Target, label: "PROTOCOL" },
+  punishment: { color: "text-[#FF2A3C]", borderColor: "border-l-[#FF2A3C]", bgColor: "bg-gradient-to-r from-[#FF2A3C]/10 to-[#141418]/10", glowColor: "shadow-[#FF2A3C]/10", icon: Gavel, label: "PUNISHMENT" },
+  reward: { color: "text-[#FFB800]", borderColor: "border-l-[#FFB800]", bgColor: "bg-gradient-to-r from-[#FFB800]/10 to-[#141418]/10", glowColor: "shadow-[#FFB800]/10", icon: Gift, label: "REWARD" },
+  dare: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF2A3C]", bgColor: "bg-gradient-to-r from-[#FF6B57]/10 to-[#141418]/10", glowColor: "shadow-[#FF6B57]/10", icon: Sparkles, label: "DARE" },
+  checkin_review: { color: "text-[#FF6B57]", borderColor: "border-l-[#FF6B57]", bgColor: "bg-gradient-to-r from-[#FF6B57]/10 to-[#141418]/10", glowColor: "shadow-[#FF6B57]/10", icon: MessageSquare, label: "CHECK-IN" },
   notification: { color: "text-slate-400", borderColor: "border-l-slate-600", bgColor: "bg-gradient-to-r from-slate-900/50 to-slate-900/20", glowColor: "shadow-slate-500/5", icon: Bell, label: "INFO" },
 };
 
@@ -62,7 +62,7 @@ function CountdownTimer({ seconds }: { seconds: number }) {
     return () => clearInterval(interval);
   }, [seconds]);
 
-  const urgency = remaining < 60 ? "text-red-400 animate-pulse" : remaining < 180 ? "text-red-400" : "text-slate-400";
+  const urgency = remaining < 60 ? "text-[#FF2A3C] animate-pulse" : remaining < 180 ? "text-[#FF6B57]" : "text-slate-400";
   return (
     <span className={`text-sm font-mono font-black tabular-nums ${urgency}`}>
       {formatCountdown(remaining)}
@@ -107,7 +107,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
               value={responseText}
               onChange={(e) => setResponseText(e.target.value)}
               placeholder="Your response..."
-              className="flex-1 bg-black/40 border border-rose-900/40 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-rose-500/60"
+              className="flex-1 bg-black/40 border border-[#FF6B57]/25 rounded-lg px-3 py-1.5 text-xs text-white placeholder:text-slate-600 focus:outline-none focus:border-[#FF6B57]/60"
               onKeyDown={(e) => {
                 if (e.key === "Enter" && responseText.trim()) {
                   onAction(item.id, "respond", responseText.trim());
@@ -118,7 +118,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
             <Button
               data-testid={`accusation-send-${item.id}`}
               size="sm"
-              className="bg-rose-600 hover:bg-rose-500 h-8 px-3 shadow-lg shadow-rose-500/20"
+              className="bg-[#FF2A3C] hover:bg-[#FF6B57] h-8 px-3 shadow-lg shadow-[#FF2A3C]/10"
               onClick={() => { if (responseText.trim()) { onAction(item.id, "respond", responseText.trim()); setResponseText(""); } }}
             >
               <Send data-icon-tone="communication" size={12} />
@@ -128,8 +128,8 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
 
         {item.type === "checkin_review" && role === "dom" && (
           <div className="flex gap-2 mt-2.5 items-center">
-            <div className="flex items-center gap-1.5 bg-black/30 rounded-lg px-2 py-1 border border-red-900/30">
-              <span className="text-[9px] text-red-400 font-bold">XP</span>
+            <div className="flex items-center gap-1.5 bg-black/30 rounded-lg px-2 py-1 border border-[#FFB800]/30">
+              <span className="text-[9px] text-[#FFB800] font-bold">XP</span>
               <input
                 data-testid={`checkin-xp-${item.id}`}
                 type="number"
@@ -143,7 +143,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
             <Button
               data-testid={`checkin-approve-${item.id}`}
               size="sm"
-              className="bg-red-700 hover:bg-red-600 h-8 px-3 text-[10px] font-bold shadow-lg shadow-red-600/20"
+              className="bg-[#FF2A3C] hover:bg-[#FF6B57] h-8 px-3 text-[10px] font-bold shadow-lg shadow-[#FF2A3C]/10"
               onClick={() => onAction(item.id, "approve", xpAmount)}
             >
               Approve
@@ -151,7 +151,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
             <Button
               data-testid={`checkin-reject-${item.id}`}
               size="sm"
-              className="bg-red-800/80 hover:bg-red-700 h-8 px-3 text-[10px] font-bold"
+              className="bg-[#FF2A3C]/80 hover:bg-[#FF2A3C] h-8 px-3 text-[10px] font-bold"
               onClick={() => onAction(item.id, "reject")}
             >
               Reject
@@ -165,7 +165,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
           <Button
             data-testid={`demand-respond-${item.id}`}
             size="sm"
-            className="bg-red-600 hover:bg-red-500 h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-red-500/30 animate-pulse"
+            className="bg-[#FF2A3C] hover:bg-[#FF6B57] h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-[#FF2A3C]/15 animate-pulse"
             onClick={() => onAction(item.id, "respond")}
           >
             RESPOND
@@ -175,7 +175,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
           <Button
             data-testid={`command-ack-${item.id}`}
             size="sm"
-            className="bg-red-700 hover:bg-red-700 h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-red-800/20"
+            className="bg-[#FF2A3C] hover:bg-[#FF2A3C] h-8 px-4 text-[10px] font-black tracking-wider shadow-lg shadow-[#FF2A3C]/10"
             onClick={() => onAction(item.id, "acknowledge")}
           >
             ACK
@@ -186,19 +186,19 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
             data-testid={`task-toggle-${item.id}`}
             className={`w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-all ${
               item.data?.done 
-                ? "border-red-500 bg-red-500/20" 
-                : "border-red-500/40 hover:border-red-400 hover:bg-red-500/10"
+                ? "border-[#FF2A3C] bg-[#FF2A3C]/12"
+                : "border-[#FF2A3C]/40 hover:border-[#FF6B57] hover:bg-[#FF2A3C]/10"
             }`}
             onClick={() => onAction(item.id, "toggle")}
           >
-            {item.data?.done && <CheckCircle data-icon-tone="neutral" size={14} className="text-red-400" />}
+            {item.data?.done && <CheckCircle data-icon-tone="neutral" size={14} className="text-[#FFB800]" />}
           </button>
         )}
         {item.type === "punishment" && (
           <Button
             data-testid={`punishment-complete-${item.id}`}
             size="sm"
-            className="bg-red-800/80 hover:bg-red-700 h-8 px-3 text-[10px] font-bold"
+            className="bg-[#FF2A3C]/80 hover:bg-[#FF2A3C] h-8 px-3 text-[10px] font-bold"
             onClick={() => onAction(item.id, "complete")}
           >
             Done
@@ -218,7 +218,7 @@ function FeedCard({ item, onAction, role }: { item: FeedItem; onAction: ActionFe
           <Button
             data-testid={`dare-complete-${item.id}`}
             size="sm"
-            className="bg-rose-600 hover:bg-rose-500 h-8 px-3 text-[10px] font-bold shadow-lg shadow-rose-500/20"
+            className="bg-[#FF2A3C] hover:bg-[#FF6B57] h-8 px-3 text-[10px] font-bold shadow-lg shadow-[#FF2A3C]/10"
             onClick={() => onAction(item.id, "complete")}
           >
             Done
@@ -281,10 +281,10 @@ export function ActionFeed({ items, onAction, role }: ActionFeedProps) {
               className={`px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-all whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
                 isActive
                   ? isUrgentFilter
-                    ? "bg-red-500/20 text-red-400 border border-red-500/40 shadow-lg shadow-red-500/10"
+                    ? "bg-[#FF2A3C]/12 text-[#FF6B57] border border-[#FF2A3C]/40 shadow-lg shadow-[#FF2A3C]/10"
                     : "bg-white/10 text-white border border-white/20 shadow-lg shadow-white/5"
                   : isUrgentFilter
-                    ? "bg-red-950/30 text-red-400/70 border border-red-900/30 hover:bg-red-500/15"
+                    ? "bg-[#FF2A3C]/10 text-[#FF6B57] border border-[#FF2A3C]/30 hover:bg-[#FF2A3C]/15"
                     : "bg-white/[0.03] text-slate-500 border border-white/5 hover:text-slate-300 hover:bg-white/[0.06]"
               }`}
             >
@@ -292,7 +292,7 @@ export function ActionFeed({ items, onAction, role }: ActionFeedProps) {
               {opt.label}
               {count > 0 && (
                 <span className={`text-[8px] px-1.5 py-0.5 rounded-full ${
-                  isUrgentFilter ? "bg-red-500/30 text-red-300" : "bg-white/10 text-white/50"
+                  isUrgentFilter ? "bg-[#FF2A3C]/20 text-[#FF6B57]" : "bg-white/10 text-white/50"
                 }`}>
                   {count}
                 </span>
@@ -304,8 +304,8 @@ export function ActionFeed({ items, onAction, role }: ActionFeedProps) {
 
       {sorted.length === 0 ? (
         <div className="text-center py-10" data-testid="feed-empty">
-          <div className="w-16 h-16 rounded-full bg-red-600/10 flex items-center justify-center mx-auto mb-3">
-            <CheckCircle data-icon-tone="neutral" size={28} className="text-red-600/40" />
+          <div className="w-16 h-16 rounded-full bg-[#FFB800]/10 flex items-center justify-center mx-auto mb-3">
+            <CheckCircle data-icon-tone="neutral" size={28} className="text-[#FFB800]/50" />
           </div>
           <p className="text-xs text-slate-500 font-bold uppercase tracking-[0.2em]">All clear</p>
           <p className="text-[10px] text-slate-600 mt-1">Nothing requires your attention</p>

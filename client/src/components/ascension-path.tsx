@@ -4,11 +4,11 @@ import { useUnlocks } from "@/lib/hooks";
 
 const CATEGORY_CONFIG: Record<string, { label: string; color: string; glow: string; icon: any; border: string }> = {
   basics: { label: "Foundation", color: "text-slate-300", glow: "rgba(148,163,184,0.3)", icon: Shield, border: "border-slate-500/30" },
-  challenge: { label: "Proving Grounds", color: "text-red-400", glow: "rgba(248,113,113,0.3)", icon: Zap, border: "border-red-500/30" },
-  advanced: { label: "Dark Arts", color: "text-red-500", glow: "rgba(239,68,68,0.4)", icon: Star, border: "border-red-600/30" },
-  elite: { label: "Inner Circle", color: "text-[#d4a24e]", glow: "rgba(212,162,78,0.4)", icon: Crown, border: "border-[#d4a24e]/30" },
-  master: { label: "Mastery", color: "text-[#e87640]", glow: "rgba(232,118,64,0.4)", icon: Sparkles, border: "border-[#e87640]/30" },
-  grandmaster: { label: "Ascended", color: "text-[#fbbf24]", glow: "rgba(251,191,36,0.5)", icon: Crown, border: "border-[#fbbf24]/30" },
+  challenge: { label: "Proving Grounds", color: "text-[#FF6B57]", glow: "rgba(255,107,87,0.2)", icon: Zap, border: "border-[#FF6B57]/30" },
+  advanced: { label: "Dark Arts", color: "text-[#FF2A3C]", glow: "rgba(255,42,60,0.2)", icon: Star, border: "border-[#FF2A3C]/30" },
+  elite: { label: "Inner Circle", color: "text-[#FFB800]", glow: "rgba(255,184,0,0.2)", icon: Crown, border: "border-[#FFB800]/30" },
+  master: { label: "Mastery", color: "text-[#FF6B57]", glow: "rgba(255,107,87,0.22)", icon: Sparkles, border: "border-[#FF6B57]/30" },
+  grandmaster: { label: "Ascended", color: "text-[#FFB800]", glow: "rgba(255,184,0,0.5)", icon: Crown, border: "border-[#FFB800]/30" },
 };
 
 const LEVEL_TIERS = [1, 3, 5, 7, 10, 15];
@@ -38,7 +38,7 @@ export function AscensionAnimation({ featureName, onClose }: { featureName: stri
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
-              background: `radial-gradient(circle, ${Math.random() > 0.5 ? "#fbbf24" : "#d4a24e"} 0%, transparent 70%)`,
+              background: `radial-gradient(circle, ${Math.random() > 0.5 ? "#FFB800" : "#FF6B57"} 0%, transparent 70%)`,
               width: `${2 + Math.random() * 4}px`,
               height: `${2 + Math.random() * 4}px`,
               animation: `ascension-particle ${2 + Math.random() * 3}s ease-out ${Math.random() * 1}s infinite`,
@@ -51,13 +51,13 @@ export function AscensionAnimation({ featureName, onClose }: { featureName: stri
 
       <div className={`text-center transition-all duration-1000 ${phase === "enter" ? "scale-50 opacity-0" : phase === "reveal" ? "scale-100 opacity-100" : "scale-110 opacity-0"}`}>
         <div className="mb-4">
-          <Unlock data-icon-tone="security" size={48} className="text-[#fbbf24] mx-auto" style={{ filter: "drop-shadow(0 0 20px rgba(251,191,36,0.6))" }} />
+          <Unlock data-icon-tone="security" size={48} className="text-[#FFB800] mx-auto" style={{ filter: "drop-shadow(0 0 20px rgba(255,184,0,0.6))" }} />
         </div>
-        <div className="text-[10px] font-black text-[#d4a24e] uppercase tracking-[0.3em] mb-2">Ascension Unlocked</div>
-        <div className="text-3xl font-black text-white uppercase tracking-wider" style={{ textShadow: "0 0 30px rgba(251,191,36,0.5), 0 0 60px rgba(212,162,78,0.3)" }}>
+        <div className="text-[10px] font-black text-[#FFB800] uppercase tracking-[0.3em] mb-2">Ascension Unlocked</div>
+        <div className="text-3xl font-black text-white uppercase tracking-wider" style={{ textShadow: "0 0 24px rgba(255,184,0,0.2), 0 0 48px rgba(255,107,87,0.12)" }}>
           {featureName}
         </div>
-        <div className="mt-3 text-[9px] text-[#d4a24e]/60 uppercase tracking-widest">A new power awakens</div>
+        <div className="mt-3 text-[9px] text-[#FFB800]/70 uppercase tracking-widest">A new power awakens</div>
       </div>
 
       <style>{`
@@ -98,22 +98,22 @@ export function AscensionPath({ onClose }: { onClose?: () => void }) {
       )}
 
       <div className="text-center mb-6">
-        <div className="text-[10px] font-black text-[#d4a24e] uppercase tracking-[0.3em] mb-1">The Ascension Path</div>
+        <div className="text-[10px] font-black text-[#FFB800] uppercase tracking-[0.3em] mb-1">The Ascension Path</div>
         <div className="text-2xl font-black text-white">Level {level}</div>
         <div className="w-48 h-1.5 bg-slate-800 rounded-full mx-auto mt-3 overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-1000"
             style={{
               width: `${Math.min((level / 15) * 100, 100)}%`,
-              background: "linear-gradient(90deg, #991b1b, #d4a24e, #fbbf24)",
-              boxShadow: "0 0 10px rgba(212,162,78,0.5)",
+              background: "linear-gradient(90deg, #FF2A3C, #FF6B57, #FFB800)",
+              boxShadow: "0 0 10px rgba(255,184,0,0.2)",
             }}
           />
         </div>
       </div>
 
       <div className="relative">
-        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#d4a24e]/40 via-red-900/30 to-slate-800/20" />
+        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#FFB800]/40 via-[#FF2A3C]/25 to-slate-800/20" />
 
         {LEVEL_TIERS.map((tierLevel) => {
           const features = grouped[tierLevel] || [];
@@ -126,7 +126,7 @@ export function AscensionPath({ onClose }: { onClose?: () => void }) {
           return (
             <div key={tierLevel} className="relative pl-14 pb-6" data-testid={`ascension-tier-${tierLevel}`}>
               <div
-                className={`absolute left-3 w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${config.border} bg-gradient-to-br from-slate-900 to-black ${isCurrent ? "ring-2 ring-[#d4a24e]/40 shadow-[0_0_12px_rgba(212,162,78,0.3)]" : ""}`}
+                className={`absolute left-3 w-7 h-7 rounded-full flex items-center justify-center border-2 transition-all duration-500 ${config.border} bg-gradient-to-br from-slate-900 to-black ${isCurrent ? "ring-2 ring-[#FFB800]/40 shadow-[0_0_12px_rgba(255,184,0,0.2)]" : ""}`}
                 style={{ boxShadow: `0 0 8px ${config.glow}` }}
               >
                 <CatIcon size={12} className={config.color} />

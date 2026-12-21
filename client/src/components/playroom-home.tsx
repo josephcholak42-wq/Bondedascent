@@ -63,7 +63,7 @@ function PlayroomLinkCard({
     <WouterLink
       href={href}
       data-testid={`playroom-link-${label.toLowerCase().replace(/\s+/g, "-")}`}
-      className="group flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-[#110c0e]/90 border border-white/[0.06] hover:border-red-800/40 hover:bg-[#171013] transition-all cursor-pointer no-underline"
+      className="group flex items-center gap-3.5 px-4 py-3.5 rounded-xl bg-[#141418]/90 border border-white/[0.06] hover:border-[#FF2A3C]/45 hover:bg-[#1b1b20] transition-all cursor-pointer no-underline"
     >
       <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-black/50 border border-white/[0.06] ${accent}`}>
         {icon}
@@ -74,7 +74,7 @@ function PlayroomLinkCard({
             {label}
           </span>
           {count !== undefined && count > 0 && (
-            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-red-950/60 text-red-300 border border-red-900/40">
+            <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-[#FF2A3C]/12 text-[#FF6B57] border border-[#FF2A3C]/30">
               {count}
             </span>
           )}
@@ -115,15 +115,15 @@ export function PlayroomHome({
     <div className="space-y-8 pb-16" data-testid="playroom-home">
       {/* Moody, understated Playroom header */}
       <section
-        className="relative rounded-2xl border border-red-950/50 bg-[#0d090b] px-6 py-7 overflow-hidden"
+        className="relative rounded-2xl border border-[#FF6B57]/30 bg-[#141418] px-6 py-7 overflow-hidden"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 80% 70% at 50% -15%, rgba(153, 27, 27, 0.22), transparent 72%)",
+            "radial-gradient(ellipse 80% 70% at 50% -15%, rgba(255, 107, 87, 0.15), transparent 72%)",
         }}
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-red-400/90 mb-2">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#FF6B57] mb-2">
               <Flame data-icon-tone="ember" size={12} />
               After Dark
             </div>
@@ -142,7 +142,7 @@ export function PlayroomHome({
                 feedbackTap();
                 onLaunchOverlay("live-session");
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-800 hover:bg-red-700 text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               <Play data-icon-tone="ember" size={14} className="fill-current" />
               {activeLiveSession ? "Rejoin Live Session" : "Start Live Session"}
@@ -158,7 +158,7 @@ export function PlayroomHome({
             Enter Now
           </h2>
           {activeSimulation && (
-            <span className="text-[11px] text-[#e87640] font-medium">Auto-Dom active</span>
+            <span className="text-[11px] text-[#FFB800] font-medium">Auto-Dom active</span>
           )}
         </div>
 
@@ -169,9 +169,9 @@ export function PlayroomHome({
               feedbackTap();
               onLaunchOverlay("aftercare");
             }}
-            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#b87333]/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
+            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#141418] border border-white/[0.06] hover:border-[#FF6B57]/55 hover:bg-[#1b1b20] transition-all cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#78350f]/40 flex items-center justify-center text-[#b87333]">
+            <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 flex items-center justify-center text-[#FF6B57]">
               <HeartPulse data-icon-tone="ember" size={15} />
             </div>
             <div>
@@ -186,9 +186,9 @@ export function PlayroomHome({
               feedbackTap();
               onOpenBodyMap();
             }}
-            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-red-800/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
+            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#141418] border border-white/[0.06] hover:border-[#FF2A3C]/50 hover:bg-[#1b1b20] transition-all cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-900/40 flex items-center justify-center text-red-400">
+            <div className="w-8 h-8 rounded-lg bg-[#FF2A3C]/10 border border-[#FF2A3C]/30 flex items-center justify-center text-[#FF2A3C]">
               <Map data-icon-tone="ember" size={15} />
             </div>
             <div>
@@ -203,9 +203,9 @@ export function PlayroomHome({
               feedbackTap();
               onOpenLadders();
             }}
-            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#e87640]/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
+            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#141418] border border-white/[0.06] hover:border-[#FF6B57]/55 hover:bg-[#1b1b20] transition-all cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#431407]/60 border border-[#9a3412]/40 flex items-center justify-center text-[#e87640]">
+            <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 flex items-center justify-center text-[#FF6B57]">
               <Activity data-icon-tone="ember" size={15} />
             </div>
             <div>
@@ -220,9 +220,9 @@ export function PlayroomHome({
               feedbackTap();
               onLaunchOverlay("autodom");
             }}
-            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#e87640]/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
+            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#141418] border border-white/[0.06] hover:border-[#FF6B57]/55 hover:bg-[#1b1b20] transition-all cursor-pointer text-left"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#431407]/60 border border-[#9a3412]/40 flex items-center justify-center text-[#e87640]">
+            <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/30 flex items-center justify-center text-[#FF6B57]">
               <Flame data-icon-tone="ember" size={15} />
             </div>
             <div>
@@ -238,9 +238,9 @@ export function PlayroomHome({
                 feedbackTap();
                 onLaunchOverlay("interrogation");
               }}
-              className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-red-800/50 hover:bg-[#161012] transition-all cursor-pointer text-left"
+              className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#141418] border border-white/[0.06] hover:border-[#FF2A3C]/50 hover:bg-[#1b1b20] transition-all cursor-pointer text-left"
             >
-              <div className="w-8 h-8 rounded-lg bg-red-950/60 border border-red-900/40 flex items-center justify-center text-red-400">
+              <div className="w-8 h-8 rounded-lg bg-[#FF2A3C]/10 border border-[#FF2A3C]/30 flex items-center justify-center text-[#FF2A3C]">
                 <Crosshair data-icon-tone="ember" size={15} />
               </div>
               <div>
@@ -257,9 +257,9 @@ export function PlayroomHome({
               onSpinDare();
             }}
             disabled={isSpinningDare}
-            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#110d0f] border border-white/[0.06] hover:border-[#d4a24e]/50 hover:bg-[#161012] transition-all cursor-pointer text-left disabled:opacity-50"
+            className="flex flex-col items-start gap-2 p-4 rounded-xl bg-[#141418] border border-white/[0.06] hover:border-[#FFB800]/45 hover:bg-[#1b1b20] transition-all cursor-pointer text-left disabled:opacity-50"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#451a03]/60 border border-[#92400e]/40 flex items-center justify-center text-[#d4a24e]">
+            <div className="w-8 h-8 rounded-lg bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center text-[#FFB800]">
               <Sparkles data-icon-tone="ember" size={15} />
             </div>
             <div>
@@ -297,7 +297,7 @@ export function PlayroomHome({
                   className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[#431407]/50 border border-[#9a3412]/30 flex items-center justify-center text-[#e87640] shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#FF6B57]/10 border border-[#FF6B57]/25 flex items-center justify-center text-[#FF6B57] shrink-0">
                       <Play data-icon-tone="ember" size={13} />
                     </div>
                     <div className="min-w-0">
@@ -305,7 +305,7 @@ export function PlayroomHome({
                         {scene.title || "Planned Scene"}
                       </div>
                       <div className="flex items-center gap-2 text-xs text-zinc-500 mt-0.5">
-                        <span className="text-[#e87640]/90">Scene</span>
+                        <span className="text-[#FF6B57]">Scene</span>
                         {scene.intensity ? <span>Intensity {scene.intensity}/10</span> : null}
                         {scene.scheduledFor ? (
                           <span className="inline-flex items-center gap-1">
@@ -325,7 +325,7 @@ export function PlayroomHome({
                     </WouterLink>
                     <button
                       onClick={() => onDeletePlaySession(scene.id)}
-                      className="p-1.5 rounded-lg text-zinc-600 hover:text-red-400 hover:bg-white/[0.04] transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-zinc-600 hover:text-[#FF2A3C] hover:bg-white/[0.04] transition-colors cursor-pointer"
                       aria-label="Delete scene"
                     >
                       <Trash2 data-icon-tone="crimson" size={13} />
@@ -341,12 +341,12 @@ export function PlayroomHome({
                   className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#92400e]/30 flex items-center justify-center text-[#d4a24e] shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFB800]/10 border border-[#FFB800]/25 flex items-center justify-center text-[#FFB800] shrink-0">
                       <Sparkles data-icon-tone="ember" size={13} />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-zinc-100 truncate">{dare.text}</div>
-                      <div className="text-xs text-[#d4a24e]/80 mt-0.5">Active Dare</div>
+                      <div className="text-xs text-[#FFB800] mt-0.5">Active Dare</div>
                     </div>
                   </div>
                   <button
@@ -355,7 +355,7 @@ export function PlayroomHome({
                       feedbackComplete();
                       onCompleteDare(dare.id);
                     }}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-red-950/60 hover:bg-red-900/70 text-red-200 border border-red-800/40 transition-colors cursor-pointer shrink-0"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#FF2A3C]/15 hover:bg-[#FF2A3C]/25 text-[#F8F9FA] border border-[#FF2A3C]/40 transition-colors cursor-pointer shrink-0"
                   >
                     <Check data-icon-tone="neutral" size={12} />
                     Done
@@ -370,7 +370,7 @@ export function PlayroomHome({
                   className="flex items-center justify-between gap-3 px-4 py-3.5 hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#92400e]/30 flex items-center justify-center text-[#d4a24e] shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#FFB800]/10 border border-[#FFB800]/25 flex items-center justify-center text-[#FFB800] shrink-0">
                       <Dices data-icon-tone="ember" size={13} />
                     </div>
                     <div className="min-w-0">
@@ -389,7 +389,7 @@ export function PlayroomHome({
                     </WouterLink>
                     <button
                       onClick={() => onDeleteWager(wager.id)}
-                      className="p-1.5 rounded-lg text-zinc-600 hover:text-red-400 hover:bg-white/[0.04] transition-colors cursor-pointer"
+                      className="p-1.5 rounded-lg text-zinc-600 hover:text-[#FF2A3C] hover:bg-white/[0.04] transition-colors cursor-pointer"
                       aria-label="Delete wager"
                     >
                       <Trash2 data-icon-tone="crimson" size={13} />
@@ -415,7 +415,7 @@ export function PlayroomHome({
             icon={<Play data-icon-tone="ember" size={16} />}
             label="Play Sessions"
             desc="Scene builder & 100+ prebuilt ideas"
-            accent="text-[#e87640]"
+            accent="text-[#FF6B57]"
             count={activeScenes.length}
           />
           <PlayroomLinkCard
@@ -423,28 +423,28 @@ export function PlayroomHome({
             icon={<Film data-icon-tone="ember" size={16} />}
             label="Scene Scripts"
             desc="Step-by-step guided scripts"
-            accent="text-[#e87640]"
+            accent="text-[#FF6B57]"
           />
           <PlayroomLinkCard
             href="/roleplay-library"
             icon={<BookOpen data-icon-tone="bronze" size={16} />}
             label="Roleplay Library"
             desc="Full scripts with dialogue & outfits"
-            accent="text-[#d4a24e]"
+            accent="text-[#FF6B57]"
           />
           <PlayroomLinkCard
             href="/intensity-ladder"
             icon={<Layers data-icon-tone="bronze" size={16} />}
             label="Intensity Ladder"
             desc="Live escalation session tracker"
-            accent="text-red-400"
+            accent="text-[#FF6B57]"
           />
           <PlayroomLinkCard
             href="/sensation-roulette"
             icon={<RotateCcw data-icon-tone="neutral" size={16} />}
             label="Sensation Roulette"
             desc="Random sensory draws"
-            accent="text-[#e87640]"
+            accent="text-[#FF6B57]"
           />
         </div>
       </section>
@@ -460,21 +460,21 @@ export function PlayroomHome({
             icon={<ListChecks data-icon-tone="neutral" size={16} />}
             label="Obedience Trials"
             desc="Structured tests & discipline"
-            accent="text-red-400"
+            accent="text-[#FF6B57]"
           />
           <PlayroomLinkCard
             href="/endurance-challenges"
             icon={<Hourglass data-icon-tone="ember" size={16} />}
             label="Endurance"
             desc="Timed physical & mental ordeals"
-            accent="text-[#e87640]"
+            accent="text-[#FF6B57]"
           />
           <PlayroomLinkCard
             href="/wagers"
             icon={<Dices data-icon-tone="ember" size={16} />}
             label="Wagers"
             desc="High-stakes bets & terms"
-            accent="text-[#d4a24e]"
+            accent="text-[#FFB800]"
             count={activeWagers.length}
           />
           <PlayroomLinkCard

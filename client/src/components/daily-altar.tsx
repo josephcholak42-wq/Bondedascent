@@ -46,8 +46,8 @@ export default function DailyAltar() {
     >
       {isRevealing && (
         <div className="absolute inset-0 z-20 flex items-center justify-center gap-2 bg-zinc-950/90 backdrop-blur-sm animate-in fade-in duration-200">
-          <Flame data-icon-tone="ember" className="w-4 h-4 text-[#d4a24e]" />
-          <p className="text-[#d4a24e] text-sm font-medium" data-testid="text-altar-reward">
+          <Flame data-icon-tone="gold" className="w-4 h-4 text-[#FFB800]" />
+          <p className="text-[#FFB800] text-sm font-medium" data-testid="text-altar-reward">
             {claimResult?.reward}
           </p>
           {(claimResult?.xpGained ?? 0) > 0 && (
@@ -58,8 +58,8 @@ export default function DailyAltar() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-[#451a03]/50 border border-[#92400e]/40 flex items-center justify-center shrink-0">
-            <Flame data-icon-tone="ember" className="w-4 h-4 text-[#d4a24e]" />
+          <div className="w-8 h-8 rounded-lg bg-[#FFB800]/10 border border-[#FFB800]/30 flex items-center justify-center shrink-0">
+            <Flame data-icon-tone="gold" className="w-4 h-4 text-[#FFB800]" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -67,7 +67,7 @@ export default function DailyAltar() {
               <span className="text-[11px] text-zinc-500">Day {displayDay} of 7</span>
               {state.totalRelics > 0 && (
                 <span
-                  className="inline-flex items-center gap-1 text-[11px] text-[#d4a24e]"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#FFB800]"
                   data-testid="text-relic-count"
                 >
                   <Award data-icon-tone="gold" className="w-3 h-3" />
@@ -85,9 +85,9 @@ export default function DailyAltar() {
                     key={i}
                     className={`h-1.5 w-5 rounded-full transition-colors ${
                       isCompleted
-                        ? "bg-[#d4a24e]"
+                        ? "bg-[#FFB800]"
                         : isCurrent
-                          ? "bg-[#e87640]"
+                          ? "bg-[#FF6B57]"
                           : "bg-zinc-800"
                     }`}
                     data-testid={`altar-orb-${day}`}
@@ -107,21 +107,21 @@ export default function DailyAltar() {
 
           {state.claimedToday ? (
             <div className="flex items-center gap-1.5 text-xs text-zinc-400 bg-zinc-900 border border-white/[0.06] rounded-lg px-3 py-1.5">
-              <Check data-icon-tone="neutral" className="w-3.5 h-3.5 text-[#d4a24e]" />
+              <Check data-icon-tone="neutral" className="w-3.5 h-3.5 text-[#FFB800]" />
               <span data-testid="text-altar-claimed">Offering Received</span>
               {claimResult && (
-                <span className="text-[#d4a24e]/80 ml-1">· {claimResult.reward}</span>
+                <span className="text-[#FFB800] ml-1">· {claimResult.reward}</span>
               )}
             </div>
           ) : (
             <div className="flex items-center gap-2.5">
               <span className="text-xs text-zinc-400 hidden sm:inline">
-                Reward: <span className="text-[#d4a24e] font-medium">{state.rewardPreview}</span>
+                Reward: <span className="text-[#FFB800] font-medium">{state.rewardPreview}</span>
               </span>
               <button
                 onClick={handleKneel}
                 disabled={kneelMutation.isPending}
-                className="px-3.5 py-1.5 rounded-lg bg-[#451a03]/70 hover:bg-[#78350f]/70 border border-[#92400e]/60 text-[#d4a24e] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-1.5 rounded-lg bg-[#FF2A3C] hover:bg-[#FF6B57] border border-[#FF2A3C]/60 text-[#F8F9FA] text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
                 data-testid="button-kneel"
               >
                 {kneelMutation.isPending ? "..." : "Kneel"}

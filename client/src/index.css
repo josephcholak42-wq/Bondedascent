@@ -60,9 +60,7 @@
   --accent-gold-dark: #d99b00;
   --accent-gold-deep: rgba(255, 184, 0, 0.16);
   --accent-bronze: #ff6b57;
-  --accent-bronze-dark: #e94c42;
   --accent-ember: #ff6b57;
-  --accent-ember-dark: #e94c42;
   --accent-ember-deep: rgba(255, 107, 87, 0.16);
   --accent-ash: #c5c5cb;
   --accent-ash-dark: #a6a6ad;
@@ -79,69 +77,7 @@
   --tab-accent-soft: rgba(255, 42, 60, 0.12);
   --tab-accent-line: rgba(255, 42, 60, 0.34);
   --tab-accent-ink: #ff6b57;
-}
-
-:root[data-role="dom"] {
-  --role-primary-h: 355;
-  --role-primary-s: 100%;
-  --role-primary-l: 58%;
-  --role-glow: rgba(255, 42, 60, 0.24);
-  --role-accent-bg: rgba(255, 42, 60, 0.12);
-  --role-accent-border: rgba(255, 42, 60, 0.38);
-}
-
-:root[data-role="sub"] {
-  --role-primary-h: 355;
-  --role-primary-s: 100%;
-  --role-primary-l: 58%;
-  --role-glow: rgba(255, 42, 60, 0.24);
-  --role-accent-bg: rgba(255, 42, 60, 0.12);
-  --role-accent-border: rgba(255, 42, 60, 0.38);
-}
-
-/* Three destinations, one shared dark language. Role tint stays underneath
-   each destination's own accent family instead of replacing it. */
-:root[data-view="dashboard"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-view="command-center"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-view="playroom"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-role="sub"][data-view="dashboard"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-role="sub"][data-view="command-center"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-role="sub"][data-view="playroom"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
+  --tab-accent-deep: #ff2a3c;
 }
 
 @layer base {
@@ -469,97 +405,81 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   color: var(--icon-security) !important;
 }
 
-/* Active navigation follows the selected space, while the role border keeps
-   Dom and Sub states legible without introducing a competing palette. Icon
-   tones remain semantic rather than being recolored to match the selected tab. */
+/* Active navigation and controls use the same brand accent in either role. */
 [data-nav-tab].is-active {
-  color: #f3eee8 !important;
-  background: var(--tab-accent-soft) !important;
-  border-color: var(--tab-accent-line) !important;
-  box-shadow: inset 2px 0 0 var(--tab-accent);
+  color: var(--brand-white) !important;
+  background: var(--brand-vermilion) !important;
+  border-color: var(--brand-vermilion) !important;
+  box-shadow: inset 3px 0 0 var(--brand-coral);
 }
 [data-nav-tab].is-active .nav-label {
-  color: #f3eee8 !important;
+  color: var(--brand-white) !important;
 }
 
-/* Dynamic's shared-routine surface: quiet bronze with a role-colored seam. */
+/* Dynamic overview: Carbon with a restrained coral/vermilion lead. */
 [data-view="dashboard"] [data-testid="dynamic-home-overview"] {
-  border-color: var(--tab-accent-line);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(208, 160, 109, 0.04);
-}
-[data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:first-child > div > div:first-child > span:first-child {
-  color: var(--tab-accent-ink) !important;
+  border-color: rgba(255, 107, 87, 0.28);
+  background-color: var(--brand-carbon);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 107, 87, 0.045);
 }
 [data-view="dashboard"] [data-testid="dynamic-home-overview"] [role="progressbar"] > div {
-  background: linear-gradient(90deg, #d99b00, var(--brand-amber)) !important;
-}
-:root[data-role="sub"][data-view="dashboard"] [data-testid="dynamic-home-overview"] {
-  background: linear-gradient(135deg, #130a0c 0%, #0c0b0a 56%, #10090c 100%);
+  background: linear-gradient(90deg, var(--brand-vermilion), var(--brand-coral)) !important;
 }
 
-/* Command Center creator is intentionally the brightest, most legible
-   composition in its view, not another interchangeable panel. */
+/* Command Center gets a clear, bright primary action in the shared palette. */
 [data-view="command-center"] [data-testid="command-creator-primary"] {
-  border-color: var(--tab-accent-line);
+  border-color: rgba(255, 42, 60, 0.42);
   background:
-    radial-gradient(ellipse at 94% 0%, rgba(184, 58, 63, 0.2), transparent 44%),
-    linear-gradient(130deg, #2b0c11 0%, #1b0a0d 48%, #10090a 100%);
-  box-shadow: 0 24px 64px rgba(74, 10, 20, 0.3), inset 0 1px 0 rgba(255, 220, 210, 0.07);
-}
-:root[data-role="sub"][data-view="command-center"] [data-testid="command-creator-primary"] {
-  background:
-    radial-gradient(ellipse at 94% 0%, rgba(163, 61, 84, 0.2), transparent 44%),
-    linear-gradient(130deg, #260d16 0%, #190a10 48%, #10090b 100%);
+    radial-gradient(ellipse at 94% 0%, rgba(255, 107, 87, 0.2), transparent 44%),
+    linear-gradient(130deg, #211014 0%, #171114 48%, var(--brand-asphalt) 100%);
+  box-shadow: 0 24px 64px rgba(255, 42, 60, 0.12), inset 0 1px 0 rgba(255, 220, 210, 0.07);
 }
 [data-view="command-center"] [data-testid="command-creator-primary"] > .pointer-events-none:first-child {
-  background: linear-gradient(90deg, var(--tab-accent-deep), var(--tab-accent), var(--tab-accent-deep));
+  background: linear-gradient(90deg, var(--brand-vermilion), var(--brand-coral), var(--brand-vermilion));
 }
 [data-view="command-center"] [data-testid="command-creator-primary"] > div:nth-child(2) {
-  background-image: linear-gradient(90deg, transparent, var(--tab-accent-soft), transparent);
+  background-image: linear-gradient(90deg, transparent, rgba(255, 107, 87, 0.16), transparent);
 }
 [data-view="command-center"] [data-testid="command-creator-primary"] h2,
 [data-view="command-center"] [data-testid="command-creator-primary"] > div:last-child > div:first-child > div:first-child {
-  color: var(--tab-accent-ink);
+  color: var(--brand-coral);
 }
 [data-view="command-center"] [data-testid="command-creator-primary"] .command-creator-label {
-  color: var(--tab-accent-ink);
-  border-color: var(--tab-accent-line);
+  color: var(--brand-coral);
+  border-color: rgba(255, 107, 87, 0.4);
 }
 [data-view="command-center"] [data-testid="command-creator-primary"] .command-creator-frame {
-  border-color: var(--tab-accent-line);
+  border-color: rgba(255, 42, 60, 0.32);
 }
 [data-view="command-center"] [data-testid="command-creator-primary"] [data-testid="universal-creator"] button[data-testid="creator-submit-default"] {
-  background-color: var(--tab-accent-deep);
-  color: #fff1ed;
-}
-:root[data-role="sub"][data-view="command-center"] [data-testid="command-creator-primary"] {
-  border-color: var(--tab-accent);
+  background-color: var(--brand-vermilion);
+  color: var(--brand-white);
 }
 
-/* Playroom uses heat, not command crimson: ember edge and restrained warmth. */
+/* Playroom shares the same Vermilion and Coral actions as every other view. */
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
-  border-color: var(--tab-accent-line);
-  background-color: #100b0a;
-  box-shadow: inset 0 1px 0 rgba(238, 148, 104, 0.04);
+  border-color: rgba(255, 107, 87, 0.34);
+  background-color: var(--brand-carbon);
+  box-shadow: inset 0 1px 0 rgba(255, 107, 87, 0.06);
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child [class*="text-red-"] {
-  color: var(--tab-accent-ink) !important;
+  color: var(--brand-coral) !important;
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child button {
-  background-color: var(--tab-accent-deep);
+  background-color: var(--brand-vermilion);
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child button:hover {
-  background-color: var(--tab-accent);
+  background-color: var(--brand-coral);
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child h1 {
-  text-shadow: 0 8px 30px var(--tab-accent-soft);
+  text-shadow: 0 8px 30px rgba(255, 42, 60, 0.18);
 }
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 2px;
-  background: linear-gradient(180deg, transparent, var(--tab-accent), transparent);
+  background: linear-gradient(180deg, transparent, var(--brand-coral), transparent);
   opacity: 0.8;
   pointer-events: none;
 }
@@ -579,39 +499,29 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 /* Playroom setup: a warm, low-light workbench with a quiet ember seam.
    Kept scoped to these surfaces so the rest of BondedAscent is untouched. */
 .playroom-surface {
-  --pr-accent: #e87640;
-  --pr-accent-ink: #ee9468;
-  --pr-accent-soft: rgba(154, 52, 18, 0.2);
-  --pr-accent-line: rgba(232, 118, 64, 0.36);
-  --pr-deep: #713018;
-  color: #e8e0d8;
+  --pr-accent: var(--brand-vermilion);
+  --pr-accent-ink: var(--brand-coral);
+  --pr-accent-soft: rgba(255, 42, 60, 0.14);
+  --pr-accent-line: rgba(255, 42, 60, 0.36);
+  --pr-deep: #d91f32;
+  color: var(--brand-white);
   background:
-    radial-gradient(ellipse at 50% -12%, rgba(117, 43, 27, 0.16), transparent 46%),
-    #080707 !important;
-}
-.playroom-surface[data-playroom-role="sub"] {
-  --pr-accent: #a84954;
-  --pr-accent-ink: #d28a91;
-  --pr-accent-soft: rgba(98, 32, 42, 0.28);
-  --pr-accent-line: rgba(175, 76, 88, 0.34);
-  --pr-deep: #4b1a25;
-  background:
-    radial-gradient(ellipse at 50% -12%, rgba(95, 27, 42, 0.22), transparent 48%),
-    #080707 !important;
+    radial-gradient(ellipse at 50% -12%, rgba(255, 107, 87, 0.1), transparent 46%),
+    var(--brand-asphalt) !important;
 }
 .playroom-surface :is(.bg-slate-900, .bg-\[\#0a0a0a\], .bg-\[\#0d090b\], .bg-\[\#0e0a0c\]) {
-  background-color: #110d0d !important;
-  border-color: rgba(200, 157, 125, 0.13) !important;
+  background-color: var(--brand-carbon) !important;
+  border-color: rgba(248, 249, 250, 0.09) !important;
   box-shadow: inset 0 1px 0 rgba(255, 225, 205, 0.025), 0 16px 38px rgba(0, 0, 0, 0.17);
 }
 .playroom-surface :is(.bg-slate-800, .bg-slate-800\/50, .bg-slate-900\/50) {
-  background-color: #191313 !important;
-  border-color: rgba(200, 157, 125, 0.12) !important;
+  background-color: #1b1b20 !important;
+  border-color: rgba(248, 249, 250, 0.08) !important;
 }
 .playroom-surface :is(input:not([type="range"]), textarea, select) {
-  color: #eee5dc !important;
-  background-color: #0b0909 !important;
-  border-color: rgba(200, 157, 125, 0.2) !important;
+  color: var(--brand-white) !important;
+  background-color: var(--brand-asphalt) !important;
+  border-color: rgba(248, 249, 250, 0.16) !important;
   border-radius: 0.65rem;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
@@ -646,7 +556,7 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 }
 .playroom-surface [class*="border-red-900"],
 .playroom-surface [class*="border-slate-800"] {
-  border-color: rgba(190, 129, 95, 0.17) !important;
+  border-color: rgba(248, 249, 250, 0.1) !important;
 }
 .playroom-surface [class*="text-red-400"],
 .playroom-surface [class*="text-red-500"] {
@@ -656,7 +566,7 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   accent-color: var(--pr-accent) !important;
 }
 .playroom-surface h1 {
-  color: #f3eae1;
+  color: var(--brand-white);
   letter-spacing: -0.035em;
 }
 .playroom-surface [data-testid^="card-session-"],
@@ -676,24 +586,19 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   accent-color: var(--pr-accent);
 }
 
-/* The home view uses a strong first action, then lets its tools recede. */
+/* The home view uses a clear Vermilion action on Carbon. */
 [data-testid="playroom-home"] > section:first-child {
   background:
-    radial-gradient(ellipse 70% 100% at 100% 0%, rgba(157, 67, 38, 0.16), transparent 64%),
-    linear-gradient(125deg, #170e0c 0%, #100b0b 55%, #0b0909 100%) !important;
+    radial-gradient(ellipse 70% 100% at 100% 0%, rgba(255, 107, 87, 0.14), transparent 64%),
+    linear-gradient(125deg, #211014 0%, #141418 55%, #09090b 100%) !important;
   border-radius: 1.15rem;
   padding: clamp(1.25rem, 4vw, 2rem);
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(239, 185, 143, 0.06);
-}
-:root[data-role="sub"] [data-testid="playroom-home"] > section:first-child {
-  background:
-    radial-gradient(ellipse 70% 100% at 100% 0%, rgba(118, 39, 54, 0.2), transparent 64%),
-    linear-gradient(125deg, #190d10 0%, #100a0c 55%, #0b0909 100%) !important;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 107, 87, 0.06);
 }
 [data-testid="playroom-home"] > section:first-child button {
   min-height: 2.75rem;
-  background: linear-gradient(135deg, var(--tab-accent, #e87640), var(--tab-accent-deep, #713018)) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 239, 226, 0.18), 0 9px 24px rgba(93, 37, 20, 0.32);
+  background: linear-gradient(135deg, var(--brand-vermilion), var(--brand-coral)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 249, 250, 0.18), 0 9px 24px rgba(255, 42, 60, 0.18);
   transition: transform 180ms var(--smooth-ease), filter 180ms ease;
 }
 [data-testid="playroom-home"] > section:first-child button:hover {
@@ -707,7 +612,7 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button:hover,
 [data-testid="playroom-home"] a[data-testid^="playroom-link-"]:hover {
   transform: translateY(-2px);
-  border-color: var(--tab-accent-line, rgba(232, 118, 64, 0.36));
+  border-color: rgba(255, 107, 87, 0.4);
 }
 @media (prefers-reduced-motion: reduce) {
   .playroom-surface *,
@@ -721,12 +626,12 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 
 /* Shared dashboard rhythm: one clear lead surface, quieter tools beneath it. */
 :root {
-  --ba-panel: #111012;
-  --ba-panel-raised: #171416;
-  --ba-panel-line: rgba(223, 203, 191, 0.1);
-  --ba-panel-line-soft: rgba(223, 203, 191, 0.065);
-  --ba-copy: #e9e1dc;
-  --ba-copy-muted: #aaa09b;
+  --ba-panel: var(--brand-carbon);
+  --ba-panel-raised: #1b1b20;
+  --ba-panel-line: rgba(248, 249, 250, 0.1);
+  --ba-panel-line-soft: rgba(248, 249, 250, 0.065);
+  --ba-copy: var(--brand-white);
+  --ba-copy-muted: #a6a6ad;
 }
 
 [data-view="dashboard"] [data-testid="dynamic-home-overview"],
@@ -745,9 +650,9 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 }
 
 [data-view="dashboard"] [data-testid="dynamic-home-overview"] {
-  border-color: rgba(184, 115, 51, 0.27);
-  background: #100e0d;
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(235, 197, 160, 0.035);
+  border-color: rgba(255, 107, 87, 0.27);
+  background: var(--brand-carbon);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 107, 87, 0.035);
 }
 
 [data-view="dashboard"] [data-testid="dynamic-home-overview"] > div:first-child {
@@ -767,14 +672,9 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 }
 
 [data-testid="command-creator-primary"] {
-  border-color: rgba(184, 58, 63, 0.4);
-  background: linear-gradient(115deg, #210d10 0%, #170d0e 58%, #110c0d 100%);
-  box-shadow: 0 16px 38px rgba(58, 9, 17, 0.24), inset 0 1px 0 rgba(255, 220, 210, 0.045);
-}
-
-:root[data-role="sub"][data-view="command-center"] [data-testid="command-creator-primary"] {
-  background: linear-gradient(115deg, #200e13 0%, #170d11 58%, #110c0e 100%);
-  border-color: rgba(163, 61, 84, 0.48);
+  border-color: rgba(255, 42, 60, 0.4);
+  background: linear-gradient(115deg, #211014 0%, #171114 58%, #09090b 100%);
+  box-shadow: 0 16px 38px rgba(255, 42, 60, 0.12), inset 0 1px 0 rgba(255, 220, 210, 0.045);
 }
 
 [data-testid="command-creator-primary"] > .pointer-events-none:first-child {
@@ -787,22 +687,22 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 }
 
 [data-testid="command-creator-primary"] > div:last-child {
-  border-color: rgba(233, 211, 202, 0.09);
-  background: rgba(8, 7, 8, 0.74);
+  border-color: rgba(248, 249, 250, 0.09);
+  background: rgba(9, 9, 11, 0.74);
   box-shadow: none;
 }
 
 [data-testid="command-protocols"] > section + div {
   border-color: var(--ba-panel-line-soft);
   border-radius: 1rem;
-  background: #100e10;
+  background: var(--brand-carbon);
   box-shadow: none;
 }
 
 [data-testid="command-protocols"] [data-testid="cp-window-grid"] > div {
   border-color: var(--ba-panel-line-soft) !important;
   border-radius: 0.8rem;
-  background: #141113;
+  background: var(--brand-carbon);
 }
 
 [data-testid="command-protocols"] [data-testid="cp-window-grid"] > div > div:first-child {
@@ -810,23 +710,17 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   border-bottom-color: var(--ba-panel-line-soft);
 }
 
-/* Playroom follows the same panel geometry; ember remains its only lead accent. */
+/* Playroom follows the same geometry and shared Coral highlight. */
 [data-view="playroom"] [data-testid="playroom-home"] {
   gap: 1.25rem;
 }
 
 [data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
-  border-color: var(--tab-accent-line);
+  border-color: rgba(255, 107, 87, 0.34);
   background:
-    linear-gradient(110deg, rgba(232, 118, 64, 0.075), transparent 48%),
-    #100d0c !important;
-  box-shadow: inset 0 1px 0 rgba(255, 224, 204, 0.035);
-}
-
-:root[data-role="sub"][data-view="playroom"] [data-testid="playroom-home"] > section:first-child {
-  background:
-    linear-gradient(110deg, rgba(168, 73, 84, 0.09), transparent 48%),
-    #100c0e !important;
+    linear-gradient(110deg, rgba(255, 107, 87, 0.075), transparent 48%),
+    var(--brand-carbon) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 107, 87, 0.035);
 }
 
 [data-view="playroom"] [data-testid="playroom-home"] section:not(:first-child) {
@@ -836,19 +730,19 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 [data-view="playroom"] [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button,
 [data-view="playroom"] [data-testid^="playroom-link-"] {
   border-color: var(--ba-panel-line-soft);
-  background-color: #141113;
+  background-color: var(--brand-carbon);
   border-radius: 0.8rem;
 }
 
 [data-view="playroom"] [data-testid="playroom-home"] section:has(> div.grid.grid-cols-2) button:hover,
 [data-view="playroom"] [data-testid^="playroom-link-"]:hover {
-  background-color: #191516;
-  border-color: var(--tab-accent-line);
+  background-color: #1b1b20;
+  border-color: rgba(255, 107, 87, 0.36);
 }
 
 [data-view="playroom"] [data-testid="playroom-active-queue"] > div.rounded-2xl {
   border-color: var(--ba-panel-line);
-  background: #100e10;
+  background: var(--brand-carbon);
   border-radius: 0.9rem;
 }
 
@@ -870,40 +764,9 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   }
 }
 
-/* BondedAscent vermilion system. The override layer intentionally normalizes
-   legacy utility colors without changing component structure or behavior. */
-:root,
-:root[data-role="dom"],
-:root[data-role="sub"] {
-  --brand-asphalt: #09090b;
-  --brand-carbon: #141418;
-  --brand-vermilion: #ff2a3c;
-  --brand-coral: #ff6b57;
-  --brand-amber: #ffb800;
-  --brand-white: #f8f9fa;
-  --role-primary-h: 355;
-  --role-primary-s: 100%;
-  --role-primary-l: 58%;
-  --role-glow: rgba(255, 42, 60, 0.24);
-  --role-accent-bg: rgba(255, 42, 60, 0.12);
-  --role-accent-border: rgba(255, 42, 60, 0.38);
-  --accent-gold: #ffb800;
-  --accent-gold-dark: #d99b00;
-  --accent-gold-deep: rgba(255, 184, 0, 0.16);
-  --accent-bronze: #ff6b57;
-  --accent-bronze-dark: #e94c42;
-  --accent-ember: #ff6b57;
-  --accent-ember-dark: #e94c42;
-  --accent-ember-deep: rgba(255, 107, 87, 0.16);
-  --accent-ash: #c5c5cb;
-  --accent-ash-dark: #a6a6ad;
-  --icon-ember: #ff6b57;
-  --icon-gold: #ffb800;
-  --icon-bronze: #ff6b57;
-  --icon-crimson: #ff2a3c;
-  --icon-security: #c5c5cb;
-  --icon-communication: #c5c5cb;
-  --icon-neutral: #a6a6ad;
+/* Shared component geometry tokens. Brand colors live in the single :root
+   palette above; this preserves existing panel treatments without per-view tint. */
+:root {
   --ba-panel: #141418;
   --ba-panel-raised: #1b1b20;
   --ba-panel-line: rgba(248, 249, 250, 0.1);
@@ -911,29 +774,9 @@ svg.lucide-shield[data-icon-tone="neutral"] {
   --ba-copy: #f8f9fa;
   --ba-copy-muted: #a6a6ad;
 }
-:root[data-view="dashboard"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-view="command-center"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
-:root[data-view="playroom"] {
-  --tab-accent: #ff2a3c;
-  --tab-accent-soft: rgba(255, 42, 60, 0.14);
-  --tab-accent-line: rgba(255, 42, 60, 0.4);
-  --tab-accent-ink: #ff6b57;
-  --tab-accent-deep: #c91f30;
-}
 
-/* Legacy semantic utility families map into the new three-accent hierarchy. */
+/* Transitional mappings keep untouched legacy utility classes inside the
+   shared palette while feature pages are progressively moved to source tokens. */
 :is([class*="text-red-"], [class*="text-crimson"], [class*="text-wine"], [class*="text-[#dc2626]"], [class*="text-[#991b1b]"], [class*="text-[#7f1d1d]"]) {
   color: var(--brand-vermilion) !important;
 }
@@ -982,24 +825,6 @@ svg.lucide-shield[data-icon-tone="neutral"] {
 [data-nav-tab].is-active { color: var(--brand-white) !important; }
 [data-nav-tab].is-active .nav-label { color: var(--brand-white) !important; }
 
-:is([class*="text-[#dc143c]"], [class*="text-[#fca5a5]"], [class*="text-[#ef4444]"]) {
-  color: var(--brand-vermilion) !important;
-}
-:is([class*="text-[#fbbf24]"], [class*="text-[#b8860b]"], [class*="text-[#d99b00]"]) {
-  color: var(--brand-amber) !important;
-}
-:is([class*="text-[#c2410c]"], [class*="text-[#9a3412]"], [class*="text-[#ee9468]"], [class*="text-[#ea7e4a]"], [class*="text-[#e06830]"], [class*="text-[#b8845a]"], [class*="text-[#c9956a]"]) {
-  color: var(--brand-coral) !important;
-}
-:is([class*="border-[#dc143c]"], [class*="border-[#fca5a5]"], [class*="border-[#ef4444]"]) {
-  border-color: rgba(255, 42, 60, 0.4) !important;
-}
-:is([class*="border-[#fbbf24]"], [class*="border-[#b8860b]"], [class*="border-[#d99b00]"]) {
-  border-color: rgba(255, 184, 0, 0.36) !important;
-}
-:is([class*="border-[#c2410c]"], [class*="border-[#9a3412]"], [class*="border-[#ee9468]"], [class*="border-[#ea7e4a]"], [class*="border-[#e06830]"]) {
-  border-color: rgba(255, 107, 87, 0.36) !important;
-}
 :is([style*="color: rgb(184, 115, 51)"], [style*="color: #b87333"], [style*="color: rgb(232, 118, 64)"], [style*="color: #e87640"]) {
   color: var(--brand-coral) !important;
 }
@@ -1032,16 +857,9 @@ body { background-color: var(--brand-asphalt); color: var(--brand-white); }
   --pr-accent-ink: #ff6b57;
   --pr-accent-soft: rgba(255, 42, 60, 0.14);
   --pr-accent-line: rgba(255, 42, 60, 0.36);
-  --pr-deep: #c91f30;
+  --pr-deep: #ff2a3c;
   color: var(--brand-white);
   background: radial-gradient(ellipse at 50% -12%, rgba(255, 107, 87, 0.1), transparent 46%), var(--brand-asphalt) !important;
-}
-.playroom-surface[data-playroom-role="sub"] {
-  --pr-accent: #ff2a3c;
-  --pr-accent-ink: #ff6b57;
-  --pr-accent-soft: rgba(255, 42, 60, 0.14);
-  --pr-accent-line: rgba(255, 42, 60, 0.36);
-  --pr-deep: #c91f30;
 }
 :is([class*="bg-[#030303]"], [class*="bg-[#09090b]"], [class*="bg-[#090808]"], [class*="bg-[#0a0a0a]"], [class*="bg-[#0b0a0a]"], [class*="bg-[#0c0c0e]"], [class*="bg-[#0d090b]"], [class*="bg-[#0e0a0c]"], [class*="bg-slate-950"], [class*="bg-zinc-950"], [class~="bg-black"]) {
   background-color: var(--brand-asphalt) !important;
@@ -1079,25 +897,4 @@ button[class*="bg-amber-500"],
 button[class*="bg-yellow-500"] {
   background: var(--brand-amber) !important;
   color: var(--brand-asphalt) !important;
-}
-:root[data-role="sub"][data-view="dashboard"] [data-testid="dynamic-home-overview"] {
-  background: linear-gradient(135deg, rgba(255, 42, 60, 0.08), transparent 58%), var(--brand-carbon) !important;
-}
-[data-testid="command-creator-primary"] {
-  background:
-    radial-gradient(ellipse at 94% 0%, rgba(255, 107, 87, 0.2), transparent 44%),
-    linear-gradient(130deg, #211014 0%, #171114 48%, var(--brand-asphalt) 100%) !important;
-}
-[data-testid="playroom-home"] > section:first-child {
-  background:
-    radial-gradient(ellipse 80% 70% at 50% -15%, rgba(255, 107, 87, 0.12), transparent 72%),
-    linear-gradient(125deg, #1b1113 0%, #141418 55%, #09090b 100%) !important;
-}
-[data-testid="creator-submit-default"],
-[data-testid="playroom-launch-live-session"] {
-  background: linear-gradient(135deg, var(--brand-vermilion), var(--brand-coral)) !important;
-  color: var(--brand-white) !important;
-}
-[data-testid="dynamic-home-overview"] > div:first-child {
-  background-image: radial-gradient(ellipse 72% 110% at 100% 0%, rgba(255, 184, 0, 0.12), transparent 72%), linear-gradient(115deg, rgba(255, 107, 87, 0.06), transparent 58%) !important;
 }

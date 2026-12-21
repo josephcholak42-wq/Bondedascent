@@ -74,10 +74,10 @@ function SummonPulse({ onDismiss }: { onDismiss: () => void }) {
         fontSize: "24px",
         fontFamily: "'Playfair Display', Georgia, serif",
         fontStyle: "italic",
-        color: "#991b1b",
+        color: "#FF2A3C",
         textAlign: "center",
         animation: "summon-text-glow 1.2s ease-in-out infinite",
-        textShadow: "0 0 30px rgba(153,27,27,0.8), 0 0 60px rgba(153,27,27,0.4)",
+        textShadow: "0 0 30px rgba(255,42,60,0.32), 0 0 60px rgba(255,42,60,0.16)",
       }}>
         You have been summoned
       </div>
@@ -95,7 +95,7 @@ function SealedEnvelope({ whisper, onOpen }: { whisper: Whisper; onOpen: () => v
       onClick={canOpen ? onOpen : undefined}
       style={{
         background: "linear-gradient(135deg, #1c1917, #292524)",
-        border: "1px solid #78350f",
+        border: "1px solid rgba(255,107,87,.32)",
         borderRadius: "12px",
         padding: "16px",
         margin: "8px 0",
@@ -103,10 +103,10 @@ function SealedEnvelope({ whisper, onOpen }: { whisper: Whisper; onOpen: () => v
         position: "relative",
         textAlign: "center",
         transition: "all 0.3s ease",
-        boxShadow: canOpen ? "0 0 15px rgba(120,53,15,0.3)" : "none",
+        boxShadow: canOpen ? "0 0 15px rgba(255,107,87,0.16)" : "none",
       }}
     >
-      <Lock data-icon-tone="security" size={20} style={{ color: canOpen ? "#b87333" : "#57534e", margin: "0 auto 8px" }} />
+      <Lock data-icon-tone="security" size={20} style={{ color: canOpen ? "#FF6B57" : "#57534e", margin: "0 auto 8px" }} />
       <div style={{
         fontFamily: "'Playfair Display', Georgia, serif",
         fontStyle: "italic",
@@ -123,7 +123,7 @@ function SealedEnvelope({ whisper, onOpen }: { whisper: Whisper; onOpen: () => v
           gap: "4px",
           marginTop: "8px",
           fontSize: "11px",
-          color: "#78350f",
+          color: "#FF6B57",
           fontFamily: "'Courier New', monospace",
         }}>
           <Clock data-icon-tone="neutral" size={12} />
@@ -231,7 +231,7 @@ export default function WhisperChamber({
       <style>{`
         @keyframes summon-pulse-bg {
           0%, 100% { background: rgba(69, 10, 10, 0.95); }
-          50% { background: rgba(127, 29, 29, 0.95); }
+          50% { background: rgba(255, 42, 60, 0.9); }
         }
         @keyframes summon-text-glow {
           0%, 100% { opacity: 0.7; transform: scale(1); }
@@ -270,13 +270,13 @@ export default function WhisperChamber({
           alignItems: "center",
           justifyContent: "space-between",
           padding: "16px 20px",
-          borderBottom: "1px solid rgba(120,53,15,0.2)",
+          borderBottom: "1px solid rgba(255,107,87,0.2)",
         }}>
           <div>
             <h2 data-testid="text-whisper-title" style={{
               fontSize: "12px",
               letterSpacing: "6px",
-              color: "#78350f",
+              color: "#FF6B57",
               textTransform: "uppercase",
               fontFamily: "'Courier New', monospace",
               fontWeight: "bold",
@@ -352,7 +352,7 @@ export default function WhisperChamber({
                   <div style={{
                     fontSize: "10px",
                     letterSpacing: "4px",
-                    color: "#991b1b",
+                    color: "#FF2A3C",
                     textTransform: "uppercase",
                     fontFamily: "'Courier New', monospace",
                   }}>
@@ -396,7 +396,7 @@ export default function WhisperChamber({
                     padding: "10px 16px",
                     borderRadius: isMine ? "16px 16px 4px 16px" : "16px 16px 16px 4px",
                     background: isMine
-                      ? "linear-gradient(135deg, rgba(120,53,15,0.15), rgba(69,26,3,0.2))"
+                      ? "linear-gradient(135deg, rgba(255,107,87,0.15), rgba(255,42,60,0.08))"
                       : "rgba(255,255,255,0.03)",
                     border: w.etched
                       ? "1px solid rgba(212,175,55,0.4)"
@@ -410,7 +410,7 @@ export default function WhisperChamber({
                     fontSize: "14px",
                     lineHeight: 1.6,
                     fontStyle: "italic",
-                    color: isDom ? "#991b1b" : "#cbd5e1",
+                    color: "#FF2A3C",
                     fontFamily: "'Playfair Display', Georgia, serif",
                     wordBreak: "break-word",
                   }}>
@@ -427,7 +427,7 @@ export default function WhisperChamber({
                       {w.createdAt ? new Date(w.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""}
                     </span>
                     {w.type === "sealed" && (
-                      <Lock data-icon-tone="security" size={9} style={{ color: "#78350f" }} />
+                      <Lock data-icon-tone="security" size={9} style={{ color: "#FF6B57" }} />
                     )}
                     {w.etched && (
                       <Stamp data-icon-tone="bronze" size={9} style={{ color: "#d4af37" }} />
@@ -466,7 +466,7 @@ export default function WhisperChamber({
         </div>
 
         <div style={{
-          borderTop: "1px solid rgba(120,53,15,0.2)",
+          borderTop: "1px solid rgba(255,107,87,0.2)",
           padding: "12px 20px",
           background: "rgba(0,0,0,0.3)",
         }}>
@@ -477,11 +477,11 @@ export default function WhisperChamber({
               gap: "8px",
               marginBottom: "8px",
               padding: "8px 12px",
-              background: "rgba(120,53,15,0.1)",
-              border: "1px solid rgba(120,53,15,0.2)",
+              background: "rgba(255,107,87,0.1)",
+              border: "1px solid rgba(255,107,87,0.2)",
               borderRadius: "8px",
             }}>
-              <Lock data-icon-tone="security" size={14} style={{ color: "#78350f" }} />
+              <Lock data-icon-tone="security" size={14} style={{ color: "#FF6B57" }} />
               <span style={{ fontSize: "11px", color: "#a8a29e", fontFamily: "'Courier New', monospace" }}>
                 Seal for:
               </span>
@@ -539,7 +539,7 @@ export default function WhisperChamber({
                 border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "12px",
                 padding: "10px 14px",
-                color: userRole === "dom" ? "#991b1b" : "#cbd5e1",
+                color: "#FF6B57",
                 fontSize: "14px",
                 fontFamily: "'Playfair Display', Georgia, serif",
                 fontStyle: "italic",
@@ -555,11 +555,11 @@ export default function WhisperChamber({
               onClick={() => setSealMode(!sealMode)}
               title="Seal message"
               style={{
-                background: sealMode ? "rgba(120,53,15,0.3)" : "rgba(255,255,255,0.03)",
-                border: sealMode ? "1px solid #78350f" : "1px solid rgba(255,255,255,0.08)",
+                background: sealMode ? "rgba(255,107,87,0.15)" : "rgba(255,255,255,0.03)",
+                border: sealMode ? "1px solid #FF6B57" : "1px solid rgba(255,255,255,0.08)",
                 borderRadius: "10px",
                 padding: "10px",
-                color: sealMode ? "#b87333" : "#57534e",
+                color: sealMode ? "#FF6B57" : "#57534e",
                 cursor: "pointer",
                 transition: "all 0.2s",
               }}
@@ -573,11 +573,11 @@ export default function WhisperChamber({
                 onClick={onSummon}
                 title="Summon"
                 style={{
-                  background: "rgba(127,29,29,0.3)",
-                  border: "1px solid rgba(153,27,27,0.4)",
+                  background: "rgba(255,42,60,0.15)",
+                  border: "1px solid rgba(255,42,60,0.4)",
                   borderRadius: "10px",
                   padding: "10px",
-                  color: "#991b1b",
+                  color: "#FF2A3C",
                   cursor: "pointer",
                   transition: "all 0.2s",
                 }}
@@ -591,11 +591,11 @@ export default function WhisperChamber({
               onClick={handleSend}
               disabled={!content.trim()}
               style={{
-                background: content.trim() ? "rgba(120,53,15,0.4)" : "rgba(255,255,255,0.03)",
-                border: content.trim() ? "1px solid #78350f" : "1px solid rgba(255,255,255,0.05)",
+                background: content.trim() ? "rgba(255,107,87,0.12)" : "rgba(255,255,255,0.03)",
+                border: content.trim() ? "1px solid #FF6B57" : "1px solid rgba(255,255,255,0.05)",
                 borderRadius: "10px",
                 padding: "10px",
-                color: content.trim() ? "#b87333" : "#44403c",
+                color: content.trim() ? "#FF6B57" : "#44403c",
                 cursor: content.trim() ? "pointer" : "default",
                 transition: "all 0.2s",
               }}

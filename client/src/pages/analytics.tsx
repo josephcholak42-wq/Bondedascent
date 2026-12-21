@@ -44,7 +44,7 @@ function ComplianceChart({ data }: { data: number[] }) {
 
   if (pts.length === 0) {
     return (
-      <svg data-testid="chart-compliance" viewBox={`0 0 ${W} ${H}`} width="100%" style={{ backgroundColor: "#0a0a0a", borderRadius: 8 }}>
+      <svg data-testid="chart-compliance" viewBox={`0 0 ${W} ${H}`} width="100%" style={{ backgroundColor: "#141418", borderRadius: 8 }}>
         <text x={W / 2} y={H / 2} textAnchor="middle" fill="#94a3b8" fontSize="14" opacity="0.6">No compliance data</text>
       </svg>
     );
@@ -55,16 +55,16 @@ function ComplianceChart({ data }: { data: number[] }) {
   const path = pts.map((v, i) => `${i === 0 ? "M" : "L"}${xS(i)},${yS(v)}`).join(" ");
 
   return (
-    <svg data-testid="chart-compliance" viewBox={`0 0 ${W} ${H}`} width="100%" style={{ backgroundColor: "#0a0a0a", borderRadius: 8 }}>
+    <svg data-testid="chart-compliance" viewBox={`0 0 ${W} ${H}`} width="100%" style={{ backgroundColor: "#141418", borderRadius: 8 }}>
       {[0, 25, 50, 75, 100].map(v => (
         <g key={v}>
-          <line x1={PAD.left} y1={yS(v)} x2={PAD.left + pw} y2={yS(v)} stroke="#1a1a1a" strokeWidth="1" />
+          <line x1={PAD.left} y1={yS(v)} x2={PAD.left + pw} y2={yS(v)} stroke="rgba(248,249,250,.08)" strokeWidth="1" />
           <text x={PAD.left - 6} y={yS(v)} textAnchor="end" dominantBaseline="middle" fill="#94a3b8" fontSize="9">{v}%</text>
         </g>
       ))}
-      <path d={path} fill="none" stroke="#c2410c" strokeWidth="2" />
+      <path d={path} fill="none" stroke="#FF6B57" strokeWidth="2" />
       {pts.map((v, i) => (
-        <circle key={i} cx={xS(i)} cy={yS(v)} r="2.5" fill="#c2410c" />
+        <circle key={i} cx={xS(i)} cy={yS(v)} r="2.5" fill="#FF6B57" />
       ))}
     </svg>
   );
@@ -73,10 +73,10 @@ function ComplianceChart({ data }: { data: number[] }) {
 function Heatmap({ data }: { data: number[] }) {
   const days = data.length >= 28 ? data.slice(-28) : [...Array(28 - data.length).fill(0), ...data];
   const cellColor = (c: number) => {
-    if (c === 0) return "#0a0a0a";
-    if (c <= 2) return "#431407";
-    if (c <= 5) return "#9a3412";
-    return "#c2410c";
+    if (c === 0) return "#141418";
+    if (c <= 2) return "rgba(255, 42, 60, 0.22)";
+    if (c <= 5) return "rgba(255, 42, 60, 0.52)";
+    return "#FF2A3C";
   };
 
   return (
@@ -104,12 +104,12 @@ function PunishmentRewardBar({ punishments, rewards }: { punishments: number; re
   return (
     <div data-testid="bar-punishment-reward">
       <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 8 }}>
-        <span style={{ color: "#991b1b", fontSize: 14 }}>Punishments: {punishments}</span>
-        <span style={{ color: "#d4a24e", fontSize: 14 }}>Rewards: {rewards}</span>
+        <span style={{ color: "#FF2A3C", fontSize: 14 }}>Punishments: {punishments}</span>
+        <span style={{ color: "#FFB800", fontSize: 14 }}>Rewards: {rewards}</span>
       </div>
-      <div style={{ display: "flex", height: 24, borderRadius: 6, overflow: "hidden", backgroundColor: "#1a1a1a" }}>
-        <div style={{ width: `${(punishments / total) * 100}%`, backgroundColor: "#991b1b", transition: "width 0.3s" }} />
-        <div style={{ width: `${(rewards / total) * 100}%`, backgroundColor: "#92400e", transition: "width 0.3s" }} />
+        <div style={{ display: "flex", height: 24, borderRadius: 6, overflow: "hidden", backgroundColor: "#141418" }}>
+        <div style={{ width: `${(punishments / total) * 100}%`, backgroundColor: "#FF2A3C", transition: "width 0.3s" }} />
+        <div style={{ width: `${(rewards / total) * 100}%`, backgroundColor: "#FFB800", transition: "width 0.3s" }} />
       </div>
     </div>
   );
@@ -129,7 +129,7 @@ function ActiveHoursChart({ data }: { data: number[] }) {
               width: "100%",
               height: `${(count / max) * 100}%`,
               minHeight: count > 0 ? 4 : 1,
-              backgroundColor: count > 0 ? "#78350f" : "#1a1a1a",
+              backgroundColor: count > 0 ? "#FF6B57" : "#141418",
               borderRadius: 2,
             }}
           />
@@ -147,9 +147,9 @@ function StreakRecords({ streaks }: { streaks: StreakData[] }) {
   return (
     <div data-testid="streaks-list" style={{ display: "grid", gap: 8 }}>
       {streaks.map((s, i) => (
-        <div key={i} data-testid={`streak-${i}`} style={{ display: "flex", justifyContent: "space-between", padding: "8px 12px", backgroundColor: "#0a0a0a", borderRadius: 6 }}>
-          <span style={{ color: "#e2e8f0", textTransform: "capitalize" }}>{s.type}</span>
-          <span style={{ color: "#94a3b8" }}>Current: <span style={{ color: "#e87640" }}>{s.current}</span> | Longest: <span style={{ color: "#d4a24e" }}>{s.longest}</span></span>
+        <div key={i} data-testid={`streak-${i}`} style={{ display: "flex", justifyContent: "space-between", padding: "8px 12px", backgroundColor: "#141418", borderRadius: 6 }}>
+          <span style={{ color: "#F8F9FA", textTransform: "capitalize" }}>{s.type}</span>
+          <span style={{ color: "#a6a6ad" }}>Current: <span style={{ color: "#FFB800" }}>{s.current}</span> | Longest: <span style={{ color: "#FFB800" }}>{s.longest}</span></span>
         </div>
       ))}
     </div>
@@ -187,10 +187,10 @@ function CalendarTab() {
   }
 
   const dotColor = (type: string) => {
-    if (type.includes("session")) return "#9a3412";
-    if (type.includes("check") || type.includes("checkin")) return "#78350f";
-    if (type.includes("ritual")) return "#92400e";
-    return "#991b1b";
+    if (type.includes("session")) return "#FF6B57";
+    if (type.includes("check") || type.includes("checkin")) return "#FFB800";
+    if (type.includes("ritual")) return "#FF6B57";
+    return "#FF2A3C";
   };
 
   const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
@@ -206,8 +206,8 @@ function CalendarTab() {
         data-testid={`calendar-day-${d}`}
         onClick={() => setSelectedDay(selectedDay === d ? null : d)}
         style={{
-          backgroundColor: "#0a0a0a",
-          border: isToday(d) ? "2px solid #991b1b" : "1px solid #1a1a1a",
+          backgroundColor: "#141418",
+          border: isToday(d) ? "2px solid #FF2A3C" : "1px solid rgba(248,249,250,.08)",
           borderRadius: 6,
           padding: 6,
           cursor: "pointer",
@@ -218,7 +218,7 @@ function CalendarTab() {
           gap: 2,
         }}
       >
-        <span style={{ color: isToday(d) ? "#991b1b" : "#e2e8f0", fontSize: 12, fontWeight: isToday(d) ? 700 : 400 }}>{d}</span>
+        <span style={{ color: isToday(d) ? "#FF6B57" : "#F8F9FA", fontSize: 12, fontWeight: isToday(d) ? 700 : 400 }}>{d}</span>
         {dayEvents.length > 0 && (
           <div style={{ display: "flex", gap: 2 }}>
             {Array.from(new Set(dayEvents.map(e => e.type))).map((t, i) => (
@@ -233,9 +233,9 @@ function CalendarTab() {
   return (
     <div data-testid="tab-calendar">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-        <button data-testid="button-prev-month" onClick={prevMonth} style={{ background: "none", border: "none", color: "#e2e8f0", fontSize: 20, cursor: "pointer" }}>←</button>
-        <h3 data-testid="text-month-year" style={{ color: "#e2e8f0", fontSize: 18, fontWeight: 600 }}>{monthStr}</h3>
-        <button data-testid="button-next-month" onClick={nextMonth} style={{ background: "none", border: "none", color: "#e2e8f0", fontSize: 20, cursor: "pointer" }}>→</button>
+        <button data-testid="button-prev-month" onClick={prevMonth} style={{ background: "none", border: "none", color: "#F8F9FA", fontSize: 20, cursor: "pointer" }}>←</button>
+        <h3 data-testid="text-month-year" style={{ color: "#F8F9FA", fontSize: 18, fontWeight: 600 }}>{monthStr}</h3>
+        <button data-testid="button-next-month" onClick={nextMonth} style={{ background: "none", border: "none", color: "#F8F9FA", fontSize: 20, cursor: "pointer" }}>→</button>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 4, marginBottom: 8 }}>
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(d => (
@@ -246,12 +246,12 @@ function CalendarTab() {
         {cells}
       </div>
       {selectedDay && eventsByDay[selectedDay] && (
-        <div data-testid={`events-day-${selectedDay}`} style={{ marginTop: 12, padding: 12, backgroundColor: "#0a0a0a", borderRadius: 8, border: "1px solid #1a1a1a" }}>
-          <h4 style={{ color: "#991b1b", marginBottom: 8, fontSize: 14 }}>Events on {monthStr.split(" ")[0]} {selectedDay}</h4>
+        <div data-testid={`events-day-${selectedDay}`} style={{ marginTop: 12, padding: 12, backgroundColor: "#141418", borderRadius: 8, border: "1px solid rgba(248,249,250,.08)" }}>
+          <h4 style={{ color: "#FF6B57", marginBottom: 8, fontSize: 14 }}>Events on {monthStr.split(" ")[0]} {selectedDay}</h4>
           {eventsByDay[selectedDay].map((e, i) => (
             <div key={i} style={{ display: "flex", gap: 8, alignItems: "center", padding: "4px 0" }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", backgroundColor: dotColor(e.type) }} />
-              <span style={{ color: "#e2e8f0", fontSize: 13, textTransform: "capitalize" }}>{e.type}</span>
+              <span style={{ color: "#F8F9FA", fontSize: 13, textTransform: "capitalize" }}>{e.type}</span>
               {e.description && <span style={{ color: "#94a3b8", fontSize: 12 }}>— {e.description}</span>}
             </div>
           ))}
@@ -278,39 +278,39 @@ function RelationshipTab() {
   const combinedStreak = streaks ? streaks.reduce((sum, s) => sum + s.current, 0) : 0;
 
   const milestones = [
-    { threshold: 7, label: "First Week Together", icon: "🌱" },
-    { threshold: 30, label: "One Month Bond", icon: "🔥" },
-    { threshold: 100, label: "Century Mark", icon: "💎" },
-    { threshold: 365, label: "One Year Anniversary", icon: "👑" },
-    { threshold: 500, label: "Unbreakable Bond", icon: "⛓️" },
+    { threshold: 7, label: "First Week Together", icon: "01" },
+    { threshold: 30, label: "One Month Bond", icon: "02" },
+    { threshold: 100, label: "Century Mark", icon: "03" },
+    { threshold: 365, label: "One Year Anniversary", icon: "04" },
+    { threshold: 500, label: "Unbreakable Bond", icon: "05" },
   ];
 
   return (
     <div data-testid="tab-relationship">
       <div style={{ textAlign: "center", marginBottom: 32 }}>
         <p style={{ color: "#94a3b8", fontSize: 13, marginBottom: 4, letterSpacing: 2, textTransform: "uppercase" }}>Days Bonded</p>
-        <h2 data-testid="text-days-bonded" style={{ fontFamily: "'Playfair Display', serif", color: "#d4a24e", fontSize: 64, fontWeight: 700, lineHeight: 1 }}>{daysBonded}</h2>
+        <h2 data-testid="text-days-bonded" style={{ fontFamily: "'Playfair Display', serif", color: "#FFB800", fontSize: 64, fontWeight: 700, lineHeight: 1 }}>{daysBonded}</h2>
       </div>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 24 }}>
-        <div data-testid="card-total-sessions" style={{ backgroundColor: "#0a0a0a", borderRadius: 8, padding: 16, textAlign: "center", border: "1px solid #1a1a1a" }}>
+        <div data-testid="card-total-sessions" style={{ backgroundColor: "#141418", borderRadius: 8, padding: 16, textAlign: "center", border: "1px solid rgba(248,249,250,.08)" }}>
           <p style={{ color: "#94a3b8", fontSize: 11, marginBottom: 4 }}>Total Sessions</p>
-          <p style={{ color: "#e2e8f0", fontSize: 24, fontWeight: 700 }}>{totalSessions}</p>
+          <p style={{ color: "#F8F9FA", fontSize: 24, fontWeight: 700 }}>{totalSessions}</p>
         </div>
-        <div data-testid="card-combined-streak" style={{ backgroundColor: "#0a0a0a", borderRadius: 8, padding: 16, textAlign: "center", border: "1px solid #1a1a1a" }}>
+        <div data-testid="card-combined-streak" style={{ backgroundColor: "#141418", borderRadius: 8, padding: 16, textAlign: "center", border: "1px solid rgba(248,249,250,.08)" }}>
           <p style={{ color: "#94a3b8", fontSize: 11, marginBottom: 4 }}>Combined Streak</p>
-          <p style={{ color: "#e2e8f0", fontSize: 24, fontWeight: 700 }}>{combinedStreak}</p>
+          <p style={{ color: "#F8F9FA", fontSize: 24, fontWeight: 700 }}>{combinedStreak}</p>
         </div>
-        <div data-testid="card-bond-health" style={{ backgroundColor: "#0a0a0a", borderRadius: 8, padding: 16, textAlign: "center", border: "1px solid #1a1a1a" }}>
+        <div data-testid="card-bond-health" style={{ backgroundColor: "#141418", borderRadius: 8, padding: 16, textAlign: "center", border: "1px solid rgba(248,249,250,.08)" }}>
           <p style={{ color: "#94a3b8", fontSize: 11, marginBottom: 4 }}>Bond Health</p>
-          <p style={{ color: "#e2e8f0", fontSize: 24, fontWeight: 700 }}>{bondHealth}</p>
+          <p style={{ color: "#F8F9FA", fontSize: 24, fontWeight: 700 }}>{bondHealth}</p>
         </div>
       </div>
 
       <div data-testid="gauge-bond-health" style={{ marginBottom: 24 }}>
         <p style={{ color: "#94a3b8", fontSize: 12, marginBottom: 6 }}>Bond Health</p>
-        <div style={{ height: 16, backgroundColor: "#2a2a2a", borderRadius: 8, overflow: "hidden" }}>
-          <div style={{ height: "100%", width: `${bondHealth}%`, background: "linear-gradient(90deg, #7f1d1d, #92400e, #d4a24e)", borderRadius: 8, transition: "width 0.5s" }} />
+        <div style={{ height: 16, backgroundColor: "#1b1b20", borderRadius: 8, overflow: "hidden" }}>
+          <div style={{ height: "100%", width: `${bondHealth}%`, background: "linear-gradient(90deg, #FF2A3C, #FF6B57, #FFB800)", borderRadius: 8, transition: "width 0.5s" }} />
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
           <span style={{ color: "#94a3b8", fontSize: 10 }}>0</span>
@@ -330,15 +330,15 @@ function RelationshipTab() {
               alignItems: "center",
               padding: "10px 12px",
               marginBottom: 4,
-              backgroundColor: "#0a0a0a",
+              backgroundColor: "#141418",
               borderRadius: 6,
               opacity: daysBonded >= m.threshold ? 1 : 0.35,
-              border: daysBonded >= m.threshold ? "1px solid #92400e" : "1px solid #1a1a1a",
+              border: daysBonded >= m.threshold ? "1px solid #FFB800" : "1px solid rgba(248,249,250,.08)",
             }}
           >
-            <span style={{ fontSize: 20 }}>{m.icon}</span>
+            <span style={{ display: "grid", placeItems: "center", width: 28, height: 28, borderRadius: 999, backgroundColor: "rgba(255,184,0,.12)", color: "#FFB800", fontSize: 10, fontWeight: 700 }}>{m.icon}</span>
             <div>
-              <p style={{ color: "#e2e8f0", fontSize: 13 }}>{m.label}</p>
+              <p style={{ color: "#F8F9FA", fontSize: 13 }}>{m.label}</p>
               <p style={{ color: "#94a3b8", fontSize: 10 }}>{m.threshold} days</p>
             </div>
           </div>
@@ -368,7 +368,7 @@ function RitualComplianceTab() {
   const statusColors: Record<string, string> = {
     on_time: "#16a34a",
     late: "#ca8a04",
-    missed: "#dc2626",
+    missed: "#FF2A3C",
   };
 
   return (
@@ -412,7 +412,7 @@ function RitualComplianceTab() {
         {[
           { label: "On Time", color: "#16a34a" },
           { label: "Late", color: "#ca8a04" },
-          { label: "Missed", color: "#dc2626" },
+          { label: "Missed", color: "#FF2A3C" },
           { label: "No Data", color: "#1e293b" },
         ].map(item => (
           <div key={item.label} style={{ display: "flex", alignItems: "center", gap: 4 }}>
@@ -454,8 +454,8 @@ export default function AnalyticsPage() {
   ];
 
   return (
-    <div data-testid="page-analytics" style={{ backgroundColor: "#030303", minHeight: "100vh", padding: 16, maxWidth: 600, margin: "0 auto" }}>
-      <div data-testid="tabs-navigation" style={{ display: "flex", gap: 4, marginBottom: 24, backgroundColor: "#0a0a0a", borderRadius: 8, padding: 4 }}>
+    <div data-testid="page-analytics" style={{ backgroundColor: "#09090B", color: "#F8F9FA", minHeight: "100dvh", padding: 16, maxWidth: 600, margin: "0 auto" }}>
+      <div data-testid="tabs-navigation" style={{ display: "flex", gap: 4, marginBottom: 24, backgroundColor: "#141418", borderRadius: 8, padding: 4 }}>
         {tabs.map(t => (
           <button
             key={t.key}
@@ -469,8 +469,8 @@ export default function AnalyticsPage() {
               cursor: "pointer",
               fontSize: 13,
               fontWeight: 600,
-              backgroundColor: tab === t.key ? "#991b1b" : "transparent",
-              color: tab === t.key ? "#fff" : "#94a3b8",
+              backgroundColor: tab === t.key ? "#FF2A3C" : "transparent",
+              color: tab === t.key ? "#F8F9FA" : "#a6a6ad",
               transition: "all 0.2s",
             }}
           >

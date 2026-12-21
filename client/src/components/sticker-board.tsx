@@ -4,14 +4,14 @@ import { Button } from "@/components/ui/button";
 import type { Sticker, Achievement, Limit, Contract, DesiredChange, PermissionRequest } from "@shared/schema";
 
 const STICKER_TYPES = [
-  { type: "gold-star", emoji: "⭐", label: "Gold Star", color: "#d4a24e", bg: "rgba(212,162,78,0.15)", border: "rgba(212,162,78,0.4)" },
-  { type: "heart", emoji: "❤️", label: "Heart", color: "#dc2626", bg: "rgba(220,38,38,0.15)", border: "rgba(220,38,38,0.4)" },
-  { type: "fire", emoji: "🔥", label: "Fire", color: "#ea580c", bg: "rgba(234,88,12,0.15)", border: "rgba(234,88,12,0.4)" },
-  { type: "crown", emoji: "👑", label: "Crown", color: "#eab308", bg: "rgba(234,179,8,0.15)", border: "rgba(234,179,8,0.4)" },
+  { type: "gold-star", emoji: "⭐", label: "Gold Star", color: "#FFB800", bg: "rgba(255,184,0,0.12)", border: "rgba(255,184,0,0.35)" },
+  { type: "heart", emoji: "❤️", label: "Heart", color: "#FF2A3C", bg: "rgba(255,42,60,0.12)", border: "rgba(255,42,60,0.35)" },
+  { type: "fire", emoji: "🔥", label: "Fire", color: "#FF6B57", bg: "rgba(255,107,87,0.12)", border: "rgba(255,107,87,0.35)" },
+  { type: "crown", emoji: "👑", label: "Crown", color: "#FFB800", bg: "rgba(255,184,0,0.12)", border: "rgba(255,184,0,0.35)" },
   { type: "diamond", emoji: "💎", label: "Diamond", color: "#94a3b8", bg: "rgba(148,163,184,0.12)", border: "rgba(148,163,184,0.35)" },
-  { type: "ribbon", emoji: "🎀", label: "Ribbon", color: "#991b1b", bg: "rgba(153,27,27,0.15)", border: "rgba(153,27,27,0.4)" },
-  { type: "trophy", emoji: "🏆", label: "Trophy", color: "#b87333", bg: "rgba(184,115,51,0.15)", border: "rgba(184,115,51,0.4)" },
-  { type: "sparkle", emoji: "✨", label: "Sparkle", color: "#92400e", bg: "rgba(146,64,14,0.15)", border: "rgba(146,64,14,0.4)" },
+  { type: "ribbon", emoji: "🎀", label: "Ribbon", color: "#FF2A3C", bg: "rgba(255,42,60,0.12)", border: "rgba(255,42,60,0.35)" },
+  { type: "trophy", emoji: "🏆", label: "Trophy", color: "#FFB800", bg: "rgba(255,184,0,0.12)", border: "rgba(255,184,0,0.35)" },
+  { type: "sparkle", emoji: "✨", label: "Sparkle", color: "#FF6B57", bg: "rgba(255,107,87,0.12)", border: "rgba(255,107,87,0.35)" },
 ];
 
 function getStickerStyle(stickerType: string) {
@@ -33,9 +33,9 @@ function seededRandom(seed: string) {
 }
 
 const TIER_COLORS: Record<string, { color: string; bg: string; border: string; icon: string }> = {
-  bronze: { color: "#b87333", bg: "rgba(184,115,51,0.15)", border: "rgba(184,115,51,0.4)", icon: "🥉" },
+  bronze: { color: "#FF6B57", bg: "rgba(255,107,87,0.12)", border: "rgba(255,107,87,0.35)", icon: "🥉" },
   silver: { color: "#94a3b8", bg: "rgba(148,163,184,0.12)", border: "rgba(148,163,184,0.35)", icon: "🥈" },
-  gold: { color: "#d4a24e", bg: "rgba(212,162,78,0.15)", border: "rgba(212,162,78,0.4)", icon: "🥇" },
+  gold: { color: "#FFB800", bg: "rgba(255,184,0,0.12)", border: "rgba(255,184,0,0.35)", icon: "🥇" },
   platinum: { color: "#e2e8f0", bg: "rgba(226,232,240,0.12)", border: "rgba(226,232,240,0.3)", icon: "💎" },
 };
 
@@ -66,14 +66,14 @@ interface StickerBoardProps {
 }
 
 const NOTE_COLORS = [
-  { bg: "#fef3c7", shadow: "#d4a24e", text: "#78350f" },
-  { bg: "#fce7f3", shadow: "#991b1b", text: "#831843" },
-  { bg: "#dbeafe", shadow: "#475569", text: "#1e3a5f" },
-  { bg: "#d1fae5", shadow: "#065f46", text: "#064e3b" },
-  { bg: "#ede9fe", shadow: "#5b21b6", text: "#3b0764" },
-  { bg: "#fff7ed", shadow: "#c2410c", text: "#7c2d12" },
-  { bg: "#fef9c3", shadow: "#854d0e", text: "#713f12" },
-  { bg: "#ffe4e6", shadow: "#be123c", text: "#881337" },
+  { bg: "#141418", shadow: "#FFB800", text: "#F8F9FA" },
+  { bg: "#1b1b20", shadow: "#FF2A3C", text: "#F8F9FA" },
+  { bg: "#141418", shadow: "#FF6B57", text: "#F8F9FA" },
+  { bg: "#1b1b20", shadow: "#FFB800", text: "#F8F9FA" },
+  { bg: "#141418", shadow: "#FF2A3C", text: "#F8F9FA" },
+  { bg: "#1b1b20", shadow: "#FF6B57", text: "#F8F9FA" },
+  { bg: "#141418", shadow: "#FFB800", text: "#F8F9FA" },
+  { bg: "#1b1b20", shadow: "#FF2A3C", text: "#F8F9FA" },
 ];
 
 function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticker, isSending }: {
@@ -150,14 +150,14 @@ function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticke
             value={messageText}
             onChange={e => setMessageText(e.target.value)}
             placeholder="Write your note..."
-            className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white placeholder-slate-600 resize-none focus:outline-none focus:border-amber-700/50 transition-colors"
+            className="w-full bg-black/60 border border-white/10 rounded-xl p-3 text-sm text-white placeholder-slate-600 resize-none focus:outline-none focus:border-[#FFB800]/50 transition-colors"
             rows={2}
           />
           <Button
             data-testid="button-send-sticker"
             onClick={handleSend}
             disabled={!selectedType || isSending}
-            className="w-full bg-gradient-to-r from-amber-800 to-amber-900 hover:from-amber-700 hover:to-amber-800 text-white font-bold uppercase tracking-wider text-xs border border-amber-600/30 disabled:opacity-30"
+            className="w-full bg-[#FF2A3C] hover:bg-[#FF6B57] text-[#F8F9FA] font-bold uppercase tracking-wider text-xs border border-[#FF2A3C]/40 disabled:opacity-30"
           >
             <Send data-icon-tone="communication" size={14} className="mr-2" />
             {isSending ? "Posting..." : "Pin to Board"}
@@ -167,8 +167,8 @@ function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticke
 
       {boardStickers.length === 0 ? (
         <div data-testid="sticker-board-empty" className="text-center py-12">
-          <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-amber-950/20 border border-amber-900/20 flex items-center justify-center">
-            <StickyNote data-icon-tone="bronze" size={28} className="text-amber-800/40" />
+          <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/15 flex items-center justify-center">
+            <StickyNote data-icon-tone="gold" size={28} className="text-[#FFB800]/40" />
           </div>
           <p className="text-sm font-bold text-slate-500 uppercase tracking-wider">No notes yet</p>
           <p className="text-xs text-slate-600 mt-1">
@@ -181,19 +181,19 @@ function DomStickersSection({ stickers, isDom, partnerName, userId, onSendSticke
           className="relative rounded-2xl p-6 sm:p-8 min-h-[500px]"
           style={{
             background: `
-              linear-gradient(135deg, #c4956a 0%, #b8845a 20%, #a67548 50%, #c49a6c 80%, #b88c5c 100%)
+              linear-gradient(135deg, #1b1b20 0%, #141418 20%, #1b1b20 50%, #141418 80%, #1b1b20 100%)
             `,
             boxShadow: `
               inset 0 2px 8px rgba(0,0,0,0.3),
               inset 0 -2px 6px rgba(0,0,0,0.2),
               0 8px 32px rgba(0,0,0,0.4),
-              0 0 0 6px #5c3a1e,
-              0 0 0 8px #3d2512,
-              0 0 0 10px #2a1a0e
+              0 0 0 6px #303036,
+              0 0 0 8px #1b1b20,
+              0 0 0 10px #09090B
             `,
             backgroundImage: `
               url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
-              linear-gradient(135deg, #c4956a 0%, #b8845a 20%, #a67548 50%, #c49a6c 80%, #b88c5c 100%)
+              linear-gradient(135deg, #1b1b20 0%, #141418 20%, #1b1b20 50%, #141418 80%, #1b1b20 100%)
             `,
           }}
         >
@@ -320,8 +320,8 @@ function AchievementWall({ achievements = [], ratings = [] }: { achievements?: A
   if (displayItems.length === 0 && highRatedCount === 0) {
     return (
       <div data-testid="achievement-wall-empty" className="text-center py-12">
-        <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-amber-950/20 border border-amber-900/20 flex items-center justify-center">
-          <Trophy data-icon-tone="gold" size={28} className="text-amber-800/40" />
+        <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-[#FFB800]/10 border border-[#FFB800]/15 flex items-center justify-center">
+          <Trophy data-icon-tone="gold" size={28} className="text-[#FFB800]/40" />
         </div>
         <p className="text-sm font-bold text-slate-500 uppercase tracking-wider">No achievements yet</p>
         <p className="text-xs text-slate-600 mt-1">Complete feats to earn trophies</p>
@@ -332,16 +332,16 @@ function AchievementWall({ achievements = [], ratings = [] }: { achievements?: A
   return (
     <div className="space-y-4">
       {highRatedCount > 0 && (
-        <div data-testid="text-high-rated-count" className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-amber-950/30 to-transparent border border-amber-900/20 rounded-xl">
-          <Star data-icon-tone="gold" size={16} className="text-amber-400" />
-          <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">{highRatedCount} highly-rated performance{highRatedCount !== 1 ? "s" : ""}</span>
+        <div data-testid="text-high-rated-count" className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-[#FFB800]/10 to-transparent border border-[#FFB800]/15 rounded-xl">
+          <Star data-icon-tone="gold" size={16} className="text-[#FFB800]" />
+          <span className="text-xs font-bold text-[#FFB800] uppercase tracking-widest">{highRatedCount} highly-rated performance{highRatedCount !== 1 ? "s" : ""}</span>
         </div>
       )}
       <div
         className="relative rounded-2xl p-6 sm:p-8 min-h-[400px]"
         style={{
           background: "linear-gradient(180deg, #1a0f05 0%, #0d0804 100%)",
-          boxShadow: "inset 0 2px 12px rgba(212,162,78,0.08), 0 0 0 1px rgba(212,162,78,0.15)",
+          boxShadow: "inset 0 2px 12px rgba(255,184,0,0.06), 0 0 0 1px rgba(255,184,0,0.12)",
         }}
       >
         <div data-testid="achievement-wall-grid" className="grid grid-cols-2 sm:grid-cols-3 gap-5">
@@ -453,9 +453,9 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
 
   const getDocIcon = (type: string) => {
     switch (type) {
-      case "limit": return <Shield data-icon-tone="neutral" size={14} className="text-red-400" />;
-      case "contract": return <ScrollText data-icon-tone="bronze" size={14} className="text-amber-400" />;
-      case "desired-change": return <Scale data-icon-tone="neutral" size={14} className="text-[#b87333]" />;
+      case "limit": return <Shield data-icon-tone="neutral" size={14} className="text-[#FF2A3C]" />;
+      case "contract": return <ScrollText data-icon-tone="gold" size={14} className="text-[#FFB800]" />;
+      case "desired-change": return <Scale data-icon-tone="neutral" size={14} className="text-[#FF6B57]" />;
       case "permission": return <FileText data-icon-tone="neutral" size={14} className="text-slate-400" />;
       default: return <FileText data-icon-tone="neutral" size={14} className="text-slate-400" />;
     }
@@ -473,9 +473,9 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
 
   const getDocStamp = (type: string) => {
     switch (type) {
-      case "limit": return { text: "RESTRICTED", color: "#dc2626" };
-      case "contract": return { text: "BINDING", color: "#d4a24e" };
-      case "desired-change": return { text: "APPROVED", color: "#b87333" };
+      case "limit": return { text: "RESTRICTED", color: "#FF2A3C" };
+      case "contract": return { text: "BINDING", color: "#FFB800" };
+      case "desired-change": return { text: "APPROVED", color: "#FF6B57" };
       case "permission": return { text: "GRANTED", color: "#64748b" };
       default: return { text: "FILED", color: "#64748b" };
     }
@@ -533,8 +533,8 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
                   </div>
                   {doc.level && (
                     <div className="inline-block px-3 py-1 rounded text-[10px] font-bold uppercase tracking-widest mb-3" style={{
-                      backgroundColor: doc.level === "hard" ? "rgba(220,38,38,0.15)" : doc.level === "soft" ? "rgba(234,179,8,0.15)" : "rgba(148,163,184,0.15)",
-                      color: doc.level === "hard" ? "#991b1b" : doc.level === "soft" ? "#92400e" : "#475569",
+                      backgroundColor: doc.level === "hard" ? "rgba(255,42,60,0.12)" : doc.level === "soft" ? "rgba(255,184,0,0.12)" : "rgba(148,163,184,0.15)",
+                      color: doc.level === "hard" ? "#FF2A3C" : doc.level === "soft" ? "#FFB800" : "#475569",
                     }}>
                       {doc.level} limit
                     </div>
@@ -564,7 +564,7 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
         className="relative rounded-2xl p-6 sm:p-8 min-h-[400px]"
         style={{
           background: `
-            linear-gradient(135deg, #c4956a 0%, #b8845a 20%, #a67548 50%, #c49a6c 80%, #b88c5c 100%)
+            linear-gradient(135deg, #1b1b20 0%, #141418 20%, #1b1b20 50%, #141418 80%, #1b1b20 100%)
           `,
           boxShadow: `
             inset 0 2px 8px rgba(0,0,0,0.3),
@@ -621,8 +621,8 @@ function DocumentsWall({ limits = [], contracts = [], desiredChanges = [], permi
                     </div>
                     {doc.level && (
                       <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[8px] font-bold uppercase" style={{
-                        backgroundColor: doc.level === "hard" ? "rgba(220,38,38,0.12)" : "rgba(234,179,8,0.12)",
-                        color: doc.level === "hard" ? "#991b1b" : "#92400e",
+                        backgroundColor: doc.level === "hard" ? "rgba(255,42,60,0.12)" : "rgba(255,184,0,0.12)",
+                        color: doc.level === "hard" ? "#FF2A3C" : "#FFB800",
                       }}>
                         {doc.level}
                       </span>
@@ -651,16 +651,16 @@ export default function StickerBoard({ stickers, isDom, partnerName, userId, onS
     (permissionRequests?.filter(p => p.status === "approved").length || 0);
 
   const sections = [
-    { key: "stickers" as const, label: "Dom Notes", icon: StickyNote, count: stickerCount, color: "#d4a24e", bg: "rgba(212,162,78,0.12)" },
-    { key: "achievements" as const, label: "Achievements", icon: Trophy, count: achievementCount, color: "#b87333", bg: "rgba(184,115,51,0.12)" },
+    { key: "stickers" as const, label: "Dom Notes", icon: StickyNote, count: stickerCount, color: "#FFB800", bg: "rgba(255,184,0,0.12)" },
+    { key: "achievements" as const, label: "Achievements", icon: Trophy, count: achievementCount, color: "#FF6B57", bg: "rgba(255,107,87,0.12)" },
     { key: "documents" as const, label: "Documents", icon: FileText, count: documentCount, color: "#94a3b8", bg: "rgba(148,163,184,0.12)" },
   ];
 
   return (
     <div data-testid="enhanced-sticker-board" className="space-y-6 animate-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center gap-4 mb-3">
-        <div className="p-3 rounded-xl bg-amber-900/20 border border-amber-700/30">
-          <StickyNote data-icon-tone="bronze" size={24} className="text-amber-400" />
+        <div className="p-3 rounded-xl bg-[#FFB800]/10 border border-[#FFB800]/25">
+          <StickyNote data-icon-tone="gold" size={24} className="text-[#FFB800]" />
         </div>
         <div>
           <h2 data-testid="text-sticker-board-title" className="text-xl font-black text-white uppercase tracking-wider">

@@ -84,7 +84,7 @@ export default function DynamicHomeOverview({
 
   return (
     <section
-      className="overflow-hidden rounded-2xl border border-[#78350f]/25 bg-[#0c0b0a] shadow-[0_18px_50px_rgba(0,0,0,0.22)]"
+      className="overflow-hidden rounded-2xl border border-white/[0.09] bg-[var(--brand-carbon)] shadow-[0_18px_50px_rgba(0,0,0,0.22)]"
       aria-label="Dynamic overview"
       data-testid="dynamic-home-overview"
     >
@@ -92,20 +92,20 @@ export default function DynamicHomeOverview({
         className="relative overflow-hidden px-5 py-6 sm:px-7 sm:py-7"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 72% 110% at 100% 0%, rgba(120, 53, 15, 0.18), transparent 72%), linear-gradient(115deg, rgba(24, 18, 13, 0.72), transparent 58%)",
+            "radial-gradient(ellipse 72% 110% at 100% 0%, rgba(255, 107, 87, 0.14), transparent 72%), linear-gradient(115deg, rgba(255, 42, 60, 0.08), transparent 58%)",
         }}
       >
         <div className="relative flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#c18756]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--brand-coral)]">
                 Everyday, together
               </span>
-              <span className="h-1 w-1 rounded-full bg-[#78350f]" />
+              <span className="h-1 w-1 rounded-full bg-[var(--brand-vermilion)]" />
               <span className="flex items-center gap-2 text-xs text-zinc-400">
                 <span
                   className={`h-1.5 w-1.5 rounded-full ${
-                    partnerPresence?.online ? "bg-[#d4a24e]" : "bg-zinc-600"
+                    partnerPresence?.online ? "bg-[#FFB800]" : "bg-zinc-600"
                   }`}
                 />
                 {partner?.username
@@ -119,7 +119,7 @@ export default function DynamicHomeOverview({
             </h1>
             {focusTask ? (
               <div className="mt-3 flex max-w-2xl items-start gap-2.5">
-                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#b87333]" />
+                <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-coral)]" />
                 <p className="min-w-0 text-sm leading-6 text-[#c8bfb6]">
                   <span className="text-zinc-500">Next in your rhythm</span>
                   <span className="mx-2 text-zinc-700">/</span>
@@ -149,7 +149,7 @@ export default function DynamicHomeOverview({
                   aria-valuemax={100}
                 >
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#78350f] to-[#c18756] transition-[width] duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-[#FF2A3C] to-[#FF6B57] transition-[width] duration-500"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
@@ -179,24 +179,24 @@ export default function DynamicHomeOverview({
             <button
               type="button"
               onClick={onOpenCommandCenter}
-              className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#8f291f]/45 bg-[#461915]/45 px-4 py-3 text-left transition-colors hover:border-[#b33b2f]/60 hover:bg-[#541d18]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333]"
+              className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-[#FF2A3C]/45 bg-[#FF2A3C]/15 px-4 py-3 text-left transition-colors hover:border-[#FF6B57]/70 hover:bg-[#FF2A3C]/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57]"
               data-testid="dynamic-open-command-center"
             >
               <span className="flex items-center gap-2.5 text-sm font-semibold text-[#f1ece5]">
-                <Check data-icon-tone="neutral" className="h-4 w-4 text-[#d76b58]" />
+                <Check data-icon-tone="neutral" className="h-4 w-4 text-[var(--brand-coral)]" />
                 Open Command Center
               </span>
-              <ArrowRight data-icon-tone="neutral" className="h-4 w-4 text-[#a36b60] transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight data-icon-tone="neutral" className="h-4 w-4 text-[var(--brand-coral)] transition-transform group-hover:translate-x-0.5" />
             </button>
             {!partner && (
               <button
                 type="button"
                 onClick={onOpenPairing}
-                className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-white/[0.09] bg-black/20 px-4 py-3 text-left text-sm text-zinc-300 transition-colors hover:border-[#78350f]/60 hover:bg-white/[0.03] hover:text-[#f1ece5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b87333]"
+                className="group flex min-h-12 items-center justify-between gap-3 rounded-xl border border-white/[0.09] bg-black/20 px-4 py-3 text-left text-sm text-zinc-300 transition-colors hover:border-[#FF6B57]/60 hover:bg-white/[0.03] hover:text-[#F8F9FA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B57]"
                 data-testid="dynamic-pair-partner"
               >
                 <span className="flex items-center gap-2.5">
-                  <Users data-icon-tone="communication" className="h-4 w-4 text-[#b87333]" />
+                  <Users data-icon-tone="communication" className="h-4 w-4 text-[var(--brand-coral)]" />
                   Pair with someone
                 </span>
                 <ChevronRight data-icon-tone="neutral" className="h-4 w-4 text-zinc-600 transition-transform group-hover:translate-x-0.5" />
@@ -210,30 +210,30 @@ export default function DynamicHomeOverview({
         <button
           type="button"
           onClick={onOpenCheckIn}
-          className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
+          className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#FF6B57] sm:text-sm"
           data-testid="dynamic-quick-checkin"
         >
-          <Heart data-icon-tone="communication" className="h-4 w-4 text-[#bf6255] transition-transform group-hover:scale-105" />
+          <Heart data-icon-tone="communication" className="h-4 w-4 text-[var(--brand-coral)] transition-transform group-hover:scale-105" />
           Check in
           <ArrowRight data-icon-tone="neutral" className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
         <button
           type="button"
           onClick={onOpenWhisper}
-          className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
+          className="group flex min-h-[62px] items-center justify-center gap-2 border-r border-white/[0.07] px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#FF6B57] sm:text-sm"
           data-testid="dynamic-quick-whisper"
         >
-          <MessageCircle data-icon-tone="communication" className="h-4 w-4 text-[#b87333] transition-transform group-hover:scale-105" />
+          <MessageCircle data-icon-tone="communication" className="h-4 w-4 text-[var(--brand-coral)] transition-transform group-hover:scale-105" />
           Whisper
           <ArrowRight data-icon-tone="neutral" className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
         <button
           type="button"
           onClick={onOpenJournal}
-          className="group flex min-h-[62px] items-center justify-center gap-2 px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#b87333] sm:text-sm"
+          className="group flex min-h-[62px] items-center justify-center gap-2 px-2 py-3 text-xs font-medium text-zinc-400 transition-colors hover:bg-white/[0.035] hover:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#FF6B57] sm:text-sm"
           data-testid="dynamic-quick-journal"
         >
-          <BookOpen data-icon-tone="bronze" className="h-4 w-4 text-[#d4a24e] transition-transform group-hover:scale-105" />
+          <BookOpen data-icon-tone="neutral" className="h-4 w-4 text-[var(--brand-coral)] transition-transform group-hover:scale-105" />
           Journal
           <ArrowRight data-icon-tone="neutral" className="hidden h-3.5 w-3.5 text-zinc-700 sm:block" />
         </button>
