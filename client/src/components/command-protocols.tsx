@@ -1182,6 +1182,47 @@ export function CommandProtocols({
         }
       `}</style>
 
+      <section
+        className="relative overflow-hidden rounded-2xl border border-red-800/45 bg-gradient-to-br from-[#26090c] via-[#16090b] to-[#111113] shadow-[0_14px_40px_rgba(80,5,12,0.24)]"
+        data-testid="command-creator-primary"
+      >
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-red-950/25 to-transparent" />
+        <div className="relative p-4 sm:p-5">
+          <div className="mb-3.5 flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-red-700/40 bg-red-950/65 text-red-300 shadow-inner shadow-red-500/10">
+              <Zap size={18} />
+            </div>
+            <div className="min-w-0">
+              <div className="text-[10px] font-black uppercase tracking-[0.2em] text-red-400/90">
+                Command
+              </div>
+              <h2 className="text-base font-semibold leading-tight text-zinc-100 sm:text-lg">
+                {role === "dom" ? "Issue a new directive" : "Add to your shared protocol"}
+              </h2>
+              <p className="mt-0.5 text-xs text-zinc-400">
+                {role === "dom"
+                  ? "Assign a task, ritual, standing order, or more."
+                  : "Add a task, check-in, journal entry, or request."}
+              </p>
+            </div>
+          </div>
+          <div className="rounded-xl border border-white/[0.07] bg-[#080809]/65 p-2.5 sm:p-3">
+            <UniversalCreator
+              role={role}
+              side="dynamic"
+              onCreate={(type, data) => {
+                if (onCreate) {
+                  onCreate(type, data);
+                } else if (type === "task") {
+                  onAssignTask(data.text);
+                }
+              }}
+              isCreating={isAssigning}
+            />
+          </div>
+        </div>
+      </section>
+
       <div className="rounded-xl border border-white/[0.08] bg-[#111113] overflow-hidden">
         <div className="p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1662,19 +1703,6 @@ export function CommandProtocols({
           </div>
 
           <div className="space-y-2.5 pt-1">
-            <UniversalCreator
-              role={role}
-              side="dynamic"
-              onCreate={(type, data) => {
-                if (onCreate) {
-                  onCreate(type, data);
-                } else if (type === "task") {
-                  onAssignTask(data.text);
-                }
-              }}
-              isCreating={isAssigning}
-            />
-
             {role === "dom" && (
               <>
                 <button
