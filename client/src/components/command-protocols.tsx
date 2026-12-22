@@ -1000,6 +1000,10 @@ export function CommandProtocols({
   const [isSelecting, setIsSelecting] = useState(false);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [bannerExpanded, setBannerExpanded] = useState(false);
+  const [creatorOpen, setCreatorOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"timeline" | "board">(() => {
+    try { return localStorage.getItem("cp-view-mode") === "board" ? "board" : "timeline"; } catch { return "timeline"; }
+  });
   const [windowSizes, setWindowSizes] = useState<Record<string, WindowSize>>(loadWindowSizes);
   const [windowOrder, setWindowOrder] = useState<string[]>(() => loadWindowOrder() || WINDOW_CONFIG_BASE.map(w => w.key));
   const [editingLayout, setEditingLayout] = useState(false);
@@ -1032,6 +1036,11 @@ export function CommandProtocols({
     setWindowOrder(WINDOW_CONFIG_BASE.map(w => w.key));
     saveWindowSizes({});
     localStorage.removeItem("cc-window-order");
+  }, []);
+
+  const changeView = useCallback((next: "timeline" | "board") => {
+    setViewMode(next);
+    try { localStorage.setItem("cp-view-mode", next); } catch { /* storage may be unavailable */ }
   }, []);
 
   const moveWindow = useCallback((key: string, direction: "up" | "down") => {
@@ -1140,6 +1149,34 @@ export function CommandProtocols({
   }, [sorted, feedExpanded]);
 
   const hiddenCount = sorted.length - visibleSorted.length;
+  const visibleSelectedCount = sorted.reduce((count, item) => count + (selectedIds.has(item.id) ? 1 : 0), 0);
+  const timelineGroups = useMemo(() => {
+    const needsAttention: FeedItem[] = [];
+    const comingUp: FeedItem[] = [];
+    const recent: FeedItem[] = [];
+    sorted.forEach((item) => {
+      const pending = !item.data?.done && !item.data?.completed && item.data?.status !== "completed";
+      const requiresAction = ["demand", "command", "accusation", "checkin_review", "permission_request", "conflict"].includes(item.type)
+        || (item.type === "task" && pending)
+        || (item.type === "punishment" && item.data?.status !== "completed")
+        || (item.type === "reward" && !item.data?.claimedAt && !item.data?.redeemedAt)
+        || (item.type === "dare" && !item.data?.completed);
+      const attention = item.urgent
+        || requiresAction
+        || (item.type === "notification" && !item.data?.read);
+      const upcoming = item.countdown !== undefined
+        || ["countdown_event", "ritual"].includes(item.type)
+        || Boolean(item.data?.dueAt || item.data?.scheduledAt || item.data?.nextRunAt);
+      if (attention && pending) needsAttention.push(item);
+      else if (upcoming) comingUp.push(item);
+      else recent.push(item);
+    });
+    return [
+      { key: "attention", title: "Needs attention", note: "A moment asking for care", items: needsAttention },
+      { key: "upcoming", title: "Coming up", note: "On the horizon for you both", items: comingUp },
+      { key: "recent", title: "Recent", note: "The latest in your shared rhythm", items: recent },
+    ];
+  }, [sorted]);
 
   const urgentCount = allItems.filter(i => ["demand", "command", "accusation"].includes(i.type)).length;
   const totalProtocols = tasks.length + standingOrders.filter((o: any) => o.status === "active").length + rituals.filter((r: any) => r.active).length;
@@ -1150,7 +1187,7 @@ export function CommandProtocols({
 
   const handleBulkComplete = () => {
     selectedIds.forEach(id => {
-      const item = allItems.find(i => i.id === id);
+      const item = sorted.find(i => i.id === id);
       if (!item) return;
       const rawId = id.replace(/^(so-|rit-)/, "");
       if (item.type === "task") onAction(id, "toggle");
@@ -1169,7 +1206,7 @@ export function CommandProtocols({
   const handleBulkDelete = () => {
     if (!onDelete) return;
     selectedIds.forEach(id => {
-      const item = allItems.find(i => i.id === id);
+      const item = sorted.find(i => i.id === id);
       if (!item) return;
       const rawId = id.replace(/^(so-|rit-)/, "");
       onDelete(item.type, rawId);
@@ -1190,47 +1227,44 @@ export function CommandProtocols({
         }
       `}</style>
 
-      <section
-        className="cp-hero relative isolate overflow-hidden rounded-2xl border border-[#FF2A3C]/45 bg-gradient-to-br from-[#211014] via-[#171114] to-[#09090B] shadow-[0_20px_56px_rgba(255,42,60,0.14)] ring-1 ring-[#FF2A3C]/15"
-        data-testid="command-creator-primary"
-      >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FF2A3C] via-[#FF6B57] to-[#FF2A3C]" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-2/3 bg-gradient-to-l from-[#FF6B57]/20 via-[#FF2A3C]/10 to-transparent" />
-        <div className="relative grid gap-5 p-4 pt-5 sm:gap-6 sm:p-6 sm:pt-7 lg:grid-cols-[minmax(15rem,0.78fr)_minmax(0,1.55fr)] lg:items-center lg:gap-8 lg:p-7">
-          <div className="flex items-start gap-4 lg:pr-2">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FF2A3C]/40 bg-[#FF2A3C]/12 text-[#FF6B57] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_rgba(255,42,60,0.16)] sm:h-14 sm:w-14">
-              <PracticeSigil kind="command" size={38} />
+      <section className="cp-hero relative overflow-hidden rounded-2xl border border-white/[0.1] bg-[#111827] p-4 sm:px-5 sm:py-4" data-testid="command-creator-primary">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-300/20 bg-rose-300/[0.08] text-rose-200">
+              <PracticeSigil kind="command" size={28} />
             </div>
-            <div className="min-w-0 pt-0.5">
-              <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-[#FF6B57]/40 bg-[#FF2A3C]/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#FF6B57] sm:text-[10px]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A3C]" />
-                A practice, held in trust
-              </div>
-              <h2 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
-                {role === "dom" ? "Offer a new intention" : "Choose a shared practice"}
+            <div className="min-w-0">
+              <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">A practice, held in trust</div>
+              <h2 className="mt-0.5 font-serif text-xl font-medium tracking-tight text-slate-100">
+                {role === "dom" ? "Make room for an intention" : "Add to your shared rhythm"}
               </h2>
-              <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-zinc-300">
-                {role === "dom"
-                  ? "A task, ritual, standing order, or something of your own."
-                  : "Bring a request, reflection, or small ritual into your shared rhythm."}
-              </p>
             </div>
           </div>
-          <div className="command-creator-frame rounded-2xl border border-[#FF2A3C]/25 bg-[#09090B]/85 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.32)] sm:p-4">
+          <button
+            type="button"
+            onClick={() => setCreatorOpen((open) => !open)}
+            aria-expanded={creatorOpen}
+            aria-controls="cp-universal-creator"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-rose-200/25 bg-rose-200/[0.1] px-4 text-sm font-semibold text-rose-100 transition-colors hover:bg-rose-200/[0.16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-200/50"
+            data-testid="cp-create-toggle"
+          >
+            <Plus size={16} />
+            {creatorOpen ? "Close" : "Create"}
+          </button>
+        </div>
+        {creatorOpen && (
+          <div id="cp-universal-creator" className="command-creator-frame mt-4 rounded-xl border border-white/[0.08] bg-[#0B1220] p-3 sm:p-4">
             <UniversalCreator
               role={role}
               side="dynamic"
               onCreate={(type, data) => {
-                if (onCreate) {
-                  onCreate(type, data);
-                } else if (type === "task") {
-                  onAssignTask(data.text);
-                }
+                if (onCreate) onCreate(type, data);
+                else if (type === "task") onAssignTask(data.text);
               }}
               isCreating={isAssigning}
             />
           </div>
-        </div>
+        )}
       </section>
 
       <div className="cp-center rounded-xl border border-white/[0.08] bg-[#111113] overflow-hidden">
@@ -1251,6 +1285,22 @@ export function CommandProtocols({
             </div>
 
             <div className="flex items-center gap-2">
+              <div className="inline-flex items-center rounded-lg border border-white/[0.08] bg-[#0B1220] p-0.5" role="group" aria-label="Feed view">
+                {(["timeline", "board"] as const).map((view) => (
+                  <button
+                    key={view}
+                    type="button"
+                    aria-pressed={viewMode === view}
+                    onClick={() => changeView(view)}
+                    className={`rounded-md px-2.5 py-1.5 text-[11px] font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-200/50 ${
+                      viewMode === view ? "bg-[#334155] text-slate-100" : "text-slate-400 hover:text-slate-200"
+                    }`}
+                    data-testid={`cp-view-${view}`}
+                  >
+                    {view}
+                  </button>
+                ))}
+              </div>
               {authUser?.isAdmin && (
                 <a
                   href="/admin"
@@ -1288,19 +1338,21 @@ export function CommandProtocols({
               >
                 <CheckSquare data-icon-tone="neutral" size={14} />
               </button>
-              <button
-                data-testid="cp-edit-layout"
-                onClick={() => setEditingLayout(!editingLayout)}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
-                  editingLayout
-                    ? "bg-red-950/50 border-red-700/50 text-red-300"
-                    : "bg-zinc-900 border-white/[0.07] text-zinc-400 hover:text-zinc-200"
-                }`}
-              >
-                <Sliders data-icon-tone="neutral" size={13} />
-                <span>{editingLayout ? "Done" : "Layout"}</span>
-              </button>
-              {editingLayout && (
+              {viewMode === "board" && (
+                <button
+                  data-testid="cp-edit-layout"
+                  onClick={() => setEditingLayout(!editingLayout)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
+                    editingLayout
+                      ? "bg-red-950/50 border-red-700/50 text-red-300"
+                      : "bg-zinc-900 border-white/[0.07] text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  <Sliders data-icon-tone="neutral" size={13} />
+                  <span>{editingLayout ? "Done" : "Layout"}</span>
+                </button>
+              )}
+              {viewMode === "board" && editingLayout && (
                 <button
                   data-testid="cp-reset-layout"
                   onClick={resetLayout}
@@ -1420,6 +1472,42 @@ export function CommandProtocols({
             </div>
           )}
 
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 scrollbar-none" role="group" aria-label="Filter shared feed">
+            {FILTER_OPTIONS.map((option) => {
+              const FilterIcon = option.icon;
+              return (
+                <button
+                  type="button"
+                  key={option.key}
+                  aria-pressed={filter === option.key}
+                  onClick={() => setFilter(option.key)}
+                  className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-200/50 ${
+                    filter === option.key
+                      ? "border-rose-200/25 bg-rose-200/[0.1] text-rose-100"
+                      : "border-white/[0.07] bg-[#0B1220] text-slate-400 hover:text-slate-200"
+                  }`}
+                  data-testid={`cp-filter-${option.key}`}
+                >
+                  <FilterIcon size={12} />
+                  {option.label}
+                </button>
+              );
+            })}
+            {activeSimulation?.active && (
+              <button
+                type="button"
+                aria-pressed={filter === "simulation"}
+                onClick={() => setFilter("simulation")}
+                className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[11px] font-medium transition-colors ${
+                  filter === "simulation" ? "border-amber-200/25 bg-amber-200/[0.1] text-amber-100" : "border-white/[0.07] bg-[#0B1220] text-slate-400"
+                }`}
+                data-testid="cp-filter-simulation"
+              >
+                <Flame size={12} /> Simulation
+              </button>
+            )}
+          </div>
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <MetricCard label="Compliance" value={`${compliancePct}%`} sub={`${completedProtocols}/${totalProtocols}`} color="red" trend={trendData?.completionTrend} />
             <MetricCard label="Directives" value={pendingTasks.toString()} sub={`${tasks.filter(t => t.done).length} cleared`} color="ember" trend={trendData?.taskTrend} />
@@ -1458,6 +1546,46 @@ export function CommandProtocols({
               </div>
             )}
 
+            {viewMode === "timeline" ? (
+              <div className="cp-timeline" data-testid="cp-timeline">
+                {sorted.length === 0 ? (
+                  <div className="cp-timeline-empty">
+                    {debouncedSearch ? "No moments match this view." : "Your shared space is quiet for now."}
+                  </div>
+                ) : timelineGroups.filter((group) => group.items.length > 0).map((group) => (
+                  <section key={group.key} className="cp-timeline-group" aria-labelledby={`cp-group-${group.key}`}>
+                    <div className="cp-timeline-heading">
+                      <span className={`cp-timeline-marker cp-timeline-marker-${group.key}`} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <h3 id={`cp-group-${group.key}`} className="text-sm font-semibold text-slate-100">{group.title}</h3>
+                        <p className="mt-0.5 text-[11px] text-slate-500">{group.note}</p>
+                      </div>
+                      <span className="ml-auto rounded-full border border-white/[0.07] bg-[#111827] px-2 py-0.5 text-[10px] tabular-nums text-slate-400">{group.items.length}</span>
+                    </div>
+                    <div className="cp-timeline-items">
+                      {group.items.map((item, index) => (
+                        <FeedCard
+                          key={`${item.type}-${item.id}-${index}`}
+                          item={item}
+                          onAction={onAction}
+                          role={role}
+                          searchQuery={debouncedSearch || undefined}
+                          isPinned={pinnedIds.has(item.id)}
+                          onTogglePin={togglePin}
+                          isSelecting={isSelecting}
+                          isSelected={selectedIds.has(item.id)}
+                          onToggleSelect={toggleSelect}
+                          onDelete={onDelete}
+                          onEdit={onEdit}
+                          isLive={isLiveItem(item)}
+                          onNavigate={onNavigate}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 auto-rows-min" data-testid="cp-window-grid">
               {orderedWindows.map((win) => {
                 const WinIcon = win.icon;
@@ -1589,15 +1717,16 @@ export function CommandProtocols({
                 );
               })}
             </div>
+            )}
           </div>
 
           {isSelecting && (
             <div className="sticky bottom-0 pt-2" data-testid="cp-bulk-actions">
               <div className="flex items-center gap-2 p-3 bg-zinc-900 border border-white/10 rounded-xl shadow-lg">
-                <span className="text-xs font-semibold text-white">{selectedIds.size} selected</span>
+                <span className="text-xs font-semibold text-white">{visibleSelectedCount} selected</span>
                 <button
                   onClick={() => {
-                    if (selectedIds.size === sorted.length) {
+                    if (visibleSelectedCount === sorted.length) {
                       setSelectedIds(new Set());
                     } else {
                       setSelectedIds(new Set(sorted.map(item => item.id)));
@@ -1606,10 +1735,10 @@ export function CommandProtocols({
                   className="text-xs font-medium px-2.5 py-1 rounded-lg border border-white/10 hover:bg-white/5 text-zinc-300 transition-colors cursor-pointer"
                   data-testid="cp-select-all"
                 >
-                  {selectedIds.size === sorted.length && sorted.length > 0 ? "Deselect All" : "Select All"}
+                  {visibleSelectedCount === sorted.length && sorted.length > 0 ? "Deselect All" : "Select All"}
                 </button>
                 <div className="flex-1" />
-                {selectedIds.size > 0 && (
+                {visibleSelectedCount > 0 && (
                   <>
                     <Button size="sm" className="h-8 px-3 text-xs bg-red-800 hover:bg-red-700" onClick={handleBulkComplete} data-testid="cp-bulk-complete">
                       Complete
