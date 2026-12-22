@@ -6,7 +6,7 @@ import { Flame, Plus, Trash2, Check, X, Search, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { RoleGatedButton, RoleGatedAction, PulseIndicator, ActionBadge } from '@/components/ui/role-gate';
-import { useRituals, useCreateRitual, useUpdateRitual, useDeleteRitual, useAuth } from '@/lib/hooks';
+import { useRituals, useCreateRitual, useCreatePartnerRitual, useUpdateRitual, useDeleteRitual, useAuth } from '@/lib/hooks';
 import { PREBUILT_RITUALS, RITUAL_CATEGORIES, type PrebuiltRitual } from '@/lib/prebuilt-rituals';
 
 export default function RitualsPage() {
@@ -14,6 +14,8 @@ export default function RitualsPage() {
   const userRole = (user?.role || 'sub') as 'sub' | 'dom';
   const { data: rituals = [] } = useRituals();
   const createRitualMutation = useCreateRitual();
+  const createPartnerRitualMutation = useCreatePartnerRitual();
+  const createRitual = userRole === 'dom' ? createPartnerRitualMutation : createRitualMutation;
   const updateRitualMutation = useUpdateRitual();
   const deleteRitualMutation = useDeleteRitual();
 
@@ -28,7 +30,7 @@ export default function RitualsPage() {
 
   const handleCreate = () => {
     if (!title.trim()) return;
-    createRitualMutation.mutate({
+    createRitual.mutate({
       title: title.trim(),
       description: description.trim() || undefined,
       frequency,
@@ -42,7 +44,7 @@ export default function RitualsPage() {
   };
 
   const handleCreateFromPrebuilt = (ritual: PrebuiltRitual) => {
-    createRitualMutation.mutate({
+    createRitual.mutate({
       title: ritual.name,
       description: ritual.description,
       frequency: ritual.frequency,
@@ -210,7 +212,7 @@ export default function RitualsPage() {
               data-testid="button-submit-ritual"
               className="bg-red-600 hover:bg-red-700 text-white"
               onClick={handleCreate}
-              disabled={createRitualMutation.isPending}
+              disabled={createRitual.isPending}
             >
               <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create

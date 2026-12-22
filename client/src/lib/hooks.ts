@@ -283,6 +283,21 @@ export function useSpinDare() {
   });
 }
 
+export function useSpinPartnerDare() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const res = await apiRequest("POST", "/api/partner/dares/spin");
+      return res.json() as Promise<Dare>;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["/api/dares"] });
+      qc.invalidateQueries({ queryKey: ["/api/notifications"] });
+      qc.invalidateQueries({ queryKey: ["/api/activity"] });
+    },
+  });
+}
+
 export function useCompleteDare() {
   const qc = useQueryClient();
   return useMutation({

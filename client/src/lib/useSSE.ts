@@ -1,10 +1,50 @@
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
-export function useSSE(enabled: boolean = true) {
+export interface LiveNotification {
+  text?: string;
+  type?: string;
+  resource?: string;
+}
+
+const notificationQueryKeys: Record<string, string[]> = {
+  tasks: ["/api/tasks", "/api/partner/tasks"],
+  dares: ["/api/dares"],
+  rewards: ["/api/rewards"],
+  punishments: ["/api/punishments"],
+  rituals: ["/api/rituals", "/api/partner/rituals"],
+  "standing-orders": ["/api/standing-orders", "/api/partner/standing-orders"],
+  "permission-requests": ["/api/permission-requests"],
+  "desired-changes": ["/api/desired-changes"],
+  conflicts: ["/api/conflicts"],
+  wagers: ["/api/wagers"],
+  devotions: ["/api/devotions"],
+  secrets: ["/api/secrets"],
+  limits: ["/api/limits"],
+  ratings: ["/api/ratings"],
+  "countdown-events": ["/api/countdown-events"],
+  "play-sessions": ["/api/play-sessions"],
+  accusations: ["/api/accusations"],
+  "demand-timers": ["/api/demand-timers"],
+  "quick-commands": ["/api/quick-commands"],
+  "obedience-trials": ["/api/obedience-trials"],
+  "sealed-orders": ["/api/sealed-orders", "/api/sealed-orders/created"],
+  "endurance-challenges": ["/api/endurance-challenges", "/api/endurance-challenges/created"],
+  interrogations: ["/api/interrogation-sessions"],
+  confessions: ["/api/confessions"],
+  "intensity-sessions": ["/api/intensity-sessions"],
+  checkins: ["/api/checkins"],
+};
+
+export function useSSE(
+  enabled: boolean = true,
+  onNotification?: (notification: LiveNotification) => void,
+) {
   const qc = useQueryClient();
   const esRef = useRef<EventSource | null>(null);
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notificationHandlerRef = useRef(onNotification);
+  notificationHandlerRef.current = onNotification;
 
   useEffect(() => {
     if (!enabled) return;
@@ -63,9 +103,18 @@ export function useSSE(enabled: boolean = true) {
         qc.invalidateQueries({ queryKey: ["/api/whispers/unread"] });
       });
 
-      es.addEventListener("notification", () => {
+      es.addEventListener("notification", (event) => {
         qc.invalidateQueries({ queryKey: ["/api/notifications"] });
         qc.invalidateQueries({ queryKey: ["/api/dashboard-init"] });
+        try {
+          const notification = JSON.parse((event as MessageEvent<string>).data) as LiveNotification;
+          for (const queryKey of notificationQueryKeys[notification.resource ?? ""] ?? []) {
+            qc.invalidateQueries({ queryKey: [queryKey] });
+          }
+          notificationHandlerRef.current?.(notification);
+        } catch {
+          // Keep query refreshes working even if a future event payload is malformed.
+        }
       });
 
       es.addEventListener("practice-focus-updated", () => {

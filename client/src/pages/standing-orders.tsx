@@ -3,7 +3,7 @@ import { FileSignature, Plus, Trash2, Check, X, Search, BookOpen, ChevronDown, C
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { RoleGatedButton, RoleGatedAction, PulseIndicator, ActionBadge } from '@/components/ui/role-gate';
-import { useStandingOrders, useCreateStandingOrder, useUpdateStandingOrder, useDeleteStandingOrder, useAuth } from '@/lib/hooks';
+import { useStandingOrders, useCreateStandingOrder, useCreatePartnerStandingOrder, useUpdateStandingOrder, useDeleteStandingOrder, useAuth } from '@/lib/hooks';
 import { PageBreadcrumb } from '@/components/page-breadcrumb';
 import { PREBUILT_STANDING_ORDERS, STANDING_ORDER_CATEGORIES } from '@/lib/prebuilt-standing-orders';
 import TopicBadge from '@/components/topic-badge';
@@ -28,6 +28,8 @@ export default function StandingOrdersPage() {
   const userRole = (user?.role || 'sub') as 'sub' | 'dom';
   const { data: orders = [] } = useStandingOrders();
   const createMutation = useCreateStandingOrder();
+  const createPartnerMutation = useCreatePartnerStandingOrder();
+  const createOrderMutation = userRole === 'dom' ? createPartnerMutation : createMutation;
   const updateMutation = useUpdateStandingOrder();
   const deleteMutation = useDeleteStandingOrder();
 
@@ -55,7 +57,7 @@ export default function StandingOrdersPage() {
 
   const handleCreate = () => {
     if (!title.trim()) return;
-    createMutation.mutate({
+    createOrderMutation.mutate({
       title: title.trim(),
       description: description.trim() || undefined,
       priority,
@@ -67,7 +69,7 @@ export default function StandingOrdersPage() {
   };
 
   const handleQuickAssign = (order: { name: string; category: string; priority: string }) => {
-    createMutation.mutate({
+    createOrderMutation.mutate({
       title: order.name,
       description: `Category: ${order.category}`,
       priority: order.priority,
@@ -154,7 +156,7 @@ export default function StandingOrdersPage() {
               data-testid="button-submit-order"
               className="bg-red-600 hover:bg-red-700 text-white"
               onClick={handleCreate}
-              disabled={createMutation.isPending}
+              disabled={createOrderMutation.isPending}
             >
               <Check data-icon-tone="neutral" size={16} className="mr-2" />
               Create
@@ -236,7 +238,7 @@ export default function StandingOrdersPage() {
                   size="sm"
                   className="bg-red-600 hover:bg-red-700 text-white text-xs shrink-0"
                   onClick={() => handleQuickAssign(order)}
-                  disabled={createMutation.isPending}
+                  disabled={createOrderMutation.isPending}
                 >
                   <Plus data-icon-tone="neutral" size={14} className="mr-1" />
                   Assign

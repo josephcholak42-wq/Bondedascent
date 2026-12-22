@@ -110,6 +110,7 @@ import {
   useCheckIns,
   useCreateCheckIn,
   useSpinDare,
+  useSpinPartnerDare,
   useCompleteDare,
   useDares,
   useRewards,
@@ -236,10 +237,13 @@ import {
   type PrebuiltScene,
 } from "@/lib/prebuilt-scenes";
 import { CommandProtocols, type FeedItem, type ActivityEntry } from "@/components/command-protocols";
+import { NotificationCenter } from "@/components/notification-center";
 import { ProtocolScroll } from "@/components/protocol-scroll";
 import {
   useCreateRitual,
+  useCreatePartnerRitual,
   useCreateStandingOrder,
+  useCreatePartnerStandingOrder,
   useCreateWager,
   useCreateDevotion,
   useCreateSecret,
@@ -265,7 +269,7 @@ import {
   useAchievements,
   useContracts,
 } from "@/lib/hooks";
-import { useSSE } from "@/lib/useSSE";
+import { useSSE, type LiveNotification } from "@/lib/useSSE";
 import { useDashboardNavigation } from "@/lib/useDashboardNavigation";
 import { useTrainingTimer } from "@/lib/useTrainingTimer";
 import LiveSession from "@/components/live-session";
@@ -290,9 +294,41 @@ import { PlayroomHome } from "@/components/playroom-home";
 import { saveSide } from "@/lib/app-side";
 const BodyMap3D = React.lazy(() => import("@/components/body-map-3d"));
 
+const LIVE_NOTIFICATION_TITLES: Record<string, string> = {
+  tasks: "Task assigned",
+  dares: "Dare assigned",
+  rewards: "Reward granted",
+  punishments: "Punishment assigned",
+  rituals: "Ritual assigned",
+  "standing-orders": "Standing order issued",
+  "permission-requests": "Permission requested",
+  "desired-changes": "Change proposed",
+  "quick-commands": "New order",
+  "demand-timers": "New demand",
+  wagers: "Wager proposed",
+  "play-sessions": "Session planned",
+  "obedience-trials": "Trial assigned",
+  "sealed-orders": "Sealed order issued",
+  "endurance-challenges": "Challenge started",
+  interrogations: "Interrogation started",
+  confessions: "Confession received",
+  "intensity-sessions": "Intensity session started",
+  checkins: "Check-in update",
+};
+
 export default function BondedAscentApp() {
-  useSSE(true);
   const { toast } = useToast();
+  const handleLiveNotification = useCallback((notification: LiveNotification) => {
+    if (!notification.text || typeof document === "undefined" || document.visibilityState !== "visible") return;
+    toast({
+      title: notification.type === "alert"
+        ? "Action needed"
+        : LIVE_NOTIFICATION_TITLES[notification.resource ?? ""]
+          ?? (notification.type === "partner_activity" ? "Partner update" : "New notification"),
+      description: notification.text,
+    });
+  }, [toast]);
+  useSSE(true, handleLiveNotification);
   const {
     activeView, setActiveView,
     modal, setModal,
@@ -412,6 +448,7 @@ export default function BondedAscentApp() {
   const { data: checkIns = [] } = useCheckIns();
   const createCheckInMutation = useCreateCheckIn();
   const spinDareMutation = useSpinDare();
+  const spinPartnerDareMutation = useSpinPartnerDare();
   const completeDareMutation = useCompleteDare();
   const { data: dares = [] } = useDares();
   const { data: rewards = [] } = useRewards();
@@ -580,7 +617,9 @@ export default function BondedAscentApp() {
   const updateProfileTypeMutation = useUpdateProfileType();
   const updateUsernameMutation = useUpdateUsername();
   const createRitualMutation = useCreateRitual();
+  const createPartnerRitualMutation = useCreatePartnerRitual();
   const createStandingOrderMutation = useCreateStandingOrder();
+  const createPartnerStandingOrderMutation = useCreatePartnerStandingOrder();
   const createWagerMutation = useCreateWager();
   const createDevotionMutation = useCreateDevotion();
   const createSecretMutation = useCreateSecret();
@@ -989,11 +1028,26 @@ export default function BondedAscentApp() {
         if (userRole === "dom") createPartnerTaskMutation.mutate({ text: data.text });
         else createTaskMutation.mutate({ text: data.text });
         break;
-      case "reward": createRewardMutation.mutate({ name: data.text || data.name, category: data.category }); break;
-      case "punishment": createPunishmentMutation.mutate({ name: data.text || data.name, category: data.category }); break;
-      case "ritual": createRitualMutation.mutate({ title: data.text || data.title, frequency: data.frequency || "daily" }); break;
-      case "standing_order": createStandingOrderMutation.mutate({ title: data.text || data.title, description: data.description }); break;
-      case "dare": spinDareMutation.mutate(); break;
+      case "reward":
+        if (userRole === "dom") createPartnerRewardMutation.mutate({ name: data.text || data.name, category: data.category });
+        else createRewardMutation.mutate({ name: data.text || data.name, category: data.category });
+        break;
+      case "punishment":
+        if (userRole === "dom") createPartnerPunishmentMutation.mutate({ name: data.text || data.name, category: data.category });
+        else createPunishmentMutation.mutate({ name: data.text || data.name, category: data.category });
+        break;
+      case "ritual":
+        if (userRole === "dom") createPartnerRitualMutation.mutate({ title: data.text || data.title, frequency: data.frequency || "daily" });
+        else createRitualMutation.mutate({ title: data.text || data.title, frequency: data.frequency || "daily" });
+        break;
+      case "standing_order":
+        if (userRole === "dom") createPartnerStandingOrderMutation.mutate({ title: data.text || data.title, description: data.description });
+        else createStandingOrderMutation.mutate({ title: data.text || data.title, description: data.description });
+        break;
+      case "dare":
+        if (userRole === "dom") spinPartnerDareMutation.mutate();
+        else spinDareMutation.mutate();
+        break;
       case "journal": createJournalMutation.mutate({ content: data.text || data.content, mood: data.mood }); break;
       case "checkin": createCheckInMutation.mutate({ mood: data.mood || 5, obedience: data.obedience || 5, notes: data.text || data.notes || "" }); break;
       case "wager": createWagerMutation.mutate({ title: data.text || data.title, stakes: data.stakes, description: [data.description, data.deadline ? `Deadline: ${data.deadline}` : ""].filter(Boolean).join(" | ") || undefined }); break;
@@ -1009,7 +1063,7 @@ export default function BondedAscentApp() {
       case "play_session": createPlaySessionMutation.mutate({ title: data.text || data.title, mood: data.mood, intensity: data.intensity }); break;
     }
     logActivityMutation.mutate({ action: `created_${type}`, detail: data.text || data.title || type });
-  }, [userRole, createPartnerTaskMutation, createTaskMutation, createRewardMutation, createPunishmentMutation, createRitualMutation, createStandingOrderMutation, spinDareMutation, createJournalMutation, createCheckInMutation, createWagerMutation, createDevotionMutation, createSecretMutation, createLimitMutation, createConflictMutation, createDesiredChangeMutation, createCountdownEventMutation, createRatingMutation, createPermissionRequestMutation, createAccusationMutation, createPlaySessionMutation, logActivityMutation]);
+  }, [userRole, createPartnerTaskMutation, createTaskMutation, createPartnerRewardMutation, createRewardMutation, createPartnerPunishmentMutation, createPunishmentMutation, createPartnerRitualMutation, createRitualMutation, createPartnerStandingOrderMutation, createStandingOrderMutation, spinPartnerDareMutation, spinDareMutation, createJournalMutation, createCheckInMutation, createWagerMutation, createDevotionMutation, createSecretMutation, createLimitMutation, createConflictMutation, createDesiredChangeMutation, createCountdownEventMutation, createRatingMutation, createPermissionRequestMutation, createAccusationMutation, createPlaySessionMutation, logActivityMutation]);
 
   const handleOnDelete = useCallback((type: string, id: string) => {
     switch (type) {
@@ -2060,6 +2114,13 @@ export default function BondedAscentApp() {
             </div>
 
             <div className="flex items-center gap-2.5">
+              <NotificationCenter
+                notifications={notifications}
+                onMarkRead={(id) => markNotificationReadMutation.mutate(id)}
+                onDismiss={(id) => dismissNotificationMutation.mutate(id)}
+                onOpenFeed={goToCommandCenter}
+              />
+
               <button
                 data-testid="button-safeword"
                 onClick={() => openModal("safeword")}

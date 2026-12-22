@@ -1637,3 +1637,46 @@ a.auth-primary-link[data-testid="link-clerk-sign-in"]:hover {
   }
   [data-testid="command-protocols"] .cp-relationship-step:hover { transform: none; }
 }
+
+.notification-center-item {
+  --notification-tone: var(--tone-slate);
+  --notification-soft: var(--tone-slate-soft);
+  --notification-line: var(--tone-slate-line);
+  display: flex;
+  align-items: stretch;
+  gap: .25rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--notification-tone) 16%, transparent);
+  border-left: 2px solid var(--notification-tone);
+  border-radius: .8rem;
+  background:
+    linear-gradient(110deg, color-mix(in srgb, var(--notification-tone) 6%, transparent), transparent 74%),
+    rgba(17,24,39,.52);
+}
+.notification-center-item[data-tone="alert"] {
+  --notification-tone: var(--tone-orange);
+  --notification-soft: var(--tone-orange-soft);
+  --notification-line: var(--tone-orange-line);
+}
+.notification-center-item[data-tone="activity"] {
+  --notification-tone: var(--tone-sky);
+  --notification-soft: var(--tone-sky-soft);
+  --notification-line: var(--tone-sky-line);
+}
+.notification-center-item.is-read { opacity: .72; }
+.notification-center-item > button:first-child { border-radius: .72rem 0 0 .72rem; }
+.notification-center-item > button:first-child:hover { background: color-mix(in srgb, var(--notification-tone) 7%, transparent); }
+.notification-center-label {
+  color: var(--notification-tone);
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.notification-center-dot {
+  width: .4rem;
+  height: .4rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--notification-tone);
+  box-shadow: 0 0 0 3px var(--notification-soft);
+}
