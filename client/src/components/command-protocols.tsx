@@ -8,7 +8,7 @@ import {
   SendHorizonal, Plus, Crown, Crosshair,
   Award, Star, Heart, Camera, Dices, BookOpen, Film,
   RefreshCw, Sliders, Play, Hand, Layers, Hourglass, GraduationCap, BarChart3,
-  HeartPulse, ChevronRight, Search, Pin, Trash2, Pencil,
+  HeartPulse, HeartHandshake, ChevronRight, Search, Pin, Trash2, Pencil,
   ArrowUp, ArrowDown, Minus, Square, CheckSquare,
   Maximize2, Minimize2, RectangleHorizontal, SquareIcon, GripVertical
 } from "lucide-react";
@@ -989,6 +989,7 @@ export function CommandProtocols({
 }: CommandProtocolsProps) {
   const { data: authUser } = useAuth();
   const [filter, setFilter] = useState("all");
+  const [showStats, setShowStats] = useState(false);
   const [commandInput, setCommandInput] = useState("");
   const [demandMessage, setDemandMessage] = useState("");
   const [demandDuration, setDemandDuration] = useState(5);
@@ -1217,6 +1218,44 @@ export function CommandProtocols({
   };
 
   const compliancePct = totalProtocols > 0 ? Math.round((completedProtocols / totalProtocols) * 100) : 0;
+  const relationshipSteps = [
+    {
+      key: "boundaries",
+      title: "Hard limits & boundaries",
+      prompt: "Have you found a new hard limit, or something you want to express more clearly?",
+      action: "Review limits",
+      icon: Shield,
+      tone: "slate",
+      target: "/limits",
+    },
+    {
+      key: "comfort",
+      title: "What feels comfortable now",
+      prompt: "What feels good to repeat or explore? What still feels like a maybe, or a no?",
+      action: "Explore together",
+      icon: Heart,
+      tone: "rose",
+      target: "playroom",
+    },
+    {
+      key: "questions",
+      title: "Questions worth asking",
+      prompt: "Is there anything either of you is curious, unsure, or nervous to ask?",
+      action: "Open a conversation",
+      icon: MessageSquare,
+      tone: "sky",
+      overlay: "whisper-chamber",
+    },
+    {
+      key: "care",
+      title: "Check-ins & aftercare",
+      prompt: "Agree on how to pause, check in, and care for each other after an intense moment.",
+      action: "Plan aftercare",
+      icon: HeartPulse,
+      tone: "rose",
+      overlay: "aftercare",
+    },
+  ] as const;
 
   return (
     <div className="space-y-4 cp-intimate" data-testid="command-protocols">
@@ -1279,7 +1318,7 @@ export function CommandProtocols({
                   Our shared rhythm
                 </h2>
                 <p className="text-xs text-zinc-500">
-                  {role === "dom" ? "Intentions in your care" : "A place for what matters"} · {allItems.length} active
+                  {role === "dom" ? "Intentions in your care" : "A place for what matters"}
                 </p>
               </div>
             </div>
@@ -1508,30 +1547,98 @@ export function CommandProtocols({
             )}
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <MetricCard label="Compliance" value={`${compliancePct}%`} sub={`${completedProtocols}/${totalProtocols}`} color="red" trend={trendData?.completionTrend} />
-            <MetricCard label="Directives" value={pendingTasks.toString()} sub={`${tasks.filter(t => t.done).length} cleared`} color="ember" trend={trendData?.taskTrend} />
-            <MetricCard label="Orders" value={activeOrders.toString()} sub="enforced" color="crimson" trend={trendData?.orderTrend} />
-            <MetricCard label="Rituals" value={activeRituals.toString()} sub="mandated" color="bronze" trend={trendData?.ritualTrend} />
-          </div>
-
-          {role === "dom" && (
-            <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-zinc-400">Partner Obedience</span>
-                <span className="text-sm font-semibold text-white tabular-nums">{partnerStats?.complianceRate ?? 0}%</span>
+          <section className="cp-relationship-plan" aria-labelledby="cp-relationship-plan-title" data-testid="cp-relationship-plan">
+            <div className="cp-relationship-plan-heading">
+              <div>
+                <span className="cp-plan-eyebrow">A practice of trust</span>
+                <h3 id="cp-relationship-plan-title">Good things to talk through together</h3>
+                <p>Choose one conversation at a time. These are invitations, not a scorecard.</p>
               </div>
-              <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-700"
-                  style={{
-                    width: `${partnerStats?.complianceRate ?? 0}%`,
-                    background: `linear-gradient(90deg, #FF2A3C, ${(partnerStats?.complianceRate ?? 0) >= 80 ? "#FFB800" : "#FF6B57"})`,
-                  }}
-                />
-              </div>
+              <HeartHandshake data-icon-tone="rose" size={21} aria-hidden="true" />
             </div>
-          )}
+            <div className="cp-relationship-steps">
+              {relationshipSteps.map((step, index) => {
+                const StepIcon = step.icon;
+                return (
+                  <article
+                    className="cp-relationship-step"
+                    data-tone={step.tone}
+                    data-testid={`cp-relationship-step-${step.key}`}
+                    key={step.key}
+                  >
+                    <div className="cp-relationship-step-top">
+                      <span className="cp-relationship-step-icon">
+                        <StepIcon data-icon-tone={step.tone} size={16} aria-hidden="true" />
+                      </span>
+                      <span className="cp-relationship-step-number">0{index + 1}</span>
+                    </div>
+                    <h4>{step.title}</h4>
+                    <p>{step.prompt}</p>
+                    <button
+                      type="button"
+                      className="cp-relationship-step-action"
+                      onClick={() => {
+                        if ("overlay" in step) onLaunchOverlay?.(step.overlay);
+                        else onNavigate?.(step.target);
+                      }}
+                      data-testid={`cp-relationship-action-${step.key}`}
+                    >
+                      {step.action}
+                      <ChevronRight size={14} aria-hidden="true" />
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="cp-stats-disclosure" data-testid="cp-stats-disclosure">
+            <button
+              type="button"
+              className="cp-stats-toggle"
+              onClick={() => setShowStats((visible) => !visible)}
+              aria-expanded={showStats}
+              aria-controls="cp-relationship-stats"
+              data-testid="cp-stats-toggle"
+            >
+              <span className="flex items-center gap-2">
+                <BarChart3 data-icon-tone="neutral" size={15} />
+                Relationship stats
+              </span>
+              <span className="flex items-center gap-1.5">
+                {showStats ? "Hide stats" : "Show stats"}
+                {showStats ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+              </span>
+            </button>
+            {showStats && (
+              <div id="cp-relationship-stats" className="cp-relationship-stats" data-testid="cp-relationship-stats">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <MetricCard label="Compliance" value={`${compliancePct}%`} sub={`${completedProtocols}/${totalProtocols}`} color="red" trend={trendData?.completionTrend} />
+                  <MetricCard label="Directives" value={pendingTasks.toString()} sub={`${tasks.filter(t => t.done).length} cleared`} color="ember" trend={trendData?.taskTrend} />
+                  <MetricCard label="Orders" value={activeOrders.toString()} sub="enforced" color="crimson" trend={trendData?.orderTrend} />
+                  <MetricCard label="Rituals" value={activeRituals.toString()} sub="mandated" color="bronze" trend={trendData?.ritualTrend} />
+                </div>
+
+                {role === "dom" && (
+                  <div className="bg-[#0d0d0f] border border-white/[0.06] rounded-xl p-3">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-medium text-zinc-400">Partner Obedience</span>
+                      <span className="text-sm font-semibold text-white tabular-nums">{partnerStats?.complianceRate ?? 0}%</span>
+                    </div>
+                    <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-700"
+                        style={{
+                          width: `${partnerStats?.complianceRate ?? 0}%`,
+                          background: `linear-gradient(90deg, #FF2A3C, ${(partnerStats?.complianceRate ?? 0) >= 80 ? "#FFB800" : "#FF6B57"})`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
 
           {recentActivity && recentActivity.length > 0 && (
             <ActivityTimeline entries={recentActivity} onNavigate={onNavigate} />
