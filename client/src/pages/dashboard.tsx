@@ -1990,7 +1990,7 @@ export default function BondedAscentApp() {
           />
           <SidebarIcon
             icon={<PracticeSigil kind="command" />}
-            label="Command Center"
+            label="The Vow"
             active={activeView === "command-center"}
             onClick={goToCommandCenter}
           />
@@ -2052,7 +2052,7 @@ export default function BondedAscentApp() {
                 {activeView === "dashboard"
                   ? "Dynamic"
                   : activeView === "command-center"
-                    ? "Command Center"
+                    ? "The Vow"
                     : activeView === "playroom"
                       ? "Playroom"
                       : activeView.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
@@ -2124,7 +2124,7 @@ export default function BondedAscentApp() {
           />
           <MobileNavIcon
             icon={<PracticeSigil kind="command" />}
-            label="Command"
+            label="The Vow"
             active={activeView === "command-center"}
             onClick={goToCommandCenter}
           />
