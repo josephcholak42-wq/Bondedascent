@@ -786,6 +786,359 @@ describe("DatabaseStorage core CRUD queries", () => {
   });
 });
 
+describe("DatabaseStorage secondary modules", () => {
+  it("handles contracts, confessions, training records, and scene scripts", async () => {
+    const ids: Record<string, string> = {};
+    const labels = {
+      contract: uniqueTag("contract"),
+      confession: uniqueTag("confession"),
+      program: uniqueTag("program"),
+      script: uniqueTag("script"),
+    };
+
+    await withRolledBackStorage(async (txStorage) => {
+      const dom = await createTestUser(txStorage, "dom", "secondary_dom");
+      const sub = await createTestUser(txStorage, "sub", "secondary_sub");
+      ids.creatorId = dom.id;
+      ids.subId = sub.id;
+
+      const contract = await txStorage.createContract({
+        creatorId: dom.id,
+        partnerId: sub.id,
+        title: labels.contract,
+        terms: "Check in each evening",
+      });
+      ids.contractId = contract.id;
+      assert.equal((await txStorage.getContracts(dom.id)).find((row) => row.id === contract.id)?.title, labels.contract);
+      const updatedContract = await txStorage.updateContract(contract.id, {
+        status: "active",
+        signedByCreator: true,
+      });
+      assert.equal(updatedContract?.status, "active");
+      assert.equal(updatedContract?.signedByCreator, true);
+
+      const confession = await txStorage.createConfession({
+        userId: sub.id,
+        partnerId: dom.id,
+        content: labels.confession,
+      });
+      ids.confessionId = confession.id;
+      assert.equal((await txStorage.getConfessions(sub.id))[0]?.id, confession.id);
+      const updatedConfession = await txStorage.updateConfession(confession.id, {
+        response: "Thank you for telling me",
+        status: "responded",
+      });
+      assert.equal(updatedConfession?.response, "Thank you for telling me");
+      assert.equal(updatedConfession?.status, "responded");
+
+      const program = await txStorage.createTrainingProgram({
+        creatorId: dom.id,
+        title: labels.program,
+        durationDays: 7,
+      });
+      ids.programId = program.id;
+      assert.equal((await txStorage.getTrainingPrograms(dom.id))[0]?.id, program.id);
+      assert.equal((await txStorage.updateTrainingProgram(program.id, { status: "active" }))?.status, "active");
+
+      const day = await txStorage.createTrainingDay({
+        programId: program.id,
+        dayNumber: 1,
+        title: "First practice",
+        ritualIds: ["ritual-a"],
+        taskIds: ["task-a"],
+      });
+      assert.equal((await txStorage.getTrainingDays(program.id))[0]?.id, day.id);
+      assert.deepEqual((await txStorage.getTrainingDays(program.id))[0]?.ritualIds, ["ritual-a"]);
+
+      const enrollment = await txStorage.createTrainingEnrollment({
+        programId: program.id,
+        userId: sub.id,
+      });
+      ids.enrollmentId = enrollment.id;
+      assert.equal((await txStorage.getTrainingEnrollments(sub.id))[0]?.programId, program.id);
+      const updatedEnrollment = await txStorage.updateTrainingEnrollment(enrollment.id, {
+        currentDay: 2,
+        status: "completed",
+      });
+      assert.equal(updatedEnrollment?.currentDay, 2);
+      assert.equal(updatedEnrollment?.status, "completed");
+
+      const script = await txStorage.createSceneScript({
+        creatorId: dom.id,
+        title: labels.script,
+        intensityLevel: 4,
+        seriousnessLevel: 5,
+      });
+      ids.scriptId = script.id;
+      assert.equal((await txStorage.getSceneScripts(dom.id))[0]?.id, script.id);
+      assert.equal((await txStorage.updateSceneScript(script.id, { status: "ready" }))?.status, "ready");
+
+      const step = await txStorage.createScriptStep({
+        scriptId: script.id,
+        stepOrder: 1,
+        instruction: "Begin with a check-in",
+      });
+      ids.stepId = step.id;
+      assert.equal((await txStorage.getScriptSteps(script.id))[0]?.id, step.id);
+      assert.equal((await txStorage.getScriptStepById(step.id))?.instruction, "Begin with a check-in");
+      assert.equal((await txStorage.updateScriptStep(step.id, { instruction: "Confirm comfort first" }))?.instruction, "Confirm comfort first");
+      await txStorage.deleteScriptStep(step.id);
+      assert.equal((await txStorage.getScriptSteps(script.id)).length, 0);
+      await txStorage.deleteSceneScript(script.id);
+      assert.equal((await txStorage.getSceneScripts(dom.id)).length, 0);
+    });
+
+    assert.equal(await storage.getContractById(ids.contractId), undefined);
+    assert.equal(await storage.getConfessionById(ids.confessionId), undefined);
+    assert.equal((await storage.getTrainingPrograms(ids.creatorId)).some((row) => row.id === ids.programId), false);
+    assert.equal((await storage.getTrainingDays(ids.programId)).length, 0);
+    assert.equal((await storage.getTrainingEnrollments(ids.subId)).some((row) => row.id === ids.enrollmentId), false);
+    assert.equal((await storage.getSceneScripts(ids.creatorId)).some((row) => row.id === ids.scriptId), false);
+    assert.equal(await storage.getScriptStepById(ids.stepId), undefined);
+  });
+
+  it("handles interrogation, aftercare, sealed orders, endurance, trial steps, and accusations", async () => {
+    const ids: Record<string, string> = {};
+
+    await withRolledBackStorage(async (txStorage) => {
+      const dom = await createTestUser(txStorage, "dom", "session_dom");
+      const sub = await createTestUser(txStorage, "sub", "session_sub");
+      ids.domId = dom.id;
+      ids.subId = sub.id;
+
+      const interrogation = await txStorage.createInterrogationSession({
+        inquisitorId: dom.id,
+        subjectId: sub.id,
+        title: "Daily review",
+        totalQuestions: 1,
+      });
+      ids.interrogationId = interrogation.id;
+      assert.equal((await txStorage.getInterrogationSessions(dom.id))[0]?.id, interrogation.id);
+      assert.equal((await txStorage.getInterrogationSessionById(interrogation.id))?.title, "Daily review");
+      assert.equal(await txStorage.getActiveInterrogationSession(dom.id), null);
+      const activeInterrogation = await txStorage.updateInterrogationSession(interrogation.id, { status: "active" });
+      assert.equal(activeInterrogation?.status, "active");
+      assert.equal((await txStorage.getActiveInterrogationSession(sub.id))?.id, interrogation.id);
+
+      const question = await txStorage.createInterrogationQuestion({
+        sessionId: interrogation.id,
+        questionOrder: 1,
+        question: "Did you complete the check-in?",
+        expectedAnswer: "Yes",
+      });
+      ids.questionId = question.id;
+      assert.equal((await txStorage.getInterrogationQuestions(interrogation.id))[0]?.id, question.id);
+      const answeredQuestion = await txStorage.updateInterrogationQuestion(question.id, {
+        actualAnswer: "Yes",
+        correct: true,
+        answeredInSeconds: 12,
+      });
+      assert.equal(answeredQuestion?.actualAnswer, "Yes");
+      assert.equal(answeredQuestion?.correct, true);
+
+      const aftercare = await txStorage.createAftercareItem({
+        sessionId: interrogation.id,
+        userId: sub.id,
+        type: "hydration",
+        label: "Drink water",
+      });
+      ids.aftercareId = aftercare.id;
+      assert.equal((await txStorage.getAftercareItems(interrogation.id))[0]?.id, aftercare.id);
+      assert.equal((await txStorage.getAftercareItemById(aftercare.id))?.completed, false);
+      const completedAftercare = await txStorage.updateAftercareItem(aftercare.id, {
+        completed: true,
+        completedAt: new Date(),
+      });
+      assert.equal(completedAftercare?.completed, true);
+
+      const sealedOrder = await txStorage.createSealedOrder({
+        userId: dom.id,
+        targetUserId: sub.id,
+        title: "Open after dinner",
+        content: "Take a quiet moment together",
+        unlockAt: new Date(Date.now() + 60_000),
+      });
+      ids.sealedOrderId = sealedOrder.id;
+      assert.equal((await txStorage.getSealedOrders(sub.id))[0]?.id, sealedOrder.id);
+      assert.equal((await txStorage.getSealedOrdersByCreator(dom.id))[0]?.id, sealedOrder.id);
+      assert.equal((await txStorage.getSealedOrderById(sealedOrder.id))?.revealed, false);
+      const revealedOrder = await txStorage.updateSealedOrder(sealedOrder.id, {
+        revealed: true,
+        completed: true,
+      });
+      assert.equal(revealedOrder?.revealed, true);
+      assert.equal(revealedOrder?.completed, true);
+
+      const challenge = await txStorage.createEnduranceChallenge({
+        userId: dom.id,
+        targetUserId: sub.id,
+        title: "Steady focus",
+        durationHours: 2,
+        endsAt: new Date(Date.now() + 2 * 60 * 60_000),
+      });
+      ids.challengeId = challenge.id;
+      assert.equal((await txStorage.getEnduranceChallenges(sub.id))[0]?.id, challenge.id);
+      const checkin = await txStorage.createEnduranceCheckin({
+        challengeId: challenge.id,
+        userId: sub.id,
+        gateNumber: 1,
+      });
+      ids.enduranceCheckinId = checkin.id;
+      assert.equal((await txStorage.getEnduranceCheckins(challenge.id))[0]?.id, checkin.id);
+      assert.equal((await txStorage.getEnduranceCheckins(challenge.id))[0]?.status, "completed");
+
+      const trial = await txStorage.createObedienceTrial({
+        userId: dom.id,
+        partnerId: sub.id,
+        title: "Steady attention",
+        timeLimitSeconds: 300,
+        totalSteps: 1,
+      });
+      ids.trialId = trial.id;
+      const trialStep = await txStorage.createTrialStep({
+        trialId: trial.id,
+        stepOrder: 1,
+        instruction: "Pause and breathe",
+      });
+      ids.trialStepId = trialStep.id;
+      assert.equal((await txStorage.getTrialSteps(trial.id))[0]?.id, trialStep.id);
+      assert.equal((await txStorage.getTrialStepById(trialStep.id))?.status, "pending");
+      assert.equal((await txStorage.updateTrialStep(trialStep.id, { status: "completed" }))?.status, "completed");
+
+      const accusation = await txStorage.createAccusation({
+        fromUserId: dom.id,
+        toUserId: sub.id,
+        accusation: "Missed the evening check-in",
+        createdAsRole: "dom",
+      });
+      ids.accusationId = accusation.id;
+      assert.equal((await txStorage.getAccusations(sub.id, "dom"))[0]?.id, accusation.id);
+      const respondedAccusation = await txStorage.respondToAccusation(accusation.id, "I will send it now");
+      assert.equal(respondedAccusation?.status, "responded");
+      assert.equal((await txStorage.getAccusationById(accusation.id))?.response, "I will send it now");
+    });
+
+    assert.equal(await storage.getInterrogationSessionById(ids.interrogationId), undefined);
+    assert.equal((await storage.getInterrogationQuestions(ids.interrogationId)).length, 0);
+    assert.equal((await storage.getAftercareItems(ids.interrogationId)).length, 0);
+    assert.equal(await storage.getAftercareItemById(ids.aftercareId), undefined);
+    assert.equal(await storage.getSealedOrderById(ids.sealedOrderId), undefined);
+    assert.equal((await storage.getSealedOrders(ids.subId)).some((row) => row.id === ids.sealedOrderId), false);
+    assert.equal((await storage.getEnduranceChallenges(ids.subId)).some((row) => row.id === ids.challengeId), false);
+    assert.equal((await storage.getEnduranceCheckins(ids.challengeId)).length, 0);
+    assert.equal(await storage.getObedienceTrialById(ids.trialId), undefined);
+    assert.equal((await storage.getTrialSteps(ids.trialId)).length, 0);
+    assert.equal(await storage.getAccusationById(ids.accusationId), undefined);
+  });
+
+  it("handles demand timers, quick commands, push subscriptions, stickers, and trinkets", async () => {
+    const ids: Record<string, string> = {};
+    const endpoint = `https://push.example.test/${randomUUID()}`;
+    const stickerName = uniqueTag("sticker");
+    const trinketName = uniqueTag("trinket");
+    const removableTrinketName = uniqueTag("remove_trinket");
+
+    await withRolledBackStorage(async (txStorage) => {
+      const dom = await createTestUser(txStorage, "dom", "messages_dom");
+      const sub = await createTestUser(txStorage, "sub", "messages_sub");
+      ids.domId = dom.id;
+      ids.subId = sub.id;
+
+      const demandTimer = await txStorage.createDemandTimer({
+        fromUserId: dom.id,
+        toUserId: sub.id,
+        message: "Please check in",
+        durationSeconds: 120,
+        expiresAt: new Date(Date.now() + 120_000),
+        createdAsRole: "dom",
+      });
+      ids.demandTimerId = demandTimer.id;
+      assert.equal((await txStorage.getDemandTimers(sub.id, "dom"))[0]?.id, demandTimer.id);
+      assert.equal((await txStorage.respondDemandTimer(demandTimer.id))?.responded, true);
+
+      const command = await txStorage.createQuickCommand({
+        fromUserId: dom.id,
+        toUserId: sub.id,
+        message: "Send a status update",
+        createdAsRole: "dom",
+      });
+      ids.quickCommandId = command.id;
+      assert.equal((await txStorage.getQuickCommands(sub.id, "dom"))[0]?.id, command.id);
+      assert.equal((await txStorage.acknowledgeQuickCommand(command.id))?.acknowledged, true);
+
+      const firstSubscription = await txStorage.createPushSubscription({
+        userId: dom.id,
+        endpoint,
+        p256dh: "first-p256dh",
+        auth: "first-auth",
+      });
+      const replacementSubscription = await txStorage.createPushSubscription({
+        userId: dom.id,
+        endpoint,
+        p256dh: "replacement-p256dh",
+        auth: "replacement-auth",
+      });
+      ids.pushSubscriptionId = replacementSubscription.id;
+      assert.notEqual(replacementSubscription.id, firstSubscription.id);
+      assert.equal((await txStorage.getPushSubscriptions(dom.id)).length, 1);
+      assert.equal((await txStorage.getPushSubscriptions(dom.id))[0]?.p256dh, "replacement-p256dh");
+      await txStorage.createPushSubscription({
+        userId: sub.id,
+        endpoint,
+        p256dh: "partner-p256dh",
+        auth: "partner-auth",
+      });
+      assert.equal((await txStorage.getPushSubscriptions(sub.id)).length, 1);
+      await txStorage.deletePushSubscriptionForUser(dom.id, endpoint);
+      assert.equal((await txStorage.getPushSubscriptions(dom.id)).length, 0);
+      assert.equal((await txStorage.getPushSubscriptions(sub.id)).length, 1);
+      await txStorage.deletePushSubscription(endpoint);
+      assert.equal((await txStorage.getPushSubscriptions(sub.id)).length, 0);
+
+      const sticker = await txStorage.createAdminSticker({
+        name: stickerName,
+        emoji: "★",
+        category: "praise",
+        rarity: "rare",
+      });
+      ids.stickerId = sticker.id;
+      assert.ok((await txStorage.getAdminStickers()).some((row) => row.id === sticker.id));
+      await txStorage.deleteAdminSticker(sticker.id);
+      assert.equal((await txStorage.getAdminStickers()).some((row) => row.id === sticker.id), false);
+
+      const trinket = await txStorage.createTrinket({
+        name: trinketName,
+        imageEmoji: "✦",
+        rarity: "epic",
+      });
+      ids.trinketId = trinket.id;
+      assert.ok((await txStorage.getTrinkets()).some((row) => row.id === trinket.id));
+      const awarded = await txStorage.awardTrinket(sub.id, trinket.id);
+      ids.userTrinketId = awarded.id;
+      assert.equal((await txStorage.getUserTrinkets(sub.id)).find((row) => row.id === awarded.id)?.trinket?.id, trinket.id);
+      assert.equal((await txStorage.equipTrinket(awarded.id, true))?.equipped, true);
+      assert.equal((await txStorage.getUserTrinketById(awarded.id))?.equipped, true);
+
+      const removableTrinket = await txStorage.createTrinket({
+        name: removableTrinketName,
+        imageEmoji: "◇",
+        rarity: "common",
+      });
+      ids.removableTrinketId = removableTrinket.id;
+      await txStorage.deleteTrinket(removableTrinket.id);
+      assert.equal((await txStorage.getTrinkets()).some((row) => row.id === removableTrinket.id), false);
+    });
+
+    assert.equal((await storage.getDemandTimers(ids.subId)).some((row) => row.id === ids.demandTimerId), false);
+    assert.equal((await storage.getQuickCommands(ids.subId)).some((row) => row.id === ids.quickCommandId), false);
+    assert.equal((await storage.getPushSubscriptions(ids.domId)).some((row) => row.endpoint === endpoint), false);
+    assert.equal((await storage.getPushSubscriptions(ids.subId)).some((row) => row.endpoint === endpoint), false);
+    assert.equal((await storage.getAdminStickers()).some((row) => row.id === ids.stickerId), false);
+    assert.equal((await storage.getTrinkets()).some((row) => row.id === ids.trinketId || row.id === ids.removableTrinketId), false);
+    assert.equal((await storage.getUserTrinkets(ids.subId)).some((row) => row.id === ids.userTrinketId), false);
+  });
+});
+
 describe("DatabaseStorage pair queries", () => {
   it("scopes pair queries to linked userIds and filters by role", async () => {
     await withRolledBackStorage(async (txStorage) => {
