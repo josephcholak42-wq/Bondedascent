@@ -1296,3 +1296,179 @@ a.auth-primary-link[data-testid="link-clerk-sign-in"]:hover {
   [data-testid="command-protocols"] .cp-timeline-heading { padding: .45rem .1rem .15rem; }
   [data-testid="command-protocols"] .cp-timeline-items { margin-left: .25rem; }
 }
+
+/* A quieter editorial finish for the shared Command Center. */
+[data-testid="command-protocols"].cp-intimate .cp-hero {
+  position: relative;
+  isolation: isolate;
+  border-color: color-mix(in srgb, var(--border-strong) 64%, transparent) !important;
+  background:
+    radial-gradient(ellipse at 94% 5%, color-mix(in srgb, var(--tone-violet) 8%, transparent), transparent 40%),
+    linear-gradient(125deg, var(--surface-carbon), color-mix(in srgb, var(--surface-raised) 47%, var(--surface-carbon)) 54%, var(--surface-carbon)) !important;
+  box-shadow: inset 0 1px 0 rgba(248,250,252,.045), 0 20px 48px rgba(0,0,0,.26) !important;
+}
+[data-testid="command-protocols"].cp-intimate .cp-hero::before {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  background:
+    linear-gradient(90deg, var(--surface-carbon) 0%, rgba(17,24,39,.55) 28%, rgba(17,24,39,.18) 100%),
+    linear-gradient(0deg, rgba(11,18,32,.34), rgba(11,18,32,.08)),
+    url("/images/bondedascent-after-dark.jpg") center 56% / cover;
+  content: "";
+  opacity: .72;
+  pointer-events: none;
+}
+[data-testid="command-protocols"].cp-intimate .cp-hero > div {
+  position: relative;
+  z-index: 1;
+}
+[data-testid="command-protocols"].cp-intimate .cp-hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -2.5rem;
+  bottom: -3.7rem;
+  width: 13rem;
+  height: 8rem;
+  border: 1px solid rgba(148,163,184,.08);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-22deg);
+  box-shadow: 0 0 0 1rem rgba(148,163,184,.018), 0 0 0 2rem rgba(148,163,184,.012);
+  pointer-events: none;
+}
+[data-testid="command-protocols"] .cp-hero h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+[data-testid="command-protocols"] [data-testid="cp-create-toggle"] {
+  border-color: var(--tone-violet-line);
+  background: var(--tone-violet-soft);
+  color: var(--tone-violet);
+  box-shadow: inset 0 1px 0 rgba(248,250,252,.045);
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+[data-testid="command-protocols"] [data-testid="cp-create-toggle"]:hover {
+  background: var(--tone-violet-action);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+[data-testid="command-protocols"] [data-testid="cp-create-toggle"]:active { transform: translateY(0); }
+[data-testid="command-protocols"] .cp-center {
+  position: relative;
+  border-color: color-mix(in srgb, var(--border-strong) 54%, transparent);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(148,163,184,.035), transparent 38%),
+    linear-gradient(155deg, color-mix(in srgb, var(--surface-carbon) 84%, var(--surface-raised)), var(--surface-carbon) 48%, var(--surface-carbon));
+  box-shadow: 0 24px 64px rgba(0,0,0,.3), inset 0 1px 0 rgba(248,250,252,.035);
+}
+[data-testid="command-protocols"] .cp-center::before {
+  position: absolute;
+  top: 0;
+  right: 1.25rem;
+  left: 1.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(148,163,184,.2) 22%, rgba(167,139,250,.16) 50%, rgba(148,163,184,.2) 78%, transparent);
+  content: "";
+  pointer-events: none;
+}
+[data-testid="command-protocols"] .cp-rhythm-header {
+  padding-bottom: .9rem;
+  border-bottom: 1px solid rgba(148,163,184,.09);
+}
+[data-testid="command-protocols"] .cp-rhythm-header h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+  letter-spacing: -.03em;
+}
+[data-testid="command-protocols"] .cp-toolbar button,
+[data-testid="command-protocols"] .cp-toolbar a {
+  transition: transform 150ms ease, opacity 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+[data-testid="command-protocols"] .cp-toolbar button:hover,
+[data-testid="command-protocols"] .cp-toolbar a:hover {
+  transform: translateY(-1px);
+}
+[data-testid="command-protocols"] .cp-toolbar button:active,
+[data-testid="command-protocols"] .cp-toolbar a:active {
+  transform: translateY(0);
+}
+[data-testid="command-protocols"] .cp-intimate :is(button, a, input, textarea):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--tone-slate) 68%, transparent);
+  outline-offset: 2px;
+}
+[data-testid="command-protocols"] .cp-timeline {
+  gap: 1.35rem;
+}
+[data-testid="command-protocols"] .cp-timeline-group {
+  align-items: start;
+}
+[data-testid="command-protocols"] .cp-timeline-heading {
+  padding-top: .8rem;
+}
+[data-testid="command-protocols"] .cp-timeline-heading h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+[data-testid="command-protocols"] .cp-timeline-heading p {
+  line-height: 1.5;
+}
+[data-testid="command-protocols"] .cp-timeline-heading > span:last-child {
+  border-color: rgba(148,163,184,.12);
+  background: rgba(30,41,59,.34);
+}
+[data-testid="command-protocols"] .cp-timeline-items {
+  position: relative;
+  border-image: linear-gradient(to bottom, rgba(148,163,184,.23), rgba(148,163,184,.06)) 1;
+}
+[data-testid="command-protocols"] .cp-feed-3d {
+  border-color: rgba(148,163,184,.12);
+  background-image:
+    linear-gradient(135deg, rgba(248,250,252,.018), transparent 48%),
+    linear-gradient(to right, var(--tw-gradient-stops, rgba(30,41,59,.4), rgba(17,24,39,.4)));
+  box-shadow: inset 0 1px 0 rgba(248,250,252,.04), 0 8px 24px rgba(0,0,0,.12);
+  transition: transform 180ms ease, opacity 180ms ease, border-color 180ms ease;
+}
+[data-testid="command-protocols"] .cp-feed-3d:hover {
+  border-color: rgba(148,163,184,.23);
+  filter: none;
+  transform: translateY(-1px);
+}
+[data-testid="command-protocols"] [data-testid="cp-window-grid"] > div {
+  box-shadow: inset 0 1px 0 rgba(248,250,252,.035), 0 10px 26px rgba(0,0,0,.1);
+}
+[data-testid="command-protocols"] [data-testid="cp-window-grid"] > div > div:first-child {
+  background: linear-gradient(90deg, rgba(30,41,59,.24), rgba(17,24,39,.18)) !important;
+}
+[data-testid="command-protocols"] .cp-timeline-empty {
+  border-color: rgba(148,163,184,.12);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(167,139,250,.035), transparent 48%),
+    rgba(17,24,39,.72);
+  box-shadow: inset 0 1px 0 rgba(248,250,252,.025);
+}
+@media (max-width: 767px) {
+  [data-testid="command-protocols"] .cp-rhythm-header { padding-bottom: .7rem; }
+  [data-testid="command-protocols"] .cp-toolbar { flex-wrap: wrap; justify-content: flex-start; }
+  [data-testid="command-protocols"] .cp-timeline-heading { padding-top: .5rem; }
+  [data-testid="command-protocols"].cp-intimate .cp-hero::before { width: 34%; opacity: .48; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="command-protocols"] .cp-toolbar button,
+  [data-testid="command-protocols"] .cp-toolbar a,
+  [data-testid="command-protocols"] .cp-feed-3d,
+  [data-testid="command-protocols"] [data-testid="cp-create-toggle"] {
+    transition: none;
+  }
+  [data-testid="command-protocols"] .cp-toolbar button:hover,
+  [data-testid="command-protocols"] .cp-toolbar a:hover,
+  [data-testid="command-protocols"] .cp-feed-3d:hover,
+  [data-testid="command-protocols"] [data-testid="cp-create-toggle"]:hover {
+    transform: none;
+  }
+}

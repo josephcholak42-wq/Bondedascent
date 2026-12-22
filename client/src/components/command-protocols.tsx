@@ -1269,7 +1269,7 @@ export function CommandProtocols({
 
       <div className="cp-center rounded-xl border border-white/[0.08] bg-[#111113] overflow-hidden">
         <div className="p-4 sm:p-5 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="cp-rhythm-header flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-red-950/60 border border-red-800/40 flex items-center justify-center shrink-0">
                 <PracticeSigil kind="command" size={29} />
@@ -1284,7 +1284,7 @@ export function CommandProtocols({
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="cp-toolbar flex items-center gap-2">
               <div className="inline-flex items-center rounded-lg border border-white/[0.08] bg-[#0B1220] p-0.5" role="group" aria-label="Feed view">
                 {(["timeline", "board"] as const).map((view) => (
                   <button
