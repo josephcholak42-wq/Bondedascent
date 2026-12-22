@@ -207,6 +207,8 @@ export default function RatingsPage() {
           <div
             key={rating.id}
             data-testid={`card-rating-${rating.id}`}
+            data-request-id={rating.id}
+            tabIndex={-1}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4 space-y-2"
           >
             <div className="flex items-center justify-between mb-2">

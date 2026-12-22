@@ -38,6 +38,7 @@ import ContractsPage from "@/pages/contracts";
 import TrainingProgramsPage from "@/pages/training-programs";
 import AnalyticsPage from "@/pages/analytics";
 import AdminPanel from "@/pages/admin-panel";
+import RequestsPage from "@/pages/requests";
 import { useAuth } from "@/lib/hooks";
 import { Loader2 } from "lucide-react";
 import ProfileLinkPage from "@/pages/profile-link";
@@ -176,45 +177,94 @@ function ProtectedDashboard() {
   return <ProtectedRoute component={Dashboard} />;
 }
 
+function RequestFocusHandler() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    let observer: MutationObserver | undefined;
+    let timeout: number | undefined;
+    const findTarget = () => {
+      const focusId = new URLSearchParams(window.location.search).get("focus");
+      if (!focusId) return false;
+      const target = Array.from(document.querySelectorAll<HTMLElement>("[data-request-id]"))
+        .find((element) => element.dataset.requestId === focusId && element.getClientRects().length > 0);
+      if (!target) return false;
+      observer?.disconnect();
+      if (timeout !== undefined) window.clearTimeout(timeout);
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.focus({ preventScroll: true });
+      target.classList.add("request-focus-highlight");
+      window.setTimeout(() => target.classList.remove("request-focus-highlight"), 2400);
+      return true;
+    };
+
+    const focusOrObserve = () => {
+      if (findTarget() || observer) return;
+      observer = new MutationObserver(findTarget);
+      observer.observe(document.body, { childList: true, subtree: true });
+      timeout = window.setTimeout(() => observer?.disconnect(), 8000);
+    };
+    const handleRequestFocus = () => {
+      observer?.disconnect();
+      observer = undefined;
+      focusOrObserve();
+    };
+
+    focusOrObserve();
+    window.addEventListener("request-focus", handleRequestFocus);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("request-focus", handleRequestFocus);
+      if (timeout !== undefined) window.clearTimeout(timeout);
+    };
+  }, [location]);
+
+  return null;
+}
+
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={HomeRoute} />
-      <Route path="/playroom" component={ProtectedDashboard} />
-      <Route path="/sign-in/*?" component={SignInPage} />
-      <Route path="/sign-up/*?" component={SignUpPage} />
-      <Route path="/rituals" component={() => <ProtectedRoute component={RitualsPage} />} />
-      <Route path="/limits" component={() => <ProtectedRoute component={LimitsPage} />} />
-      <Route path="/secrets" component={() => <ProtectedRoute component={SecretsPage} />} />
-      <Route path="/wagers" component={() => <ProtectedRoute component={WagersPage} />} />
-      <Route path="/ratings" component={() => <ProtectedRoute component={RatingsPage} />} />
-      <Route path="/play-sessions" component={() => <ProtectedRoute component={PlaySessionsPage} />} />
-      <Route path="/countdown-events" component={() => <ProtectedRoute component={CountdownEventsPage} />} />
-      <Route path="/achievements" component={() => <ProtectedRoute component={AchievementsPage} />} />
-      <Route path="/standing-orders" component={() => <ProtectedRoute component={StandingOrdersPage} />} />
-      <Route path="/permission-requests" component={() => <ProtectedRoute component={PermissionRequestsPage} />} />
-      <Route path="/conflicts" component={() => <ProtectedRoute component={ConflictsPage} />} />
-      <Route path="/desired-changes" component={() => <ProtectedRoute component={DesiredChangesPage} />} />
-      <Route path="/devotions" component={() => <ProtectedRoute component={DevotionsPage} />} />
-      <Route path="/intensity-ladder" component={() => <ProtectedRoute component={IntensityLadderPage} />} />
-      <Route path="/obedience-trials" component={() => <ProtectedRoute component={ObedienceTrialsPage} />} />
-      <Route path="/sensation-roulette" component={() => <ProtectedRoute component={SensationRoulettePage} />} />
-      <Route path="/protocol-lockbox" component={() => <ProtectedRoute component={ProtocolLockboxPage} />} />
-      <Route path="/endurance-challenges" component={() => <ProtectedRoute component={EnduranceChallengesPage} />} />
-      <Route path="/locked-media" component={() => <ProtectedRoute component={LockedMediaPage} />} />
-      <Route path="/scene-scripts" component={() => <ProtectedRoute component={SceneScriptsPage} />} />
-      <Route path="/roleplay-library" component={() => <ProtectedRoute component={RoleplayLibraryPage} />} />
-      <Route path="/contracts" component={() => <ProtectedRoute component={ContractsPage} />} />
-      <Route path="/training-programs" component={() => <ProtectedRoute component={TrainingProgramsPage} />} />
-      <Route path="/analytics" component={() => <ProtectedRoute component={AnalyticsPage} />} />
-      <Route path="/admin" component={() => <ProtectedRoute component={AdminPanel} />} />
-      <Route path="/journal">{() => { window.location.href = "/?view=journal"; return null; }}</Route>
-      <Route path="/sub-status" component={() => <ProtectedRoute component={SubStatusPage} />} />
-      <Route path="/dom-overview" component={() => <ProtectedRoute component={DomOverviewPage} />} />
-      <Route path="/auth" component={AuthRoute} />
-      <Route path="/reset-password" component={ResetPasswordPage} />
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      <RequestFocusHandler />
+      <Switch>
+        <Route path="/" component={HomeRoute} />
+        <Route path="/playroom" component={ProtectedDashboard} />
+        <Route path="/sign-in/*?" component={SignInPage} />
+        <Route path="/sign-up/*?" component={SignUpPage} />
+        <Route path="/requests" component={() => <ProtectedRoute component={RequestsPage} />} />
+        <Route path="/rituals" component={() => <ProtectedRoute component={RitualsPage} />} />
+        <Route path="/limits" component={() => <ProtectedRoute component={LimitsPage} />} />
+        <Route path="/secrets" component={() => <ProtectedRoute component={SecretsPage} />} />
+        <Route path="/wagers" component={() => <ProtectedRoute component={WagersPage} />} />
+        <Route path="/ratings" component={() => <ProtectedRoute component={RatingsPage} />} />
+        <Route path="/play-sessions" component={() => <ProtectedRoute component={PlaySessionsPage} />} />
+        <Route path="/countdown-events" component={() => <ProtectedRoute component={CountdownEventsPage} />} />
+        <Route path="/achievements" component={() => <ProtectedRoute component={AchievementsPage} />} />
+        <Route path="/standing-orders" component={() => <ProtectedRoute component={StandingOrdersPage} />} />
+        <Route path="/permission-requests" component={() => <ProtectedRoute component={PermissionRequestsPage} />} />
+        <Route path="/conflicts" component={() => <ProtectedRoute component={ConflictsPage} />} />
+        <Route path="/desired-changes" component={() => <ProtectedRoute component={DesiredChangesPage} />} />
+        <Route path="/devotions" component={() => <ProtectedRoute component={DevotionsPage} />} />
+        <Route path="/intensity-ladder" component={() => <ProtectedRoute component={IntensityLadderPage} />} />
+        <Route path="/obedience-trials" component={() => <ProtectedRoute component={ObedienceTrialsPage} />} />
+        <Route path="/sensation-roulette" component={() => <ProtectedRoute component={SensationRoulettePage} />} />
+        <Route path="/protocol-lockbox" component={() => <ProtectedRoute component={ProtocolLockboxPage} />} />
+        <Route path="/endurance-challenges" component={() => <ProtectedRoute component={EnduranceChallengesPage} />} />
+        <Route path="/locked-media" component={() => <ProtectedRoute component={LockedMediaPage} />} />
+        <Route path="/scene-scripts" component={() => <ProtectedRoute component={SceneScriptsPage} />} />
+        <Route path="/roleplay-library" component={() => <ProtectedRoute component={RoleplayLibraryPage} />} />
+        <Route path="/contracts" component={() => <ProtectedRoute component={ContractsPage} />} />
+        <Route path="/training-programs" component={() => <ProtectedRoute component={TrainingProgramsPage} />} />
+        <Route path="/analytics" component={() => <ProtectedRoute component={AnalyticsPage} />} />
+        <Route path="/admin" component={() => <ProtectedRoute component={AdminPanel} />} />
+        <Route path="/journal">{() => { window.location.href = "/?view=journal"; return null; }}</Route>
+        <Route path="/sub-status" component={() => <ProtectedRoute component={SubStatusPage} />} />
+        <Route path="/dom-overview" component={() => <ProtectedRoute component={DomOverviewPage} />} />
+        <Route path="/auth" component={AuthRoute} />
+        <Route path="/reset-password" component={ResetPasswordPage} />
+        <Route component={NotFound} />
+      </Switch>
+    </>
   );
 }
 

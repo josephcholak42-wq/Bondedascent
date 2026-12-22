@@ -231,6 +231,8 @@ export default function WagersPage() {
           <div
             key={wager.id}
             data-testid={`card-wager-${wager.id}`}
+            data-request-id={wager.id}
+            tabIndex={-1}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4"
           >
             <div className="flex items-start justify-between gap-3">

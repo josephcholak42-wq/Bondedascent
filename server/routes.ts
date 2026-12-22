@@ -13,6 +13,61 @@ import { z } from "zod";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import { AsyncLocalStorage } from "node:async_hooks";
+
+const notificationActorContext = new AsyncLocalStorage<{ id: string; role: string; resourceId?: string }>();
+
+const notificationRoutes: Record<string, string> = {
+  tasks: "/playroom?view=command-center",
+  dares: "/playroom?view=command-center",
+  rewards: "/playroom?view=command-center",
+  punishments: "/playroom?view=command-center",
+  journal: "/?view=journal",
+  rituals: "/rituals",
+  "standing-orders": "/standing-orders",
+  "permission-requests": "/permission-requests",
+  "desired-changes": "/desired-changes",
+  conflicts: "/conflicts",
+  wagers: "/wagers",
+  devotions: "/devotions",
+  secrets: "/secrets",
+  limits: "/limits",
+  ratings: "/ratings",
+  "countdown-events": "/countdown-events",
+  "play-sessions": "/play-sessions",
+  "demand-timers": "/playroom?view=command-center",
+  "quick-commands": "/playroom?view=command-center",
+  "obedience-trials": "/obedience-trials",
+  "sealed-orders": "/protocol-lockbox",
+  "endurance-challenges": "/endurance-challenges",
+  interrogations: "/playroom?view=command-center&overlay=interrogation",
+  confessions: "/playroom?view=command-center&overlay=confession-booth",
+  "intensity-sessions": "/intensity-ladder",
+  checkins: "/playroom?view=command-center",
+  simulation: "/playroom?view=command-center",
+  whispers: "/playroom?view=command-center&overlay=whisper-chamber",
+  tribunals: "/playroom?view=command-center",
+  media: "/locked-media",
+  lockdown: "/playroom?view=command-center",
+  streaks: "/playroom?view=command-center",
+  "live-sessions": "/play-sessions",
+  contracts: "/contracts",
+  "scene-scripts": "/scene-scripts",
+  aftercare: "/play-sessions",
+  stickers: "/playroom?view=command-center",
+  accusations: "/playroom?view=command-center",
+  "sensation-spins": "/sensation-roulette",
+  pair: "/",
+};
+
+function getNotificationTargetPath(resource?: string, resourceId?: string) {
+  if (!resource) return null;
+  const basePath = notificationRoutes[resource];
+  if (!basePath) return null;
+  if (!resourceId) return basePath;
+  const separator = basePath.includes("?") ? "&" : "?";
+  return `${basePath}${separator}focus=${encodeURIComponent(resourceId)}`;
+}
 
 const uploadsDir = path.join(process.cwd(), "uploads");
 if (!fs.existsSync(uploadsDir)) {
@@ -43,19 +98,38 @@ function requireAuth(req: any, res: any, next: any) {
   if (!req.user) {
     return res.status(401).json({ message: "Not authenticated" });
   }
-  next();
+  const user = req.user as User;
+  const resourceId = typeof req.params?.id === "string" ? req.params.id : undefined;
+  notificationActorContext.run({ id: user.id, role: user.role, resourceId }, next);
 }
 
-async function notifyUser(userId: string, text: string, type: string = "info", createdAsRole?: string, resource?: string) {
-  await storage.createNotification({ userId, text, type, ...(createdAsRole ? { createdAsRole } : {}) });
+async function notifyUser(userId: string, text: string, type: string = "info", createdAsRole?: string, resource?: string, resourceId?: string) {
+  const actor = notificationActorContext.getStore();
+  const senderId = actor?.id && actor.id !== userId ? actor.id : undefined;
+  const targetResourceId = resourceId || actor?.resourceId;
+  if (senderId && resource && targetResourceId) {
+    await storage.markPartnerRequestsResponded(senderId, userId, resource, targetResourceId);
+  }
+  const targetPath = getNotificationTargetPath(resource, targetResourceId);
+  await storage.createNotification({
+    userId,
+    senderId,
+    text,
+    type,
+    resource,
+    resourceId: targetResourceId,
+    targetPath,
+    requestStatus: "sent",
+    ...(createdAsRole ? { createdAsRole } : {}),
+  });
   const title = type === "alert" ? "BondedAscent Alert" : "BondedAscent";
-  sendPushToUser(userId, title, text, type).catch(() => {});
-  sendToUser(userId, "notification", { text, type, ...(resource ? { resource } : {}) });
+  sendPushToUser(userId, title, text, type, targetPath || "/").catch(() => {});
+  sendToUser(userId, "notification", { text, type, resource, resourceId: targetResourceId, targetPath });
 }
 
-async function notifyPartner(user: User, text: string, type: string, resource: string) {
+async function notifyPartner(user: User, text: string, type: string, resource: string, resourceId?: string) {
   const partner = await storage.getPartner(user.id);
-  if (partner) await notifyUser(partner.id, text, type, user.role, resource);
+  if (partner) await notifyUser(partner.id, text, type, user.role, resource, resourceId);
 }
 
 const checkInBodySchema = z.object({
@@ -214,7 +288,7 @@ export async function registerRoutes(
     });
 
     await storage.logActivity(user.id, "task_created", text.trim(), user.role);
-    await notifyPartner(user, `${user.username} added a personal task: "${text.trim()}"`, "partner_activity", "tasks");
+    await notifyPartner(user, `${user.username} added a personal task: "${text.trim()}"`, "partner_activity", "tasks", task.id);
     res.status(201).json(task);
   });
 
@@ -254,9 +328,9 @@ export async function registerRoutes(
         await storage.updateUserXp(user.id, newXp);
       }
       await storage.logActivity(user.id, "task_completed", task.text, user.role);
-      await notifyUser(user.id, `Completed: ${task.text} (+5 XP)`, "info", user.role, "tasks");
+      await notifyUser(user.id, `Completed: ${task.text} (+5 XP)`, "info", user.role, "tasks", task.id);
       if (user.partnerId) {
-        await notifyUser(user.partnerId, `${user.username} completed task: "${task.text}"`, "partner_activity", user.role, "tasks");
+        await notifyUser(user.partnerId, `${user.username} completed task: "${task.text}"`, "partner_activity", user.role, "tasks", task.id);
       }
       const today = new Date().toISOString().split("T")[0];
       await storage.upsertStreak(user.id, "task_completion", today);
@@ -269,7 +343,7 @@ export async function registerRoutes(
             if (created) {
               const mins = Math.round((Date.now() - created.getTime()) / 60000);
               const duration = mins < 60 ? `${mins} minutes` : `${Math.round(mins / 60)} hours`;
-               await notifyUser(assigner.id, `They completed "${task.text}" in ${duration}`, "performance", user.role, "tasks");
+               await notifyUser(assigner.id, `They completed "${task.text}" in ${duration}`, "performance", user.role, "tasks", task.id);
             }
           }
         }
@@ -311,9 +385,9 @@ export async function registerRoutes(
     const { mood, obedience, notes } = parsed.data;
     const checkIn = await storage.createCheckIn({ userId: user.id, mood, obedience, notes, createdAsRole: user.role });
     await storage.logActivity(user.id, "checkin_submitted", `Mood: ${mood}, Obedience: ${obedience}`, user.role);
-    await notifyUser(user.id, "Check-in submitted successfully", "info", user.role, "checkins");
+    await notifyUser(user.id, "Check-in submitted successfully", "info", user.role, "checkins", checkIn.id);
     if (user.partnerId) {
-      await notifyUser(user.partnerId, `${user.username} submitted a check-in (Mood: ${mood}/10)`, "partner_activity", user.role, "checkins");
+      await notifyUser(user.partnerId, `${user.username} submitted a check-in (Mood: ${mood}/10)`, "partner_activity", user.role, "checkins", checkIn.id);
     }
 
     const freshUser = await storage.getUser(user.id);
@@ -371,7 +445,7 @@ export async function registerRoutes(
     const dare = await storage.createDare(user.id, text, user.role);
     await storage.logActivity(user.id, "dare_spun", text, user.role);
     await notifyUser(user.id, `New Dare: ${text}`, "info", user.role, "dares");
-    await notifyPartner(user, `${user.username} drew a dare: "${text}"`, "partner_activity", "dares");
+    await notifyPartner(user, `${user.username} drew a dare: "${text}"`, "partner_activity", "dares", dare.id);
     res.status(201).json(dare);
   });
 
@@ -383,7 +457,7 @@ export async function registerRoutes(
     const text = RANDOM_DARE_OPTIONS[Math.floor(Math.random() * RANDOM_DARE_OPTIONS.length)];
     const dare = await storage.createDare(partner.id, text, user.role);
     await storage.logActivity(user.id, "dare_assigned", `Assigned "${text}" to ${partner.username}`, user.role);
-    await notifyUser(partner.id, `New dare assigned by ${user.username}: ${text}`, "info", user.role, "dares");
+    await notifyUser(partner.id, `New dare assigned by ${user.username}: ${text}`, "info", user.role, "dares", dare.id);
     res.status(201).json(dare);
   });
 
@@ -404,7 +478,7 @@ export async function registerRoutes(
     }
     await storage.logActivity(user.id, "dare_completed", dare.text, user.role);
     if (user.partnerId) {
-      await notifyUser(user.partnerId, `${user.username} completed a dare: "${dare.text}"`, "partner_activity", user.role, "dares");
+      await notifyUser(user.partnerId, `${user.username} completed a dare: "${dare.text}"`, "partner_activity", user.role, "dares", dare.id);
     }
     res.json(dare);
   });
@@ -426,7 +500,7 @@ export async function registerRoutes(
     }
     const lvl = typeof unlockLevel === "number" && unlockLevel > 0 ? unlockLevel : 1;
     const reward = await storage.createReward({ userId: user.id, name: name.trim(), unlockLevel: lvl, category: category || null, duration: duration || null, createdAsRole: user.role });
-    await notifyPartner(user, `${user.username} added a personal reward: "${name.trim()}"`, "partner_activity", "rewards");
+    await notifyPartner(user, `${user.username} added a personal reward: "${name.trim()}"`, "partner_activity", "rewards", reward.id);
     res.status(201).json(reward);
   });
 
@@ -461,7 +535,7 @@ export async function registerRoutes(
     const action = reward.unlocked ? "redeemed" : "locked";
     await storage.logActivity(user.id, `reward_${action}`, reward.name, user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} ${action} reward: ${reward.name}`, "info", user.role, "rewards");
+      await notifyUser(partner.id, `${user.username} ${action} reward: ${reward.name}`, "info", user.role, "rewards", reward.id);
     }
     res.json(reward);
   });
@@ -495,7 +569,7 @@ export async function registerRoutes(
     if (!reward) return res.status(404).json({ message: "Reward not found" });
     await storage.logActivity(user.id, "reward_claimed", reward.name, user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} claimed reward "${reward.name}"`, "partner_activity", user.role, "rewards");
+      await notifyUser(partner.id, `${user.username} claimed reward "${reward.name}"`, "partner_activity", user.role, "rewards", reward.id);
     }
     res.json(reward);
   });
@@ -511,7 +585,7 @@ export async function registerRoutes(
     if (!reward) return res.status(404).json({ message: "Reward not found" });
     await storage.logActivity(user.id, "reward_redeemed", reward.name, user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} is redeeming reward: "${reward.name}"`, "partner_activity", user.role, "rewards");
+      await notifyUser(partner.id, `${user.username} is redeeming reward: "${reward.name}"`, "partner_activity", user.role, "rewards", reward.id);
     }
     res.json(reward);
   });
@@ -553,7 +627,7 @@ export async function registerRoutes(
     if (!reward) return res.status(404).json({ message: "Reward not found" });
     await storage.logActivity(user.id, "reward_deployed", reward.name, user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} deployed reward: "${reward.name}"`, "partner_activity", user.role, "rewards");
+      await notifyUser(partner.id, `${user.username} deployed reward: "${reward.name}"`, "partner_activity", user.role, "rewards", reward.id);
     }
     res.json(reward);
   });
@@ -583,7 +657,7 @@ export async function registerRoutes(
     });
     await storage.logActivity(user.id, "punishment_assigned", name.trim(), user.role);
     await notifyUser(user.id, `Punishment assigned: ${name.trim()}`, "alert", user.role, "punishments");
-    await notifyPartner(user, `${user.username} added a personal punishment: "${name.trim()}"`, "partner_activity", "punishments");
+    await notifyPartner(user, `${user.username} added a personal punishment: "${name.trim()}"`, "partner_activity", "punishments", punishment.id);
     res.status(201).json(punishment);
   });
 
@@ -748,6 +822,17 @@ export async function registerRoutes(
     const user = req.user as User;
     const list = await storage.getNotifications(user.id);
     res.json(list);
+  });
+
+  app.get("/api/requests", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    const partner = await storage.getPartner(user.id);
+    if (!partner) return res.json({ incoming: [], sent: [] });
+    const [incoming, sent] = await Promise.all([
+      storage.getPartnerNotifications(user.id, partner.id),
+      storage.getSentPartnerNotifications(user.id, partner.id),
+    ]);
+    res.json({ incoming, sent });
   });
 
   app.patch("/api/notifications/:id/read", requireAuth, async (req, res) => {
@@ -1013,7 +1098,7 @@ export async function registerRoutes(
     }
     const task = await storage.createTask({ text: text.trim(), userId: partner.id, assignedBy: user.id, createdAsRole: user.role });
     await storage.logActivity(user.id, "task_assigned", `Assigned "${text.trim()}" to ${partner.username}`, user.role);
-    await notifyUser(partner.id, `New task from ${user.username}: ${text.trim()}`, "info", user.role, "tasks");
+    await notifyUser(partner.id, `New task from ${user.username}: ${text.trim()}`, "info", user.role, "tasks", task.id);
     res.status(201).json(task);
   });
 
@@ -1049,7 +1134,7 @@ export async function registerRoutes(
     }
 
     await storage.logActivity(user.id, "checkin_reviewed", `${status} check-in for ${partner.username}`, user.role);
-      await notifyUser(partner.id, `Check-in ${status} by ${user.username}${xpAwarded > 0 ? ` (+${xpAwarded} XP)` : ''}`, "info", user.role, "checkins");
+      await notifyUser(partner.id, `Check-in ${status} by ${user.username}${xpAwarded > 0 ? ` (+${xpAwarded} XP)` : ''}`, "info", user.role, "checkins", checkIn.id);
     res.json(checkIn);
   });
 
@@ -1063,7 +1148,7 @@ export async function registerRoutes(
     }
     const punishment = await storage.createPunishment({ userId: partner.id, assignedBy: user.id, name: name.trim(), category: category || null, duration: duration || null, createdAsRole: user.role });
     await storage.logActivity(user.id, "punishment_assigned", `Assigned "${name.trim()}" to ${partner.username}`, user.role);
-    await notifyUser(partner.id, `Punishment from ${user.username}: ${name.trim()}`, "alert", user.role, "punishments");
+    await notifyUser(partner.id, `Punishment from ${user.username}: ${name.trim()}`, "alert", user.role, "punishments", punishment.id);
     res.status(201).json(punishment);
   });
 
@@ -1078,7 +1163,7 @@ export async function registerRoutes(
     const lvl = typeof unlockLevel === "number" && unlockLevel > 0 ? unlockLevel : 1;
     const reward = await storage.createReward({ userId: partner.id, name: name.trim(), unlockLevel: lvl, category: category || null, duration: duration || null, createdAsRole: user.role });
     await storage.logActivity(user.id, "reward_granted", `Granted "${name.trim()}" to ${partner.username}`, user.role);
-    await notifyUser(partner.id, `Reward from ${user.username}: ${name.trim()}`, "info", user.role, "rewards");
+    await notifyUser(partner.id, `Reward from ${user.username}: ${name.trim()}`, "info", user.role, "rewards", reward.id);
     res.status(201).json(reward);
   });
 
@@ -1104,7 +1189,7 @@ export async function registerRoutes(
     if (!title?.trim()) return res.status(400).json({ message: "Title required" });
     const ritual = await storage.createRitual({ userId: user.id, assignedBy: user.id, title: title.trim(), description, frequency, timeOfDay, createdAsRole: user.role });
     await storage.logActivity(user.id, "ritual_created", title.trim(), user.role);
-    await notifyPartner(user, `${user.username} added a personal ritual: "${title.trim()}"`, "partner_activity", "rituals");
+    await notifyPartner(user, `${user.username} added a personal ritual: "${title.trim()}"`, "partner_activity", "rituals", ritual.id);
     res.status(201).json(ritual);
   });
 
@@ -1115,7 +1200,7 @@ export async function registerRoutes(
     if (existing.userId !== user.id && existing.userId !== user.partnerId) return res.status(403).json({ message: "Forbidden" });
     const ritual = await storage.updateRitual(req.params.id, req.body);
     if (!ritual) return res.status(404).json({ message: "Not found" });
-    await notifyPartner(user, `${user.username} updated ritual "${ritual.title}"`, "partner_activity", "rituals");
+    await notifyPartner(user, `${user.username} updated ritual "${ritual.title}"`, "partner_activity", "rituals", ritual.id);
     res.json(ritual);
   });
 
@@ -1125,7 +1210,7 @@ export async function registerRoutes(
     if (!existing) return res.status(404).json({ message: "Not found" });
     if (existing.userId !== user.id && existing.userId !== user.partnerId) return res.status(403).json({ message: "Forbidden" });
     await storage.deleteRitual(req.params.id);
-    await notifyPartner(user, `${user.username} removed ritual "${existing.title}"`, "partner_activity", "rituals");
+    await notifyPartner(user, `${user.username} removed ritual "${existing.title}"`, "partner_activity", "rituals", existing.id);
     res.json({ message: "Deleted" });
   });
 
@@ -1144,7 +1229,7 @@ export async function registerRoutes(
     if (!title?.trim()) return res.status(400).json({ message: "Title required" });
     const ritual = await storage.createRitual({ userId: partner.id, assignedBy: user.id, title: title.trim(), description, frequency, timeOfDay, createdAsRole: user.role });
     await storage.logActivity(user.id, "ritual_assigned", `Assigned "${title.trim()}" to ${partner.username}`, user.role);
-    await notifyUser(partner.id, `New ritual from ${user.username}: ${title.trim()}`, "info", user.role, "rituals");
+    await notifyUser(partner.id, `New ritual from ${user.username}: ${title.trim()}`, "info", user.role, "rituals", ritual.id);
     res.status(201).json(ritual);
   });
 
@@ -1164,7 +1249,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "limit_set", name.trim(), user.role);
     const limitPartner = await storage.getPartner(user.id);
     if (limitPartner) {
-      await notifyUser(limitPartner.id, `${user.username} set a limit: "${name.trim()}"`, "partner_activity", user.role, "limits");
+      await notifyUser(limitPartner.id, `${user.username} set a limit: "${name.trim()}"`, "partner_activity", user.role, "limits", limit.id);
     }
     res.status(201).json(limit);
   });
@@ -1176,7 +1261,7 @@ export async function registerRoutes(
     if (existing.userId !== user.id && existing.userId !== user.partnerId) return res.status(403).json({ message: "Forbidden" });
     const limit = await storage.updateLimit(req.params.id, req.body);
     if (!limit) return res.status(404).json({ message: "Not found" });
-    await notifyPartner(user, `${user.username} changed safety limit "${limit.name}"`, "alert", "limits");
+    await notifyPartner(user, `${user.username} changed safety limit "${limit.name}"`, "alert", "limits", limit.id);
     res.json(limit);
   });
 
@@ -1186,7 +1271,7 @@ export async function registerRoutes(
     if (!existing) return res.status(404).json({ message: "Not found" });
     if (existing.userId !== user.id && existing.userId !== user.partnerId) return res.status(403).json({ message: "Forbidden" });
     await storage.deleteLimit(req.params.id);
-    await notifyPartner(user, `${user.username} removed safety limit "${existing.name}"`, "alert", "limits");
+    await notifyPartner(user, `${user.username} removed safety limit "${existing.name}"`, "alert", "limits", existing.id);
     res.json({ message: "Deleted" });
   });
 
@@ -1220,7 +1305,7 @@ export async function registerRoutes(
     const secret = await storage.createSecret({ userId: user.id, forUserId: recipientId, title: title.trim(), content: content.trim(), tier, createdAsRole: user.role });
     await storage.logActivity(user.id, "secret_created", title.trim(), user.role);
     if (recipientId) {
-      await notifyUser(recipientId, `${user.username} shared a secret with you`, "info", user.role, "secrets");
+      await notifyUser(recipientId, `${user.username} shared a secret with you`, "info", user.role, "secrets", secret.id);
     }
     res.status(201).json(secret);
   });
@@ -1249,7 +1334,7 @@ export async function registerRoutes(
     if (!secret) return res.status(404).json({ message: "Not found" });
     const otherUserId = targetSecret.userId === user.id ? targetSecret.forUserId : targetSecret.userId;
     if (otherUserId && otherUserId !== user.id) {
-      await notifyUser(otherUserId, `${user.username} revealed secret "${targetSecret.title}"`, "partner_activity", user.role, "secrets");
+      await notifyUser(otherUserId, `${user.username} revealed secret "${targetSecret.title}"`, "partner_activity", user.role, "secrets", targetSecret.id);
     }
     res.json(secret);
   });
@@ -1272,7 +1357,7 @@ export async function registerRoutes(
     const wager = await storage.createWager({ userId: user.id, partnerId: targetPartnerId, title: title.trim(), description, stakes, createdAsRole: user.role });
     await storage.logActivity(user.id, "wager_created", title.trim(), user.role);
     if (targetPartnerId) {
-      await notifyUser(targetPartnerId, `${user.username} proposed a wager: ${title.trim()}`, "info", user.role, "wagers");
+      await notifyUser(targetPartnerId, `${user.username} proposed a wager: ${title.trim()}`, "info", user.role, "wagers", wager.id);
     }
     res.status(201).json(wager);
   });
@@ -1334,7 +1419,7 @@ export async function registerRoutes(
     if (!partner || ratedUserId !== partner.id) return res.status(403).json({ message: "You can only rate your linked partner" });
     const rating = await storage.createRating({ userId: user.id, ratedUserId: partner.id, overall, communication, obedience, effort, notes, createdAsRole: user.role });
     await storage.logActivity(user.id, "rating_given", `Rated partner ${overall}/10`, user.role);
-    await notifyUser(ratedUserId, `${user.username} rated you ${overall}/10`, "info", user.role, "ratings");
+      await notifyUser(ratedUserId, `${user.username} rated you ${overall}/10`, "info", user.role, "ratings", rating.id);
     res.status(201).json(rating);
   });
 
@@ -1354,7 +1439,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "countdown_created", title.trim(), user.role);
     const countdownPartner = await storage.getPartner(user.id);
     if (countdownPartner) {
-      await notifyUser(countdownPartner.id, `${user.username} set a countdown: "${title.trim()}"`, "partner_activity", user.role, "countdown-events");
+      await notifyUser(countdownPartner.id, `${user.username} set a countdown: "${title.trim()}"`, "partner_activity", user.role, "countdown-events", event.id);
     }
     res.status(201).json(event);
   });
@@ -1385,7 +1470,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "standing_order_created", title.trim(), user.role);
     const soPartner = await storage.getPartner(user.id);
     if (soPartner) {
-      await notifyUser(soPartner.id, `${user.username} created a standing order: "${title.trim()}"`, "partner_activity", user.role, "standing-orders");
+      await notifyUser(soPartner.id, `${user.username} created a standing order: "${title.trim()}"`, "partner_activity", user.role, "standing-orders", order.id);
     }
     res.status(201).json(order);
   });
@@ -1425,7 +1510,7 @@ export async function registerRoutes(
     if (!title?.trim()) return res.status(400).json({ message: "Title required" });
     const order = await storage.createStandingOrder({ userId: partner.id, assignedBy: user.id, title: title.trim(), description, priority, createdAsRole: user.role });
     await storage.logActivity(user.id, "standing_order_assigned", `Assigned "${title.trim()}" to ${partner.username}`, user.role);
-    await notifyUser(partner.id, `New standing order from ${user.username}: ${title.trim()}`, "info", user.role, "standing-orders");
+    await notifyUser(partner.id, `New standing order from ${user.username}: ${title.trim()}`, "info", user.role, "standing-orders", order.id);
     res.status(201).json(order);
   });
 
@@ -1445,7 +1530,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "permission_requested", title.trim(), user.role);
     const partner = await storage.getPartner(user.id);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} is requesting permission: ${title.trim()}`, "info", user.role, "permission-requests");
+      await notifyUser(partner.id, `${user.username} is requesting permission: ${title.trim()}`, "info", user.role, "permission-requests", request.id);
     }
     res.status(201).json(request);
   });
@@ -1488,7 +1573,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "devotion_created", content.trim().substring(0, 50), user.role);
     const devotionPartner = await storage.getPartner(user.id);
     if (devotionPartner) {
-      await notifyUser(devotionPartner.id, `${user.username} added a devotion`, "partner_activity", user.role, "devotions");
+      await notifyUser(devotionPartner.id, `${user.username} added a devotion`, "partner_activity", user.role, "devotions", devotion.id);
     }
     res.status(201).json(devotion);
   });
@@ -1523,7 +1608,7 @@ export async function registerRoutes(
     const conflict = await storage.createConflict({ userId: user.id, partnerId: targetPartnerId, title: title.trim(), description, createdAsRole: user.role });
     await storage.logActivity(user.id, "conflict_opened", title.trim(), user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} opened a conflict: "${title.trim()}"`, "partner_activity", user.role, "conflicts");
+      await notifyUser(partner.id, `${user.username} opened a conflict: "${title.trim()}"`, "partner_activity", user.role, "conflicts", conflict.id);
     }
     res.status(201).json(conflict);
   });
@@ -1563,7 +1648,7 @@ export async function registerRoutes(
     const change = await storage.createDesiredChange({ userId: user.id, targetUserId: resolvedTargetUserId, title: title.trim(), description, category, createdAsRole: user.role });
     await storage.logActivity(user.id, "desired_change_created", title.trim(), user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} proposed a change: "${title.trim()}"`, "partner_activity", user.role, "desired-changes");
+      await notifyUser(partner.id, `${user.username} proposed a change: "${title.trim()}"`, "partner_activity", user.role, "desired-changes", change.id);
     }
     res.status(201).json(change);
   });
@@ -1622,7 +1707,7 @@ export async function registerRoutes(
     });
     await storage.logActivity(user.id, "play_session_created", title || "New session", user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} planned a session: "${title || "New session"}"`, "partner_activity", user.role, "play-sessions");
+      await notifyUser(partner.id, `${user.username} planned a session: "${title || "New session"}"`, "partner_activity", user.role, "play-sessions", session.id);
     }
     res.status(201).json(session);
   });
@@ -1780,7 +1865,7 @@ export async function registerRoutes(
       expiresAt,
       createdAsRole: user.role,
     });
-    await notifyUser(user.partnerId, `DEMAND: ${message} — Respond within ${Math.ceil(durationSeconds / 60)} min`, "alert", user.role, "demand-timers");
+    await notifyUser(user.partnerId, `DEMAND: ${message} — Respond within ${Math.ceil(durationSeconds / 60)} min`, "alert", user.role, "demand-timers", timer.id);
     res.status(201).json(timer);
   });
 
@@ -1791,6 +1876,7 @@ export async function registerRoutes(
     if (!target) return res.status(404).json({ message: "Timer not found or not yours" });
     const timer = await storage.respondDemandTimer(req.params.id);
     if (!timer) return res.status(404).json({ message: "Timer not found" });
+    await notifyUser(target.fromUserId, `${user.username} responded to your demand: "${target.message}"`, "partner_activity", user.role, "demand-timers", target.id);
     res.json(timer);
   });
 
@@ -1811,7 +1897,7 @@ export async function registerRoutes(
       message,
       createdAsRole: user.role,
     });
-    await notifyUser(user.partnerId, `ORDER: ${message}`, "alert", user.role, "quick-commands");
+    await notifyUser(user.partnerId, `ORDER: ${message}`, "alert", user.role, "quick-commands", cmd.id);
     res.status(201).json(cmd);
   });
 
@@ -1822,6 +1908,7 @@ export async function registerRoutes(
     if (!target) return res.status(404).json({ message: "Command not found or not yours" });
     const cmd = await storage.acknowledgeQuickCommand(req.params.id);
     if (!cmd) return res.status(404).json({ message: "Command not found" });
+    await notifyUser(target.fromUserId, `${user.username} acknowledged your order: "${target.message}"`, "partner_activity", user.role, "quick-commands", target.id);
     res.json(cmd);
   });
 
@@ -1869,15 +1956,18 @@ export async function registerRoutes(
     };
 
     const tasksToCreate = intensityTasks[level] || [];
+    const createdTaskIds: string[] = [];
     for (const taskText of tasksToCreate) {
-      await storage.createTask({ text: taskText, userId: user.partnerId, assignedBy: user.id, createdAsRole: user.role });
+      const task = await storage.createTask({ text: taskText, userId: user.partnerId, assignedBy: user.id, createdAsRole: user.role });
+      createdTaskIds.push(task.id);
+      await notifyUser(user.partnerId, `New task: "${task.text}"`, "alert", user.role, "tasks", task.id);
     }
 
     if (level >= 3) {
       await storage.updateUserLockdown(user.partnerId, false);
     }
 
-    await notifyUser(user.partnerId, `Enforcement level changed to Level ${level} — ${levelNames[level]}. ${tasksToCreate.length > 0 ? `${tasksToCreate.length} new tasks assigned.` : ''}`, "alert", user.role, "tasks");
+    await notifyUser(user.partnerId, `Enforcement level changed to Level ${level} — ${levelNames[level]}. ${tasksToCreate.length > 0 ? `${tasksToCreate.length} new tasks assigned.` : ''}`, "alert", user.role, "tasks", createdTaskIds[0]);
     await storage.logActivity(user.id, "enforcement_set", `Level ${level} — ${levelNames[level]}`, user.role);
     await storage.logActivity(user.partnerId, "enforcement_received", `Level ${level} — ${levelNames[level]}${tasksToCreate.length > 0 ? ` (+${tasksToCreate.length} tasks)` : ''}`, user.role);
 
@@ -1923,11 +2013,10 @@ export async function registerRoutes(
   app.post("/api/partner/override/force-checkin", requireAuth, async (req, res) => {
     const user = req.user as User;
     if (!user.partnerId) return res.status(404).json({ message: "No partner linked" });
-    await notifyUser(user.partnerId, "IMMEDIATE CHECK-IN REQUIRED. Submit your report now.", "alert", user.role, "checkins");
     await storage.logActivity(user.id, "checkin_forced", "Forced immediate check-in from partner", user.role);
     await storage.logActivity(user.partnerId, "checkin_forced_received", "Immediate check-in demanded", user.role);
     const expiresAt = new Date(Date.now() + 300000);
-    await storage.createDemandTimer({
+    const timer = await storage.createDemandTimer({
       fromUserId: user.id,
       toUserId: user.partnerId,
       message: "Immediate check-in required",
@@ -1935,6 +2024,7 @@ export async function registerRoutes(
       expiresAt,
       createdAsRole: user.role,
     });
+    await notifyUser(user.partnerId, "IMMEDIATE CHECK-IN REQUIRED. Submit your report now.", "alert", user.role, "demand-timers", timer.id);
     res.json({ message: "Check-in forced" });
   });
 
@@ -1967,7 +2057,7 @@ export async function registerRoutes(
       accusation: accusation.trim(),
       createdAsRole: user.role,
     });
-    await notifyUser(user.partnerId, `You have been accused: "${accusation.trim()}" — Respond immediately.`, "alert", user.role, "accusations");
+    await notifyUser(user.partnerId, `You have been accused: "${accusation.trim()}" — Respond immediately.`, "alert", user.role, "accusations", acc.id);
     await storage.logActivity(user.id, "accusation_made", accusation.trim(), user.role);
     await storage.logActivity(user.partnerId, "accusation_received", accusation.trim(), user.role);
     res.status(201).json(acc);
@@ -1985,7 +2075,7 @@ export async function registerRoutes(
     const acc = await storage.respondToAccusation(req.params.id, response.trim());
     if (!acc) return res.status(404).json({ message: "Accusation not found" });
     if (acc.fromUserId) {
-      await notifyUser(acc.fromUserId, `Response to accusation "${acc.accusation}": "${response.trim()}"`, "info", user.role, "accusations");
+      await notifyUser(acc.fromUserId, `Response to accusation "${acc.accusation}": "${response.trim()}"`, "info", user.role, "accusations", acc.id);
     }
     await storage.logActivity(user.id, "accusation_responded", `Re: "${acc.accusation}" — "${response.trim()}"`, user.role);
     res.json(acc);
@@ -2037,7 +2127,7 @@ export async function registerRoutes(
       createdAsRole: user.role,
     });
     await storage.logActivity(user.id, "intensity_session_started", `Tier ${currentTier || 1}`, user.role);
-    await notifyUser(user.partnerId, `Intensity session started at Tier ${currentTier || 1}`, "alert", user.role, "intensity-sessions");
+    await notifyUser(user.partnerId, `Intensity session started at Tier ${currentTier || 1}`, "alert", user.role, "intensity-sessions", session.id);
     res.json(session);
   });
 
@@ -2057,7 +2147,7 @@ export async function registerRoutes(
     const session = await storage.updateIntensitySession(req.params.id, data);
     if (!session) return res.status(404).json({ message: "Session not found" });
     if (status === "completed" && user.partnerId) {
-      await notifyUser(user.partnerId, `Intensity session completed! Max tier: ${session.maxTierReached}`, "info", user.role, "intensity-sessions");
+      await notifyUser(user.partnerId, `Intensity session completed! Max tier: ${session.maxTierReached}`, "info", user.role, "intensity-sessions", session.id);
       await storage.logActivity(user.id, "intensity_session_completed", `Max tier: ${session.maxTierReached}`, user.role);
     }
     res.json(session);
@@ -2098,7 +2188,7 @@ export async function registerRoutes(
         status: "pending",
       });
     }
-    await notifyUser(user.partnerId, `${user.username} assigned a trial: "${title}" (${steps.length} steps)`, "partner_activity", user.role, "obedience-trials");
+    await notifyUser(user.partnerId, `${user.username} assigned a trial: "${title}" (${steps.length} steps)`, "partner_activity", user.role, "obedience-trials", trial.id);
     await storage.logActivity(user.id, "trial_created", title, user.role);
     res.json(trial);
   });
@@ -2125,13 +2215,13 @@ export async function registerRoutes(
     if (status === "passed") {
       if (trial.autoReward && trial.partnerId) {
         await storage.createReward({ userId: trial.partnerId, name: trial.autoReward, unlockLevel: 1, createdAsRole: user.role });
-        await notifyUser(trial.partnerId, `Trial passed! Reward earned: ${trial.autoReward}`, "info", user.role, "obedience-trials");
+        await notifyUser(trial.partnerId, `Trial passed! Reward earned: ${trial.autoReward}`, "info", user.role, "obedience-trials", trial.id);
       }
       await storage.logActivity(user.id, "trial_passed", trial.title, user.role);
     } else if (status === "failed") {
       if (trial.autoPunishment && trial.partnerId) {
         await storage.createPunishment({ userId: trial.partnerId, name: trial.autoPunishment, assignedBy: trial.userId, createdAsRole: user.role });
-        await notifyUser(trial.partnerId, `Trial failed. Punishment assigned: ${trial.autoPunishment}`, "alert", user.role, "obedience-trials");
+        await notifyUser(trial.partnerId, `Trial failed. Punishment assigned: ${trial.autoPunishment}`, "alert", user.role, "obedience-trials", trial.id);
       }
       await storage.logActivity(user.id, "trial_failed", trial.title, user.role);
     }
@@ -2267,7 +2357,7 @@ export async function registerRoutes(
       xpCost: xpCost || 25,
       createdAsRole: user.role,
     });
-    await notifyUser(user.partnerId, `New sealed order: "${title}" — unlocks soon...`, "alert", user.role, "sealed-orders");
+    await notifyUser(user.partnerId, `New sealed order: "${title}" — unlocks soon...`, "alert", user.role, "sealed-orders", order.id);
     await storage.logActivity(user.id, "sealed_order_created", title, user.role);
     res.json(order);
   });
@@ -2289,14 +2379,21 @@ export async function registerRoutes(
       if (currentUser && currentUser.xp >= order.xpCost) {
         await storage.updateUserXp(user.id, currentUser.xp - order.xpCost);
         await storage.updateSealedOrder(req.params.id, { revealed: true });
-        await notifyUser(order.userId, `Emergency unseal used on "${order.title}" (-${order.xpCost} XP)`, "alert", user.role, "sealed-orders");
+        await notifyUser(order.userId, `Emergency unseal used on "${order.title}" (-${order.xpCost} XP)`, "alert", user.role, "sealed-orders", order.id);
         await storage.logActivity(user.id, "emergency_unseal", `${order.title} (-${order.xpCost} XP)`, user.role);
       } else {
         return res.status(400).json({ message: `Not enough XP. Need ${order.xpCost}, have ${currentUser?.xp || 0}` });
       }
     }
+    if (revealed && !emergencyUnsealed && order.userId !== user.id) {
+      await notifyUser(order.userId, `${user.username} revealed your sealed order: "${order.title}"`, "partner_activity", user.role, "sealed-orders", order.id);
+    }
     if (completed) {
       await storage.logActivity(user.id, "sealed_order_completed", order.title, user.role);
+      const recipientId = order.userId === user.id ? order.targetUserId : order.userId;
+      if (recipientId) {
+        await notifyUser(recipientId, `${user.username} completed sealed order "${order.title}"`, "partner_activity", user.role, "sealed-orders", order.id);
+      }
     }
     res.json(order);
   });
@@ -2337,7 +2434,7 @@ export async function registerRoutes(
       createdAsRole: user.role,
     });
     await storage.updateEnduranceChallenge(challenge.id, { totalCheckins });
-    await notifyUser(user.partnerId, `${user.username} started an endurance challenge: "${title}" — ${durationHours}h, check in every ${intervalMins}min`, "partner_activity", user.role, "endurance-challenges");
+    await notifyUser(user.partnerId, `${user.username} started an endurance challenge: "${title}" — ${durationHours}h, check in every ${intervalMins}min`, "partner_activity", user.role, "endurance-challenges", challenge.id);
     await storage.logActivity(user.id, "endurance_challenge_created", title, user.role);
     res.json(challenge);
   });
@@ -2358,12 +2455,12 @@ export async function registerRoutes(
     if (status === "completed") {
       await storage.logActivity(user.id, "endurance_completed", challenge.title, user.role);
       if (challenge.userId !== user.id) {
-        await notifyUser(challenge.userId, `Endurance challenge "${challenge.title}" completed!`, "info", user.role, "endurance-challenges");
+        await notifyUser(challenge.userId, `Endurance challenge "${challenge.title}" completed!`, "info", user.role, "endurance-challenges", challenge.id);
       }
     }
     if (status === "failed" && challenge.autoPunishment) {
       await storage.createPunishment({ userId: challenge.targetUserId, name: challenge.autoPunishment, assignedBy: challenge.userId, createdAsRole: user.role });
-      await notifyUser(challenge.targetUserId, `Endurance failed. Punishment: ${challenge.autoPunishment}`, "alert", user.role, "endurance-challenges");
+      await notifyUser(challenge.targetUserId, `Endurance failed. Punishment: ${challenge.autoPunishment}`, "alert", user.role, "endurance-challenges", challenge.id);
     }
     res.json(challenge);
   });
@@ -2393,9 +2490,9 @@ export async function registerRoutes(
     if (currentUser) {
       await storage.updateUserXp(user.id, (currentUser.xp || 0) + xpPerCheckin);
     }
-    await notifyUser(user.id, `Endurance check-in #${gateNumber}! +${xpPerCheckin} XP`, "info", user.role, "endurance-challenges");
+    await notifyUser(user.id, `Endurance check-in #${gateNumber}! +${xpPerCheckin} XP`, "info", user.role, "endurance-challenges", checkin.id);
     if (ch.userId !== user.id) {
-      await notifyUser(ch.userId, `${user.username} checked in for "${ch.title}" (gate #${gateNumber})`, "info", user.role, "endurance-challenges");
+      await notifyUser(ch.userId, `${user.username} checked in for "${ch.title}" (gate #${gateNumber})`, "info", user.role, "endurance-challenges", ch.id);
     }
     res.json(checkin);
   });
@@ -2512,7 +2609,7 @@ export async function registerRoutes(
       await storage.updateUserStickerBalance(recipientId, (recipient.stickerBalance || 0) + stickerValue);
     }
     await storage.logActivity(user.id, "sticker_sent", `Sent a ${stickerType} sticker`, user.role);
-    await notifyUser(recipientId, `${user.username} sent you a ${stickerType} sticker! (+${stickerValue} points)`, "info", user.role, "stickers");
+    await notifyUser(recipientId, `${user.username} sent you a ${stickerType} sticker! (+${stickerValue} points)`, "info", user.role, "stickers", sticker.id);
     res.json(sticker);
   });
 
@@ -2614,7 +2711,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "locked_media_uploaded", `Uploaded locked ${req.file.mimetype.startsWith("video") ? "video" : "photo"}`, user.role);
     const partner = await storage.getPartner(user.id);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} uploaded a locked ${req.file.mimetype.startsWith("video") ? "video" : "photo"} (${unlockCost} XP to unlock)`, "info", user.role, "media");
+      await notifyUser(partner.id, `${user.username} uploaded a locked ${req.file.mimetype.startsWith("video") ? "video" : "photo"} (${unlockCost} XP to unlock)`, "info", user.role, "media", m.id);
     }
     res.status(201).json(m);
   });
@@ -2636,7 +2733,7 @@ export async function registerRoutes(
     await storage.updateUserXp(user.id, user.xp - cost);
     const unlocked = await storage.unlockMedia(req.params.id, user.id);
     await storage.logActivity(user.id, "media_unlocked", `Spent ${cost} XP to unlock media`, user.role);
-    await notifyUser(item.userId, `${user.username} unlocked your locked media!`, "info", user.role, "media");
+    await notifyUser(item.userId, `${user.username} unlocked your locked media!`, "info", user.role, "media", item.id);
     res.json({ ...unlocked, url: unlocked?.url });
   });
 
@@ -2753,7 +2850,7 @@ export async function registerRoutes(
       endDate: endDate ? new Date(endDate) : null,
     });
     await storage.logActivity(user.id, "contract_created", title.trim(), user.role);
-    if (targetPartnerId) await notifyUser(targetPartnerId, `${user.username} shared a new contract: "${title.trim()}"`, "info", user.role, "contracts");
+    if (targetPartnerId) await notifyUser(targetPartnerId, `${user.username} shared a new contract: "${title.trim()}"`, "info", user.role, "contracts", contract.id);
     res.status(201).json(contract);
   });
 
@@ -2769,7 +2866,7 @@ export async function registerRoutes(
     const contract = await storage.updateContract(req.params.id, req.body);
     if (!contract) return res.status(404).json({ message: "Not found" });
     const recipientId = existing.creatorId === user.id ? existing.partnerId : existing.creatorId;
-    if (recipientId) await notifyUser(recipientId, `${user.username} updated contract "${contract.title}"`, "partner_activity", user.role, "contracts");
+    if (recipientId) await notifyUser(recipientId, `${user.username} updated contract "${contract.title}"`, "partner_activity", user.role, "contracts", contract.id);
     res.json(contract);
   });
 
@@ -2793,7 +2890,7 @@ export async function registerRoutes(
     });
     await storage.logActivity(user.id, "confession_submitted", "New confession", user.role);
     if (confession.partnerId) {
-      await notifyUser(confession.partnerId, `${user.username} submitted a confession`, "partner_activity", user.role, "confessions");
+      await notifyUser(confession.partnerId, `${user.username} submitted a confession`, "partner_activity", user.role, "confessions", confession.id);
     }
     res.status(201).json(confession);
   });
@@ -2810,7 +2907,7 @@ export async function registerRoutes(
     const confession = await storage.updateConfession(req.params.id, req.body);
     if (!confession) return res.status(404).json({ message: "Not found" });
     const recipientId = existing.userId === user.id ? existing.partnerId : existing.userId;
-    if (recipientId) await notifyUser(recipientId, `${user.username} updated a confession`, "partner_activity", user.role, "confessions");
+    if (recipientId) await notifyUser(recipientId, `${user.username} updated a confession`, "partner_activity", user.role, "confessions", confession.id);
     res.json(confession);
   });
 
@@ -2941,7 +3038,7 @@ export async function registerRoutes(
     await storage.logActivity(user.id, "scene_script_created", title.trim(), user.role);
     if (validatedSessionId) {
       const partner = await storage.getPartner(user.id);
-      if (partner) await notifyUser(partner.id, `${user.username} added scene script "${title.trim()}" to your shared session`, "partner_activity", user.role, "scene-scripts");
+      if (partner) await notifyUser(partner.id, `${user.username} added scene script "${title.trim()}" to your shared session`, "partner_activity", user.role, "scene-scripts", script.id);
     }
     res.status(201).json(script);
   });
@@ -2965,7 +3062,7 @@ export async function registerRoutes(
     const sessionId = script.playSessionId || existing.playSessionId;
     if (sessionId) {
       const partner = await storage.getPartner(user.id);
-      if (partner) await notifyUser(partner.id, `${user.username} updated scene script "${script.title}"`, "partner_activity", user.role, "scene-scripts");
+       if (partner) await notifyUser(partner.id, `${user.username} updated scene script "${script.title}"`, "partner_activity", user.role, "scene-scripts", script.id);
     }
     res.json(script);
   });
@@ -2978,7 +3075,7 @@ export async function registerRoutes(
     await storage.deleteSceneScript(req.params.id);
     if (existing.playSessionId) {
       const partner = await storage.getPartner(user.id);
-      if (partner) await notifyUser(partner.id, `${user.username} removed scene script "${existing.title}"`, "partner_activity", user.role, "scene-scripts");
+       if (partner) await notifyUser(partner.id, `${user.username} removed scene script "${existing.title}"`, "partner_activity", user.role, "scene-scripts", existing.id);
     }
     res.json({ message: "Deleted" });
   });
@@ -3016,7 +3113,7 @@ export async function registerRoutes(
     });
     if (parentScript.playSessionId) {
       const partner = await storage.getPartner(user.id);
-      if (partner) await notifyUser(partner.id, `${user.username} added a step to scene script "${parentScript.title}"`, "partner_activity", user.role, "scene-scripts");
+      if (partner) await notifyUser(partner.id, `${user.username} added a step to scene script "${parentScript.title}"`, "partner_activity", user.role, "scene-scripts", parentScript.id);
     }
     res.status(201).json(step);
   });
@@ -3031,7 +3128,7 @@ export async function registerRoutes(
     if (!step) return res.status(404).json({ message: "Not found" });
     if (parentScript.playSessionId) {
       const partner = await storage.getPartner(user.id);
-      if (partner) await notifyUser(partner.id, `${user.username} updated a step in scene script "${parentScript.title}"`, "partner_activity", user.role, "scene-scripts");
+       if (partner) await notifyUser(partner.id, `${user.username} updated a step in scene script "${parentScript.title}"`, "partner_activity", user.role, "scene-scripts", parentScript.id);
     }
     res.json(step);
   });
@@ -3045,7 +3142,7 @@ export async function registerRoutes(
     await storage.deleteScriptStep(req.params.id);
     if (parentScript.playSessionId) {
       const partner = await storage.getPartner(user.id);
-      if (partner) await notifyUser(partner.id, `${user.username} removed a step from scene script "${parentScript.title}"`, "partner_activity", user.role, "scene-scripts");
+       if (partner) await notifyUser(partner.id, `${user.username} removed a step from scene script "${parentScript.title}"`, "partner_activity", user.role, "scene-scripts", parentScript.id);
     }
     res.json({ message: "Deleted" });
   });
@@ -3093,7 +3190,7 @@ export async function registerRoutes(
     }
     await storage.updateInterrogationSession(session.id, { status: "active", startedAt: new Date() });
     await storage.logActivity(user.id, "interrogation_created", title.trim(), user.role);
-    await notifyUser(subjectId, `You are being interrogated: "${title.trim()}"`, "alert", user.role, "interrogations");
+    await notifyUser(subjectId, `You are being interrogated: "${title.trim()}"`, "alert", user.role, "interrogations", session.id);
     const updated = await storage.updateInterrogationSession(session.id, { status: "active" });
     sendToUser(subjectId, "interrogation-started", { sessionId: session.id, title: title.trim() });
     res.status(201).json(updated || session);
@@ -3117,7 +3214,7 @@ export async function registerRoutes(
     if (existing.subjectId !== user.id) return res.status(403).json({ message: "Only the subject can submit answers" });
     const session = await storage.updateInterrogationSession(req.params.id, { status: "answered" });
     if (!session) return res.status(404).json({ message: "Not found" });
-    await notifyUser(session.inquisitorId, `Interrogation "${session.title}" answers submitted — ready for grading`, "alert", user.role, "interrogations");
+    await notifyUser(session.inquisitorId, `Interrogation "${session.title}" answers submitted — ready for grading`, "alert", user.role, "interrogations", session.id);
     sendToUser(session.inquisitorId, "interrogation-answered", { sessionId: session.id });
     res.json(session);
   });
@@ -3146,7 +3243,7 @@ export async function registerRoutes(
       completedAt: new Date(),
     });
     if (!session) return res.status(404).json({ message: "Not found" });
-    await notifyUser(session.subjectId, `Interrogation "${session.title}" graded — Score: ${score}%`, "alert", "dom", "interrogations");
+    await notifyUser(session.subjectId, `Interrogation "${session.title}" graded — Score: ${score}%`, "alert", "dom", "interrogations", session.id);
     sendToUser(session.subjectId, "interrogation-graded", { sessionId: session.id, score });
     res.json({ session, questions });
   });
@@ -3226,7 +3323,7 @@ export async function registerRoutes(
       label: label.trim(),
     });
     const recipientId = session.userId === user.id ? session.partnerId : session.userId;
-    if (recipientId) await notifyUser(recipientId, `${user.username} added aftercare item "${label.trim()}"`, "partner_activity", user.role, "aftercare");
+    if (recipientId) await notifyUser(recipientId, `${user.username} added aftercare item "${label.trim()}"`, "partner_activity", user.role, "aftercare", session.id);
     res.status(201).json(item);
   });
 
@@ -3240,7 +3337,7 @@ export async function registerRoutes(
     const session = await storage.getPlaySessionById(existing.sessionId);
     if (session) {
       const recipientId = session.userId === user.id ? session.partnerId : session.userId;
-      if (recipientId) await notifyUser(recipientId, `${user.username} updated aftercare item "${item.label}"`, "partner_activity", user.role, "aftercare");
+       if (recipientId) await notifyUser(recipientId, `${user.username} updated aftercare item "${item.label}"`, "partner_activity", user.role, "aftercare", session.id);
     }
     res.json(item);
   });
@@ -3273,7 +3370,7 @@ export async function registerRoutes(
     });
     await storage.logActivity(user.id, "live_session_started", "Live Session started", user.role);
     if (partner) {
-      await notifyUser(partner.id, `${user.username} started a Live Session — join now!`, "partner_activity", user.role, "live-sessions");
+      await notifyUser(partner.id, `${user.username} started a Live Session — join now!`, "partner_activity", user.role, "live-sessions", session.id);
       sendToUser(partner.id, "live-session-started", { sessionId: session.id });
     }
     res.status(201).json(session);
@@ -3297,7 +3394,7 @@ export async function registerRoutes(
     if (!session) return res.status(404).json({ message: "Not found" });
     if (partner) {
       if (status === "completed" || isLive === false) {
-        await notifyUser(partner.id, "The Live Session has ended.", "live_session_ended", undefined, "live-sessions");
+        await notifyUser(partner.id, "The Live Session has ended.", "live_session_ended", undefined, "live-sessions", session.id);
         sendToUser(partner.id, "live-session-ended", { sessionId: req.params.id });
       } else {
         sendToUser(partner.id, "live-session-updated", { sessionId: req.params.id, ...data });
@@ -3313,8 +3410,7 @@ export async function registerRoutes(
     const ritual = ritualList.find(r => r.id === req.params.id);
     if (!ritual) return res.status(404).json({ message: "Ritual not found" });
     const targetUserId = ritual.userId;
-    await sendPushToUser(targetUserId, "Ritual Reminder", `Don't forget: ${ritual.title}`, "ritual_reminder");
-    await notifyUser(targetUserId, `Reminder: ${ritual.title}`, "alert", user.role, "rituals");
+    await notifyUser(targetUserId, `Reminder: ${ritual.title}`, "alert", user.role, "rituals", ritual.id);
     res.json({ message: "Reminder sent" });
   });
 
@@ -3353,7 +3449,6 @@ export async function registerRoutes(
     if (partner) {
       await notifyUser(partner.id, `Auto-Dom Level ${level} has been activated (${mode} mode)`, "simulation", user.role, "simulation");
       sendToUser(partner.id, "simulation-activated", { simulationId: sim.id, level, mode });
-      await sendPushToUser(partner.id, "Auto-Dom Activated", `Level ${level} simulation is now active in ${mode} mode`, "simulation");
     }
     sendToUser(user.id, "simulation-activated", { simulationId: sim.id, level, mode });
 
@@ -3376,7 +3471,6 @@ export async function registerRoutes(
       if (partner) {
         await notifyUser(partner.id, `Auto-Dom simulation has been deactivated`, "simulation", user.role, "simulation");
         sendToUser(partner.id, "simulation-deactivated", { simulationId: sim.id });
-        await sendPushToUser(partner.id, "Auto-Dom Deactivated", "The simulation has been turned off", "simulation");
       }
     }
     sendToUser(user.id, "simulation-deactivated", { simulationId: sim.id });
@@ -3401,7 +3495,6 @@ export async function registerRoutes(
       const label = type.replace(/_/g, " ");
       await notifyUser(user.partnerId, `Their ${label} flame has gone dark`, "streak_break", undefined, "streaks");
       sendToUser(user.partnerId, "streak-break", { type, userId: user.id });
-      await sendPushToUser(user.partnerId, "Flame Extinguished", `Their ${label} flame has gone dark`, "streak_break").catch(() => {});
     }
 
     res.json(streak);
@@ -3452,10 +3545,9 @@ export async function registerRoutes(
     sendToUser(user.partnerId, "whisper-received", whisper);
 
     if (type === "summon") {
-      await sendPushToUser(user.partnerId, "You Have Been Summoned", "Your presence is demanded.", "summon").catch(() => {});
-      await notifyUser(user.partnerId, "You have been summoned", "summon", user.role, "whispers");
+      await notifyUser(user.partnerId, "You have been summoned", "summon", user.role, "whispers", whisper.id);
     } else {
-      await sendPushToUser(user.partnerId, "New Whisper", "A whisper awaits in the chamber", "whisper").catch(() => {});
+      await notifyUser(user.partnerId, `${user.username} sent you a whisper`, "partner_activity", user.role, "whispers", whisper.id);
     }
 
     res.json(whisper);
@@ -3504,8 +3596,7 @@ export async function registerRoutes(
     });
 
     sendToUser(user.partnerId, "summon-received", whisper);
-    await sendPushToUser(user.partnerId, "SUMMONED", "Your presence is demanded immediately.", "summon").catch(() => {});
-    await notifyUser(user.partnerId, "You have been summoned. Come at once.", "summon", user.role, "whispers");
+    await notifyUser(user.partnerId, "You have been summoned. Come at once.", "summon", user.role, "whispers", whisper.id);
 
     res.json(whisper);
   });

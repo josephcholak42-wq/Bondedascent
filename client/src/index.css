@@ -1680,3 +1680,10 @@ a.auth-primary-link[data-testid="link-clerk-sign-in"]:hover {
   background: var(--notification-tone);
   box-shadow: 0 0 0 3px var(--notification-soft);
 }
+
+.request-focus-highlight {
+  outline: 2px solid color-mix(in srgb, var(--tone-sky) 70%, transparent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--tone-sky) 12%, transparent);
+  transition: outline-color .25s ease, box-shadow .25s ease;
+}

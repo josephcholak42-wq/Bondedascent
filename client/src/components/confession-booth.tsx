@@ -6,7 +6,7 @@ interface Confession {
   content: string;
   status: string;
   response: string | null;
-  createdAt: string;
+  createdAt: string | Date | null;
 }
 
 interface ConfessionBoothProps {
@@ -392,6 +392,8 @@ export default function ConfessionBooth({
                   <div
                     key={confession.id}
                     data-testid={`card-confession-${confession.id}`}
+                    data-request-id={confession.id}
+                    tabIndex={-1}
                     style={{
                       background: "rgba(10,10,10,0.6)",
                       border: "1px solid rgba(255,42,60,0.15)",
@@ -405,7 +407,7 @@ export default function ConfessionBooth({
                       <TypewriterText text={confession.content} />
                     </p>
                     <p style={{ fontSize: "10px", color: "#1f2937", marginBottom: "16px", letterSpacing: "1px" }}>
-                      {new Date(confession.createdAt).toLocaleString()}
+                      {confession.createdAt ? new Date(confession.createdAt).toLocaleString() : "Just now"}
                     </p>
                     <input
                       data-testid={`input-respond-${confession.id}`}
@@ -563,7 +565,7 @@ function ArchiveView({ confessions }: { confessions: Confession[] }) {
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
             <span style={{ fontSize: "10px", color: "#1f2937", letterSpacing: "1px" }}>
-              {new Date(c.createdAt).toLocaleString()}
+              {c.createdAt ? new Date(c.createdAt).toLocaleString() : "Date unavailable"}
             </span>
             <StatusBadge status={c.status} />
           </div>

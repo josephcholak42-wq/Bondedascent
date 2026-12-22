@@ -553,6 +553,8 @@ function FeedCard({ item, onAction, role, searchQuery, isPinned, onTogglePin, is
       )}
     <div
       className={`cp-feed-3d group relative border-l-[4px] ${isRead ? "border-l-neutral-800" : config.borderColor} ${isRead ? "bg-neutral-900/40" : `bg-gradient-to-r ${config.bgColor}`} rounded-r-xl transition-all ${swipeX === 0 && !swiped ? "duration-300" : swiped ? "duration-300" : "duration-0"} ${isUrgent ? `shadow-lg ${config.glowColor}` : ""} ${isSelected ? "ring-1 ring-red-500/60 brightness-110" : ""} ${isPinned ? "ring-1 ring-red-800/40" : ""} ${isLive ? "ring-1 ring-red-500/50 shadow-[0_0_12px_rgba(239,68,68,0.25)]" : ""} ${isUnread ? "shadow-[0_0_12px_rgba(100,116,139,0.4)] border-l-slate-300 brightness-110" : ""} ${isRead ? "opacity-45" : ""} ${swiped === "left" ? "opacity-40 grayscale" : ""} ${swiped === "right" ? "opacity-0 -translate-x-full" : ""}`}
+      data-request-id={item.id}
+      tabIndex={-1}
       style={{
         transform: swiped ? undefined : `translateX(${swipeX}px)`,
         animation: isLive ? "cp-card-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both, cp-live-pulse 2s ease-in-out infinite" : "cp-card-enter 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both",

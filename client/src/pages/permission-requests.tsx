@@ -119,6 +119,8 @@ export default function PermissionRequestsPage() {
           <div
             key={request.id}
             data-testid={`card-request-${request.id}`}
+            data-request-id={request.id}
+            tabIndex={-1}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4"
           >
             <div className="flex items-start justify-between gap-3">

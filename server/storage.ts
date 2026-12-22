@@ -118,9 +118,12 @@ export interface IStorage {
   createJournalEntry(entry: InsertJournal): Promise<JournalEntry>;
 
   getNotifications(userId: string, role?: string): Promise<Notification[]>;
+  getPartnerNotifications(userId: string, partnerId: string): Promise<Notification[]>;
+  getSentPartnerNotifications(userId: string, partnerId: string): Promise<Notification[]>;
   createNotification(notification: InsertNotification): Promise<Notification>;
   dismissNotification(notificationId: string): Promise<void>;
   markNotificationRead(notificationId: string): Promise<Notification | undefined>;
+  markPartnerRequestsResponded(recipientId: string, senderId: string, resource: string, resourceId: string): Promise<void>;
 
   getActivityLog(userId: string, role?: string): Promise<ActivityLogEntry[]>;
   logActivity(userId: string, action: string, detail?: string, createdAsRole?: string): Promise<ActivityLogEntry>;
@@ -646,6 +649,18 @@ export class DatabaseStorage implements IStorage {
     return this.db.select().from(notifications).where(and(...conditions)).orderBy(desc(notifications.createdAt));
   }
 
+  async getPartnerNotifications(userId: string, partnerId: string): Promise<Notification[]> {
+    return this.db.select().from(notifications)
+      .where(and(eq(notifications.userId, userId), eq(notifications.senderId, partnerId)))
+      .orderBy(desc(notifications.createdAt));
+  }
+
+  async getSentPartnerNotifications(userId: string, partnerId: string): Promise<Notification[]> {
+    return this.db.select().from(notifications)
+      .where(and(eq(notifications.userId, partnerId), eq(notifications.senderId, userId)))
+      .orderBy(desc(notifications.createdAt));
+  }
+
   async createNotification(notification: InsertNotification): Promise<Notification> {
     const [newNotification] = await this.db.insert(notifications).values(notification).returning();
     return newNotification;
@@ -656,8 +671,20 @@ export class DatabaseStorage implements IStorage {
   }
 
   async markNotificationRead(notificationId: string): Promise<Notification | undefined> {
-    const [updated] = await this.db.update(notifications).set({ read: true }).where(eq(notifications.id, notificationId)).returning();
+    const [updated] = await this.db.update(notifications).set({ read: true, requestStatus: "seen" }).where(eq(notifications.id, notificationId)).returning();
     return updated;
+  }
+
+  async markPartnerRequestsResponded(recipientId: string, senderId: string, resource: string, resourceId: string): Promise<void> {
+    await this.db.update(notifications)
+      .set({ requestStatus: "responded" })
+      .where(and(
+        eq(notifications.userId, recipientId),
+        eq(notifications.senderId, senderId),
+        eq(notifications.resource, resource),
+        eq(notifications.resourceId, resourceId),
+        inArray(notifications.requestStatus, ["sent", "seen"]),
+      ));
   }
 
   async getActivityLog(userId: string, role?: string): Promise<ActivityLogEntry[]> {
@@ -1434,7 +1461,9 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getConfessions(userId: string): Promise<Confession[]> {
-    return this.db.select().from(confessions).where(eq(confessions.userId, userId)).orderBy(desc(confessions.createdAt));
+    return this.db.select().from(confessions)
+      .where(or(eq(confessions.userId, userId), eq(confessions.partnerId, userId)))
+      .orderBy(desc(confessions.createdAt));
   }
 
   async createConfession(confession: InsertConfession): Promise<Confession> {

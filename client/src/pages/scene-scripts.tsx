@@ -877,6 +877,8 @@ export default function SceneScriptsPage() {
                 className="bg-[#141418] border border-white/[0.08] rounded-lg p-4 cursor-pointer hover:border-[#FF6B57]/40 transition-colors"
                 onClick={() => handleOpenScript(script)}
                 data-testid={`card-script-${script.id}`}
+                data-request-id={script.id}
+                tabIndex={-1}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1">

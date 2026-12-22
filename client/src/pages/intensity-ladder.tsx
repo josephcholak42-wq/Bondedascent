@@ -251,6 +251,8 @@ export default function IntensityLadderPage() {
           <div
             key={session.id}
             data-testid={`card-session-${session.id}`}
+            data-request-id={session.id}
+            tabIndex={-1}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4"
           >
             <div className="flex items-center justify-between mb-2">

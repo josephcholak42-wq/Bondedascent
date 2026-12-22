@@ -9,7 +9,7 @@ if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
 }
 
-export async function sendPushToUser(userId: string, title: string, body: string, tag?: string) {
+export async function sendPushToUser(userId: string, title: string, body: string, tag?: string, targetPath = "/") {
   if (!VAPID_PUBLIC_KEY || !VAPID_PRIVATE_KEY) return;
 
   const subs = await storage.getPushSubscriptions(userId);
@@ -21,7 +21,7 @@ export async function sendPushToUser(userId: string, title: string, body: string
     tag: tag || "bonded-ascent",
     icon: "/icon-192.png",
     badge: "/icon-192.png",
-    data: { url: "/" },
+    data: { url: targetPath },
   });
 
   for (const sub of subs) {

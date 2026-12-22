@@ -92,6 +92,8 @@ function SealedEnvelope({ whisper, onOpen }: { whisper: Whisper; onOpen: () => v
   return (
     <div
       data-testid={`sealed-whisper-${whisper.id}`}
+      data-request-id={whisper.id}
+      tabIndex={-1}
       onClick={canOpen ? onOpen : undefined}
       style={{
         background: "linear-gradient(135deg, #1c1917, #292524)",
@@ -342,6 +344,8 @@ export default function WhisperChamber({
                 <div
                   key={w.id}
                   data-testid={`whisper-summon-${w.id}`}
+                  data-request-id={w.id}
+                  tabIndex={-1}
                   style={{
                     textAlign: "center",
                     padding: "12px",
@@ -381,6 +385,8 @@ export default function WhisperChamber({
               <div
                 key={w.id}
                 data-testid={`whisper-message-${w.id}`}
+                data-request-id={w.id}
+                tabIndex={-1}
                 style={{
                   display: "flex",
                   flexDirection: "column",

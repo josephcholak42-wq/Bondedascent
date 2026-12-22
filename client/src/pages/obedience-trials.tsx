@@ -344,6 +344,8 @@ export default function ObedienceTrialsPage() {
       {activeTrial && (
         <div
           data-testid={`card-trial-${activeTrial.id}`}
+          data-request-id={activeTrial.id}
+          tabIndex={-1}
           className="bg-slate-900 border border-red-600/30 rounded-lg p-4 mb-6"
         >
           <div className="flex items-start justify-between gap-3 mb-3">
@@ -449,6 +451,8 @@ export default function ObedienceTrialsPage() {
           <div
             key={trial.id}
             data-testid={`card-trial-${trial.id}`}
+            data-request-id={trial.id}
+            tabIndex={-1}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4"
           >
             <div className="flex items-center justify-between">

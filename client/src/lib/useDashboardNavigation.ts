@@ -4,6 +4,8 @@ type OverlayType = "live-session" | "interrogation" | "confession-booth" | "afte
 
 function getDefaultViewForPath() {
   if (typeof window === "undefined") return "dashboard";
+  const requestedView = new URLSearchParams(window.location.search).get("view");
+  if (requestedView === "command-center") return requestedView;
   return window.location.pathname === "/playroom" ? "playroom" : "dashboard";
 }
 

@@ -263,6 +263,8 @@ export default function StandingOrdersPage() {
           <div
             key={order.id}
             data-testid={`card-order-${order.id}`}
+            data-request-id={order.id}
+            tabIndex={-1}
             className={`bg-slate-900 border rounded-lg p-4 ${order.active ? 'border-red-600/30' : 'border-slate-800 opacity-60'}`}
           >
             <div className="flex items-start justify-between gap-3">

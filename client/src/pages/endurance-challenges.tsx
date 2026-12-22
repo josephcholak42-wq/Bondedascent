@@ -365,6 +365,8 @@ export default function EnduranceChallengesPage() {
                 key={challenge.id}
                 className="bg-slate-900 border border-red-600/30 rounded-lg p-4 shadow-[0_0_15px_rgba(220,38,38,0.1)]"
                 data-testid={`card-challenge-${challenge.id}`}
+                data-request-id={challenge.id}
+                tabIndex={-1}
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex-1">
@@ -491,6 +493,8 @@ export default function EnduranceChallengesPage() {
                   isCompleted ? 'border-red-700/30' : 'border-red-600/30'
                 }`}
                 data-testid={`card-challenge-${challenge.id}`}
+                data-request-id={challenge.id}
+                tabIndex={-1}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1">

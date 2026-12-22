@@ -378,6 +378,8 @@ export default function ContractsPage() {
               style={{ backgroundColor: "#0a0a0a" }}
               onClick={() => handleEdit(contract)}
               data-testid={`card-contract-${contract.id}`}
+              data-request-id={contract.id}
+              tabIndex={-1}
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex items-center gap-3">

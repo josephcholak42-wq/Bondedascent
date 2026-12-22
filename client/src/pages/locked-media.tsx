@@ -135,6 +135,8 @@ export default function LockedMediaPage() {
                   <div
                     key={m.id}
                     data-testid={`media-card-${m.id}`}
+                    data-request-id={m.id}
+                    tabIndex={-1}
                     className={`relative rounded-xl border overflow-hidden ${
                       m.isLocked && !m.url
                         ? "border-red-500/30 bg-red-950/20"
@@ -189,6 +191,8 @@ export default function LockedMediaPage() {
                   <div
                     key={m.id}
                     data-testid={`my-media-${m.id}`}
+                    data-request-id={m.id}
+                    tabIndex={-1}
                     className="relative rounded-xl border border-slate-500/30 overflow-hidden"
                   >
                     <div

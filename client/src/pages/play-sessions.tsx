@@ -430,6 +430,8 @@ export default function PlaySessionsPage() {
             key={session.id}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4"
             data-testid={`card-session-${session.id}`}
+            data-request-id={session.id}
+            tabIndex={-1}
           >
             <div className="flex items-start justify-between mb-2">
               <h3 className="text-white font-semibold text-sm uppercase tracking-wide flex-1 min-w-0 truncate" data-testid={`text-title-${session.id}`}>

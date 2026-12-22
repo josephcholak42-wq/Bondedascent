@@ -135,8 +135,13 @@ export const journalEntries = pgTable("journal_entries", {
 export const notifications = pgTable("notifications", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull(),
+  senderId: varchar("sender_id"),
   text: text("text").notNull(),
   type: text("type").notNull().default("info"),
+  resource: text("resource"),
+  resourceId: varchar("resource_id"),
+  targetPath: text("target_path"),
+  requestStatus: text("request_status").notNull().default("sent"),
   read: boolean("read").notNull().default(false),
   createdAsRole: text("created_as_role").notNull().default("sub"),
   createdAt: timestamp("created_at").defaultNow(),
@@ -394,8 +399,13 @@ export const insertPunishmentSchema = createInsertSchema(punishments).pick({
 
 export const insertNotificationSchema = createInsertSchema(notifications).pick({
   userId: true,
+  senderId: true,
   text: true,
   type: true,
+  resource: true,
+  resourceId: true,
+  targetPath: true,
+  requestStatus: true,
   createdAsRole: true,
 });
 

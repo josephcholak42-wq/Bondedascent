@@ -209,6 +209,8 @@ export default function DevotionsPage() {
           <div
             key={devotion.id}
             data-testid={`card-devotion-${devotion.id}`}
+            data-request-id={devotion.id}
+            tabIndex={-1}
             className={`bg-slate-900 border border-slate-800 rounded-lg p-4 ${devotion.completed ? 'opacity-60' : ''}`}
           >
             <div className="flex items-start justify-between gap-3">

@@ -111,7 +111,17 @@ describe("drizzle-zod insert schemas", () => {
     },
     insertNotificationSchema: {
       schema: schema.insertNotificationSchema,
-      valid: { userId: uid, text: "New task assigned", type: "info", createdAsRole: "dom" },
+      valid: {
+        userId: uid,
+        senderId: pid,
+        text: "New task assigned",
+        type: "info",
+        resource: "tasks",
+        resourceId: refId,
+        targetPath: `/playroom?view=command-center&focus=${refId}`,
+        requestStatus: "sent",
+        createdAsRole: "dom",
+      },
       invalid: { userId: uid },
       omittedKey: "read",
     },
@@ -659,7 +669,26 @@ describe("DatabaseStorage core CRUD queries", () => {
       const notif = await txStorage.createNotification({ userId: sub.id, text: "Ping", type: "info", createdAsRole: "dom" });
       assert.equal((await txStorage.getNotifications(sub.id, "dom")).length, 1);
       assert.equal((await txStorage.markNotificationRead(notif.id))?.read, true);
+
+      const partnerRequest = await txStorage.createNotification({
+        userId: sub.id,
+        senderId: dom.id,
+        text: "Please complete task one",
+        type: "alert",
+        resource: "tasks",
+        resourceId: task1.id,
+        targetPath: `/playroom?view=command-center&focus=${task1.id}`,
+        requestStatus: "sent",
+        createdAsRole: "dom",
+      });
+      assert.equal((await txStorage.getPartnerNotifications(sub.id, dom.id))[0]?.id, partnerRequest.id);
+      assert.equal((await txStorage.getSentPartnerNotifications(dom.id, sub.id))[0]?.id, partnerRequest.id);
+      assert.equal((await txStorage.markNotificationRead(partnerRequest.id))?.requestStatus, "seen");
+      await txStorage.markPartnerRequestsResponded(sub.id, dom.id, "tasks", task1.id);
+      assert.equal((await txStorage.getPartnerNotifications(sub.id, dom.id))[0]?.requestStatus, "responded");
+
       await txStorage.dismissNotification(notif.id);
+      await txStorage.dismissNotification(partnerRequest.id);
       assert.equal((await txStorage.getNotifications(sub.id)).length, 0);
 
       await txStorage.logActivity(sub.id, "task_completed", "Finished daily check", "sub");
@@ -828,6 +857,7 @@ describe("DatabaseStorage secondary modules", () => {
       });
       ids.confessionId = confession.id;
       assert.equal((await txStorage.getConfessions(sub.id))[0]?.id, confession.id);
+      assert.equal((await txStorage.getConfessions(dom.id))[0]?.id, confession.id);
       const updatedConfession = await txStorage.updateConfession(confession.id, {
         response: "Thank you for telling me",
         status: "responded",

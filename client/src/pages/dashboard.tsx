@@ -43,6 +43,7 @@ import {
   LogOut,
   Trash2,
   Bell,
+  Inbox,
   ShieldAlert,
   RefreshCw,
   MessageSquare,
@@ -123,9 +124,13 @@ import {
   useDeletePunishment,
   useJournal,
   useCreateJournal,
+  useConfessions,
+  useCreateConfession,
+  useRespondConfession,
   useNotifications,
   useDismissNotification,
   useMarkNotificationRead,
+  usePartnerRequests,
   useActivityLog,
   useLogActivity,
   usePartner,
@@ -288,6 +293,7 @@ import { DevotionFlames, useDevotionFlames } from "@/components/devotion-flames"
 import WhisperChamber from "@/components/whisper-chamber";
 import { TribunalOverlay, TribunalNotificationCard } from "@/components/tribunal";
 import { useToast } from "@/hooks/use-toast";
+import { ToastAction } from "@/components/ui/toast";
 import { feedbackLevelUp } from "@/lib/feedback";
 import { AscensionPath, AscensionAnimation, useAscensionDetector } from "@/components/ascension-path";
 import { PlayroomHome } from "@/components/playroom-home";
@@ -329,6 +335,13 @@ export default function BondedAscentApp() {
         : LIVE_NOTIFICATION_TITLES[notification.resource ?? ""]
           ?? (notification.type === "partner_activity" ? "Partner update" : "New notification"),
       description: notification.text,
+      ...(notification.targetPath ? {
+        action: (
+          <ToastAction altText="Open this request" onClick={() => window.location.assign(notification.targetPath!)}>
+            Open
+          </ToastAction>
+        ),
+      } : {}),
     });
   }, [toast]);
   useSSE(true, handleLiveNotification);
@@ -345,8 +358,9 @@ export default function BondedAscentApp() {
   const { currentFeatureName: ascensionFeature, dismissCurrent: dismissAscension } = useAscensionDetector();
 
   useEffect(() => {
-    if (location === "/playroom") {
-      setActiveView("playroom");
+    if (location.startsWith("/playroom")) {
+      const requestedView = new URLSearchParams(window.location.search).get("view");
+      setActiveView(requestedView || "playroom");
       saveSide("playroom");
     } else if (location === "/") {
       const params = new URLSearchParams(window.location.search);
@@ -359,6 +373,18 @@ export default function BondedAscentApp() {
       saveSide("dynamic");
     }
   }, [location, setActiveView, activeViewRef]);
+
+  useEffect(() => {
+    const requestedOverlay = new URLSearchParams(window.location.search).get("overlay");
+    if (requestedOverlay === "interrogation") {
+      setInterrogationPhase("waiting");
+      openOverlay("interrogation");
+    } else if (requestedOverlay === "confession-booth") {
+      openOverlay("confession-booth");
+    } else if (requestedOverlay === "whisper-chamber") {
+      openOverlay("whisper-chamber");
+    }
+  }, [location, openOverlay, setInterrogationPhase]);
 
   const goToDynamic = useCallback(() => {
     saveSide("dynamic");
@@ -465,6 +491,14 @@ export default function BondedAscentApp() {
   const { data: journalEntries = [] } = useJournal();
   const createJournalMutation = useCreateJournal();
   const { data: notifications = [] } = useNotifications();
+  const { data: confessions = [] } = useConfessions();
+  const createConfessionMutation = useCreateConfession();
+  const respondConfessionMutation = useRespondConfession();
+  const { data: partnerRequests } = usePartnerRequests();
+  const unreadPartnerRequests = Math.max(
+    notifications.filter((notification) => notification.senderId === user?.partnerId && !notification.read).length,
+    partnerRequests?.incoming.filter((notification) => !notification.read).length ?? 0,
+  );
   const dismissNotificationMutation = useDismissNotification();
   const markNotificationReadMutation = useMarkNotificationRead();
   const { data: activityLog = [] } = useActivityLog();
@@ -569,7 +603,11 @@ export default function BondedAscentApp() {
         const session = await res.json();
         if (!session) return;
 
-        if (session.status === "active" && session.subjectId === user.id && activeOverlay !== "interrogation") {
+        if (
+          session.status === "active" &&
+          session.subjectId === user.id &&
+          (activeOverlay !== "interrogation" || interrogationSessionId !== session.id || interrogationPhase !== "active")
+        ) {
           const qRes = await fetch(`/api/interrogation-sessions/${session.id}/questions`, { credentials: "include" });
           const dbQuestions = qRes.ok ? await qRes.json() : [];
           setInterrogationSessionId(session.id);
@@ -581,14 +619,22 @@ export default function BondedAscentApp() {
           });
           setInterrogationAnswers([]);
           setInterrogationPhase("active");
-          setActiveOverlay("interrogation");
-          window.history.pushState({ overlay: "interrogation", interrogationPhase: "active" }, "");
+          if (activeOverlay !== "interrogation") {
+            setActiveOverlay("interrogation");
+            window.history.pushState({ overlay: "interrogation", interrogationPhase: "active" }, "");
+          }
         }
 
         if (session.status === "answered" && session.inquisitorId === user.id && interrogationPhase === "waiting") {
           const qRes = await fetch(`/api/interrogation-sessions/${session.id}/questions`, { credentials: "include" });
           const dbQuestions = qRes.ok ? await qRes.json() : [];
+          setInterrogationSessionId(session.id);
           setInterrogationDbQuestions(dbQuestions);
+          setInterrogationConfig({
+            title: session.title,
+            timeLimitPerQuestion: session.timeLimitPerQuestion,
+            questions: dbQuestions.map((q: any) => ({ question: q.question, expectedAnswer: q.expectedAnswer })),
+          });
           setInterrogationAnswers(dbQuestions.map((q: any) => ({
             question: q.question,
             expectedAnswer: q.expectedAnswer,
@@ -603,7 +649,7 @@ export default function BondedAscentApp() {
       } catch {}
     }, 3000);
     return () => clearInterval(poll);
-  }, [user, partner, activeOverlay, interrogationPhase]);
+  }, [user, partner, activeOverlay, interrogationPhase, interrogationSessionId]);
 
   const { data: stickersList = [] } = useStickers();
   const sendStickerMutation = useSendSticker();
@@ -1589,6 +1635,8 @@ export default function BondedAscentApp() {
             {punishments.filter(p => p.status === "active").map((p) => (
               <div
                 key={p.id}
+                data-request-id={p.id}
+                tabIndex={-1}
                 className="p-4 bg-red-950/20 border border-red-900/30 rounded-xl flex justify-between items-center"
               >
                 <div className="flex-1 min-w-0">
@@ -1620,7 +1668,7 @@ export default function BondedAscentApp() {
               <div className="mt-3">
                 <h4 className="text-[10px] font-bold text-slate-600 uppercase tracking-widest pl-2 mb-2">Completed</h4>
                 {punishments.filter(p => p.status === "completed").map((p) => (
-                  <div key={p.id} className="p-3 bg-slate-900/30 border border-slate-800/30 rounded-xl flex justify-between items-center opacity-50 mb-1.5">
+                  <div key={p.id} data-request-id={p.id} tabIndex={-1} className="p-3 bg-slate-900/30 border border-slate-800/30 rounded-xl flex justify-between items-center opacity-50 mb-1.5">
                     <div className="flex-1 min-w-0">
                       <div className="font-bold text-red-500 uppercase tracking-wide text-sm line-through">{p.name}</div>
                       <div className="flex items-center gap-2 mt-0.5">
@@ -1647,6 +1695,8 @@ export default function BondedAscentApp() {
             {rewards.filter(r => !r.unlocked).map((r) => (
               <div
                 key={r.id}
+                data-request-id={r.id}
+                tabIndex={-1}
                 className="p-4 bg-red-950/20 border border-red-900/30 rounded-xl flex justify-between items-center"
               >
                 <div className="flex-1 min-w-0">
@@ -1671,7 +1721,7 @@ export default function BondedAscentApp() {
               <div className="mt-3">
                 <h4 className="text-[10px] font-bold text-slate-600 uppercase tracking-widest pl-2 mb-2">Redeemed</h4>
                 {rewards.filter(r => r.unlocked).map((r) => (
-                  <div key={r.id} className="p-3 bg-slate-900/30 border border-slate-800/30 rounded-xl flex justify-between items-center opacity-50 mb-1.5">
+                  <div key={r.id} data-request-id={r.id} tabIndex={-1} className="p-3 bg-slate-900/30 border border-slate-800/30 rounded-xl flex justify-between items-center opacity-50 mb-1.5">
                     <div className="flex-1 min-w-0">
                       <div className="font-bold text-red-500 uppercase tracking-wide text-sm line-through">{r.name}</div>
                       <div className="flex items-center gap-2 mt-0.5">
@@ -2117,11 +2167,30 @@ export default function BondedAscentApp() {
             </div>
 
             <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setLocation("/requests")}
+                className="relative inline-flex h-9 items-center gap-1.5 rounded-lg border border-sky-300/20 bg-sky-300/[0.06] px-2.5 text-xs font-medium text-sky-100 transition-colors hover:border-sky-300/35 hover:bg-sky-300/[0.11]"
+                aria-label={`Open request inbox${unreadPartnerRequests ? `, ${unreadPartnerRequests} unread` : ""}`}
+                data-testid="button-request-inbox"
+              >
+                <Inbox data-icon-tone="sky" size={15} />
+                <span className="hidden sm:inline">Requests</span>
+                {unreadPartnerRequests > 0 && (
+                  <span className="min-w-4 rounded-full bg-sky-300 px-1 text-center text-[9px] font-bold leading-4 text-slate-950">
+                    {unreadPartnerRequests > 99 ? "99+" : unreadPartnerRequests}
+                  </span>
+                )}
+              </button>
               <NotificationCenter
                 notifications={notifications}
                 onMarkRead={(id) => markNotificationReadMutation.mutate(id)}
                 onDismiss={(id) => dismissNotificationMutation.mutate(id)}
-                onOpenFeed={goToCommandCenter}
+                onOpenFeed={() => setLocation("/requests")}
+                onOpenNotification={(notification) => {
+                  setLocation(notification.targetPath || "/playroom?view=command-center");
+                  window.setTimeout(() => window.dispatchEvent(new Event("request-focus")), 80);
+                }}
               />
 
               <button
@@ -4993,20 +5062,10 @@ export default function BondedAscentApp() {
         <ConfessionBooth
           isOpen={true}
           onClose={() => closeOverlay()}
-          onSubmit={(content) => {
-            fetch("/api/confessions", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ content }),
-            });
-          }}
-          confessions={[]}
+          onSubmit={(content) => createConfessionMutation.mutate({ content })}
+          confessions={confessions}
           onRespond={(id, response, status) => {
-            fetch(`/api/confessions/${id}`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ response, status }),
-            });
+            respondConfessionMutation.mutate({ id, data: { response, status } });
           }}
           userRole={user?.role === "dom" ? "dom" : "sub"}
         />
@@ -5014,7 +5073,7 @@ export default function BondedAscentApp() {
       )}
 
       {activeOverlay === "interrogation" && interrogationPhase === "setup" && (
-        <div className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
+        <div data-request-id={interrogationSessionId || undefined} tabIndex={-1} className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
         <InterrogationSetup
           onSubmit={async (data) => {
             if (!partner) return;
@@ -5048,7 +5107,7 @@ export default function BondedAscentApp() {
       )}
 
       {activeOverlay === "interrogation" && interrogationPhase === "waiting" && (
-        <div className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
+        <div data-request-id={interrogationSessionId || undefined} tabIndex={-1} className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
         <InterrogationWaiting
           session={{
             title: interrogationConfig?.title || "Interrogation",
@@ -5071,7 +5130,7 @@ export default function BondedAscentApp() {
       )}
 
       {activeOverlay === "interrogation" && interrogationPhase === "active" && interrogationConfig && (
-        <div className="overlay-enter fixed inset-0 z-[80]">
+        <div data-request-id={interrogationSessionId || undefined} tabIndex={-1} className="overlay-enter fixed inset-0 z-[80]">
         <InterrogationMode
           session={{
             id: interrogationSessionId || "manual",
@@ -5136,7 +5195,7 @@ export default function BondedAscentApp() {
       )}
 
       {activeOverlay === "interrogation" && interrogationPhase === "grading" && (
-        <div className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
+        <div data-request-id={interrogationSessionId || undefined} tabIndex={-1} className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
         <InterrogationGrading
           session={{
             title: interrogationConfig?.title || "Interrogation",
@@ -5185,7 +5244,7 @@ export default function BondedAscentApp() {
       )}
 
       {activeOverlay === "interrogation" && interrogationPhase === "results" && (
-        <div className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
+        <div data-request-id={interrogationSessionId || undefined} tabIndex={-1} className="overlay-enter fixed inset-0 z-[80] bg-black/90 flex items-center justify-center p-4">
         <InterrogationResults
           session={{
             title: interrogationConfig?.title || "Interrogation",

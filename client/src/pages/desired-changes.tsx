@@ -236,6 +236,8 @@ export default function DesiredChangesPage() {
           <div
             key={change.id}
             data-testid={`card-change-${change.id}`}
+            data-request-id={change.id}
+            tabIndex={-1}
             className={`bg-slate-900 border border-slate-800 rounded-lg p-4 ${change.status === 'dismissed' ? 'opacity-60' : ''}`}
           >
             <div className="flex items-start justify-between gap-3">

@@ -273,6 +273,8 @@ export default function ProtocolLockboxPage() {
               <div
                 className={`bg-slate-900 border rounded-lg p-4 ${borderClass}`}
                 data-testid={`card-order-${order.id}`}
+                data-request-id={order.id}
+                tabIndex={-1}
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">

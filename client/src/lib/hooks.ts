@@ -549,6 +549,18 @@ export function useNotifications() {
   return useQuery<Notification[]>({ queryKey: ["/api/notifications"] });
 }
 
+export interface PartnerRequestFeed {
+  incoming: Notification[];
+  sent: Notification[];
+}
+
+export function usePartnerRequests() {
+  return useQuery<PartnerRequestFeed>({
+    queryKey: ["/api/requests"],
+    queryFn: getQueryFn({ on401: "throw" }),
+  });
+}
+
 export function useDismissNotification() {
   const qc = useQueryClient();
   return useMutation({
@@ -557,6 +569,7 @@ export function useDismissNotification() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["/api/notifications"] });
+      qc.invalidateQueries({ queryKey: ["/api/requests"] });
     },
   });
 }
@@ -569,6 +582,7 @@ export function useMarkNotificationRead() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["/api/notifications"] });
+      qc.invalidateQueries({ queryKey: ["/api/requests"] });
     },
   });
 }

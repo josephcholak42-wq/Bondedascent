@@ -172,6 +172,8 @@ export default function CountdownEventsPage() {
               key={event.id}
               className={`bg-slate-900 border rounded-lg p-4 ${isPassed ? 'border-slate-800 opacity-60' : 'border-slate-800'}`}
               data-testid={`card-event-${event.id}`}
+              data-request-id={event.id}
+              tabIndex={-1}
             >
               <div className="flex items-start justify-between mb-2">
                 <div>

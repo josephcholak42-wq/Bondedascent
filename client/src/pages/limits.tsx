@@ -257,6 +257,8 @@ export default function LimitsPage() {
                   <div
                     key={limit.id}
                     data-testid={`card-limit-${limit.id}`}
+                    data-request-id={limit.id}
+                    tabIndex={-1}
                     className="bg-slate-900 border border-slate-800 rounded-lg p-4 flex items-start justify-between gap-3"
                   >
                     <div className="flex-1">

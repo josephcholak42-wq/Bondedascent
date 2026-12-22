@@ -7,6 +7,9 @@ export interface NotificationCenterItem {
   type: string;
   read: boolean;
   createdAt: string | Date | null;
+  targetPath?: string | null;
+  resource?: string | null;
+  resourceId?: string | null;
 }
 
 interface NotificationCenterProps {
@@ -14,6 +17,7 @@ interface NotificationCenterProps {
   onMarkRead: (id: string) => void;
   onDismiss: (id: string) => void;
   onOpenFeed: () => void;
+  onOpenNotification: (notification: NotificationCenterItem) => void;
 }
 
 function getTimeLabel(createdAt: string | Date | null) {
@@ -38,6 +42,7 @@ export function NotificationCenter({
   onMarkRead,
   onDismiss,
   onOpenFeed,
+  onOpenNotification,
 }: NotificationCenterProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -114,7 +119,7 @@ export function NotificationCenter({
               }}
               data-testid="notification-open-feed"
             >
-              Open The Vow
+              Open Requests
               <ChevronRight size={13} />
             </button>
           </div>
@@ -143,7 +148,7 @@ export function NotificationCenter({
                         onClick={() => {
                           if (!notification.read) onMarkRead(notification.id);
                           setOpen(false);
-                          onOpenFeed();
+                          onOpenNotification(notification);
                         }}
                       >
                         <span className="flex items-center gap-2">
@@ -182,7 +187,7 @@ export function NotificationCenter({
             <div className="border-t border-white/[0.07] px-4 py-2.5">
               <p className="flex items-center gap-1.5 text-[10px] text-slate-500">
                 <Check size={11} className="text-emerald-400" />
-                Open an item to mark it viewed and see it in The Vow.
+                Open an item to go straight to its request or response.
               </p>
             </div>
           )}

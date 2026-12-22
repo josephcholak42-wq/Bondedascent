@@ -116,6 +116,8 @@ export default function ConflictsPage() {
           <div
             key={conflict.id}
             data-testid={`card-conflict-${conflict.id}`}
+            data-request-id={conflict.id}
+            tabIndex={-1}
             className="bg-slate-900 border border-slate-800 rounded-lg p-4"
           >
             <div className="flex items-start justify-between gap-3">

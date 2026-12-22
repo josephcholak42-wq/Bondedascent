@@ -47,6 +47,8 @@ export default function SecretsPage() {
     <div
       key={secret.id}
       data-testid={`card-secret-${secret.id}`}
+      data-request-id={secret.id}
+      tabIndex={-1}
       className="bg-slate-900 border border-slate-800 rounded-lg p-4"
     >
       <div className="flex items-start justify-between gap-3">

@@ -240,6 +240,8 @@ export default function RitualsPage() {
           <div
             key={ritual.id}
             data-testid={`card-ritual-${ritual.id}`}
+            data-request-id={ritual.id}
+            tabIndex={-1}
             className={`bg-slate-900 border rounded-lg p-4 ${ritual.active ? 'border-red-600/30' : 'border-slate-800 opacity-60'}`}
           >
             <div className="flex items-start justify-between gap-3">

@@ -5,6 +5,8 @@ export interface LiveNotification {
   text?: string;
   type?: string;
   resource?: string;
+  resourceId?: string;
+  targetPath?: string | null;
 }
 
 const notificationQueryKeys: Record<string, string[]> = {
@@ -126,6 +128,7 @@ export function useSSE(
 
       es.addEventListener("notification", (event) => {
         qc.invalidateQueries({ queryKey: ["/api/notifications"] });
+        qc.invalidateQueries({ queryKey: ["/api/requests"] });
         qc.invalidateQueries({ queryKey: ["/api/dashboard-init"] });
         for (const queryKey of sharedNotificationQueryKeys) {
           qc.invalidateQueries({ queryKey: [queryKey] });
