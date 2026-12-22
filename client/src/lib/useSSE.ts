@@ -12,6 +12,8 @@ const notificationQueryKeys: Record<string, string[]> = {
   dares: ["/api/dares"],
   rewards: ["/api/rewards"],
   punishments: ["/api/punishments"],
+  journal: ["/api/journal", "/api/journal/shared"],
+  pair: ["/api/pair/partner", "/api/pair/partner/stats"],
   rituals: ["/api/rituals", "/api/partner/rituals"],
   "standing-orders": ["/api/standing-orders", "/api/partner/standing-orders"],
   "permission-requests": ["/api/permission-requests"],
@@ -34,7 +36,26 @@ const notificationQueryKeys: Record<string, string[]> = {
   confessions: ["/api/confessions"],
   "intensity-sessions": ["/api/intensity-sessions"],
   checkins: ["/api/checkins"],
+  simulation: ["/api/simulation/active"],
+  whispers: ["/api/whispers", "/api/whispers/unread"],
+  tribunals: ["/api/tribunals", "/api/tribunals/current"],
+  media: ["/api/media/locked"],
+  lockdown: ["/api/partner/lockdown"],
+  streaks: ["/api/streaks", "/api/streaks/flames"],
+  "live-sessions": ["/api/play-sessions/active-live", "/api/play-sessions"],
+  contracts: ["/api/contracts"],
+  "scene-scripts": ["/api/scene-scripts"],
+  aftercare: ["/api/aftercare"],
+  "sensation-spins": ["/api/sensation-spins"],
+  stickers: ["/api/stickers", "/api/sticker-board"],
 };
+
+const sharedNotificationQueryKeys = [
+  "/api/activity",
+  "/api/partner/activity",
+  "/api/user/stats",
+  "/api/pair/partner/stats",
+];
 
 export function useSSE(
   enabled: boolean = true,
@@ -106,6 +127,9 @@ export function useSSE(
       es.addEventListener("notification", (event) => {
         qc.invalidateQueries({ queryKey: ["/api/notifications"] });
         qc.invalidateQueries({ queryKey: ["/api/dashboard-init"] });
+        for (const queryKey of sharedNotificationQueryKeys) {
+          qc.invalidateQueries({ queryKey: [queryKey] });
+        }
         try {
           const notification = JSON.parse((event as MessageEvent<string>).data) as LiveNotification;
           for (const queryKey of notificationQueryKeys[notification.resource ?? ""] ?? []) {

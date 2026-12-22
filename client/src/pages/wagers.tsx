@@ -45,6 +45,7 @@ export default function WagersPage() {
       title: title.trim(),
       description: description.trim() || undefined,
       stakes: stakes.trim() || undefined,
+      partnerId: user?.partnerId || undefined,
     });
     setTitle('');
     setDescription('');
@@ -57,6 +58,7 @@ export default function WagersPage() {
       title: wager.name,
       description: `Category: ${wager.category}`,
       stakes: wager.stakes,
+      partnerId: user?.partnerId || undefined,
     });
   };
 

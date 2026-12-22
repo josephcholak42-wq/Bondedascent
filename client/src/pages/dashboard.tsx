@@ -314,6 +314,9 @@ const LIVE_NOTIFICATION_TITLES: Record<string, string> = {
   confessions: "Confession received",
   "intensity-sessions": "Intensity session started",
   checkins: "Check-in update",
+  contracts: "Contract update",
+  "scene-scripts": "Shared scene updated",
+  aftercare: "Aftercare update",
 };
 
 export default function BondedAscentApp() {
@@ -1050,9 +1053,9 @@ export default function BondedAscentApp() {
         break;
       case "journal": createJournalMutation.mutate({ content: data.text || data.content, mood: data.mood }); break;
       case "checkin": createCheckInMutation.mutate({ mood: data.mood || 5, obedience: data.obedience || 5, notes: data.text || data.notes || "" }); break;
-      case "wager": createWagerMutation.mutate({ title: data.text || data.title, stakes: data.stakes, description: [data.description, data.deadline ? `Deadline: ${data.deadline}` : ""].filter(Boolean).join(" | ") || undefined }); break;
+      case "wager": createWagerMutation.mutate({ title: data.text || data.title, stakes: data.stakes, partnerId: user?.partnerId || undefined, description: [data.description, data.deadline ? `Deadline: ${data.deadline}` : ""].filter(Boolean).join(" | ") || undefined }); break;
       case "devotion": createDevotionMutation.mutate({ content: data.text || data.description || data.title }); break;
-      case "secret": createSecretMutation.mutate({ title: data.title || "Secret", content: data.text || data.content }); break;
+      case "secret": createSecretMutation.mutate({ title: data.title || "Secret", content: data.text || data.content, forUserId: user?.partnerId || undefined }); break;
       case "limit": createLimitMutation.mutate({ name: data.text || data.name || data.title, level: data.level || data.limitType || "soft", description: data.description }); break;
       case "conflict": createConflictMutation.mutate({ title: data.text || data.title, description: data.description }); break;
       case "desired_change": createDesiredChangeMutation.mutate({ title: data.text || data.title, description: data.description, category: data.priority || data.category || "behavior" }); break;
