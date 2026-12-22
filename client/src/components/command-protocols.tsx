@@ -1182,7 +1182,7 @@ export function CommandProtocols({
   const compliancePct = totalProtocols > 0 ? Math.round((completedProtocols / totalProtocols) * 100) : 0;
 
   return (
-    <div className="space-y-4" data-testid="command-protocols">
+    <div className="space-y-4 cp-intimate" data-testid="command-protocols">
       <style>{`
         @keyframes longpress-fill {
           from { width: 0%; }
@@ -1191,7 +1191,7 @@ export function CommandProtocols({
       `}</style>
 
       <section
-        className="relative isolate overflow-hidden rounded-2xl border border-[#FF2A3C]/45 bg-gradient-to-br from-[#211014] via-[#171114] to-[#09090B] shadow-[0_20px_56px_rgba(255,42,60,0.14)] ring-1 ring-[#FF2A3C]/15"
+        className="cp-hero relative isolate overflow-hidden rounded-2xl border border-[#FF2A3C]/45 bg-gradient-to-br from-[#211014] via-[#171114] to-[#09090B] shadow-[0_20px_56px_rgba(255,42,60,0.14)] ring-1 ring-[#FF2A3C]/15"
         data-testid="command-creator-primary"
       >
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FF2A3C] via-[#FF6B57] to-[#FF2A3C]" />
@@ -1204,15 +1204,15 @@ export function CommandProtocols({
             <div className="min-w-0 pt-0.5">
               <div className="command-creator-label mb-2 inline-flex items-center gap-2 rounded-full border border-[#FF6B57]/40 bg-[#FF2A3C]/10 px-2.5 py-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#FF6B57] sm:text-[10px]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#FF2A3C]" />
-                Primary action
+                A practice, held in trust
               </div>
               <h2 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl">
-                {role === "dom" ? "Issue a new directive" : "Add to your shared protocol"}
+                {role === "dom" ? "Offer a new intention" : "Choose a shared practice"}
               </h2>
               <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-zinc-300">
                 {role === "dom"
-                  ? "Assign a task, ritual, standing order, or more."
-                  : "Add a task, check-in, journal entry, or request."}
+                  ? "A task, ritual, standing order, or something of your own."
+                  : "Bring a request, reflection, or small ritual into your shared rhythm."}
               </p>
             </div>
           </div>
@@ -1233,7 +1233,7 @@ export function CommandProtocols({
         </div>
       </section>
 
-      <div className="rounded-xl border border-white/[0.08] bg-[#111113] overflow-hidden">
+      <div className="cp-center rounded-xl border border-white/[0.08] bg-[#111113] overflow-hidden">
         <div className="p-4 sm:p-5 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -1242,10 +1242,10 @@ export function CommandProtocols({
               </div>
               <div>
                 <h2 className="text-base font-semibold text-white leading-tight">
-                  Command Center
+                  Our shared rhythm
                 </h2>
                 <p className="text-xs text-zinc-500">
-                  {role === "dom" ? "Total Authority" : "Standing Orders"} · {allItems.length} active
+                  {role === "dom" ? "Intentions in your care" : "A place for what matters"} · {allItems.length} active
                 </p>
               </div>
             </div>
