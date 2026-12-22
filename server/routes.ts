@@ -2322,6 +2322,27 @@ export async function registerRoutes(
   // --- MEDIA UPLOADS ---
   app.use("/uploads", express.static(uploadsDir));
 
+  app.patch("/api/profile/username", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    const username = typeof req.body?.username === "string" ? req.body.username.trim() : "";
+    if (username.length < 3 || username.length > 32) {
+      return res.status(400).json({ message: "Name must be between 3 and 32 characters." });
+    }
+    if (username === user.username) return res.json({ username: user.username });
+
+    try {
+      const updated = await storage.updateUserUsername(user.id, username);
+      if (!updated) return res.status(404).json({ message: "Profile not found." });
+      await storage.logActivity(user.id, "profile_name_updated", "Updated profile name", user.role);
+      return res.json({ username: updated.username });
+    } catch (error: any) {
+      if (error?.code === "23505") {
+        return res.status(409).json({ message: "That name is already in use." });
+      }
+      throw error;
+    }
+  });
+
   app.patch("/api/profile-type", requireAuth, async (req, res) => {
     const user = req.user as User;
     const { profileType } = req.body;

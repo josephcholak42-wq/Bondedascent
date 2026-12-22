@@ -77,6 +77,7 @@ export interface IStorage {
   updateUserLevel(userId: string, level: number): Promise<User | undefined>;
   updateUserRole(userId: string, role: string): Promise<User | undefined>;
   updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined>;
+  updateUserUsername(userId: string, username: string): Promise<User | undefined>;
 
   getTasks(userId: string): Promise<Task[]>;
   createTask(task: InsertTask): Promise<Task>;
@@ -1383,6 +1384,11 @@ export class DatabaseStorage implements IStorage {
 
   async updateUserProfilePic(userId: string, profilePic: string): Promise<User | undefined> {
     const [user] = await this.db.update(users).set({ profilePic }).where(eq(users.id, userId)).returning();
+    return user;
+  }
+
+  async updateUserUsername(userId: string, username: string): Promise<User | undefined> {
+    const [user] = await this.db.update(users).set({ username }).where(eq(users.id, userId)).returning();
     return user;
   }
 

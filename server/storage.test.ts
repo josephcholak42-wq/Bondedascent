@@ -517,6 +517,10 @@ describe("DatabaseStorage core CRUD queries", () => {
       assert.equal((await txStorage.getUser(dom.id))?.username, dom.username);
       assert.equal((await txStorage.getUserByUsername(sub.username))?.id, sub.id);
 
+      const renamedSub = await txStorage.updateUserUsername(sub.id, `${sub.username}_renamed`);
+      assert.equal(renamedSub?.username, `${sub.username}_renamed`);
+      assert.equal((await txStorage.getUserByUsername(`${sub.username}_renamed`))?.id, sub.id);
+
       const updatedXp = await txStorage.updateUserXp(sub.id, 150);
       assert.equal(updatedXp?.xp, 150);
       assert.equal((await txStorage.updateUserLevel(sub.id, 3))?.level, 3);

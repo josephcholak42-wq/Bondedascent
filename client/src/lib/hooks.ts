@@ -111,6 +111,22 @@ export function useUpdateProfileType() {
   });
 }
 
+export function useUpdateUsername() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (username: string) => {
+      const res = await apiRequest("PATCH", "/api/profile/username", { username });
+      return res.json() as Promise<{ username: string }>;
+    },
+    onSuccess: (data) => {
+      qc.setQueryData<SafeUser | null>(["/api/auth/me"], (current) =>
+        current ? { ...current, username: data.username } : current
+      );
+      qc.invalidateQueries({ queryKey: ["/api/pair/partner"] });
+    },
+  });
+}
+
 export function useLogout() {
   const qc = useQueryClient();
   const clerk = useClerk();

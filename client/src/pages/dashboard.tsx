@@ -75,6 +75,8 @@ import {
   Ban,
   Search,
   Check,
+  Pencil,
+  CheckCircle2,
   XCircle,
   Loader2,
   Plus,
@@ -216,6 +218,7 @@ import {
   useNotificationPreferences,
   useUpdateNotificationPreferences,
   useUpdateProfileType,
+  useUpdateUsername,
 } from "@/lib/hooks";
 import {
   PREBUILT_PUNISHMENTS,
@@ -575,6 +578,7 @@ export default function BondedAscentApp() {
   const deleteMediaMutation = useDeleteMedia();
   const uploadProfilePicMutation = useUploadProfilePic();
   const updateProfileTypeMutation = useUpdateProfileType();
+  const updateUsernameMutation = useUpdateUsername();
   const createRitualMutation = useCreateRitual();
   const createStandingOrderMutation = useCreateStandingOrder();
   const createWagerMutation = useCreateWager();
@@ -599,10 +603,16 @@ export default function BondedAscentApp() {
   const { data: contractsList = [] } = useContracts();
   const { data: devotionFlames = [] } = useDevotionFlames();
   const profilePicInputRef = useRef<HTMLInputElement>(null);
+  const [isEditingUsername, setIsEditingUsername] = useState(false);
+  const [usernameDraft, setUsernameDraft] = useState(user?.username ?? "");
   const [stickerMessage, setStickerMessage] = useState("");
   const [mediaFile, setMediaFile] = useState<File | null>(null);
   const [mediaEntityType, setMediaEntityType] = useState("");
   const [mediaEntityId, setMediaEntityId] = useState("");
+
+  useEffect(() => {
+    if (!isEditingUsername) setUsernameDraft(user?.username ?? "");
+  }, [user?.username, isEditingUsername]);
 
   const userRole = (user?.role || "sub") as "sub" | "dom";
   const xp = stats?.xp ?? 0;
@@ -1217,7 +1227,7 @@ export default function BondedAscentApp() {
 
     if (activeView === "profile") {
       return (
-        <div className="space-y-8 animate-in slide-in-from-right duration-500">
+        <div className="mx-auto max-w-3xl space-y-5 animate-in slide-in-from-right duration-500">
           <input
             ref={profilePicInputRef}
             type="file"
@@ -1230,336 +1240,273 @@ export default function BondedAscentApp() {
               e.target.value = "";
             }}
           />
-          <div className="text-center pt-4">
-            <div
-              className="w-24 h-24 mx-auto rounded-full p-1 border-2 mb-4 bg-black relative group cursor-pointer"
-              data-testid="profile-pic-container"
-              style={{
-                borderColor:
-                  userRole === "dom"
-                    ? "rgba(220,38,38,0.6)"
-                    : "rgba(180,30,30,0.6)",
-                boxShadow: `0 0 20px var(--role-glow)`,
-              }}
-              onClick={() => profilePicInputRef.current?.click()}
-            >
-              <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center overflow-hidden">
-                {user?.profilePic ? (
-                  <img
-                    src={user.profilePic}
-                    alt={user.username}
-                    className="w-full h-full object-cover"
-                    data-testid="img-profile-pic"
-                  />
-                ) : (
-                  <User data-icon-tone="neutral"
-                    size={40}
-                    className={
-                      userRole === "dom" ? "text-red-500" : "text-red-400"
-                    }
-                  />
-                )}
-              </div>
-              <div className="absolute inset-0 rounded-full bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-                <Camera data-icon-tone="neutral" size={24} className="text-white" />
-              </div>
-              {uploadProfilePicMutation.isPending && (
-                <div className="absolute inset-0 rounded-full bg-black/70 flex items-center justify-center">
-                  <Loader2 data-icon-tone="neutral" size={24} className="text-red-400 animate-spin" />
-                </div>
-              )}
-            </div>
-            <h2
-              data-testid="text-username"
-              className="text-3xl font-black text-white uppercase tracking-tighter"
-            >
-              {user?.username}
-            </h2>
-            <div className="flex flex-col items-center gap-2 mt-2">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-2 bg-black/40 w-fit px-4 py-1.5 rounded-full border border-white/10">
-                  <div className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_5px_rgba(180,30,30,0.5)]" />
-                  <span className="text-xs font-bold text-red-500 uppercase">
-                    Connected
+          <section className="rounded-3xl border border-slate-700/70 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 p-5 sm:p-7">
+            <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left">
+              <button
+                type="button"
+                className="group relative h-24 w-24 shrink-0 rounded-full border border-slate-600 bg-slate-950 p-1 transition-colors hover:border-sky-400/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                aria-label="Change profile photo"
+                data-testid="profile-pic-container"
+                onClick={() => profilePicInputRef.current?.click()}
+              >
+                <span className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-slate-800">
+                  {user?.profilePic ? (
+                    <img src={user.profilePic} alt={user.username} className="h-full w-full object-cover" data-testid="img-profile-pic" />
+                  ) : (
+                    <User data-icon-tone="neutral" size={34} className="text-slate-300" />
+                  )}
+                </span>
+                <span className="absolute inset-1 flex items-center justify-center rounded-full bg-slate-950/75 text-slate-100 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                  {uploadProfilePicMutation.isPending ? <Loader2 size={20} className="animate-spin" /> : <Camera size={20} />}
+                </span>
+              </button>
+              <div className="min-w-0 flex-1">
+                <div className="mb-2 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-xs font-semibold text-sky-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
+                    {partner ? "Bond connected" : "Private profile"}
+                  </span>
+                  <span className="rounded-full border border-violet-400/25 bg-violet-400/10 px-3 py-1 text-xs font-semibold text-violet-300">
+                    {userRole === "dom" ? "Dom" : "Sub"}
                   </span>
                 </div>
-                <span
-                  className={`px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest border ${
-                    userRole === "dom"
-                      ? "bg-red-900/40 text-red-400 border-red-500/50 shadow-[0_0_10px_rgba(220,38,38,0.3)]"
-                      : "bg-red-950/40 text-red-300 border-red-500/50 shadow-[0_0_10px_rgba(180,30,30,0.3)]"
-                  }`}
-                >
-                  {userRole === "dom" ? "DOM" : "SUB"}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 mt-1">
-                {(userRole === "dom" ? ["Master", "Sub"] : ["Sub", "Mistress"]).map((pt) => (
-                  <button
-                    key={pt}
-                    data-testid={`button-profile-type-${pt.toLowerCase()}`}
-                    onClick={() => updateProfileTypeMutation.mutate(pt)}
-                    className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border transition-all cursor-pointer ${
-                      (user?.profileType || (userRole === "dom" ? "Master" : "Sub")) === pt
-                        ? "bg-[#FFB800]/12 text-[#FFB800] border-[#FFB800]/40 shadow-[0_0_8px_rgba(255,184,0,0.18)]"
-                        : "bg-black/30 text-slate-500 border-slate-700/50 hover:border-slate-500/50 hover:text-slate-400"
-                    }`}
+                {isEditingUsername ? (
+                  <form
+                    className="mx-auto flex max-w-md flex-col gap-2 sm:mx-0 sm:flex-row"
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const nextUsername = usernameDraft.trim();
+                      if (!nextUsername || nextUsername === user?.username || updateUsernameMutation.isPending) return;
+                      updateUsernameMutation.mutate(nextUsername, {
+                        onSuccess: () => setIsEditingUsername(false),
+                      });
+                    }}
                   >
-                    {pt}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="p-6 rounded-2xl flex items-center justify-between shadow-lg"
-            style={{
-              background: `linear-gradient(to right, var(--role-accent-bg), black)`,
-              border: `1px solid var(--role-accent-border)`,
-            }}
-          >
-            <div className="flex items-center gap-5">
-              <div
-                className="p-3 rounded-full"
-                style={{
-                  backgroundColor: "var(--role-accent-bg)",
-                  boxShadow: `0 0 15px var(--role-glow)`,
-                }}
-              >
-                <ShieldAlert data-icon-tone="crimson" size={24} className="text-red-500" />
-              </div>
-              <div>
-                <div className="font-bold text-red-500 text-lg uppercase tracking-wide">
-                  Crisis Mode
-                </div>
-                <div className="text-xs text-red-400/50 font-mono">
-                  Pause all tasks & XP
-                </div>
-              </div>
-            </div>
-            <button
-              data-testid="button-crisis-toggle"
-              onClick={() => setIsCrisisMode(!isCrisisMode)}
-              className={`w-14 h-8 rounded-full p-1 transition-colors duration-300 shadow-inner cursor-pointer ${isCrisisMode ? "bg-red-600 shadow-[0_0_10px_red]" : "bg-slate-900 border border-slate-700"}`}
-            >
-              <div
-                className={`w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-300 ${isCrisisMode ? "translate-x-6" : "translate-x-0"}`}
-              />
-            </button>
-          </div>
-
-          <PushNotificationToggle />
-
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-              Partner Bond
-            </h3>
-            {partner ? (
-              <div className="bg-gradient-to-r from-red-950/30 to-black border border-red-900/30 p-5 rounded-2xl">
-                <div className="flex items-center gap-4 mb-3">
-                  <div className="w-12 h-12 rounded-full bg-red-900/30 border border-red-500/30 flex items-center justify-center overflow-hidden shadow-[0_0_10px_rgba(180,30,30,0.3)]" data-testid="partner-profile-pic">
-                    {partner.profilePic ? (
-                      <img src={partner.profilePic} alt={partner.username} className="w-full h-full object-cover" />
-                    ) : (
-                      <Heart data-icon-tone="communication" size={20} className="text-red-400" />
-                    )}
+                    <label className="sr-only" htmlFor="profile-username">Username</label>
+                    <input
+                      id="profile-username"
+                      data-testid="input-profile-username"
+                      value={usernameDraft}
+                      onChange={(event) => setUsernameDraft(event.target.value)}
+                      autoFocus
+                      maxLength={32}
+                      className="min-w-0 flex-1 rounded-xl border border-slate-600 bg-slate-950 px-3 py-2 text-base text-slate-100 outline-none placeholder:text-slate-500 focus:border-sky-400"
+                    />
+                    <div className="flex justify-center gap-2 sm:justify-start">
+                      <Button type="submit" size="sm" disabled={!usernameDraft.trim() || updateUsernameMutation.isPending} className="bg-emerald-800 text-slate-50 hover:bg-emerald-700">
+                        {updateUsernameMutation.isPending ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />}
+                        <span className="ml-1">{updateUsernameMutation.isPending ? "Saving" : "Save"}</span>
+                      </Button>
+                      <Button type="button" size="sm" variant="outline" disabled={updateUsernameMutation.isPending} onClick={() => { setUsernameDraft(user?.username ?? ""); setIsEditingUsername(false); }}>
+                        Cancel
+                      </Button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="flex items-center justify-center gap-2 sm:justify-start">
+                    <h2 data-testid="text-username" className="break-all font-display text-3xl font-semibold tracking-wide text-slate-50">{user?.username}</h2>
+                    <button
+                      type="button"
+                      aria-label="Edit username"
+                      data-testid="button-edit-username"
+                      onClick={() => setIsEditingUsername(true)}
+                      className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                    >
+                      <Pencil size={16} />
+                    </button>
                   </div>
-                  <div>
-                    <div className="font-bold text-white uppercase tracking-wider text-sm">
-                      {partner.username}
-                    </div>
-                    <div className="text-[10px] text-red-400/60 font-mono uppercase">
-                      {partner.role} — Level {partner.level}
-                    </div>
+                )}
+                {updateUsernameMutation.isError && (
+                  <p role="alert" className="mt-2 text-sm text-rose-300">{updateUsernameMutation.error instanceof Error ? updateUsernameMutation.error.message : "Username could not be saved. Try again."}</p>
+                )}
+                {uploadProfilePicMutation.isError && (
+                  <p role="alert" className="mt-2 text-sm text-rose-300">Photo upload failed. Choose another image and try again.</p>
+                )}
+                {uploadProfilePicMutation.isSuccess && <p className="mt-2 text-sm text-emerald-300">Profile photo updated.</p>}
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                  <span className="mr-1 text-xs text-slate-400">Profile identity</span>
+                  {(userRole === "dom" ? ["Master", "Sub"] : ["Sub", "Mistress"]).map((pt) => (
+                    <button
+                      key={pt}
+                      data-testid={`button-profile-type-${pt.toLowerCase()}`}
+                      disabled={updateProfileTypeMutation.isPending}
+                      onClick={() => updateProfileTypeMutation.mutate(pt)}
+                      className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50 ${
+                        (user?.profileType || (userRole === "dom" ? "Master" : "Sub")) === pt
+                          ? "border-violet-300/40 bg-violet-300/15 text-violet-200"
+                          : "border-slate-700 bg-slate-950/60 text-slate-400 hover:border-slate-500 hover:text-slate-200"
+                      }`}
+                    >
+                      {pt}
+                    </button>
+                  ))}
+                  {updateProfileTypeMutation.isError && <span role="alert" className="w-full text-sm text-rose-300">Profile type could not be updated.</span>}
+                </div>
+              </div>
+            </div>
+            <button type="button" onClick={() => profilePicInputRef.current?.click()} className="mt-4 w-full text-center text-xs text-slate-400 transition-colors hover:text-sky-300 sm:w-auto sm:pl-28">
+              {uploadProfilePicMutation.isPending ? "Uploading photo…" : "Change profile photo"}
+            </button>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="px-1 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Your bond</h3>
+            {partner ? (
+              <div className="flex flex-col gap-4 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] p-4 sm:flex-row sm:items-center">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-sky-300/25 bg-slate-900" data-testid="partner-profile-pic">
+                    {partner.profilePic ? <img src={partner.profilePic} alt={partner.username} className="h-full w-full object-cover" /> : <Heart data-icon-tone="communication" size={19} className="text-rose-300" />}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold text-slate-100">{partner.username}</div>
+                    <div className="mt-0.5 text-xs text-slate-400">{partner.role} · Level {partner.level}</div>
                   </div>
                 </div>
                 <Button
                   data-testid="button-unlink"
                   variant="outline"
                   size="sm"
-                  className="w-full border-red-900/50 text-red-400 hover:bg-red-950/50 mt-2"
-                  onClick={async () => {
-                    await unlinkPartnerMutation.mutateAsync();
-                  }}
+                  className="border-rose-400/25 text-rose-200 hover:bg-rose-400/10"
+                  onClick={async () => { await unlinkPartnerMutation.mutateAsync(); }}
                   disabled={unlinkPartnerMutation.isPending}
                 >
-                  {unlinkPartnerMutation.isPending ? (
-                    <Loader2 data-icon-tone="neutral" className="animate-spin" size={14} />
-                  ) : (
-                    "Dissolve Bond"
-                  )}
+                  {unlinkPartnerMutation.isPending ? <Loader2 className="mr-2 animate-spin" size={14} /> : null}
+                  {unlinkPartnerMutation.isPending ? "Disconnecting" : "Dissolve bond"}
                 </Button>
               </div>
             ) : (
-              <ProfileItem
-                icon={<Anchor data-icon-tone="bronze" size={20} />}
-                label="Connect to Partner"
-                onClick={() => openModal("pair")}
-              />
+              <ProfileItem icon={<Anchor data-icon-tone="bronze" size={20} />} label="Connect to Partner" onClick={() => openModal("pair")} />
             )}
-          </div>
+            {unlinkPartnerMutation.isError && <p role="alert" className="px-1 text-sm text-rose-300">The bond could not be disconnected. Please try again.</p>}
+          </section>
 
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-              Quick Access
-            </h3>
-            <FeatureDrawer title="Stats Overview" icon={<Zap data-icon-tone="ember" size={14} className="text-red-400" />} defaultOpen>
+          <div className="space-y-2">
+            <FeatureDrawer title="Progress & keepsakes" icon={<Zap data-icon-tone="ember" size={15} className="text-amber-300" />}>
               <div className="grid grid-cols-4 gap-2">
-                <div className="bg-gradient-to-b from-red-950/40 to-transparent border border-red-800/25 rounded-xl p-2.5 text-center">
-                  <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Standing</div>
-                  <div className="text-sm font-black text-red-400 tabular-nums leading-tight">{user?.xp ?? 0}</div>
-                  <div className="text-[8px] text-slate-600 mt-0.5">Rank {user?.level ?? 1}</div>
+                <div className="rounded-xl border border-emerald-300/15 bg-emerald-300/[0.06] p-3 text-center">
+                  <div className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-slate-400">Standing</div>
+                  <div className="text-lg font-semibold tabular-nums text-emerald-200">{user?.xp ?? 0}</div>
+                  <div className="mt-1 text-[10px] text-slate-500">Level {user?.level ?? 1}</div>
                 </div>
-                <div className="bg-gradient-to-b from-red-950/30 to-transparent border border-red-900/25 rounded-xl p-2.5 text-center">
-                  <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Marks</div>
-                  <div className="text-sm font-black text-red-300 tabular-nums leading-tight">{(stats as any)?.badges ?? 0}</div>
-                  <div className="text-[8px] text-slate-600 mt-0.5">branded</div>
+                <div className="rounded-xl border border-amber-300/15 bg-amber-300/[0.06] p-3 text-center">
+                  <div className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-slate-400">Marks</div>
+                  <div className="text-lg font-semibold tabular-nums text-amber-200">{(stats as any)?.badges ?? 0}</div>
+                  <div className="mt-1 text-[10px] text-slate-500">earned</div>
                 </div>
-                <div className="bg-gradient-to-b from-red-950/25 to-transparent border border-red-900/20 rounded-xl p-2.5 text-center">
-                  <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Timers</div>
-                  <div className="text-sm font-black text-red-400/80 tabular-nums leading-tight">{demandTimers?.length ?? 0}</div>
-                  <div className="text-[8px] text-slate-600 mt-0.5">active</div>
+                <div className="rounded-xl border border-amber-300/15 bg-amber-300/[0.05] p-3 text-center">
+                  <div className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-slate-400">Timers</div>
+                  <div className="text-lg font-semibold tabular-nums text-amber-100">{demandTimers?.length ?? 0}</div>
+                  <div className="mt-1 text-[10px] text-slate-500">active</div>
                 </div>
-                <div className="bg-gradient-to-b from-red-950/35 to-transparent border border-red-800/20 rounded-xl p-2.5 text-center">
-                  <div className="text-[8px] font-bold text-slate-500 uppercase tracking-widest mb-0.5">Control</div>
-                  <div className="text-sm font-black text-red-300/90 tabular-nums leading-tight">{(stats as any)?.complianceRate ?? 0}%</div>
-                  <div className="text-[8px] text-slate-600 mt-0.5">held</div>
+                <div className="rounded-xl border border-violet-300/15 bg-violet-300/[0.06] p-3 text-center">
+                  <div className="mb-1 text-[9px] font-semibold uppercase tracking-widest text-slate-400">Steadiness</div>
+                  <div className="text-lg font-semibold tabular-nums text-violet-200">{(stats as any)?.complianceRate ?? 0}%</div>
+                  <div className="mt-1 text-[10px] text-slate-500">kept</div>
+                </div>
+              </div>
+              <div className="mt-3">
+                <FeatureDrawer title="Devotion Flames" icon={<Flame data-icon-tone="ember" size={14} className="text-orange-300" />}>
+              <DevotionFlames flames={devotionFlames} />
+                </FeatureDrawer>
+                <div className="mt-2">
+                  <FeatureDrawer title="Marks & messages" icon={<Heart data-icon-tone="communication" size={14} className="text-rose-300" />}>
+                    <StickerBoard
+                      stickers={stickersList}
+                      isDom={userRole === "dom"}
+                      partnerName={partner?.username}
+                      userId={userRole === "dom" ? partner?.id : user?.id}
+                      onSendSticker={(stickerType, message) => {
+                        if (partner) sendStickerMutation.mutate({ recipientId: partner.id, stickerType, message });
+                      }}
+                      isSending={sendStickerMutation.isPending}
+                      achievements={achievementsList}
+                      ratings={ratingsList as any}
+                      limits={limitsList}
+                      contracts={contractsList}
+                      desiredChanges={desiredChanges}
+                      permissionRequests={permissionRequests}
+                    />
+                  </FeatureDrawer>
                 </div>
               </div>
             </FeatureDrawer>
 
-            <FeatureDrawer title="Devotion Flames" icon={<Flame data-icon-tone="ember" size={14} className="text-orange-400" />} defaultOpen>
-              <DevotionFlames flames={devotionFlames} />
-            </FeatureDrawer>
-
-            <StickerBoard
-              stickers={stickersList}
-              isDom={userRole === "dom"}
-              partnerName={partner?.username}
-              userId={userRole === "dom" ? partner?.id : user?.id}
-              onSendSticker={(stickerType, message) => {
-                if (partner) sendStickerMutation.mutate({ recipientId: partner.id, stickerType, message });
-              }}
-              isSending={sendStickerMutation.isPending}
-              achievements={achievementsList}
-              ratings={ratingsList as any}
-              limits={limitsList}
-              contracts={contractsList}
-              desiredChanges={desiredChanges}
-              permissionRequests={permissionRequests}
-            />
-          </div>
-
-          {userRole === "dom" && (
-            <div className="space-y-3">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-                Control Panel
-              </h3>
-              <FeatureDrawer title="Access Control" icon={<Sliders data-icon-tone="neutral" size={14} className="text-red-400" />}>
-                <div className="space-y-2">
-                  {[
-                    { key: "dares", label: "Dares", icon: Dices },
-                    { key: "journal", label: "Journal", icon: BookOpen },
-                    { key: "rewards", label: "Rewards", icon: Gift },
-                    { key: "stickers", label: "Stickers", icon: Sparkles },
-                    { key: "wagers", label: "Wagers", icon: Dices },
-                    { key: "secrets", label: "Secrets", icon: Eye },
-                    { key: "ratings", label: "Ratings", icon: Star },
-                    { key: "media_upload", label: "Media Upload", icon: Camera },
-                    { key: "role_switch", label: "Role Switching", icon: RefreshCw },
-                  ].map((feature) => {
-                    const FeatureIcon = feature.icon;
-                    const setting = featureSettingsList?.find((s: any) => s.featureKey === feature.key);
-                    const isEnabled = setting ? setting.enabled : true;
-                    return (
-                      <div key={feature.key} data-testid={`settings-feature-${feature.key}`}
-                        className="flex items-center justify-between p-2.5 bg-slate-900/40 border border-white/5 rounded-xl">
-                        <div className="flex items-center gap-2.5">
-                          <FeatureIcon size={13} className="text-slate-400" />
-                          <span className="text-[11px] font-bold text-white">{feature.label}</span>
-                        </div>
-                        <Switch checked={isEnabled} onCheckedChange={(checked) => toggleFeatureMutation.mutate({ featureKey: feature.key, enabled: checked })} />
-                      </div>
-                    );
-                  })}
-                </div>
-              </FeatureDrawer>
-
-              <FeatureDrawer title="Crisis Override" icon={<ShieldAlert data-icon-tone="crimson" size={14} className="text-red-500" />}>
-                <div className="flex items-center justify-between p-3 bg-gradient-to-r from-red-950/30 to-slate-950 border border-red-900/30 rounded-xl">
+            <FeatureDrawer title="Preferences & safety" icon={<Shield data-icon-tone="security" size={15} className="text-slate-300" />}>
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-rose-300/15 bg-rose-300/[0.06] p-4">
                   <div className="flex items-center gap-3">
-                    <ShieldAlert data-icon-tone="crimson" size={20} className="text-red-500" />
+                    <ShieldAlert data-icon-tone="crimson" size={20} className="text-rose-300" />
                     <div>
-                      <div className="text-[11px] font-bold text-white uppercase tracking-wider">Force Crisis</div>
-                      <div className="text-[9px] text-slate-500">Halt all operations</div>
+                      <div className="font-medium text-slate-100">Crisis mode</div>
+                      <div className="mt-0.5 text-xs text-slate-400">Pause tasks and XP when you need space.</div>
                     </div>
                   </div>
-                  <button data-testid="settings-crisis-toggle"
+                  <button
+                    data-testid="button-crisis-toggle"
+                    role="switch"
+                    aria-checked={isCrisisMode}
+                    aria-label="Toggle crisis mode"
                     onClick={() => setIsCrisisMode(!isCrisisMode)}
-                    className={`w-12 h-7 rounded-full p-0.5 transition-colors duration-300 cursor-pointer ${isCrisisMode ? "bg-red-600 shadow-[0_0_10px_red]" : "bg-slate-800 border border-slate-700"}`}>
-                    <div className={`w-6 h-6 bg-white rounded-full shadow-md transform transition-transform duration-300 ${isCrisisMode ? "translate-x-5" : "translate-x-0"}`} />
+                    className={`relative h-7 w-12 shrink-0 rounded-full p-1 transition-colors ${isCrisisMode ? "bg-rose-700" : "border border-slate-600 bg-slate-800"}`}
+                  >
+                    <span className={`block h-5 w-5 rounded-full bg-slate-100 shadow transition-transform ${isCrisisMode ? "translate-x-5" : "translate-x-0"}`} />
                   </button>
                 </div>
-              </FeatureDrawer>
-            </div>
-          )}
+                <PushNotificationToggle />
+                <div className="space-y-3">
+                  <h4 className="text-xs font-semibold uppercase tracking-widest text-slate-400">Notification preferences</h4>
+                  <NotificationPreferencesPanel />
+                </div>
+                {userRole === "dom" && (
+                  <FeatureDrawer title="Partner access" icon={<Sliders data-icon-tone="neutral" size={14} className="text-violet-300" />}>
+                    <div className="space-y-2">
+                      {[
+                        { key: "dares", label: "Dares", icon: Dices },
+                        { key: "journal", label: "Journal", icon: BookOpen },
+                        { key: "rewards", label: "Rewards", icon: Gift },
+                        { key: "stickers", label: "Stickers", icon: Sparkles },
+                        { key: "wagers", label: "Wagers", icon: Dices },
+                        { key: "secrets", label: "Secrets", icon: Eye },
+                        { key: "ratings", label: "Ratings", icon: Star },
+                        { key: "media_upload", label: "Media Upload", icon: Camera },
+                        { key: "role_switch", label: "Role Switching", icon: RefreshCw },
+                      ].map((feature) => {
+                        const FeatureIcon = feature.icon;
+                        const setting = featureSettingsList?.find((s: any) => s.featureKey === feature.key);
+                        const isEnabled = setting ? setting.enabled : true;
+                        return (
+                          <div key={feature.key} data-testid={`settings-feature-${feature.key}`} className="flex items-center justify-between rounded-xl border border-slate-700/70 bg-slate-950/40 p-3">
+                            <div className="flex items-center gap-2.5">
+                              <FeatureIcon size={14} className="text-slate-400" />
+                              <span className="text-sm text-slate-200">{feature.label}</span>
+                            </div>
+                            <Switch checked={isEnabled} onCheckedChange={(checked) => toggleFeatureMutation.mutate({ featureKey: feature.key, enabled: checked })} />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </FeatureDrawer>
+                )}
+              </div>
+            </FeatureDrawer>
 
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-              Progression
-            </h3>
-            <ProfileItem
-              icon={<Crown data-icon-tone="gold" size={20} />}
-              label="Ascension Path"
-              onClick={() => navigateView("ascension-path")}
-            />
-          </div>
+            <FeatureDrawer title="Your tools" icon={<Settings data-icon-tone="neutral" size={15} className="text-violet-300" />}>
+              <div className="space-y-2">
+                <ProfileItem icon={<Crown data-icon-tone="gold" size={20} />} label="Ascension Path" onClick={() => navigateView("ascension-path")} />
+                <ProfileItem icon={<Zap data-icon-tone="ember" size={20} />} label="Punishments & Rewards" onClick={() => navigateView("punishments")} />
+                <ProfileItem icon={<PracticeSigil kind="rewards" size={28} />} label="Rewards Arsenal" onClick={() => navigateView("reward-arsenal")} />
+                <ProfileItem icon={<Siren data-icon-tone="ember" size={20} />} label="Punishment Arsenal" onClick={() => navigateView("punishment-chest")} />
+              </div>
+            </FeatureDrawer>
 
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-              Dynamic Management
-            </h3>
-            <ProfileItem
-              icon={<Zap data-icon-tone="ember" size={20} />}
-              label="Punishments & Rewards"
-              onClick={() => navigateView("punishments")}
-            />
-            <ProfileItem
-              icon={<PracticeSigil kind="rewards" size={28} />}
-              label="Rewards Arsenal"
-              onClick={() => navigateView("reward-arsenal")}
-            />
-            <ProfileItem
-              icon={<Siren data-icon-tone="ember" size={20} />}
-              label="Punishment Arsenal"
-              onClick={() => navigateView("punishment-chest")}
-            />
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-              Notification Preferences
-            </h3>
-            <NotificationPreferencesPanel />
-          </div>
-
-          <div className="space-y-3 pb-8">
-            <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest pl-2">
-              Account
-            </h3>
-            {(user?.originalRole === "dom" || roleSwitchEnabled) && (
-              <ProfileItem
-                icon={<RefreshCw data-icon-tone="neutral" size={20} />}
-                label={`Switch to ${userRole === "sub" ? "Dom" : "Sub"} View`}
-                onClick={handleSwitchRole}
-              />
-            )}
-            <ProfileItem
-              icon={<LogOut data-icon-tone="neutral" size={20} />}
-              label="Log Out"
-              onClick={handleLogout}
-            />
+            <FeatureDrawer title="Account" icon={<User data-icon-tone="neutral" size={15} className="text-slate-300" />}>
+              <div className="space-y-2">
+                {(user?.originalRole === "dom" || roleSwitchEnabled) && (
+                  <ProfileItem icon={<RefreshCw data-icon-tone="neutral" size={20} />} label={`Switch to ${userRole === "sub" ? "Dom" : "Sub"} View`} onClick={handleSwitchRole} />
+                )}
+                <ProfileItem icon={<LogOut data-icon-tone="neutral" size={20} />} label="Log Out" onClick={handleLogout} />
+              </div>
+            </FeatureDrawer>
           </div>
         </div>
       );
