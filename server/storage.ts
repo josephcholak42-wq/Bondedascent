@@ -2,7 +2,7 @@ import { eq, desc, and, or, inArray, isNull, isNotNull } from "drizzle-orm";
 import { db as defaultDb, type DbExecutor } from "./db";
 import {
   users, pairPracticeFocus, tasks, checkIns, dares, rewards, punishments,
-  journalEntries, notifications, activityLog, pairCodes,
+  journalEntries, notifications, voidItems, activityLog, pairCodes,
   rituals, limits, secrets, wagers, ratings, countdownEvents,
   standingOrders, permissionRequests, devotions, conflicts,
   desiredChanges, achievements, playSessions, pushSubscriptions,
@@ -13,7 +13,8 @@ import {
   sceneScripts, scriptSteps, interrogationSessions, interrogationQuestions,
   aftercareItems, streaks, apiKeys,
    type User, type InsertUser, type PairPracticeFocusRow, type PracticeFocusKind, type Task, type InsertTask,
-  type CheckIn, type InsertCheckIn, type Reward, type InsertReward,
+   type CheckIn, type InsertCheckIn, type Reward, type InsertReward,
+   type VoidItem, type InsertVoidItem,
   type Punishment, type InsertPunishment, type JournalEntry,
   type InsertJournal, type Notification, type InsertNotification,
   type ActivityLogEntry, type Dare, type PairCode,
@@ -78,6 +79,12 @@ export interface IStorage {
   updateUserRole(userId: string, role: string): Promise<User | undefined>;
   updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined>;
   updateUserUsername(userId: string, username: string): Promise<User | undefined>;
+  updateVoidState(userId: string, active: boolean): Promise<User | undefined>;
+  getVoidItems(subId: string): Promise<VoidItem[]>;
+  createVoidItem(item: InsertVoidItem): Promise<VoidItem>;
+  getVoidItemById(id: string): Promise<VoidItem | undefined>;
+  updateVoidItem(id: string, subId: string, data: Partial<VoidItem>): Promise<VoidItem | undefined>;
+  clearVoidItems(subId: string): Promise<void>;
 
   getTasks(userId: string): Promise<Task[]>;
   createTask(task: InsertTask): Promise<Task>;
@@ -1417,6 +1424,45 @@ export class DatabaseStorage implements IStorage {
   async updateUserUsername(userId: string, username: string): Promise<User | undefined> {
     const [user] = await this.db.update(users).set({ username }).where(eq(users.id, userId)).returning();
     return user;
+  }
+
+  async updateVoidState(userId: string, active: boolean): Promise<User | undefined> {
+    const [user] = await this.db.update(users)
+      .set({ voidActive: active, voidStartedAt: active ? new Date() : null })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async getVoidItems(subId: string): Promise<VoidItem[]> {
+    return this.db.select().from(voidItems)
+      .where(eq(voidItems.subId, subId))
+      .orderBy(desc(voidItems.createdAt))
+      .limit(100);
+  }
+
+  async createVoidItem(item: InsertVoidItem): Promise<VoidItem> {
+    const [created] = await this.db.insert(voidItems).values(item).returning();
+    return created;
+  }
+
+  async getVoidItemById(id: string): Promise<VoidItem | undefined> {
+    const [item] = await this.db.select().from(voidItems).where(eq(voidItems.id, id)).limit(1);
+    return item;
+  }
+
+  async updateVoidItem(id: string, subId: string, data: Partial<VoidItem>): Promise<VoidItem | undefined> {
+    const [updated] = await this.db.update(voidItems)
+      .set(data)
+      .where(and(eq(voidItems.id, id), eq(voidItems.subId, subId)))
+      .returning();
+    return updated;
+  }
+
+  async clearVoidItems(subId: string): Promise<void> {
+    await this.db.update(voidItems)
+      .set({ status: "cleared" })
+      .where(and(eq(voidItems.subId, subId), inArray(voidItems.status, ["active", "acknowledged", "completed"])));
   }
 
   async updateUserProfileType(userId: string, profileType: string): Promise<User | undefined> {

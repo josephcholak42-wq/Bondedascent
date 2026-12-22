@@ -98,6 +98,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { FeatureDrawer } from "@/components/feature-drawer";
+import { VoidActivationButton, VoidControlPanel } from "@/components/void-mode";
 import {
   useAuth,
   useLogout,
@@ -845,6 +846,7 @@ export default function BondedAscentApp() {
 
   const DomDashboard = () => (
     <div className="space-y-5 pb-16">
+      <VoidControlPanel />
       {activeView === "dashboard" && (
         <>
           <DynamicHomeOverview
@@ -2192,6 +2194,8 @@ export default function BondedAscentApp() {
                   window.setTimeout(() => window.dispatchEvent(new Event("request-focus")), 80);
                 }}
               />
+
+              <VoidActivationButton />
 
               <button
                 data-testid="button-safeword"

@@ -17,6 +17,109 @@ import { AsyncLocalStorage } from "node:async_hooks";
 
 const notificationActorContext = new AsyncLocalStorage<{ id: string; role: string; resourceId?: string }>();
 
+const voidFeatureTitles: Record<string, string> = {
+  tasks: "Task",
+  dares: "Dare",
+  rewards: "Reward",
+  punishments: "Punishment",
+  rituals: "Ritual",
+  "standing-orders": "Standing Order",
+  "permission-requests": "Permission Request",
+  "desired-changes": "Proposed Change",
+  "quick-commands": "Order",
+  "demand-timers": "Timed Request",
+  wagers: "Wager",
+  "play-sessions": "Play Session",
+  "obedience-trials": "Obedience Trial",
+  "sealed-orders": "Sealed Order",
+  "endurance-challenges": "Endurance Challenge",
+  interrogations: "Interrogation",
+  confessions: "Confession",
+  "intensity-sessions": "Intensity Session",
+  checkins: "Check-in",
+  contracts: "Contract",
+  "scene-scripts": "Scene Script",
+  aftercare: "Aftercare",
+  media: "Media",
+  whispers: "Whisper",
+  "live-sessions": "Live Session",
+};
+
+async function dispatchToVoid(
+  subId: string,
+  senderId: string,
+  sourceFeature: string,
+  referenceId: string | undefined,
+  notificationText: string,
+  notificationType: string,
+) {
+  const [sender, sub] = await Promise.all([storage.getUser(senderId), storage.getUser(subId)]);
+  if (!sender || sender.role !== "dom" || sender.partnerId !== subId || !sub?.voidActive) return;
+
+  const itemType = sourceFeature === "tasks" ? "task" : sourceFeature === "media" ? "media" : "feature_event";
+  const label = voidFeatureTitles[sourceFeature] || sourceFeature.replace(/[-_]/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+  let title = `${label} requested`;
+  let payload: Record<string, unknown> = {
+    notification: notificationText,
+    urgency: notificationType === "alert" ? "urgent" : "normal",
+  };
+
+  if (sourceFeature === "tasks" && referenceId) {
+    const task = (await storage.getTasks(subId)).find((candidate) => candidate.id === referenceId);
+    if (task) {
+      title = task.text;
+      payload = { ...payload, instructions: task.text, taskId: task.id };
+    }
+  } else if (sourceFeature === "obedience-trials" && referenceId) {
+    const trial = await storage.getObedienceTrialById(referenceId);
+    if (trial && trial.partnerId === subId) {
+      const steps = await storage.getTrialSteps(referenceId);
+      title = trial.status === "active" ? "Obedience Trial Started" : `${label}: ${trial.title}`;
+      payload = {
+        ...payload,
+        trialTitle: trial.title,
+        instructions: steps.map((step) => ({ id: step.id, instruction: step.instruction, status: step.status })),
+        durationSeconds: trial.timeLimitSeconds,
+        startedAt: trial.startedAt?.toISOString() ?? null,
+        trialStatus: trial.status,
+      };
+    }
+  }
+
+  const existing = referenceId
+    ? (await storage.getVoidItems(subId)).find((item) =>
+        item.senderId === senderId &&
+        item.sourceFeature === sourceFeature &&
+        item.referenceId === referenceId &&
+        item.status === "active")
+    : undefined;
+  const item = existing
+    ? await storage.updateVoidItem(existing.id, subId, {
+        itemType,
+        title,
+        content: notificationText,
+        payload,
+        actionRequired: true,
+        status: "active",
+      })
+    : await storage.createVoidItem({
+        subId,
+        senderId,
+        itemType,
+        sourceFeature,
+        referenceId: referenceId || null,
+        title,
+        content: notificationText,
+        payload,
+        actionRequired: true,
+        status: "active",
+      });
+  if (!item) return;
+  const update = { item, active: true, startedAt: sub.voidStartedAt };
+  sendToUser(subId, "void-item", update);
+  sendToUser(senderId, "void-item", update);
+}
+
 const notificationRoutes: Record<string, string> = {
   tasks: "/playroom?view=command-center",
   dares: "/playroom?view=command-center",
@@ -125,6 +228,9 @@ async function notifyUser(userId: string, text: string, type: string = "info", c
   const title = type === "alert" ? "BondedAscent Alert" : "BondedAscent";
   sendPushToUser(userId, title, text, type, targetPath || "/").catch(() => {});
   sendToUser(userId, "notification", { text, type, resource, resourceId: targetResourceId, targetPath });
+  if (senderId && actor?.role === "dom" && resource) {
+    await dispatchToVoid(userId, senderId, resource, targetResourceId, text, type);
+  }
 }
 
 async function notifyPartner(user: User, text: string, type: string, resource: string, resourceId?: string) {
@@ -167,6 +273,196 @@ export async function registerRoutes(
   app.get("/api/sse", requireAuth, (req, res) => {
     const user = req.user as User;
     addSSEClient(user.id, res);
+  });
+
+  app.get("/api/void", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    const partner = await storage.getPartner(user.id);
+    const sub = user.voidActive ? user : user.role === "dom" ? partner : user;
+    const dom = sub?.id === user.id ? partner : user;
+    const items = sub ? await storage.getVoidItems(sub.id) : [];
+    res.json({
+      active: Boolean(sub?.voidActive),
+      startedAt: sub?.voidStartedAt ?? null,
+      subId: sub?.id ?? null,
+      subName: sub?.username ?? null,
+      domName: dom?.username ?? null,
+      items,
+    });
+  });
+
+  app.post("/api/void/activate", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    if (user.role !== "sub") return res.status(403).json({ message: "Only the Sub can enter the Void" });
+    const partner = await storage.getPartner(user.id);
+    if (!partner) return res.status(400).json({ message: "Link a partner before entering the Void" });
+    const sub = await storage.updateVoidState(user.id, true);
+    if (!sub) return res.status(404).json({ message: "Profile not found" });
+    const state = { active: true, startedAt: sub.voidStartedAt, subId: sub.id };
+    sendToUsers([sub.id, partner.id], "void-state", state);
+    await notifyUser(partner.id, `${user.username} entered the Void`, "info", user.role, "void", sub.id);
+    res.json(state);
+  });
+
+  app.post("/api/void/release", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    const partner = await storage.getPartner(user.id);
+    const sub = user.voidActive ? user : user.role === "dom" ? partner : user;
+    const dom = sub?.id === user.id ? partner : user;
+    if (!sub || !dom || !sub.voidActive) return res.status(409).json({ message: "No active Void session" });
+    if (user.id !== sub.id && user.role !== "dom") return res.status(403).json({ message: "Only the Dom can release the Sub" });
+    const released = await storage.updateVoidState(sub.id, false);
+    const state = { active: false, startedAt: null, subId: sub.id };
+    sendToUsers([sub.id, dom.id], "void-state", state);
+    await notifyUser(
+      dom.id,
+      user.id === sub.id ? `${user.username} used the safeword and left the Void` : `${user.username} released ${sub.username} from the Void`,
+      user.id === sub.id ? "alert" : "info",
+      user.role,
+      "void",
+      sub.id,
+    );
+    res.json({ ...state, released: Boolean(released) });
+  });
+
+  app.post("/api/void/items", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    if (user.role !== "dom") return res.status(403).json({ message: "Only the Dom can send items to the Void" });
+    const partner = await storage.getPartner(user.id);
+    if (!partner) return res.status(400).json({ message: "No partner linked" });
+    const sub = await storage.getUser(partner.id);
+    if (!sub?.voidActive) return res.status(409).json({ message: "The Sub is not in the Void" });
+
+    const title = typeof req.body?.title === "string" ? req.body.title.trim().slice(0, 160) : "";
+    const content = typeof req.body?.content === "string" ? req.body.content.trim().slice(0, 8000) : "";
+    const mediaUrl = typeof req.body?.mediaUrl === "string" ? req.body.mediaUrl.trim().slice(0, 2048) : "";
+    if (!title || (!content && !mediaUrl)) return res.status(400).json({ message: "Add a title and text or media" });
+    if (mediaUrl && !mediaUrl.startsWith("/uploads/") && !mediaUrl.startsWith("https://")) {
+      return res.status(400).json({ message: "Media must use an uploaded path or HTTPS URL" });
+    }
+
+    const item = await storage.createVoidItem({
+      subId: sub.id,
+      senderId: user.id,
+      itemType: mediaUrl ? "media" : "message",
+      sourceFeature: "manual",
+      referenceId: null,
+      title,
+      content,
+      payload: mediaUrl ? { mediaUrl, mediaType: req.body?.mediaType === "video" ? "video" : "image" } : {},
+      actionRequired: Boolean(req.body?.actionRequired),
+      status: "active",
+    });
+    const update = { item, active: true, startedAt: sub.voidStartedAt };
+    sendToUsers([sub.id, user.id], "void-item", update);
+    res.status(201).json(item);
+  });
+
+  app.post("/api/void/items/clear", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    if (user.role !== "dom") return res.status(403).json({ message: "Only the Dom can clear the Void screen" });
+    const partner = await storage.getPartner(user.id);
+    if (!partner) return res.status(400).json({ message: "No partner linked" });
+    await storage.clearVoidItems(partner.id);
+    const update = { subId: partner.id, cleared: true };
+    sendToUsers([partner.id, user.id], "void-cleared", update);
+    res.json({ cleared: true });
+  });
+
+  app.post("/api/void/items/:id/respond", requireAuth, async (req, res) => {
+    const user = req.user as User;
+    const item = await storage.getVoidItemById(req.params.id);
+    if (!item || item.subId !== user.id) return res.status(404).json({ message: "Void item not found" });
+    const partner = await storage.getPartner(user.id);
+    if (!partner || item.senderId !== partner.id) return res.status(403).json({ message: "This item is not from your partner" });
+    if (!user.voidActive) return res.status(409).json({ message: "The Void session has ended" });
+    const action = req.body?.action;
+    const response = typeof req.body?.response === "string" ? req.body.response.trim().slice(0, 1200) : "";
+
+    if (action === "complete" && item.sourceFeature === "tasks" && item.referenceId) {
+      const task = (await storage.getTasks(user.id)).find((candidate) =>
+        candidate.id === item.referenceId && candidate.assignedBy === item.senderId);
+      if (!task) return res.status(404).json({ message: "Assigned task not found" });
+      const completed = task.done ? task : await storage.updateTask(task.id, {
+        done: true,
+        completionNotes: response || "Completed in the Void",
+      });
+      if (!completed) return res.status(404).json({ message: "Task not found" });
+      if (!task.done) {
+        const freshUser = await storage.getUser(user.id);
+        if (freshUser) await storage.updateUserXp(user.id, Math.min((freshUser.xp || 0) + 5, 100 * (freshUser.level || 1)));
+        await storage.logActivity(user.id, "task_completed", task.text, user.role);
+        await storage.upsertStreak(user.id, "task_completion", new Date().toISOString().split("T")[0]);
+      }
+      await notifyUser(item.senderId, `${user.username} completed task: "${task.text}"`, "partner_activity", user.role, "tasks", task.id);
+      const updatedItem = await storage.updateVoidItem(item.id, user.id, { status: "completed", response: response || "Completed", respondedAt: new Date() });
+      const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+      sendToUsers([user.id, item.senderId], "void-item-status", update);
+      return res.json({ item: updatedItem, source: completed });
+    }
+
+    if (action === "complete_step" && item.sourceFeature === "obedience-trials" && item.referenceId) {
+      const trial = await storage.getObedienceTrialById(item.referenceId);
+      if (!trial || trial.partnerId !== user.id) return res.status(404).json({ message: "Trial not found" });
+      const stepId = typeof req.body?.stepId === "string" ? req.body.stepId : "";
+      const steps = await storage.getTrialSteps(trial.id);
+      const step = steps.find((candidate) => candidate.id === stepId);
+      if (!step) return res.status(404).json({ message: "Trial step not found" });
+      if (step.status !== "completed") await storage.updateTrialStep(step.id, { status: "completed", completedAt: new Date() });
+      const updatedSteps = await storage.getTrialSteps(trial.id);
+      const completedSteps = updatedSteps.filter((candidate) => candidate.status === "completed").length;
+      const allComplete = completedSteps >= trial.totalSteps;
+      const updatedTrial = await storage.updateObedienceTrial(trial.id, {
+        completedSteps,
+        ...(allComplete ? { status: "passed", score: 100, completedAt: new Date() } : {}),
+      });
+      if (!updatedTrial) return res.status(404).json({ message: "Trial not found" });
+      if (allComplete && trial.autoReward) {
+        await storage.createReward({ userId: user.id, name: trial.autoReward, unlockLevel: 1, createdAsRole: user.role });
+      }
+      await notifyUser(
+        item.senderId,
+        allComplete
+          ? `${user.username} completed the obedience trial "${trial.title}"`
+          : `${user.username} completed step ${completedSteps} of "${trial.title}"`,
+        "partner_activity",
+        user.role,
+        "obedience-trials",
+        trial.id,
+      );
+      const nextStatus = allComplete ? "completed" : "active";
+      const nextPayload = { ...item.payload, instructions: updatedSteps.map((candidate) => ({ id: candidate.id, instruction: candidate.instruction, status: candidate.status })) };
+      const updatedItem = await storage.updateVoidItem(item.id, user.id, {
+        status: nextStatus,
+        response: allComplete ? "Trial completed" : `Step ${completedSteps} completed`,
+        payload: nextPayload,
+        respondedAt: new Date(),
+      });
+      const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+      sendToUsers([user.id, item.senderId], "void-item-status", update);
+      return res.json({ item: updatedItem, source: updatedTrial });
+    }
+
+    if (action !== "acknowledge" && action !== "complete") {
+      return res.status(400).json({ message: "Unsupported Void response" });
+    }
+    const status = action === "complete" ? "completed" : "acknowledged";
+    const updatedItem = await storage.updateVoidItem(item.id, user.id, {
+      status,
+      response: response || (status === "completed" ? "Completed" : "Acknowledged"),
+      respondedAt: new Date(),
+    });
+    await notifyUser(
+      item.senderId,
+      `${user.username} ${status === "completed" ? "completed" : "acknowledged"}: ${item.title}`,
+      "partner_activity",
+      user.role,
+      item.sourceFeature,
+      item.referenceId || undefined,
+    );
+    const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+    sendToUsers([user.id, item.senderId], "void-item-status", update);
+    res.json({ item: updatedItem });
   });
 
   app.get("/api/dashboard-init", requireAuth, async (req, res) => {
@@ -2212,6 +2508,9 @@ export async function registerRoutes(
     if (completedAt !== undefined) data.completedAt = new Date(completedAt);
     const trial = await storage.updateObedienceTrial(req.params.id, data);
     if (!trial) return res.status(404).json({ message: "Trial not found" });
+    if (status === "active" && existing.status !== "active" && trial.partnerId) {
+      await notifyUser(user.id === trial.userId ? trial.partnerId : trial.userId, `Obedience Trial Started: "${trial.title}" · ${trial.timeLimitSeconds} seconds`, "partner_activity", user.role, "obedience-trials", trial.id);
+    }
     if (status === "passed") {
       if (trial.autoReward && trial.partnerId) {
         await storage.createReward({ userId: trial.partnerId, name: trial.autoReward, unlockLevel: 1, createdAsRole: user.role });

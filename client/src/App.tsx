@@ -42,6 +42,7 @@ import RequestsPage from "@/pages/requests";
 import { useAuth } from "@/lib/hooks";
 import { Loader2 } from "lucide-react";
 import ProfileLinkPage from "@/pages/profile-link";
+import { VoidModeGate } from "@/components/void-mode";
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -224,9 +225,10 @@ function RequestFocusHandler() {
 
 function Router() {
   return (
-    <>
-      <RequestFocusHandler />
-      <Switch>
+    <VoidModeGate>
+      <>
+        <RequestFocusHandler />
+        <Switch>
         <Route path="/" component={HomeRoute} />
         <Route path="/playroom" component={ProtectedDashboard} />
         <Route path="/sign-in/*?" component={SignInPage} />
@@ -263,8 +265,9 @@ function Router() {
         <Route path="/auth" component={AuthRoute} />
         <Route path="/reset-password" component={ResetPasswordPage} />
         <Route component={NotFound} />
-      </Switch>
-    </>
+        </Switch>
+      </>
+    </VoidModeGate>
   );
 }
 

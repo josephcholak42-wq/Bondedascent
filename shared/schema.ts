@@ -15,6 +15,8 @@ export const users = pgTable("users", {
   level: integer("level").notNull().default(1),
   partnerId: varchar("partner_id"),
   lockedDown: boolean("locked_down").notNull().default(false),
+  voidActive: boolean("void_active").notNull().default(false),
+  voidStartedAt: timestamp("void_started_at"),
   enforcementLevel: integer("enforcement_level").notNull().default(1),
   stickerBalance: integer("sticker_balance").notNull().default(0),
   profilePic: text("profile_pic"),
@@ -146,6 +148,23 @@ export const notifications = pgTable("notifications", {
   createdAsRole: text("created_as_role").notNull().default("sub"),
   createdAt: timestamp("created_at").defaultNow(),
 });
+
+export const voidItems = pgTable("void_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  subId: varchar("sub_id").notNull(),
+  senderId: varchar("sender_id").notNull(),
+  itemType: text("item_type").notNull().default("feature_event"),
+  sourceFeature: text("source_feature").notNull().default("manual"),
+  referenceId: varchar("reference_id"),
+  title: text("title").notNull(),
+  content: text("content").notNull().default(""),
+  payload: jsonb("payload").$type<Record<string, unknown>>().notNull().default({}),
+  actionRequired: boolean("action_required").notNull().default(false),
+  status: text("status").notNull().default("active"),
+  response: text("response"),
+  respondedAt: timestamp("responded_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (table) => [index("void_items_sub_created_idx").on(table.subId, table.createdAt)]);
 
 export const activityLog = pgTable("activity_log", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
@@ -408,6 +427,14 @@ export const insertNotificationSchema = createInsertSchema(notifications).pick({
   requestStatus: true,
   createdAsRole: true,
 });
+
+export const insertVoidItemSchema = createInsertSchema(voidItems).omit({
+  id: true,
+  createdAt: true,
+  respondedAt: true,
+});
+export type VoidItem = typeof voidItems.$inferSelect;
+export type InsertVoidItem = z.infer<typeof insertVoidItemSchema>;
 
 export const insertRitualSchema = createInsertSchema(rituals).pick({
   userId: true,

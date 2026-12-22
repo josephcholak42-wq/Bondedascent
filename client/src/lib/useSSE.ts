@@ -85,7 +85,17 @@ export function useSSE(
       es.onopen = () => {
         attempts = 0;
         qc.invalidateQueries({ queryKey: ["/api/practice-focus"] });
+        qc.invalidateQueries({ queryKey: ["/api/void"] });
       };
+
+      for (const eventName of ["void-state", "void-item", "void-item-status", "void-cleared"]) {
+        es.addEventListener(eventName, () => {
+          qc.invalidateQueries({ queryKey: ["/api/void"] });
+          qc.invalidateQueries({ queryKey: ["/api/obedience-trials"] });
+          qc.invalidateQueries({ queryKey: ["/api/tasks"] });
+          qc.invalidateQueries({ queryKey: ["/api/partner/tasks"] });
+        });
+      }
 
       es.addEventListener("live-session-started", () => {
         qc.invalidateQueries({ queryKey: ["/api/play-sessions/active-live"] });

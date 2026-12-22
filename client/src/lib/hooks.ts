@@ -72,6 +72,104 @@ export function useAuth() {
   });
 }
 
+export interface VoidItemRecord {
+  id: string;
+  subId: string;
+  senderId: string;
+  itemType: "message" | "media" | "feature_event" | "task";
+  sourceFeature: string;
+  referenceId: string | null;
+  title: string;
+  content: string;
+  payload: Record<string, unknown>;
+  actionRequired: boolean;
+  status: "active" | "acknowledged" | "completed" | "cleared";
+  response: string | null;
+  respondedAt: string | null;
+  createdAt: string;
+}
+
+export interface VoidSessionState {
+  active: boolean;
+  startedAt: string | null;
+  subId: string | null;
+  subName: string | null;
+  domName: string | null;
+  items: VoidItemRecord[];
+}
+
+export function useVoidSession(enabled = true) {
+  return useQuery<VoidSessionState>({
+    queryKey: ["/api/void"],
+    queryFn: getQueryFn({ on401: "throw" }),
+    enabled,
+    refetchInterval: 15000,
+  });
+}
+
+function useVoidMutation<TVariables>(path: string, method: "POST" = "POST") {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (variables: TVariables) => {
+      const res = await apiRequest(method, path, variables);
+      return res.json();
+    },
+    onSuccess: (result: any) => {
+      qc.setQueryData<VoidSessionState>(["/api/void"], (current) => current ? { ...current, ...result } : result);
+      qc.invalidateQueries({ queryKey: ["/api/void"] });
+      qc.invalidateQueries({ queryKey: ["/api/auth/me"] });
+      qc.invalidateQueries({ queryKey: ["/api/obedience-trials"] });
+      qc.invalidateQueries({ queryKey: ["/api/tasks"] });
+      qc.invalidateQueries({ queryKey: ["/api/partner/tasks"] });
+      qc.invalidateQueries({ queryKey: ["/api/notifications"] });
+    },
+  });
+}
+
+export function useEnterVoid() {
+  return useVoidMutation<Record<string, never>>("/api/void/activate");
+}
+
+export function useReleaseVoid() {
+  return useVoidMutation<Record<string, never>>("/api/void/release");
+}
+
+export function useSendVoidItem() {
+  return useVoidMutation<{
+    title: string;
+    content?: string;
+    mediaUrl?: string;
+    mediaType?: "image" | "video";
+    actionRequired?: boolean;
+  }>("/api/void/items");
+}
+
+export function useClearVoidItems() {
+  return useVoidMutation<Record<string, never>>("/api/void/items/clear");
+}
+
+export function useRespondToVoidItem() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, ...data }: {
+    id: string;
+    action: "acknowledge" | "complete" | "complete_step";
+    response?: string;
+    stepId?: string;
+    }) => {
+      const res = await apiRequest("POST", `/api/void/items/${id}/respond`, data);
+      return res.json();
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["/api/void"] });
+      qc.invalidateQueries({ queryKey: ["/api/obedience-trials"] });
+      qc.invalidateQueries({ queryKey: ["/api/tasks"] });
+      qc.invalidateQueries({ queryKey: ["/api/partner/tasks"] });
+      qc.invalidateQueries({ queryKey: ["/api/notifications"] });
+    },
+  });
+}
+
 export interface PairPracticeFocusState {
   paired: boolean;
   focus: PracticeFocusKind | null;
