@@ -1,1 +1,2 @@
 - [Clerk account linking](clerk-account-linking.md) — preserve existing app profiles and relationships by requiring a one-time old-credential verification after Clerk sign-in.
+- [Primary relationship loop](primary-relationship-loop.md) — prioritize Dom requests reaching the Sub clearly and enabling a direct response.
