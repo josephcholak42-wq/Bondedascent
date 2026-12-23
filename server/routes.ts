@@ -52,6 +52,7 @@ async function dispatchToVoid(
   referenceId: string | undefined,
   notificationText: string,
   notificationType: string,
+  details?: { title?: string; content?: string; payload?: Record<string, unknown>; actionRequired?: boolean },
 ) {
   const [sender, sub] = await Promise.all([storage.getUser(senderId), storage.getUser(subId)]);
   if (!sender || sender.role !== "dom" || sender.partnerId !== subId || !sub?.voidActive) return;
@@ -66,10 +67,9 @@ async function dispatchToVoid(
 
   if (sourceFeature === "tasks" && referenceId) {
     const task = (await storage.getTasks(subId)).find((candidate) => candidate.id === referenceId);
-    if (task) {
-      title = task.text;
-      payload = { ...payload, instructions: task.text, taskId: task.id };
-    }
+    if (!task) return;
+    title = task.text;
+    payload = { ...payload, instructions: task.text, taskId: task.id };
   } else if (sourceFeature === "obedience-trials" && referenceId) {
     const trial = await storage.getObedienceTrialById(referenceId);
     if (trial && trial.partnerId === subId) {
@@ -84,7 +84,63 @@ async function dispatchToVoid(
         trialStatus: trial.status,
       };
     }
+  } else if (sourceFeature === "rituals" && referenceId) {
+    const ritual = (await storage.getRituals(subId)).find((candidate) => candidate.id === referenceId);
+    if (ritual) {
+      title = ritual.title;
+      payload = { ...payload, instructions: ritual.description || "", frequency: ritual.frequency, timeOfDay: ritual.timeOfDay };
+    }
+  } else if (sourceFeature === "standing-orders" && referenceId) {
+    const order = (await storage.getStandingOrders(subId)).find((candidate) => candidate.id === referenceId);
+    if (order) {
+      title = order.title;
+      payload = { ...payload, instructions: order.description || "", priority: order.priority };
+    }
+  } else if (sourceFeature === "demand-timers" && referenceId) {
+    const timer = (await storage.getDemandTimers(subId)).find((candidate) => candidate.id === referenceId && candidate.fromUserId === senderId);
+    if (timer) {
+      title = timer.message;
+      payload = {
+        ...payload,
+        instructions: timer.message,
+        durationSeconds: timer.durationSeconds,
+        startedAt: timer.createdAt?.toISOString() ?? null,
+        expiresAt: timer.expiresAt.toISOString(),
+      };
+    }
+  } else if (sourceFeature === "quick-commands" && referenceId) {
+    const command = (await storage.getQuickCommands(subId)).find((candidate) => candidate.id === referenceId && candidate.fromUserId === senderId);
+    if (command) {
+      title = command.message;
+      payload = { ...payload, instructions: command.message };
+    }
+  } else if (sourceFeature === "interrogations" && referenceId) {
+    const session = await storage.getInterrogationSessionById(referenceId);
+    if (session && session.subjectId === subId) {
+      const questions = await storage.getInterrogationQuestions(referenceId);
+      title = session.title;
+      payload = {
+        ...payload,
+        instructions: questions.map((question) => ({ id: question.id, instruction: question.question, status: "pending" })),
+        durationSeconds: session.timeLimitPerQuestion * Math.max(questions.length, 1),
+        startedAt: session.startedAt?.toISOString() ?? null,
+      };
+    }
+  } else if (sourceFeature === "live-sessions" && referenceId) {
+    const liveSession = await storage.getPlaySessionById(referenceId);
+    if (liveSession) {
+      title = liveSession.title || "Live Session";
+      payload = {
+        ...payload,
+        instructions: liveSession.currentInstruction || notificationText,
+        phase: liveSession.currentPhase,
+        intensity: liveSession.currentIntensity,
+      };
+    }
   }
+  if (details?.title) title = details.title;
+  if (details?.payload) payload = { ...payload, ...details.payload };
+  const content = details?.content ?? notificationText;
 
   const existing = referenceId
     ? (await storage.getVoidItems(subId)).find((item) =>
@@ -97,9 +153,9 @@ async function dispatchToVoid(
     ? await storage.updateVoidItem(existing.id, subId, {
         itemType,
         title,
-        content: notificationText,
+        content,
         payload,
-        actionRequired: true,
+        actionRequired: details?.actionRequired ?? true,
         status: "active",
       })
     : await storage.createVoidItem({
@@ -109,9 +165,9 @@ async function dispatchToVoid(
         sourceFeature,
         referenceId: referenceId || null,
         title,
-        content: notificationText,
+        content,
         payload,
-        actionRequired: true,
+        actionRequired: details?.actionRequired ?? true,
         status: "active",
       });
   if (!item) return;
@@ -161,6 +217,7 @@ const notificationRoutes: Record<string, string> = {
   accusations: "/playroom?view=command-center",
   "sensation-spins": "/sensation-roulette",
   pair: "/",
+  void: "/playroom?view=dashboard",
 };
 
 function getNotificationTargetPath(resource?: string, resourceId?: string) {
@@ -350,7 +407,7 @@ export async function registerRoutes(
       title,
       content,
       payload: mediaUrl ? { mediaUrl, mediaType: req.body?.mediaType === "video" ? "video" : "image" } : {},
-      actionRequired: Boolean(req.body?.actionRequired),
+      actionRequired: req.body?.actionRequired === true,
       status: "active",
     });
     const update = { item, active: true, startedAt: sub.voidStartedAt };
@@ -376,8 +433,62 @@ export async function registerRoutes(
     const partner = await storage.getPartner(user.id);
     if (!partner || item.senderId !== partner.id) return res.status(403).json({ message: "This item is not from your partner" });
     if (!user.voidActive) return res.status(409).json({ message: "The Void session has ended" });
+    if (item.status !== "active" || !item.actionRequired) {
+      return res.status(409).json({ message: "This Void item is no longer awaiting a response" });
+    }
     const action = req.body?.action;
-    const response = typeof req.body?.response === "string" ? req.body.response.trim().slice(0, 1200) : "";
+    const rawResponse = typeof req.body?.response === "string" ? req.body.response.trim().slice(0, 20000) : "";
+    const response = rawResponse.slice(0, 1200);
+
+    if (action === "complete" && item.sourceFeature === "interrogations" && item.referenceId) {
+      const session = await storage.getInterrogationSessionById(item.referenceId);
+      if (!session || session.subjectId !== user.id) return res.status(404).json({ message: "Interrogation not found" });
+      let answers: Record<string, string>;
+      try {
+        const parsed = JSON.parse(rawResponse);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Invalid answers");
+        answers = parsed;
+      } catch {
+        return res.status(400).json({ message: "Submit an answer for every question" });
+      }
+      const questions = await storage.getInterrogationQuestions(session.id);
+      if (!questions.length || questions.some((question) => typeof answers[question.id] !== "string" || !answers[question.id].trim())) {
+        return res.status(400).json({ message: "Submit an answer for every question" });
+      }
+      for (const question of questions) {
+        await storage.updateInterrogationQuestion(question.id, { actualAnswer: answers[question.id].trim().slice(0, 4000) });
+      }
+      const updatedSession = await storage.updateInterrogationSession(session.id, { status: "answered" });
+      await notifyUser(item.senderId, `Interrogation "${session.title}" answers submitted — ready for grading`, "alert", user.role, "interrogations", session.id);
+      const updatedItem = await storage.updateVoidItem(item.id, user.id, {
+        status: "completed",
+        response: "Answers submitted",
+        respondedAt: new Date(),
+      });
+      const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+      sendToUsers([user.id, item.senderId], "void-item-status", update);
+      return res.json({ item: updatedItem, source: updatedSession });
+    }
+
+    if (action === "complete" && item.sourceFeature === "rituals" && item.referenceId) {
+      const ritual = (await storage.getRituals(user.id)).find((candidate) =>
+        candidate.id === item.referenceId && candidate.assignedBy === item.senderId);
+      if (!ritual) return res.status(404).json({ message: "Assigned ritual not found" });
+      const today = new Date().toISOString().split("T")[0];
+      const completion = await storage.recordRitualCompletion({
+        ritualId: ritual.id,
+        userId: user.id,
+        withinGracePeriod: true,
+        date: today,
+      });
+      await storage.upsertStreak(user.id, "ritual_completion", today);
+      await storage.logActivity(user.id, "ritual_complete", `Completed ritual: ${ritual.title}`, user.role);
+      await notifyUser(item.senderId, `${user.username} completed ritual "${ritual.title}"`, "partner_activity", user.role, "rituals", ritual.id);
+      const updatedItem = await storage.updateVoidItem(item.id, user.id, { status: "completed", response: response || "Completed", respondedAt: new Date() });
+      const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+      sendToUsers([user.id, item.senderId], "void-item-status", update);
+      return res.json({ item: updatedItem, source: completion });
+    }
 
     if (action === "complete" && item.sourceFeature === "tasks" && item.referenceId) {
       const task = (await storage.getTasks(user.id)).find((candidate) =>
@@ -403,7 +514,7 @@ export async function registerRoutes(
 
     if (action === "complete_step" && item.sourceFeature === "obedience-trials" && item.referenceId) {
       const trial = await storage.getObedienceTrialById(item.referenceId);
-      if (!trial || trial.partnerId !== user.id) return res.status(404).json({ message: "Trial not found" });
+      if (!trial || trial.partnerId !== user.id || trial.userId !== item.senderId) return res.status(404).json({ message: "Trial not found" });
       const stepId = typeof req.body?.stepId === "string" ? req.body.stepId : "";
       const steps = await storage.getTrialSteps(trial.id);
       const step = steps.find((candidate) => candidate.id === stepId);
@@ -441,6 +552,30 @@ export async function registerRoutes(
       const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
       sendToUsers([user.id, item.senderId], "void-item-status", update);
       return res.json({ item: updatedItem, source: updatedTrial });
+    }
+
+    if (action === "acknowledge" && item.sourceFeature === "demand-timers" && item.referenceId) {
+      const timer = (await storage.getDemandTimers(user.id)).find((candidate) =>
+        candidate.id === item.referenceId && candidate.fromUserId === item.senderId);
+      if (!timer) return res.status(404).json({ message: "Timed request not found" });
+      const updatedTimer = timer.responded ? timer : await storage.respondDemandTimer(timer.id);
+      await notifyUser(item.senderId, `${user.username} responded to the timed request "${timer.message}"`, "partner_activity", user.role, "demand-timers", timer.id);
+      const updatedItem = await storage.updateVoidItem(item.id, user.id, { status: "acknowledged", response: response || "Responded", respondedAt: new Date() });
+      const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+      sendToUsers([user.id, item.senderId], "void-item-status", update);
+      return res.json({ item: updatedItem, source: updatedTimer });
+    }
+
+    if (action === "acknowledge" && item.sourceFeature === "quick-commands" && item.referenceId) {
+      const command = (await storage.getQuickCommands(user.id)).find((candidate) =>
+        candidate.id === item.referenceId && candidate.fromUserId === item.senderId);
+      if (!command) return res.status(404).json({ message: "Order not found" });
+      const updatedCommand = command.acknowledged ? command : await storage.acknowledgeQuickCommand(command.id);
+      await notifyUser(item.senderId, `${user.username} acknowledged the order "${command.message}"`, "partner_activity", user.role, "quick-commands", command.id);
+      const updatedItem = await storage.updateVoidItem(item.id, user.id, { status: "acknowledged", response: response || "Acknowledged", respondedAt: new Date() });
+      const update = { item: updatedItem, active: true, startedAt: user.voidStartedAt };
+      sendToUsers([user.id, item.senderId], "void-item-status", update);
+      return res.json({ item: updatedItem, source: updatedCommand });
     }
 
     if (action !== "acknowledge" && action !== "complete") {
@@ -3696,6 +3831,16 @@ export async function registerRoutes(
         await notifyUser(partner.id, "The Live Session has ended.", "live_session_ended", undefined, "live-sessions", session.id);
         sendToUser(partner.id, "live-session-ended", { sessionId: req.params.id });
       } else {
+        if (user.role === "dom" && (currentInstruction !== undefined || currentIntensity !== undefined || currentPhase !== undefined)) {
+          await notifyUser(
+            partner.id,
+            `Live Session update${session.currentInstruction ? `: ${session.currentInstruction}` : ""}${session.currentPhase ? ` · ${session.currentPhase}` : ""}`,
+            "partner_activity",
+            user.role,
+            "live-sessions",
+            session.id,
+          );
+        }
         sendToUser(partner.id, "live-session-updated", { sessionId: req.params.id, ...data });
       }
     }
@@ -3746,7 +3891,27 @@ export async function registerRoutes(
 
     const partner = await storage.getPartner(user.id);
     if (partner) {
-      await notifyUser(partner.id, `Auto-Dom Level ${level} has been activated (${mode} mode)`, "simulation", user.role, "simulation");
+      await notifyUser(partner.id, `Auto-Dom Level ${level} has been activated (${mode} mode)`, "simulation", user.role, "simulation", sim.id);
+      const subLane = summary.userB.sub || summary.userA.sub;
+      if (subLane) {
+        const summaryText = Object.entries(subLane)
+          .filter(([, count]) => typeof count === "number" && count > 0)
+          .map(([feature, count]) => `${count} ${feature.replace(/([A-Z])/g, " $1").toLowerCase()}`)
+          .join(" · ");
+        await dispatchToVoid(
+          partner.id,
+          user.id,
+          "simulation",
+          sim.id,
+          `Auto-Dom Level ${level} is active (${mode} mode)`,
+          "info",
+          { title: "Auto-Dom Simulation Started", content: summaryText || `Level ${level} is now active.`, payload: { summary: subLane } },
+        );
+        const generatedTasks = (await storage.getTasks(partner.id)).filter((task) => task.simulationId === sim.id);
+        for (const task of generatedTasks) {
+          await dispatchToVoid(partner.id, user.id, "tasks", task.id, `Auto-Dom request: ${task.text}`, "info");
+        }
+      }
       sendToUser(partner.id, "simulation-activated", { simulationId: sim.id, level, mode });
     }
     sendToUser(user.id, "simulation-activated", { simulationId: sim.id, level, mode });
@@ -3848,6 +4013,15 @@ export async function registerRoutes(
     } else {
       await notifyUser(user.partnerId, `${user.username} sent you a whisper`, "partner_activity", user.role, "whispers", whisper.id);
     }
+    await dispatchToVoid(
+      user.partnerId,
+      user.id,
+      "whispers",
+      whisper.id,
+      whisper.content,
+      type === "summon" ? "alert" : "info",
+      { title: type === "summon" ? "You have been summoned" : `Whisper from ${user.username}`, content: whisper.content, payload: { messageType: whisper.type, sealedUntil: whisper.sealedUntil?.toISOString() ?? null } },
+    );
 
     res.json(whisper);
   });
@@ -3896,6 +4070,15 @@ export async function registerRoutes(
 
     sendToUser(user.partnerId, "summon-received", whisper);
     await notifyUser(user.partnerId, "You have been summoned. Come at once.", "summon", user.role, "whispers", whisper.id);
+    await dispatchToVoid(
+      user.partnerId,
+      user.id,
+      "whispers",
+      whisper.id,
+      whisper.content,
+      "alert",
+      { title: "You have been summoned", content: whisper.content, payload: { messageType: whisper.type } },
+    );
 
     res.json(whisper);
   });
@@ -4094,7 +4277,7 @@ export async function registerRoutes(
     if (!t) return res.status(404).json({ message: "Not found" });
 
     if (user.partnerId) {
-      await notifyUser(user.partnerId, `The verdict has been delivered: Grade ${grade}`, "tribunal_verdict", "dom", "tribunals");
+      await notifyUser(user.partnerId, `The verdict has been delivered: Grade ${grade}`, "tribunal_verdict", "dom", "tribunals", owned.id);
       sendToUser(user.partnerId, "tribunal-verdict", { grade, verdict });
     }
 
@@ -4111,7 +4294,7 @@ export async function registerRoutes(
     if (!t) return res.status(404).json({ message: "Not found" });
 
     if (user.partnerId) {
-      await notifyUser(user.partnerId, `A plea has been submitted for this week's tribunal`, "tribunal_plea", user.role, "tribunals");
+      await notifyUser(user.partnerId, `A plea has been submitted for this week's tribunal`, "tribunal_plea", user.role, "tribunals", owned.id);
       sendToUser(user.partnerId, "tribunal-plea", { plea });
     }
 

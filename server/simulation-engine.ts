@@ -380,7 +380,7 @@ async function generateRoleLane(
 
   if (selectedTasks.length > 0) {
     await db.insert(tasks).values(
-      selectedTasks.map((text) => ({ userId, text, createdAsRole: role, simulationId }))
+      selectedTasks.map((text) => ({ userId, text, assignedBy: role === "sub" ? partnerId : null, createdAsRole: role, simulationId }))
     );
   }
 

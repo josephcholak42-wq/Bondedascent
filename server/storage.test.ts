@@ -125,6 +125,23 @@ describe("drizzle-zod insert schemas", () => {
       invalid: { userId: uid },
       omittedKey: "read",
     },
+    insertVoidItemSchema: {
+      schema: schema.insertVoidItemSchema,
+      valid: {
+        subId: uid,
+        senderId: pid,
+        itemType: "task",
+        sourceFeature: "tasks",
+        referenceId: refId,
+        title: "Morning practice",
+        content: "Complete the morning practice",
+        payload: { instructions: "Complete the morning practice" },
+        actionRequired: true,
+        status: "active",
+      },
+      invalid: { subId: uid },
+      omittedKey: "id",
+    },
     insertRitualSchema: {
       schema: schema.insertRitualSchema,
       valid: { userId: uid, assignedBy: pid, title: "Morning greeting", frequency: "daily", createdAsRole: "dom" },
@@ -555,7 +572,31 @@ describe("DatabaseStorage core CRUD queries", () => {
       assert.equal((await txStorage.getPartner(dom.id))?.id, sub.id);
       assert.equal((await txStorage.getPartner(sub.id))?.id, dom.id);
 
+      const enteredVoid = await txStorage.updateVoidState(sub.id, true);
+      assert.equal(enteredVoid?.voidActive, true);
+      assert.ok(enteredVoid?.voidStartedAt);
+      const voidItem = await txStorage.createVoidItem({
+        subId: sub.id,
+        senderId: dom.id,
+        itemType: "task",
+        sourceFeature: "tasks",
+        referenceId: randomUUID(),
+        title: "Test request",
+        content: "Complete the test request",
+        payload: { instructions: "Complete the test request" },
+        actionRequired: true,
+        status: "active",
+      });
+      assert.equal((await txStorage.getVoidItems(sub.id))[0]?.id, voidItem.id);
+      const acknowledged = await txStorage.updateVoidItem(voidItem.id, sub.id, { status: "acknowledged", response: "Seen" });
+      assert.equal(acknowledged?.status, "acknowledged");
+      await txStorage.clearVoidItems(sub.id);
+      assert.equal((await txStorage.getVoidItems(sub.id))[0]?.status, "cleared");
+      assert.equal((await txStorage.updateVoidState(sub.id, false))?.voidActive, false);
+
       const outsider = await createTestUser(txStorage, "sub", "outsider");
+      assert.equal((await txStorage.getVoidItems(outsider.id)).length, 0);
+      assert.equal(await txStorage.updateVoidItem(voidItem.id, outsider.id, { status: "completed" }), undefined);
       const sharedFocus = await txStorage.setPairPracticeFocus(dom.id, sub.id, "rituals", dom.id);
       assert.equal(sharedFocus.focus, "rituals");
       assert.equal((await txStorage.getPairPracticeFocus(sub.id, dom.id))?.focus, "rituals");

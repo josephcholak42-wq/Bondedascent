@@ -24,10 +24,16 @@ const voidScreenStyles = `
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes void-release {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 .void-whiteout { animation: void-whiteout 4s ease-in-out both; }
+.void-release { animation: void-release 2.5s ease-in-out forwards; pointer-events: none; }
 .void-message-in { animation: void-message-in 350ms ease-out both; }
 @media (prefers-reduced-motion: reduce) {
   .void-whiteout { animation-duration: 1ms; }
+  .void-release { animation-duration: 1ms; }
   .void-message-in { animation-duration: 1ms; }
 }
 `;
@@ -56,14 +62,17 @@ function getInstructions(item: VoidItemRecord): Array<{ id: string; instruction:
 
 function VoidItemCard({ item, onRespond, disabled }: {
   item: VoidItemRecord;
-  onRespond: (action: "acknowledge" | "complete" | "complete_step", stepId?: string) => void;
+  onRespond: (action: "acknowledge" | "complete" | "complete_step", stepId?: string, response?: string) => void;
   disabled: boolean;
 }) {
   const instructions = getInstructions(item);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const mediaUrl = typeof item.payload?.mediaUrl === "string" ? item.payload.mediaUrl : null;
   const mediaType = item.payload?.mediaType === "video" ? "video" : "image";
   const durationSeconds = typeof item.payload?.durationSeconds === "number" ? item.payload.durationSeconds : null;
   const startedAt = typeof item.payload?.startedAt === "string" ? item.payload.startedAt : null;
+  const instructionText = typeof item.payload?.instructions === "string" ? item.payload.instructions : null;
+  const trialIsActive = item.payload?.trialStatus === "active";
   const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
@@ -93,6 +102,9 @@ function VoidItemCard({ item, onRespond, disabled }: {
       </div>
       <h2 className="font-serif text-2xl font-semibold leading-tight text-slate-950 sm:text-3xl">{item.title}</h2>
       {item.content && <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-slate-700">{item.content}</p>}
+      {instructionText && instructionText !== item.title && instructionText !== item.content && (
+        <p className="mt-3 whitespace-pre-wrap rounded-xl bg-slate-50 p-3 text-sm leading-6 text-slate-800">{instructionText}</p>
+      )}
 
       {remaining !== null && (
         <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-950">
@@ -113,10 +125,22 @@ function VoidItemCard({ item, onRespond, disabled }: {
           {instructions.map((step, index) => (
             <li key={step.id} className="flex items-start gap-3 rounded-xl bg-slate-50 p-3">
               <span className="mt-0.5 text-xs font-bold text-slate-500">{index + 1}.</span>
-              <span className={`flex-1 text-sm leading-6 ${step.status === "completed" ? "text-slate-400 line-through" : "text-slate-800"}`}>
-                {step.instruction}
-              </span>
-              {step.status !== "completed" && item.status !== "completed" && (
+              <div className="min-w-0 flex-1">
+                <p className={`text-sm leading-6 ${step.status === "completed" ? "text-slate-400 line-through" : "text-slate-800"}`}>
+                  {step.instruction}
+                </p>
+                {item.sourceFeature === "interrogations" && item.status === "active" && (
+                  <textarea
+                    value={answers[step.id] || ""}
+                    onChange={(event) => setAnswers((current) => ({ ...current, [step.id]: event.target.value }))}
+                    placeholder="Your answer"
+                    rows={2}
+                    maxLength={1000}
+                    className="mt-2 w-full rounded-lg border border-slate-200 bg-white p-2 text-sm text-slate-900 outline-none focus:border-slate-500"
+                  />
+                )}
+              </div>
+              {item.sourceFeature === "obedience-trials" && trialIsActive && step.status !== "completed" && item.status !== "completed" && (
                 <button
                   type="button"
                   disabled={disabled}
@@ -129,6 +153,11 @@ function VoidItemCard({ item, onRespond, disabled }: {
             </li>
           ))}
         </ol>
+      )}
+      {item.sourceFeature === "obedience-trials" && !trialIsActive && item.status === "active" && (
+        <p className="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-900">
+          Waiting for your Dom to start this trial.
+        </p>
       )}
 
       {item.response && <p className="mt-4 text-xs font-medium text-slate-500">Your response: {item.response}</p>}
@@ -144,7 +173,27 @@ function VoidItemCard({ item, onRespond, disabled }: {
               {disabled ? <LoaderCircle className="animate-spin" size={16} /> : <Check size={16} />}
               Complete task
             </button>
-          ) : instructions.length === 0 ? (
+          ) : item.sourceFeature === "rituals" ? (
+            <button
+              type="button"
+              disabled={disabled}
+              onClick={() => onRespond("complete")}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            >
+              {disabled ? <LoaderCircle className="animate-spin" size={16} /> : <Check size={16} />}
+              Mark ritual complete
+            </button>
+          ) : item.sourceFeature === "interrogations" ? (
+            <button
+              type="button"
+              disabled={disabled || instructions.some((step) => !answers[step.id]?.trim())}
+              onClick={() => onRespond("complete", undefined, JSON.stringify(answers))}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            >
+              {disabled ? <LoaderCircle className="animate-spin" size={16} /> : <Send size={16} />}
+              Submit answers
+            </button>
+          ) : item.sourceFeature !== "obedience-trials" ? (
             <button
               type="button"
               disabled={disabled}
@@ -170,6 +219,8 @@ export function VoidModeGate({ children }: { children: ReactNode }) {
   const responseMutation = useRespondToVoidItem();
   const releaseMutation = useReleaseVoid();
   const hasCheckedSession = useRef(false);
+  const wasBlocking = useRef(false);
+  const [releaseVisible, setReleaseVisible] = useState(false);
   const [clock, setClock] = useState(Date.now());
 
   useEffect(() => {
@@ -191,8 +242,24 @@ export function VoidModeGate({ children }: { children: ReactNode }) {
 
   const shouldBlock = Boolean(user?.voidActive || (session?.active && session.subId === user?.id));
   const subStillChecking = Boolean(user?.role === "sub" && sessionLoading && !hasCheckedSession.current);
+  const showVoid = shouldBlock || releaseVisible;
   useEffect(() => {
-    if (!shouldBlock) return;
+    if (shouldBlock) {
+      wasBlocking.current = true;
+      setReleaseVisible(false);
+      return;
+    }
+    if (!wasBlocking.current) return;
+    setReleaseVisible(true);
+    const timer = window.setTimeout(() => {
+      setReleaseVisible(false);
+      wasBlocking.current = false;
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [shouldBlock]);
+
+  useEffect(() => {
+    if (!showVoid) return;
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
@@ -203,17 +270,26 @@ export function VoidModeGate({ children }: { children: ReactNode }) {
       document.documentElement.style.overflow = previousHtmlOverflow;
       window.clearInterval(timer);
     };
-  }, [shouldBlock]);
+  }, [showVoid]);
 
   if (!isLoaded || (isSignedIn && userLoading)) return <div className="fixed inset-0 z-[9999] bg-white" aria-hidden="true" />;
   if (!isSignedIn || !user) return <>{children}</>;
   if (subStillChecking && !user.voidActive) return <div className="fixed inset-0 z-[9999] bg-white" aria-label="Checking private mode" />;
-  if (!shouldBlock) return <>{children}</>;
+  if (!showVoid) {
+    return (
+      <>
+        {children}
+        <VoidActivationButton />
+      </>
+    );
+  }
 
   const visibleItems = (session?.items || []).filter((item) => item.status !== "cleared");
   return (
-    <main className="void-whiteout fixed inset-0 z-[9999] flex h-[100dvh] min-h-[100dvh] flex-col overflow-y-auto bg-white text-slate-950" aria-label="Void">
-      <style>{voidScreenStyles}</style>
+    <>
+      {!shouldBlock && <div className="relative">{children}</div>}
+      <main className={`${shouldBlock ? "void-whiteout" : "void-release"} fixed inset-0 z-[9999] flex h-[100dvh] min-h-[100dvh] flex-col overflow-y-auto bg-white text-slate-950`} aria-label="Void" aria-hidden={!shouldBlock}>
+        <style>{voidScreenStyles}</style>
       <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] sm:px-8">
         <div className="mb-8 flex w-full max-w-2xl items-center justify-between gap-4">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
@@ -234,7 +310,7 @@ export function VoidModeGate({ children }: { children: ReactNode }) {
                 key={item.id}
                 item={item}
                 disabled={responseMutation.isPending}
-                onRespond={(action, stepId) => responseMutation.mutate({ id: item.id, action, stepId })}
+                onRespond={(action, stepId, response) => responseMutation.mutate({ id: item.id, action, stepId, response })}
               />
             ))}
           </div>
@@ -252,7 +328,7 @@ export function VoidModeGate({ children }: { children: ReactNode }) {
           <button
             type="button"
             onClick={() => releaseMutation.mutate({})}
-            disabled={releaseMutation.isPending}
+            disabled={releaseMutation.isPending || !shouldBlock}
             className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-950 transition hover:bg-rose-100 disabled:opacity-60"
             aria-label="Safeword: immediately leave the Void"
             data-testid="button-void-safeword"
@@ -263,7 +339,8 @@ export function VoidModeGate({ children }: { children: ReactNode }) {
           {releaseMutation.isError && <p className="mt-2 text-center text-xs text-rose-800">Could not reach the server. Try again; your state remains saved.</p>}
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
 
@@ -276,7 +353,7 @@ export function VoidActivationButton() {
       type="button"
       onClick={() => enterMutation.mutate({})}
       disabled={enterMutation.isPending}
-      className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-violet-300/20 bg-violet-300/[0.07] px-2.5 text-xs font-semibold text-violet-100 transition hover:bg-violet-300/[0.13] disabled:opacity-60"
+      className="fixed bottom-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))] right-4 z-[70] inline-flex min-h-11 items-center gap-2 rounded-full border border-violet-300/30 bg-slate-950 px-4 text-xs font-semibold text-violet-100 shadow-xl shadow-black/30 transition hover:bg-slate-900 disabled:opacity-60 sm:bottom-6 sm:right-6"
       data-testid="button-enter-void"
     >
       {enterMutation.isPending ? <LoaderCircle className="animate-spin" size={14} /> : <LockKeyhole size={14} />}
@@ -294,6 +371,7 @@ export function VoidControlPanel() {
   const uploadMutation = useUploadMedia();
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [requiresResponse, setRequiresResponse] = useState(false);
   const [selectedMedia, setSelectedMedia] = useState<{ url: string; type: "image" | "video"; name: string } | null>(null);
   const [now, setNow] = useState(Date.now());
   const fileRef = useRef<HTMLInputElement>(null);
@@ -316,12 +394,13 @@ export function VoidControlPanel() {
       content: content.trim(),
       mediaUrl: selectedMedia?.url,
       mediaType: selectedMedia?.type,
-      actionRequired: false,
+      actionRequired: requiresResponse,
     }, {
       onSuccess: () => {
         setTitle("");
         setContent("");
         setSelectedMedia(null);
+        setRequiresResponse(false);
       },
     });
   };
@@ -389,6 +468,15 @@ export function VoidControlPanel() {
                 className="w-full resize-y rounded-lg border border-white/10 bg-black/25 px-3 py-2 text-sm leading-6 text-white outline-none placeholder:text-slate-500 focus:border-violet-300/40"
               />
               <div className="flex flex-wrap items-center gap-2">
+                <label className="inline-flex min-h-9 items-center gap-2 pr-2 text-xs text-slate-300">
+                  <input
+                    type="checkbox"
+                    checked={requiresResponse}
+                    onChange={(event) => setRequiresResponse(event.target.checked)}
+                    className="accent-violet-300"
+                  />
+                  Request acknowledgment
+                </label>
                 <input
                   ref={fileRef}
                   type="file"

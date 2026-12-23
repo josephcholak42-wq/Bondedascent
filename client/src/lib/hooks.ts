@@ -115,7 +115,9 @@ function useVoidMutation<TVariables>(path: string, method: "POST" = "POST") {
       return res.json();
     },
     onSuccess: (result: any) => {
-      qc.setQueryData<VoidSessionState>(["/api/void"], (current) => current ? { ...current, ...result } : result);
+      if (result && typeof result.active === "boolean") {
+        qc.setQueryData<VoidSessionState>(["/api/void"], (current) => current ? { ...current, ...result } : result);
+      }
       qc.invalidateQueries({ queryKey: ["/api/void"] });
       qc.invalidateQueries({ queryKey: ["/api/auth/me"] });
       qc.invalidateQueries({ queryKey: ["/api/obedience-trials"] });
